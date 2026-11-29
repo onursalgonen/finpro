@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>FinPro (V.10.89) - Ultimate Master Sync</title>
+    <title>FinPro (V.10.97) - Ultimate Master Sync</title>
     <link rel="manifest" href="./manifest.json">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -908,11 +908,11 @@ img, svg, video, canvas { display: block; vertical-align: middle; max-width: 100
 <body class="flex h-screen w-full overflow-hidden">
     <aside id="sidebar" class="w-64 bg-slate-900 text-slate-300 flex flex-col shadow-xl z-10 relative shrink-0">
         <div class="p-4 border-b border-slate-700 flex items-center justify-between">
-            <div class="cursor-pointer hover:bg-slate-800 transition rounded px-2 py-1 flex-1 overflow-hidden logo-text">
+            <div onclick="openProfileVaultModal()" title="Kullanıcı Profili &amp; Kişisel Evrak Kasası" class="cursor-pointer hover:bg-slate-800 transition rounded px-2 py-1 flex-1 overflow-hidden logo-text">
                 <h1 class="font-bold text-2xl text-white tracking-wide truncate flex items-center">
                     <span class="material-icons mr-2 text-blue-500">account_balance_wallet</span>Fin<span class="text-blue-500">Pro</span>
                 </h1>
-                <p class="text-[10px] text-blue-400 mt-0.5 uppercase tracking-widest font-bold flex items-center">V.10.89 <span class="text-slate-400 font-normal ml-1">Master</span></p>
+                <p class="text-[10px] text-blue-400 mt-0.5 uppercase tracking-widest font-bold flex items-center">V.10.97 <span class="text-slate-400 font-normal ml-1">Master</span></p>
             </div>
             <button onclick="toggleSidebar()" class="text-slate-400 hover:text-white p-1 rounded hover:bg-slate-700"><span class="material-icons">menu</span></button>
         </div>
@@ -968,7 +968,8 @@ img, svg, video, canvas { display: block; vertical-align: middle; max-width: 100
         </nav>
         <div class="p-4 border-t border-slate-700 space-y-2">
             <button onclick="exportData()" class="btn-sidebar w-full flex items-center p-2 text-slate-300 hover:bg-slate-700 hover:text-white rounded-lg transition text-sm"><span class="material-icons text-sm mr-2 nav-icon">data_object</span> <span class="nav-text">Yedek Al (JSON)</span></button>
-            <label class="btn-sidebar w-full flex items-center p-2 text-slate-300 hover:bg-slate-700 hover:text-white rounded-lg transition text-sm cursor-pointer"><span class="material-icons text-sm mr-2 nav-icon">upload</span> <span class="nav-text">Yedek Yükle (JSON)</span><input type="file" id="import-file" accept=".json" class="hidden" onchange="importData(event)"></label>
+            <button onclick="openBackupExportModal()" class="btn-sidebar w-full flex items-center p-2 text-teal-300 hover:bg-slate-700 hover:text-white rounded-lg transition text-sm"><span class="material-icons text-sm mr-2 nav-icon">inventory_2</span> <span class="nav-text">Seçimli / ZIP Yedek</span></button>
+            <label class="btn-sidebar w-full flex items-center p-2 text-slate-300 hover:bg-slate-700 hover:text-white rounded-lg transition text-sm cursor-pointer"><span class="material-icons text-sm mr-2 nav-icon">upload</span> <span class="nav-text">Yedek Yükle (JSON/ZIP)</span><input type="file" id="import-file" accept=".json,.zip" class="hidden" onchange="importData(event)"></label>
             <button onclick="exportAdvancedExcel(event)" class="btn-sidebar w-full flex items-center p-2 text-emerald-400 hover:bg-slate-700 hover:text-emerald-300 border border-emerald-900/50 rounded-lg transition text-sm font-bold">
                 <span class="material-icons text-sm mr-2 nav-icon">table_view</span> <span class="nav-text">Gelişmiş Excel (v8.1)</span>
             </button>
@@ -1101,16 +1102,9 @@ img, svg, video, canvas { display: block; vertical-align: middle; max-width: 100
                         <button type="button" id="cel-toggle-btn" onclick="toggleCelebrationEnabled()" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-emerald-100 text-emerald-800 border border-emerald-300">Efektler: AÇIK</button>
                     </div>
                     <div class="p-4 space-y-4">
-                        <div class="flex flex-wrap items-end gap-3">
-                            <div>
-                                <label class="block text-[10px] font-bold text-slate-500 uppercase mb-1">Doğum Günü (Gün)</label>
-                                <input type="number" id="cel-bday-day" min="1" max="31" placeholder="15" class="w-20 border p-2 rounded-lg bg-slate-50 font-bold text-sm text-center">
-                            </div>
-                            <div>
-                                <label class="block text-[10px] font-bold text-slate-500 uppercase mb-1">Doğum Günü (Ay)</label>
-                                <input type="number" id="cel-bday-month" min="1" max="12" placeholder="05" class="w-20 border p-2 rounded-lg bg-slate-50 font-bold text-sm text-center">
-                            </div>
-                            <button type="button" onclick="saveCelebrationSettings()" class="btn bg-purple-600 hover:bg-purple-700 text-white text-xs px-4 py-2.5 shadow">Kaydet</button>
+                        <div class="text-xs px-3 py-2 rounded-lg flex items-center justify-between gap-2" style="background:#fdf4ff;border:1px solid #f0abfc;color:#701a75;">
+                            <span>🎂 <b>Doğum Günü Senkronu:</b> Doğum tarihin sol üstteki <b>FinPro logosu → Kullanıcı Profili</b> üzerinden alınır; günün geldiğinde buradaki Doğum Günü kutlama teması otomatik aktif olur.</span>
+                            <button type="button" onclick="openProfileVaultModal()" class="px-2.5 py-1 rounded-lg text-[11px] font-bold shrink-0" style="background:#a21caf;color:#fff;">Profili Aç</button>
                         </div>
                         <div class="flex flex-wrap items-center gap-2 pt-2 border-t">
                             <span class="text-[10px] font-bold text-slate-400 uppercase mr-1">Anında Test Et:</span>
@@ -1126,9 +1120,17 @@ img, svg, video, canvas { display: block; vertical-align: middle; max-width: 100
 
             <!-- YARDIM & KILAVUZ BÖLÜMÜ -->
             <section id="view-help" class="view-section space-y-6">
-                <div class="card bg-gradient-to-r from-slate-900 to-slate-800 text-white p-6 md:p-8 rounded-2xl border-none shadow-xl">
-                    <h2 class="text-2xl font-black mb-2 flex items-center"><span class="material-icons mr-3 text-rose-400 text-3xl">menu_book</span> FinPro Master - Kullanım Kılavuzu</h2>
-                    <p class="text-slate-300 text-sm">Bu sistem, internet gerektirmeyen (PWA) gelişmiş bir finansal takip uygulamasıdır. Aşağıda temel özellikleri ve sık karşılaşılan durumların çözümlerini bulabilirsiniz.</p>
+                <div class="card bg-gradient-to-r from-slate-900 to-slate-800 text-white p-6 md:p-8 rounded-2xl border-none shadow-xl flex flex-col md:flex-row md:items-center justify-between gap-4" style="background:linear-gradient(135deg,#0f172a 0%,#1e293b 100%);">
+                    <div>
+                        <h2 class="text-2xl font-black mb-2 flex items-center"><span class="material-icons mr-3 text-rose-400 text-3xl">menu_book</span> FinPro Master - Kullanım Kılavuzu</h2>
+                        <p class="text-slate-300 text-sm">Bu sistem, internet gerektirmeyen (PWA) gelişmiş bir finansal takip uygulamasıdır. Aşağıda temel özellikleri ve sık karşılaşılan durumların çözümlerini bulabilirsiniz.</p>
+                    </div>
+                    <div class="shrink-0 flex flex-col items-start md:items-end gap-1">
+                        <button type="button" onclick="openUserManualPdf()" style="background:#e11d48;color:#ffffff;" class="px-4 py-2.5 rounded-xl text-xs font-extrabold shadow-lg hover:opacity-90 transition flex items-center gap-1.5 whitespace-nowrap">
+                            <span class="material-icons text-sm">picture_as_pdf</span> Güncel Kullanım Kılavuzu (PDF)
+                        </button>
+                        <span class="text-[10px] text-slate-400 font-semibold">Hafızada yer kaplamaz • Anlık üretilir</span>
+                    </div>
                 </div>
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
                     <div class="card border-t-4 border-indigo-500 shadow-md">
@@ -1165,7 +1167,7 @@ img, svg, video, canvas { display: block; vertical-align: middle; max-width: 100
                     <div onclick="document.getElementById('nav-wallet').click()" class="card bg-gradient-to-r from-emerald-50 to-white border-emerald-200 cursor-pointer hover:shadow-md transition flex items-center justify-between p-4"><div class="flex items-center"><span class="material-icons text-emerald-500 mr-3 text-3xl">account_balance_wallet</span><div><p class="text-[10px] font-bold uppercase text-slate-500">Sistem vs Fiziki Sayım</p><h4 class="font-black text-slate-800">Cüzdan Farkı</h4></div></div><p class="text-2xl font-black text-slate-800" id="dash-link-wallet-diff">$0.00</p></div>
                     <div onclick="document.getElementById('nav-shopping').click()" class="card bg-gradient-to-r from-blue-50 to-white border-blue-200 cursor-pointer hover:shadow-md transition flex items-center justify-between p-4"><div class="flex items-center"><span class="material-icons text-blue-500 mr-3 text-3xl">shopping_cart</span><div><p class="text-[10px] font-bold uppercase text-slate-500">Kayıt vs Siparişler</p><h4 class="font-black text-slate-800">Alışveriş Farkı</h4></div></div><p class="text-2xl font-black text-slate-800" id="dash-link-shop-diff">$0.00</p></div>
                 </div>
-                <div id="dash-weekly-spend-card" class="mb-6 card p-4 border-t-4 border-indigo-500 flex flex-col sm:flex-row items-center justify-between gap-4"></div>
+                <div id="dash-weekly-spend-card" onclick="openIndicatorChart('WEEKLY', 'WEEKLY', 'Haftalık Harcama (Pzt–Paz)')" title="Haftalık harcama grafiğini aç" class="mb-6 card p-4 border-t-4 border-indigo-500 flex flex-col sm:flex-row items-center justify-between gap-4 cursor-pointer hover:shadow-md transition"></div>
                 <div class="flex flex-col lg:flex-row gap-6 mb-8 items-start">
                     <div class="flex-1 w-full min-w-0">
                         <h3 class="text-sm font-bold text-slate-400 uppercase tracking-wider mb-4">Hesap Özetleri <span class="text-indigo-500 ml-2" id="dash-filter-info"></span></h3>
@@ -2495,7 +2497,7 @@ img, svg, video, canvas { display: block; vertical-align: middle; max-width: 100
             <div class="p-5 space-y-4">
                 <div id="event-modal-list" class="space-y-2 max-h-48 overflow-y-auto"></div>
                 <div class="border-t pt-4 space-y-3">
-                    <div><label class="block text-xs font-bold text-slate-500 mb-1">Yeni Etkinlik Adı</label><input type="text" id="new-event-title" placeholder="Örn: Doktor Randevusu" class="w-full border p-2.5 rounded-lg bg-slate-50 font-semibold text-sm"></div>
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-2"><div class="sm:col-span-2"><label id="event-form-label" class="block text-xs font-bold text-slate-500 mb-1">Yeni Etkinlik Adı</label><input type="text" id="new-event-title" placeholder="Örn: Doktor Randevusu" class="w-full border p-2.5 rounded-lg bg-slate-50 font-semibold text-sm"></div><div><label class="block text-xs font-bold text-slate-500 mb-1">Tarih</label><input type="date" id="new-event-date" class="w-full border p-2.5 rounded-lg bg-slate-50 font-semibold text-xs"></div></div>
                     <div><label class="block text-xs font-bold text-slate-500 mb-1">Renk</label>
                         <select id="new-event-color" class="w-full border p-2.5 rounded-lg bg-white font-semibold text-sm">
                             <option value="green">Yeşil</option>
@@ -2524,7 +2526,7 @@ img, svg, video, canvas { display: block; vertical-align: middle; max-width: 100
                         </div>
                         <div id="event-until-date-wrap" class="hidden"><input type="date" id="new-event-until-date" class="w-full border p-2.5 rounded-lg bg-white font-semibold text-sm"></div>
                     </div>
-                    <button onclick="addCalendarEvent()" class="w-full btn bg-red-600 hover:bg-red-500 text-white py-3 text-sm shadow-lg">Etkinlik Ekle</button>
+                    <div class="flex gap-2"><button id="event-submit-btn" onclick="addCalendarEvent()" class="flex-1 btn bg-red-600 hover:bg-red-500 text-white py-3 text-sm shadow-lg">Etkinlik Ekle</button><button id="event-cancel-edit-btn" type="button" onclick="cancelEditCalendarEvent()" class="hidden px-4 py-3 rounded-lg bg-slate-200 hover:bg-slate-300 text-slate-700 font-bold text-xs">Vazgeç</button></div>
                 </div>
             </div>
         </div>
@@ -2555,6 +2557,10 @@ img, svg, video, canvas { display: block; vertical-align: middle; max-width: 100
 
         const DB_REC = 'finAppV79_Records'; const DB_CAT = 'finAppV79_Categories'; const DB_SHOP = 'finAppV79_Shopping'; const DB_WAL = 'finAppV79_WalletNotes'; const DB_SIM = 'finAppV79_Sim'; const DB_SFK = 'finAppV79_Safak'; const DB_PAST = 'finAppV79_PastContracts'; const DB_EXT = 'finAppV79_ExtTransfers'; const DB_CR = 'finAppV81_CustomReports'; const DB_CRU = 'finAppV82_KnownCruises'; const DB_ROUTE = 'finAppV83_KnownRoutes'; const DB_LAST_ROUTE = 'finAppV83_LastEntryRoute'; const DB_EVENTS = 'finAppV84_CalendarEvents'; const DB_PAYDAY_SEEDED = 'finAppV84_PaydaySeeded'; const DB_EXT_FEE_FIXED = 'finAppV85_ExtFeeFixed'; const DB_ROUTE_META = 'finAppV86_RouteMeta'; const DB_ROUTE_AUTO = 'finAppV87_RouteAutoFollow'; const DB_SHIP_CODES = 'finAppV86_ShipCodes'; const DB_LIMITS = 'finAppV88_BudgetLimits'; const DB_COUNTDOWNS = 'finAppV89_PersonalCountdowns'; const DB_SIM_SCENARIOS = 'finAppV90_SimScenarios'; const DB_SIM_ACTIVE = 'finAppV90_SimActive'; const DB_SHOP_PLATFORMS = 'finAppV91_ShopPlatforms'; const DB_CELEBRATION = 'finAppV92_Celebration'; const DB_PORTS = 'finAppV93_KnownPorts'; const DB_FAV_TPL = 'finAppV94_FavTemplates'; const DB_FAV_DASH = 'finAppV94_FavDashEnabled';
         const DB_SEEN_REPORTS = 'finAppV95_SeenReports';
+        const DB_USER_PROFILE = 'finAppV96_UserProfile';
+        const DB_DOC_EXPIRY_META = 'finAppV96_DocExpiryMeta';
+        let vaultDocExpiryMeta = []; try { vaultDocExpiryMeta = JSON.parse(localStorage.getItem(DB_DOC_EXPIRY_META) || '[]') || []; } catch(e) { vaultDocExpiryMeta = []; }
+        let userProfile = { firstName: '', lastName: '', birthDate: '', role: '' }; try { const up = JSON.parse(localStorage.getItem(DB_USER_PROFILE) || 'null'); if (up) userProfile = { ...userProfile, ...up }; } catch(e) {}
         let seenReports = {}; try { seenReports = JSON.parse(localStorage.getItem(DB_SEEN_REPORTS) || '{}') || {}; } catch(e) { seenReports = {}; }
         let records = JSON.parse(localStorage.getItem(DB_REC)) || [];
         let shoppingRecords = JSON.parse(localStorage.getItem(DB_SHOP)) || [];
@@ -2627,8 +2633,12 @@ img, svg, video, canvas { display: block; vertical-align: middle; max-width: 100
             const m = now.getMonth() + 1, d = now.getDate();
             const todayStr = dateToStr(now);
             if (sessionStorage.getItem('finpro_cel_dismissed_' + todayStr) === '1') return null;
-            const bdD = parseInt(celebrationSettings.birthdayDay, 10);
-            const bdM = parseInt(celebrationSettings.birthdayMonth, 10);
+            let bdD = parseInt(celebrationSettings.birthdayDay, 10);
+            let bdM = parseInt(celebrationSettings.birthdayMonth, 10);
+            if (typeof userProfile !== 'undefined' && userProfile && userProfile.birthDate) {
+                const bp = String(userProfile.birthDate).split('-');
+                if (bp.length === 3) { bdM = parseInt(bp[1], 10); bdD = parseInt(bp[2], 10); }
+            }
             if (bdD === d && bdM === m) return 'bday';
             const nov1 = new Date(now.getFullYear(), 10, 1);
             const thanksgivingDay = 1 + ((4 - nov1.getDay() + 7) % 7) + 21;
@@ -2743,6 +2753,7 @@ img, svg, video, canvas { display: block; vertical-align: middle; max-width: 100
             if(syncLinkedSubCategories()) saveData();
             lastTodayStr = dateToStr(new Date());
             refreshAllViews(); updateSyncUI();
+            try { syncVaultExpiryMeta(); } catch(e) {}
             setInterval(checkDayRollover, 300000); document.addEventListener('visibilitychange', () => { if(!document.hidden) checkDayRollover(); });
         }
         
@@ -2751,6 +2762,234 @@ img, svg, video, canvas { display: block; vertical-align: middle; max-width: 100
         let _saveTimer = null;
         function debouncedSaveData(delay = 250) { clearTimeout(_saveTimer); _saveTimer = setTimeout(() => { saveData(); }, delay); }
         
+        
+        // ==================== V.10.97: PURE-JS OFFLINE ZIP & MODÜLER YEDEKLEME ====================
+        const _crcTable = (() => {
+            const t = new Uint32Array(256);
+            for (let n = 0; n < 256; n++) {
+                let c = n;
+                for (let k = 0; k < 8; k++) c = (c & 1) ? (0xedb88320 ^ (c >>> 1)) : (c >>> 1);
+                t[n] = c >>> 0;
+            }
+            return t;
+        })();
+        function _crc32(u8) {
+            let c = 0xffffffff;
+            for (let i = 0; i < u8.length; i++) c = _crcTable[(c ^ u8[i]) & 0xff] ^ (c >>> 8);
+            return (c ^ 0xffffffff) >>> 0;
+        }
+        function buildFinProZip(files) {
+            // files: [{ name: string, content: string }]
+            const enc = new TextEncoder();
+            const localParts = [];
+            const centralParts = [];
+            let offset = 0;
+            const now = new Date();
+            const dosTime = ((now.getHours() & 31) << 11) | ((now.getMinutes() & 63) << 5) | ((now.getSeconds() >> 1) & 31);
+            const dosDate = (((Math.max(1980, now.getFullYear()) - 1980) & 127) << 9) | (((now.getMonth() + 1) & 15) << 5) | (now.getDate() & 31);
+
+            for (const f of files) {
+                const nameBytes = enc.encode(f.name);
+                const dataBytes = enc.encode(f.content);
+                const crc = _crc32(dataBytes);
+                const lh = new Uint8Array(30 + nameBytes.length);
+                const lv = new DataView(lh.buffer);
+                lv.setUint32(0, 0x04034b50, true);
+                lv.setUint16(4, 20, true);
+                lv.setUint16(6, 0x0800, true); // UTF-8
+                lv.setUint16(8, 0, true);      // Store
+                lv.setUint16(10, dosTime, true);
+                lv.setUint16(12, dosDate, true);
+                lv.setUint32(14, crc, true);
+                lv.setUint32(18, dataBytes.length, true);
+                lv.setUint32(22, dataBytes.length, true);
+                lv.setUint16(26, nameBytes.length, true);
+                lv.setUint16(28, 0, true);
+                lh.set(nameBytes, 30);
+                localParts.push(lh, dataBytes);
+
+                const ch = new Uint8Array(46 + nameBytes.length);
+                const cv = new DataView(ch.buffer);
+                cv.setUint32(0, 0x02014b50, true);
+                cv.setUint16(4, 20, true);
+                cv.setUint16(6, 20, true);
+                cv.setUint16(8, 0x0800, true);
+                cv.setUint16(10, 0, true);
+                cv.setUint16(12, dosTime, true);
+                cv.setUint16(14, dosDate, true);
+                cv.setUint32(16, crc, true);
+                cv.setUint32(20, dataBytes.length, true);
+                cv.setUint32(24, dataBytes.length, true);
+                cv.setUint16(28, nameBytes.length, true);
+                cv.setUint16(30, 0, true);
+                cv.setUint16(32, 0, true);
+                cv.setUint16(34, 0, true);
+                cv.setUint16(36, 0, true);
+                cv.setUint32(38, 0, true);
+                cv.setUint32(42, offset, true);
+                ch.set(nameBytes, 46);
+                centralParts.push(ch);
+                offset += lh.length + dataBytes.length;
+            }
+            const centralSize = centralParts.reduce((s, p) => s + p.length, 0);
+            const eocd = new Uint8Array(22);
+            const ev = new DataView(eocd.buffer);
+            ev.setUint32(0, 0x06054b50, true);
+            ev.setUint16(4, 0, true);
+            ev.setUint16(6, 0, true);
+            ev.setUint16(8, files.length, true);
+            ev.setUint16(10, files.length, true);
+            ev.setUint32(12, centralSize, true);
+            ev.setUint32(16, offset, true);
+            ev.setUint16(20, 0, true);
+
+            return new Blob([...localParts, ...centralParts, eocd], { type: 'application/zip' });
+        }
+
+        async function parseFinProZip(arrayBuffer) {
+            const u8 = new Uint8Array(arrayBuffer);
+            const dv = new DataView(arrayBuffer);
+            const dec = new TextDecoder();
+            const entries = [];
+            let pos = 0;
+            while (pos + 30 <= u8.length) {
+                const sig = dv.getUint32(pos, true);
+                if (sig !== 0x04034b50) break;
+                const method = dv.getUint16(pos + 8, true);
+                const compSize = dv.getUint32(pos + 18, true);
+                const nameLen = dv.getUint16(pos + 26, true);
+                const extraLen = dv.getUint16(pos + 28, true);
+                const name = dec.decode(u8.slice(pos + 30, pos + 30 + nameLen));
+                const dataStart = pos + 30 + nameLen + extraLen;
+                const slice = u8.slice(dataStart, dataStart + compSize);
+                let text = '';
+                if (method === 0) {
+                    text = dec.decode(slice);
+                } else if (method === 8 && typeof DecompressionStream !== 'undefined') {
+                    const ds = new DecompressionStream('deflate-raw');
+                    const stream = new Blob([slice]).stream().pipeThrough(ds);
+                    text = await new Response(stream).text();
+                }
+                if (text) entries.push({ name, text });
+                pos = dataStart + compSize;
+            }
+            return entries;
+        }
+
+        function closeBackupExportModal() {
+            const m = document.getElementById('backup-export-modal');
+            if (!m) return;
+            m.classList.add('hidden');
+            m.classList.remove('flex');
+        }
+        function updateBackupCount() {
+            const chks = document.querySelectorAll('.bk-chk');
+            let cnt = 0;
+            chks.forEach(c => { if (c.checked) cnt++; });
+            const el = document.getElementById('bk-selected-count');
+            if (el) el.innerText = `${cnt} Modül Seçili`;
+        }
+        function setBackupPreset(mode) {
+            document.querySelectorAll('.bk-chk').forEach(c => {
+                c.checked = (mode === 'all') ? true : (c.value === 'finance');
+            });
+            updateBackupCount();
+        }
+        async function openBackupExportModal() {
+            const m = document.getElementById('backup-export-modal');
+            if (!m) return;
+            try {
+                document.getElementById('bk-meta-finance').innerText = `${(records||[]).length} işlem • ${(categories||[]).length} kategori • ${(favTemplates||[]).length} şablon`;
+                document.getElementById('bk-meta-cruises').innerText = `${(knownRoutes||[]).length} cruise/rota • ${(knownPorts||[]).length} liman`;
+                document.getElementById('bk-meta-calendar').innerText = `${(calendarEvents||[]).length} takvim etkinliği • ${(personalCountdowns||[]).length} sayaç`;
+                const gsCnt = (gsState?.portfolio?.gold?.length || 0) + (gsState?.portfolio?.silver?.length || 0);
+                document.getElementById('bk-meta-goldsilver').innerText = `${gsCnt} altın/gümüş işlemi`;
+                let bavulRaw = null;
+                try { bavulRaw = JSON.parse(localStorage.getItem('bavul_organizatoru_v13') || 'null'); } catch(e) {}
+                document.getElementById('bk-meta-luggage').innerText = bavulRaw && Array.isArray(bavulRaw.items) ? `${bavulRaw.items.length} bavul eşyası` : 'Kayıtlı bavul verisi';
+                let vDocs = [];
+                try { if (typeof getAllVaultDocs === 'function') vDocs = await getAllVaultDocs(); } catch(e) {}
+                const vKb = Math.round(vDocs.reduce((s, d) => s + (d.sizeBytes || 0), 0) / 1024);
+                document.getElementById('bk-meta-vault').innerText = `${vDocs.length} evrak fotoğrafı (~${vKb} KB) + profil`;
+            } catch(e) {}
+            updateBackupCount();
+            m.classList.remove('hidden');
+            m.classList.add('flex');
+        }
+        async function executeSelectedBackup() {
+            const selected = new Set();
+            document.querySelectorAll('.bk-chk').forEach(c => { if (c.checked) selected.add(c.value); });
+            if (selected.size === 0) { alert('Lütfen en az bir modül seçin.'); return; }
+            const fmt = document.querySelector('input[name="bk-format"]:checked')?.value || 'zip';
+            const todayStr = dateToStr(new Date());
+
+            const mainData = {};
+            if (selected.has('finance')) {
+                Object.assign(mainData, { records, categories, shoppingRecords, walletNotes, extTransfers, customReports, budgetLimits, shopPlatforms, favTemplates, favDashEnabled });
+            }
+            if (selected.has('cruises')) {
+                Object.assign(mainData, { safakData, pastContracts, knownCruises, knownRoutes, routeMeta, shipCodes, knownPorts });
+            }
+            if (selected.has('calendar')) {
+                Object.assign(mainData, { calendarEvents, personalCountdowns, celebrationSettings });
+            }
+            if (selected.has('simulation')) {
+                Object.assign(mainData, { simulation, simScenarios, activeSimScenarioId });
+            }
+
+            let gsPayload = null;
+            if (selected.has('goldsilver') && typeof gsState !== 'undefined') gsPayload = gsState;
+            let bavulPayload = null;
+            if (selected.has('luggage')) {
+                try { bavulPayload = JSON.parse(localStorage.getItem('bavul_organizatoru_v13') || 'null'); } catch(e) {}
+            }
+            let vaultPayload = null;
+            if (selected.has('vault')) {
+                let docs = [];
+                try { if (typeof getAllVaultDocs === 'function') docs = await getAllVaultDocs(); } catch(e) {}
+                vaultPayload = { userProfile: (typeof userProfile !== 'undefined' ? userProfile : {}), docs };
+            }
+
+            if (fmt === 'zip') {
+                const zipFiles = [];
+                if (Object.keys(mainData).length > 0) zipFiles.push({ name: 'finpro-ana-veri.json', content: JSON.stringify(mainData, null, 2) });
+                if (gsPayload) zipFiles.push({ name: 'finpro-altin-gumus.json', content: JSON.stringify(gsPayload, null, 2) });
+                if (bavulPayload) zipFiles.push({ name: 'finpro-bavul.json', content: JSON.stringify(bavulPayload, null, 2) });
+                if (vaultPayload) zipFiles.push({ name: 'finpro-evrak-kasasi.json', content: JSON.stringify(vaultPayload, null, 2) });
+                zipFiles.push({ name: 'yedek-bilgi.txt', content: `FinPro V.10.97 Yedek Paketi\nTarih: ${new Date().toISOString()}\nModuller: ${[...selected].join(', ')}\n` });
+                const blob = buildFinProZip(zipFiles);
+                const fileName = `finpro-yedek-${todayStr}.zip`;
+                closeBackupExportModal();
+                if (navigator.canShare) {
+                    const file = new File([blob], fileName, { type: 'application/zip' });
+                    if (navigator.canShare({ files: [file] })) {
+                        try { await navigator.share({ files: [file], title: 'FinPro ZIP Yedeği' }); return; } catch(err) {}
+                    }
+                }
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a'); a.href = url; a.download = fileName; a.click();
+                URL.revokeObjectURL(url);
+            } else {
+                const combined = { ...mainData };
+                if (gsPayload) combined._gsState = gsPayload;
+                if (bavulPayload) combined._bavulV13 = bavulPayload;
+                if (vaultPayload) combined._vault = vaultPayload;
+                const jsonString = JSON.stringify(combined);
+                const fileName = `finpro-yedek-${todayStr}.json`;
+                closeBackupExportModal();
+                if (navigator.canShare) {
+                    const file = new File([jsonString], fileName, { type: 'application/json' });
+                    if (navigator.canShare({ files: [file] })) {
+                        try { await navigator.share({ files: [file], title: 'FinPro JSON Yedeği' }); return; } catch(err) {}
+                    }
+                }
+                const blob = new Blob([jsonString], { type: 'application/json' });
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a'); a.href = url; a.download = fileName; a.click();
+                URL.revokeObjectURL(url);
+            }
+        }
+
         async function exportData() {
             const data = { records, categories, shoppingRecords, walletNotes, simulation, safakData, pastContracts, extTransfers, customReports, knownCruises, knownRoutes, routeMeta, shipCodes, calendarEvents, budgetLimits, personalCountdowns, simScenarios, activeSimScenarioId, shopPlatforms, celebrationSettings, knownPorts, favTemplates, favDashEnabled }; 
             const jsonString = JSON.stringify(data); const fileName = "finans_yedek_v8_2.json";
@@ -2758,7 +2997,44 @@ img, svg, video, canvas { display: block; vertical-align: middle; max-width: 100
             const a = document.createElement('a'); a.href = "data:text/json;charset=utf-8," + encodeURIComponent(jsonString); a.download = fileName; a.click(); 
         }
 
-        function importData(e) { if(!e.target.files[0]) return; const r = new FileReader(); r.onload = (evt) => { try { const d = JSON.parse(evt.target.result); if(d.records) records = d.records; if(d.shoppingRecords) shoppingRecords = d.shoppingRecords; if(d.categories) categories = d.categories; if(d.walletNotes) walletNotes = d.walletNotes; if(d.simulation) simulation = d.simulation; if(d.safakData) safakData = d.safakData; if(d.pastContracts) pastContracts = d.pastContracts; if(d.extTransfers) extTransfers = d.extTransfers; if(d.customReports) customReports = d.customReports; if(d.knownCruises) knownCruises = d.knownCruises; if(d.knownRoutes) knownRoutes = d.knownRoutes; if(d.routeMeta) routeMeta = d.routeMeta; if(d.shipCodes) shipCodes = d.shipCodes; if(d.calendarEvents) calendarEvents = d.calendarEvents; if(d.budgetLimits) budgetLimits = d.budgetLimits; if(d.personalCountdowns) personalCountdowns = d.personalCountdowns; if(Array.isArray(d.simScenarios) && d.simScenarios.length > 0) simScenarios = d.simScenarios; if(d.activeSimScenarioId) activeSimScenarioId = d.activeSimScenarioId; if(Array.isArray(d.shopPlatforms) && d.shopPlatforms.length > 0) shopPlatforms = d.shopPlatforms; if(d.celebrationSettings) celebrationSettings = d.celebrationSettings; if(Array.isArray(d.knownPorts)) knownPorts = d.knownPorts; if(Array.isArray(d.favTemplates)) favTemplates = d.favTemplates; if(typeof d.favDashEnabled === 'boolean') favDashEnabled = d.favDashEnabled; saveData(); alert("Yedek yüklendi!"); refreshAllViews(); } catch(error) { alert("Format hatası!"); } }; r.readAsText(e.target.files[0]); e.target.value = ''; }
+        async function applyImportedDataObj(d) {
+            if (!d || typeof d !== 'object') return;
+            if (d._gsState) { gsState = { ...gsState, ...d._gsState }; try { saveGsDataToStorage(); } catch(e) {} }
+            if (d._bavulV13) { try { localStorage.setItem('bavul_organizatoru_v13', JSON.stringify(d._bavulV13)); } catch(e) {} }
+            if (d._vault) {
+                if (d._vault.userProfile) { userProfile = { ...userProfile, ...d._vault.userProfile }; try { localStorage.setItem(DB_USER_PROFILE, JSON.stringify(userProfile)); } catch(e) {} }
+                if (Array.isArray(d._vault.docs) && typeof putVaultDoc === 'function') {
+                    for (const doc of d._vault.docs) { if (doc && doc.id && doc.dataUrl) await putVaultDoc(doc); }
+                    if (typeof syncVaultExpiryMeta === 'function') await syncVaultExpiryMeta(d._vault.docs);
+                }
+            }
+        }
+        function importData(e) {
+            const f = e.target.files && e.target.files[0];
+            if (!f) return;
+            if (f.name.toLowerCase().endsWith('.zip')) {
+                const fr = new FileReader();
+                fr.onload = async (evt) => {
+                    try {
+                        const entries = await parseFinProZip(evt.target.result);
+                        let merged = {};
+                        for (const ent of entries) {
+                            if (!ent.name.endsWith('.json')) continue;
+                            const obj = JSON.parse(ent.text);
+                            if (ent.name === 'finpro-altin-gumus.json') merged._gsState = obj;
+                            else if (ent.name === 'finpro-bavul.json') merged._bavulV13 = obj;
+                            else if (ent.name === 'finpro-evrak-kasasi.json') merged._vault = obj;
+                            else Object.assign(merged, obj);
+                        }
+                        await applyImportedDataObj(merged);
+                        const fakeEvt = { target: { result: JSON.stringify(merged) } };
+                        _applyLegacyImportJson(fakeEvt);
+                    } catch (err) { alert('ZIP yedeği okunamadı: ' + err.message); }
+                };
+                fr.readAsArrayBuffer(f);
+                return;
+            }
+            const r = new FileReader(); const _applyLegacyImportJson = async (evt) => { try { const d = JSON.parse(evt.target.result); await applyImportedDataObj(d); if(d.records) records = d.records; if(d.shoppingRecords) shoppingRecords = d.shoppingRecords; if(d.categories) categories = d.categories; if(d.walletNotes) walletNotes = d.walletNotes; if(d.simulation) simulation = d.simulation; if(d.safakData) safakData = d.safakData; if(d.pastContracts) pastContracts = d.pastContracts; if(d.extTransfers) extTransfers = d.extTransfers; if(d.customReports) customReports = d.customReports; if(d.knownCruises) knownCruises = d.knownCruises; if(d.knownRoutes) knownRoutes = d.knownRoutes; if(d.routeMeta) routeMeta = d.routeMeta; if(d.shipCodes) shipCodes = d.shipCodes; if(d.calendarEvents) calendarEvents = d.calendarEvents; if(d.budgetLimits) budgetLimits = d.budgetLimits; if(d.personalCountdowns) personalCountdowns = d.personalCountdowns; if(Array.isArray(d.simScenarios) && d.simScenarios.length > 0) simScenarios = d.simScenarios; if(d.activeSimScenarioId) activeSimScenarioId = d.activeSimScenarioId; if(Array.isArray(d.shopPlatforms) && d.shopPlatforms.length > 0) shopPlatforms = d.shopPlatforms; if(d.celebrationSettings) celebrationSettings = d.celebrationSettings; if(Array.isArray(d.knownPorts)) knownPorts = d.knownPorts; if(Array.isArray(d.favTemplates)) favTemplates = d.favTemplates; if(typeof d.favDashEnabled === 'boolean') favDashEnabled = d.favDashEnabled; saveData(); alert("Yedek yüklendi!"); refreshAllViews(); } catch(error) { alert("Format hatası!"); } }; r.onload = _applyLegacyImportJson; r.readAsText(f); e.target.value = ''; }
 
         async function exportAdvancedExcel(event) {
             if (typeof ExcelJS === 'undefined') { alert("ExcelJS yüklenemedi. İnternet bağlantınızı kontrol edin."); return; }
@@ -3922,7 +4198,8 @@ img, svg, video, canvas { display: block; vertical-align: middle; max-width: 100
                 const canDelete = knownRoutes.includes(name);
                 const dot = m && m.color ? `<span class="inline-block w-2.5 h-2.5 rounded-full mr-1.5 align-middle" style="background:${m.color}"></span>` : '';
                 const kindBadge = getRouteKind(name)==='drydock' ? '<span class="text-[9px] font-sans font-black px-1.5 py-0.5 rounded bg-amber-100 text-amber-800 ml-1">DRYDOCK</span>' : (getRouteKind(name)==='wetdock' ? '<span class="text-[9px] font-sans font-black px-1.5 py-0.5 rounded bg-cyan-100 text-cyan-800 ml-1">WETDOCK</span>' : '');
-                return `<tr class="border-b hover:bg-slate-50"><td class="p-3 text-center"><span class="inline-block px-2 py-0.5 rounded-full bg-slate-800 text-white font-black text-[10px]">${no}</span></td><td class="p-3 font-bold text-slate-700 font-mono text-xs">${dot}${name} ${kindBadge} ${recCount > 0 ? `<span class="text-[9px] text-slate-400 font-semibold ml-1">(${recCount} kayıt)</span>` : ''}</td><td class="p-3 text-xs text-slate-600">${m ? (m.ship || '-') : '-'}</td><td class="p-3 text-xs text-slate-600 whitespace-nowrap">${m ? `${m.start} → ${m.end}` : '-'}</td><td class="p-3 text-center text-xs font-bold text-slate-600">${m ? m.days : '-'}</td><td class="p-3 text-center whitespace-nowrap"><button onclick="openRouteEdit('${name}')" class="text-indigo-600 text-[10px] font-bold border border-indigo-200 px-2 py-1 rounded hover:bg-indigo-50 mr-1">Düzenle</button>${canDelete ? `<button onclick="deleteKnownRoute('${name}')" class="text-red-500 text-[10px] font-bold border border-red-200 px-2 py-1 rounded hover:bg-red-50">Sil</button>` : ''}</td></tr>`;
+                const safeName = String(name).replace(/'/g, "\\'");
+                return `<tr onclick="openCruisePdfReport('${safeName}', false)" title="Cruise PDF Raporunu Aç" class="border-b hover:bg-sky-50 cursor-pointer transition"><td class="p-3 text-center"><span class="inline-block px-2 py-0.5 rounded-full bg-slate-800 text-white font-black text-[10px]">${no}</span></td><td class="p-3 font-bold text-slate-700 font-mono text-xs">${dot}<span class="underline decoration-sky-300 decoration-dotted underline-offset-2">${name}</span> <span class="material-icons text-[13px] align-middle ml-1" style="color:#0284c7;">picture_as_pdf</span> ${kindBadge} ${recCount > 0 ? `<span class="text-[9px] text-slate-400 font-semibold ml-1">(${recCount} kayıt)</span>` : ''}</td><td class="p-3 text-xs text-slate-600">${m ? (m.ship || '-') : '-'}</td><td class="p-3 text-xs text-slate-600 whitespace-nowrap">${m ? `${m.start} → ${m.end}` : '-'}</td><td class="p-3 text-center text-xs font-bold text-slate-600">${m ? m.days : '-'}</td><td class="p-3 text-center whitespace-nowrap" onclick="event.stopPropagation()"><button onclick="openRouteEdit('${safeName}')" class="text-indigo-600 text-[10px] font-bold border border-indigo-200 px-2 py-1 rounded hover:bg-indigo-50 mr-1">Düzenle</button>${canDelete ? `<button onclick="deleteKnownRoute('${name}')" class="text-red-500 text-[10px] font-bold border border-red-200 px-2 py-1 rounded hover:bg-red-50">Sil</button>` : ''}</td></tr>`;
             }).join('');
         }
         function getFilteredRecords(recs) { const y = document.getElementById('global-year').value; const moEl = document.getElementById('global-month'); const mo = moEl ? moEl.value : 'ALL'; const s = document.getElementById('global-ship').value.trim().toUpperCase(); let f = recs; if(y && y !== 'ALL') f = f.filter(r => r.date && String(r.date).startsWith(y)); if(mo && mo !== 'ALL') f = f.filter(r => r.date && String(r.date).substring(5,7) === mo); if(s && s !== '' && s !== 'TÜM GEMILER' && s !== 'TÜM GEMİLER' && s !== 'ALL') f = f.filter(r => r.cruise && String(r.cruise).toUpperCase() === s); return f; } function getFilteredRecordsNoMonth(recs) { const y = document.getElementById('global-year').value; const s = document.getElementById('global-ship').value.trim().toUpperCase(); let f = recs; if(y && y !== 'ALL') f = f.filter(r => r.date && String(r.date).startsWith(y)); if(s && s !== '' && s !== 'TÜM GEMILER' && s !== 'TÜM GEMİLER' && s !== 'ALL') f = f.filter(r => r.cruise && String(r.cruise).toUpperCase() === s); return f; }
@@ -5115,11 +5392,13 @@ let qtyReportFilter = 'ALL';
                 kind,
                 key,
                 label,
-                period: kind === 'PAYROLL' ? 'pall' : (kind === 'CRUISE' ? 'cruise' : (kind === 'INCOME' ? 'monthly' : '14d'))
+                period: kind === 'WEEKLY' ? 'w16' : (kind === 'PAYROLL' ? 'pall' : (kind === 'CRUISE' ? 'cruise' : (kind === 'INCOME' ? 'monthly' : '14d')))
             };
-            const pMap = kind === 'PAYROLL'
-                ? { '14d': ['p6', 'Son 6 Ödeme'], '30d': ['p12', 'Son 12 Ödeme'], 'monthly': ['pall', 'Tüm Ödemeler'], 'cruise': [null, ''] }
-                : { '14d': ['14d', 'Son 14 Gün'], '30d': ['30d', 'Son 30 Gün'], 'monthly': ['monthly', 'Aylık'], 'cruise': ['cruise', 'Cruise Bazlı'] };
+            const pMap = kind === 'WEEKLY'
+                ? { '14d': ['w8', 'Son 8 Hafta'], '30d': ['w16', 'Son 16 Hafta'], 'monthly': ['wall', 'Tüm Haftalar'], 'cruise': [null, ''] }
+                : (kind === 'PAYROLL'
+                    ? { '14d': ['p6', 'Son 6 Ödeme'], '30d': ['p12', 'Son 12 Ödeme'], 'monthly': ['pall', 'Tüm Ödemeler'], 'cruise': [null, ''] }
+                    : { '14d': ['14d', 'Son 14 Gün'], '30d': ['30d', 'Son 30 Gün'], 'monthly': ['monthly', 'Aylık'], 'cruise': ['cruise', 'Cruise Bazlı'] });
             ['14d', '30d', 'monthly', 'cruise'].forEach(slot => {
                 const btn = document.getElementById('icm-p-' + slot);
                 if (!btn) return;
@@ -5139,7 +5418,7 @@ let qtyReportFilter = 'ALL';
         }
         function setIndChartPeriod(p) {
             _icmState.period = p;
-            const activeSlot = _icmState.kind === 'PAYROLL' ? ({ p6: '14d', p12: '30d', pall: 'monthly' }[p] || 'monthly') : p;
+            const activeSlot = _icmState.kind === 'WEEKLY' ? ({ w8: '14d', w16: '30d', wall: 'monthly' }[p] || '30d') : (_icmState.kind === 'PAYROLL' ? ({ p6: '14d', p12: '30d', pall: 'monthly' }[p] || 'monthly') : p);
             ['14d', '30d', 'monthly', 'cruise'].forEach(id => {
                 const b = document.getElementById('icm-p-' + id);
                 if (!b || b.classList.contains('hidden')) return;
@@ -5178,16 +5457,33 @@ let qtyReportFilter = 'ALL';
             const hintEl = document.getElementById('icm-hint');
             if (!wrapEl || !kpisEl) return;
 
-            const kindTitle = kind === 'PAYROLL' ? 'Payroll İndikatörü' : (kind === 'INCOME' ? 'Gelir İndikatörü' : (kind === 'CRUISE' ? 'Cruise İndikatörü' : 'Harcama İndikatörü'));
+            const kindTitle = kind === 'WEEKLY' ? 'Haftalık Gösterge' : (kind === 'PAYROLL' ? 'Payroll İndikatörü' : (kind === 'INCOME' ? 'Gelir İndikatörü' : (kind === 'CRUISE' ? 'Cruise İndikatörü' : 'Harcama İndikatörü')));
             if (titleEl) titleEl.innerHTML = `<span class="material-icons text-sky-800">insights</span> ${kindTitle} • ${label}`;
-            const pLabel = period === 'p6' ? 'SON 6 ÖDEME' : period === 'p12' ? 'SON 12 ÖDEME' : period === 'pall' ? 'TÜM ÖDEMELER' : period === '14d' ? 'SON 14 GÜN' : period === '30d' ? 'SON 30 GÜN' : period === 'cruise' ? 'CRUISE BAZLI' : 'AYLIK';
+            const pLabel = period === 'w8' ? 'SON 8 HAFTA' : period === 'w16' ? 'SON 16 HAFTA' : period === 'wall' ? 'TÜM HAFTALAR' : period === 'p6' ? 'SON 6 ÖDEME' : period === 'p12' ? 'SON 12 ÖDEME' : period === 'pall' ? 'TÜM ÖDEMELER' : period === '14d' ? 'SON 14 GÜN' : period === '30d' ? 'SON 30 GÜN' : period === 'cruise' ? 'CRUISE BAZLI' : 'AYLIK';
             if (subEl) subEl.innerText = `SEÇİLİ METRİK: ${label.toUpperCase()} (${pLabel})`;
 
             const baseRecs = records.filter(r => !r.isTransfer && !isTransferCategory(r) && r.date);
             let pts = [];
             const shortM = {'01':'Oca','02':'Şub','03':'Mar','04':'Nis','05':'May','06':'Haz','07':'Tem','08':'Ağu','09':'Eyl','10':'Eki','11':'Kas','12':'Ara'};
 
-            if (kind === 'PAYROLL') {
+            if (kind === 'WEEKLY') {
+                const weekMap = {};
+                baseRecs.filter(r => r.type === 'OUTGOING').forEach(r => {
+                    const dt = parseYMD(String(r.date).substring(0, 10));
+                    if (isNaN(dt)) return;
+                    const mon = getWeekMondayStr(dt);
+                    weekMap[mon] = (weekMap[mon] || 0) + (Number(r.value) || 0);
+                });
+                const curMon = getWeekMondayStr(new Date());
+                if (!(curMon in weekMap)) weekMap[curMon] = 0;
+                let wKeys = Object.keys(weekMap).sort();
+                if (period === 'w8') wKeys = wKeys.slice(-8);
+                else if (period === 'w16') wKeys = wKeys.slice(-16);
+                wKeys.forEach(mon => {
+                    const p = mon.split('-');
+                    pts.push({ label: `${p[2]} ${shortM[p[1]] || p[1]}`, val: Math.round((weekMap[mon] || 0) * 100) / 100, full: `Hafta: ${mon}` });
+                });
+            } else if (kind === 'PAYROLL') {
                 let payPts = getPayrollPaydays();
                 if (period === 'p6') payPts = payPts.slice(-6);
                 else if (period === 'p12') payPts = payPts.slice(-12);
@@ -5458,6 +5754,12 @@ let qtyReportFilter = 'ALL';
                 }
                 function getEventsForDate(dateStr, cellDate) {
                     const matches = [];
+                    if (typeof userProfile !== 'undefined' && userProfile && userProfile.birthDate && dateStr && dateStr.length === 10) {
+                        const bp = String(userProfile.birthDate).split('-');
+                        if (bp.length === 3 && dateStr.slice(5) === `${bp[1]}-${bp[2]}`) {
+                            matches.push({ id: 'user-birthday', title: '🎂 Doğum Günü' + (userProfile.firstName ? ` (${userProfile.firstName})` : ''), color: 'amber', isBirthday: true });
+                        }
+                    }
                     calendarEvents.forEach(e => {
                         if(!e.recurring) { if(e.date === dateStr) matches.push(e); return; }
                         const anchorStr = e.startDate || e.date; if(!anchorStr) return;
@@ -5686,7 +5988,7 @@ let qtyReportFilter = 'ALL';
                             return `<div class="text-[8px] font-mono font-bold truncate px-1 py-0.5 rounded text-white flex items-center justify-between" style="background:${routeMeta[n].color || '#64748b'}"><span class="truncate">${n}</span>${dpBadge}</div>`;
                         }).join('');
                         const skts = bavulCal.sktByDate[dateStr] || [];
-                        const sktBadges = skts.slice(0, 1).map(s => `<div class="text-[8px] font-bold truncate px-1 py-0.5 rounded bg-amber-100 text-amber-800">🧳 SKT: ${s.name}</div>`).join('');
+                        const sktBadges = skts.slice(0, 1).map(s => `<div class="text-[8px] font-bold truncate px-1 py-0.5 rounded ${s.isVaultDoc ? 'bg-sky-100 text-sky-800' : 'bg-amber-100 text-amber-800'}">${s.isVaultDoc ? '🪪' : '🧳'} SKT: ${s.name}</div>`).join('');
                         const pcs = pcMap[dateStr] || [];
                         const pcBadges = pcs.slice(0, 1).map(p => { const st = PC_COLORS[p.color] || PC_COLORS.sky; return `<div class="flex items-center gap-1 text-[9px] font-bold truncate ${isToday ? 'text-white' : st.text}"><span class="w-1.5 h-1.5 rounded-full flex-shrink-0 ${st.dot}"></span><span class="truncate">📌 ${p.title}</span></div>`; }).join('');
                         const evBadges = sktBadges + pcBadges + dayEvents.slice(0, 2).map(e => `<div class="flex items-center gap-1 text-[9px] font-semibold truncate ${isToday ? 'text-white/95' : 'text-slate-700'}"><span class="w-1.5 h-1.5 rounded-full flex-shrink-0 ${EVENT_DOT_COLORS[e.color] || 'bg-slate-400'}"></span><span class="truncate">${e.title}</span></div>`).join('') + (dayEvents.length > 2 ? `<div class="text-[8px] font-bold opacity-75">+${dayEvents.length - 2} etkinlik</div>` : '');
@@ -5818,10 +6120,29 @@ let qtyReportFilter = 'ALL';
                         try { data = JSON.parse(localStorage.getItem('bavul_organizatoru_v13') || 'null'); } catch (e) {}
                     }
                     const sktByDate = {};
+                    const today = new Date(); today.setHours(0,0,0,0);
+                    if (typeof vaultDocExpiryMeta !== 'undefined' && Array.isArray(vaultDocExpiryMeta)) {
+                        vaultDocExpiryMeta.forEach(doc => {
+                            if (!doc || !doc.expiryDate) return;
+                            const ds = String(doc.expiryDate).substring(0, 10);
+                            const expDt = parseYMD(ds);
+                            if (isNaN(expDt)) return;
+                            const daysLeft = Math.round((expDt - today) / 86400000);
+                            if (!sktByDate[ds]) sktByDate[ds] = [];
+                            sktByDate[ds].push({
+                                name: doc.name || 'Kişisel Evrak',
+                                suitcaseName: 'Evrak Kasası',
+                                packetName: 'Kişisel Evrak',
+                                packed: true,
+                                daysLeft,
+                                isVaultDoc: true,
+                                docId: doc.id
+                            });
+                        });
+                    }
                     if (!data || !Array.isArray(data.items)) {
                         return { sktByDate, totalItems: 0, packedItems: 0, pct: 0, totalKg: 0 };
                     }
-                    const today = new Date(); today.setHours(0,0,0,0);
                     const scMap = {};
                     (data.suitcases || []).forEach(s => { scMap[s.id] = s; });
                     const pkMap = {};
@@ -5920,7 +6241,7 @@ let qtyReportFilter = 'ALL';
                     eventModalDate = dateStr;
                     const parts = dateStr.split('-'); const d = new Date(parts[0], parts[1]-1, parts[2]);
                     document.getElementById('event-modal-date').innerText = d.getDate() + ' ' + (monthNames[parts[1]] || '') + ' ' + parts[0];
-                    document.getElementById('new-event-title').value = '';
+                    editingEventId = null; if(document.getElementById('new-event-date')) document.getElementById('new-event-date').value = eventModalDate || ''; if(document.getElementById('event-form-label')) document.getElementById('event-form-label').innerText = 'Yeni Etkinlik Adı'; if(document.getElementById('event-submit-btn')) document.getElementById('event-submit-btn').innerText = 'Etkinlik Ekle'; if(document.getElementById('event-cancel-edit-btn')) document.getElementById('event-cancel-edit-btn').classList.add('hidden'); document.getElementById('new-event-title').value = '';
                     document.getElementById('new-event-color').value = 'green';
                     document.getElementById('new-event-recurring').checked = false;
                     document.getElementById('new-event-interval').value = '1';
@@ -5948,21 +6269,79 @@ let qtyReportFilter = 'ALL';
                     const pcBanner = pcsHere.map(p => `<div class="flex items-center gap-2 bg-sky-50 border border-sky-300 text-sky-800 rounded-lg px-3 py-2 text-xs font-bold mb-2"><span>📌</span><span>Sabitlenen Geri Sayım: ${p.title}</span></div>`).join('');
                     const bCalM = getBavulCalendarSummary();
                     const sktsHere = bCalM.sktByDate[eventModalDate] || [];
-                    const sktBanner = sktsHere.map(s => `<div class="flex items-center justify-between gap-2 bg-amber-50 border border-amber-300 text-amber-800 rounded-lg px-3 py-2 text-xs font-bold mb-2"><span>🧳 Bavul SKT: ${s.name} (${s.suitcaseName} • ${s.packetCode})</span><button onclick="document.getElementById('event-modal').classList.add('hidden'); switchTab('luggage', document.getElementById('nav-luggage'))" class="underline text-[11px] flex-shrink-0">Bavula Git</button></div>`).join('');
+                    const sktBanner = sktsHere.map(s => s.isVaultDoc
+                        ? `<div class="flex items-center justify-between gap-2 bg-sky-50 border border-sky-300 text-sky-800 rounded-lg px-3 py-2 text-xs font-bold mb-2"><span>🪪 Evrak SKT: ${s.name}</span><button onclick="document.getElementById('event-modal').classList.add('hidden'); openProfileVaultModal()" class="underline text-[11px] flex-shrink-0">Evrak Kasası</button></div>`
+                        : `<div class="flex items-center justify-between gap-2 bg-amber-50 border border-amber-300 text-amber-800 rounded-lg px-3 py-2 text-xs font-bold mb-2"><span>🧳 Bavul SKT: ${s.name} (${s.suitcaseName} • ${s.packetCode || ''})</span><button onclick="document.getElementById('event-modal').classList.add('hidden'); switchTab('luggage', document.getElementById('nav-luggage'))" class="underline text-[11px] flex-shrink-0">Bavula Git</button></div>`).join('');
                     const bavulQuickBar = bCalM.totalItems > 0 ? `<div class="flex items-center justify-between bg-slate-100 border border-slate-200 text-slate-700 rounded-lg px-3 py-2 text-xs font-semibold mb-2"><span>🧳 Bavul: ${bCalM.packedItems}/${bCalM.totalItems} hazır (%${bCalM.pct}) • ${bCalM.totalKg.toFixed(1)} kg</span><button onclick="document.getElementById('event-modal').classList.add('hidden'); switchTab('luggage', document.getElementById('nav-luggage'))" class="text-sky-700 font-bold underline">Aç</button></div>` : '';
                     const dayEvents = getEventsForDate(eventModalDate, cellDate);
                     if(dayEvents.length === 0) { list.innerHTML = msBanner + pcBanner + sktBanner + bavulQuickBar + '<p class="text-xs text-slate-400 italic">Bu günde henüz etkinlik yok.</p>'; return; }
                     list.innerHTML = msBanner + pcBanner + sktBanner + bavulQuickBar + dayEvents.map(e => {
                         const recLabel = e.recurring ? ` <span class="text-[9px] text-slate-400 font-bold uppercase ml-1">(her ${getEventIntervalDays(e)} günde${e.repeatUntil ? ', ' + e.repeatUntil + "'e kadar" : ', süresiz'})</span>` : '';
-                        return `<div class="flex items-center justify-between bg-slate-50 border rounded-lg px-3 py-2"><span class="flex items-center text-sm font-semibold text-slate-700"><span class="w-2.5 h-2.5 rounded-full ${EVENT_DOT_COLORS[e.color] || 'bg-slate-400'} mr-2"></span>${e.title}${recLabel}</span><button onclick="deleteCalendarEvent('${e.id}')" class="text-red-400 hover:text-red-600"><span class="material-icons text-sm">delete</span></button></div>`;
+                        const actionsHtml = e.isBirthday
+                            ? `<button onclick="document.getElementById('event-modal').classList.add('hidden'); openProfileVaultModal()" class="text-sky-600 hover:text-sky-800 text-[11px] font-bold underline">Profili Düzenle</button>`
+                            : `<div class="flex items-center gap-1.5 shrink-0"><button type="button" onclick="editCalendarEvent('${e.id}')" title="Düzenle" class="text-indigo-500 hover:text-indigo-700 p-1 rounded hover:bg-indigo-50"><span class="material-icons text-sm">edit</span></button><button type="button" onclick="deleteCalendarEvent('${e.id}')" title="Sil" class="text-red-400 hover:text-red-600 p-1 rounded hover:bg-red-50"><span class="material-icons text-sm">delete</span></button></div>`;
+                        return `<div class="flex items-center justify-between gap-2 bg-slate-50 border rounded-lg px-3 py-2"><span class="flex items-center text-sm font-semibold text-slate-700 min-w-0"><span class="w-2.5 h-2.5 rounded-full ${EVENT_DOT_COLORS[e.color] || 'bg-slate-400'} mr-2 shrink-0"></span><span class="truncate">${e.title}${recLabel}</span></span>${actionsHtml}</div>`;
                     }).join('');
+                }
+                let editingEventId = null;
+                function cancelEditCalendarEvent() {
+                    editingEventId = null;
+                    document.getElementById('new-event-title').value = '';
+                    if(document.getElementById('new-event-date')) document.getElementById('new-event-date').value = eventModalDate || '';
+                    document.getElementById('new-event-color').value = 'green';
+                    document.getElementById('new-event-recurring').checked = false;
+                    document.getElementById('new-event-interval').value = '1';
+                    document.getElementById('new-event-unit').value = 'day';
+                    document.getElementById('new-event-until-mode').value = 'forever';
+                    document.getElementById('new-event-until-date').value = '';
+                    toggleEventRecurrenceUI(); toggleEventUntilUI();
+                    if(document.getElementById('event-form-label')) document.getElementById('event-form-label').innerText = 'Yeni Etkinlik Adı';
+                    if(document.getElementById('event-submit-btn')) document.getElementById('event-submit-btn').innerText = 'Etkinlik Ekle';
+                    if(document.getElementById('event-cancel-edit-btn')) document.getElementById('event-cancel-edit-btn').classList.add('hidden');
+                }
+                function editCalendarEvent(id) {
+                    const ev = calendarEvents.find(e => String(e.id) === String(id));
+                    if(!ev) return;
+                    editingEventId = ev.id;
+                    document.getElementById('new-event-title').value = ev.title || '';
+                    if(document.getElementById('new-event-date')) document.getElementById('new-event-date').value = ev.startDate || ev.date || eventModalDate || '';
+                    document.getElementById('new-event-color').value = ev.color || 'green';
+                    document.getElementById('new-event-recurring').checked = !!ev.recurring;
+                    if(ev.recurring) {
+                        if(ev.intervalValue) {
+                            document.getElementById('new-event-interval').value = ev.intervalValue;
+                            document.getElementById('new-event-unit').value = ev.intervalUnit || 'day';
+                        } else if(ev.intervalDays) {
+                            if(ev.intervalDays % 7 === 0) {
+                                document.getElementById('new-event-interval').value = ev.intervalDays / 7;
+                                document.getElementById('new-event-unit').value = 'week';
+                            } else {
+                                document.getElementById('new-event-interval').value = ev.intervalDays;
+                                document.getElementById('new-event-unit').value = 'day';
+                            }
+                        }
+                        if(ev.repeatUntil) {
+                            document.getElementById('new-event-until-mode').value = 'until';
+                            document.getElementById('new-event-until-date').value = ev.repeatUntil;
+                        } else {
+                            document.getElementById('new-event-until-mode').value = 'forever';
+                            document.getElementById('new-event-until-date').value = '';
+                        }
+                    }
+                    toggleEventRecurrenceUI(); toggleEventUntilUI();
+                    if(document.getElementById('event-form-label')) document.getElementById('event-form-label').innerText = 'Etkinliği Düzenle';
+                    if(document.getElementById('event-submit-btn')) document.getElementById('event-submit-btn').innerText = '✓ Etkinliği Güncelle';
+                    if(document.getElementById('event-cancel-edit-btn')) document.getElementById('event-cancel-edit-btn').classList.remove('hidden');
+                    document.getElementById('new-event-title').focus();
                 }
                 function addCalendarEvent() {
                     const titleEl = document.getElementById('new-event-title'); const title = titleEl.value.trim();
                     if(!title) return alert('Lütfen bir etkinlik adı girin.');
                     const color = document.getElementById('new-event-color').value;
                     const isRecurring = document.getElementById('new-event-recurring').checked;
-                    const ev = { id: Date.now(), title, date: eventModalDate, color, recurring: isRecurring };
+                    const chosenDate = (document.getElementById('new-event-date')?.value || eventModalDate || '').trim();
+                    const ev = { id: editingEventId !== null ? editingEventId : Date.now(), title, date: chosenDate, color, recurring: isRecurring };
+                    if(isRecurring) ev.startDate = chosenDate;
                     if(isRecurring) {
                         ev.intervalValue = parseInt(document.getElementById('new-event-interval').value) || 1;
                         ev.intervalUnit = document.getElementById('new-event-unit').value;
@@ -5975,17 +6354,24 @@ let qtyReportFilter = 'ALL';
                             ev.repeatUntil = null;
                         }
                     }
-                    calendarEvents.push(ev);
+                    if(editingEventId !== null) {
+                        const idx = calendarEvents.findIndex(x => String(x.id) === String(editingEventId));
+                        if(idx !== -1) calendarEvents[idx] = ev;
+                        else calendarEvents.push(ev);
+                        editingEventId = null;
+                    } else {
+                        calendarEvents.push(ev);
+                    }
                     titleEl.value = '';
                     document.getElementById('new-event-recurring').checked = false; toggleEventRecurrenceUI();
-                    saveData(); renderEventModalList(); renderDashCalendar();
+                    saveData(); cancelEditCalendarEvent(); renderEventModalList(); renderDashCalendar(); try { renderLargeCalendar(); } catch(e){} try { renderUpcomingEventsList(); } catch(e){} try { renderDashboardTodayEventsBanner(); } catch(e){}
                 }
                 function deleteCalendarEvent(id) {
                     const ev = calendarEvents.find(e => String(e.id) === String(id)); if(!ev) return;
                     const msg = ev.recurring ? `"${ev.title}" tekrarlanan bir etkinlik. Silersen TÜM tekrarları silinir, emin misin?` : `"${ev.title}" etkinliği silinsin mi?`;
                     if(!confirm(msg)) return;
                     calendarEvents = calendarEvents.filter(e => String(e.id) !== String(id));
-                    saveData(); renderEventModalList(); renderDashCalendar();
+                    saveData(); cancelEditCalendarEvent(); renderEventModalList(); renderDashCalendar(); try { renderLargeCalendar(); } catch(e){} try { renderUpcomingEventsList(); } catch(e){} try { renderDashboardTodayEventsBanner(); } catch(e){}
                 }
                 function isTransferCategory(r) { return String(r.categoryName || '').toLowerCase().includes('transfer'); }
 
@@ -9708,7 +10094,7 @@ let qtyReportFilter = 'ALL';
     })();
 
 
-        // ==================== V.10.89: DASHBOARD RAPOR HAZIR BİLDİRİMİ & PDF RAPORLAR ====================
+        // ==================== V.10.97: DASHBOARD RAPOR HAZIR BİLDİRİMİ & PDF RAPORLAR ====================
         function saveSeenReports() {
             try { localStorage.setItem(DB_SEEN_REPORTS, JSON.stringify(seenReports)); } catch(e) {}
         }
@@ -10300,9 +10686,651 @@ let qtyReportFilter = 'ALL';
             w.document.close();
         }
 
+    
+        // ==================== V.10.97: KULLANICI PROFİLİ & KİŞİSEL EVRAK KASASI (IndexedDB + WebP) ====================
+        const DOCS_DB_NAME = 'FinProDocsDB';
+        const DOCS_STORE = 'docs';
+
+        function openDocsDB() {
+            return new Promise((resolve, reject) => {
+                if (!window.indexedDB) { reject(new Error('IndexedDB desteklenmiyor')); return; }
+                const req = indexedDB.open(DOCS_DB_NAME, 1);
+                req.onupgradeneeded = (e) => {
+                    const db = e.target.result;
+                    if (!db.objectStoreNames.contains(DOCS_STORE)) {
+                        db.createObjectStore(DOCS_STORE, { keyPath: 'id' });
+                    }
+                };
+                req.onsuccess = () => resolve(req.result);
+                req.onerror = () => reject(req.error);
+            });
+        }
+
+        async function getAllVaultDocs() {
+            const db = await openDocsDB();
+            return new Promise((resolve, reject) => {
+                const tx = db.transaction(DOCS_STORE, 'readonly');
+                const req = tx.objectStore(DOCS_STORE).getAll();
+                req.onsuccess = () => resolve((req.result || []).sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0)));
+                req.onerror = () => reject(req.error);
+            });
+        }
+
+        
+        async function syncVaultExpiryMeta(docsList) {
+            try {
+                const docs = Array.isArray(docsList) ? docsList : await getAllVaultDocs();
+                vaultDocExpiryMeta = docs.filter(d => d && d.expiryDate).map(d => ({
+                    id: d.id,
+                    name: d.name || 'Kişisel Evrak',
+                    expiryDate: d.expiryDate
+                }));
+                localStorage.setItem(DB_DOC_EXPIRY_META, JSON.stringify(vaultDocExpiryMeta));
+                try { renderDashCalendar(); } catch(e) {}
+                try { renderLargeCalendar(); } catch(e) {}
+                try { renderDashboardTodayEventsBanner(); } catch(e) {}
+            } catch(e) {}
+        }
+
+        async function putVaultDoc(doc) {
+            const db = await openDocsDB();
+            return new Promise((resolve, reject) => {
+                const tx = db.transaction(DOCS_STORE, 'readwrite');
+                tx.objectStore(DOCS_STORE).put(doc);
+                tx.oncomplete = () => resolve(true);
+                tx.onerror = () => reject(tx.error);
+            });
+        }
+
+        async function deleteVaultDocById(id) {
+            const db = await openDocsDB();
+            return new Promise((resolve, reject) => {
+                const tx = db.transaction(DOCS_STORE, 'readwrite');
+                tx.objectStore(DOCS_STORE).delete(id);
+                tx.oncomplete = () => resolve(true);
+                tx.onerror = () => reject(tx.error);
+            });
+        }
+
+        function compressImageForVault(file, maxDim = 1600, quality = 0.82) {
+            return new Promise((resolve, reject) => {
+                const reader = new FileReader();
+                reader.onerror = () => reject(new Error('Dosya okunamadı'));
+                reader.onload = (ev) => {
+                    const img = new Image();
+                    img.onerror = () => reject(new Error('Görsel çözümlenemedi'));
+                    img.onload = () => {
+                        let w = img.naturalWidth || img.width;
+                        let h = img.naturalHeight || img.height;
+                        if (w > maxDim || h > maxDim) {
+                            if (w >= h) { h = Math.round(h * (maxDim / w)); w = maxDim; }
+                            else { w = Math.round(w * (maxDim / h)); h = maxDim; }
+                        }
+                        const canvas = document.createElement('canvas');
+                        canvas.width = w; canvas.height = h;
+                        const ctx = canvas.getContext('2d');
+                        ctx.fillStyle = '#ffffff';
+                        ctx.fillRect(0, 0, w, h);
+                        ctx.drawImage(img, 0, 0, w, h);
+                        let dataUrl = canvas.toDataURL('image/webp', quality);
+                        let fmt = 'WEBP';
+                        if (!dataUrl.startsWith('data:image/webp')) {
+                            dataUrl = canvas.toDataURL('image/jpeg', 0.84);
+                            fmt = 'JPEG';
+                        }
+                        const base64Len = dataUrl.split(',')[1] ? dataUrl.split(',')[1].length : 0;
+                        const sizeBytes = Math.round((base64Len * 3) / 4);
+                        resolve({ dataUrl, format: fmt, width: w, height: h, sizeBytes });
+                    };
+                    img.src = ev.target.result;
+                };
+                reader.readAsDataURL(file);
+            });
+        }
+
+        function openProfileVaultModal() {
+            const m = document.getElementById('profile-vault-modal');
+            if (!m) return;
+            document.getElementById('pv-first-name').value = userProfile.firstName || '';
+            document.getElementById('pv-last-name').value = userProfile.lastName || '';
+            document.getElementById('pv-birth-date').value = userProfile.birthDate || '';
+            document.getElementById('pv-role').value = userProfile.role || '';
+            const st = document.getElementById('pv-profile-status');
+            if (st) st.classList.add('hidden');
+            m.classList.remove('hidden');
+            m.classList.add('flex');
+            renderVaultDocs();
+        }
+
+        function closeProfileVaultModal() {
+            const m = document.getElementById('profile-vault-modal');
+            if (!m) return;
+            m.classList.add('hidden');
+            m.classList.remove('flex');
+        }
+
+        function saveUserProfile() {
+            userProfile = {
+                firstName: (document.getElementById('pv-first-name')?.value || '').trim(),
+                lastName: (document.getElementById('pv-last-name')?.value || '').trim(),
+                birthDate: (document.getElementById('pv-birth-date')?.value || '').trim(),
+                role: (document.getElementById('pv-role')?.value || '').trim()
+            };
+            try { localStorage.setItem(DB_USER_PROFILE, JSON.stringify(userProfile)); } catch(e) {}
+            // Doğum tarihini kutlama ayarlarına ve takvime senkronize et
+            if (typeof celebrationSettings !== 'undefined' && celebrationSettings) {
+                if (userProfile.birthDate) {
+                    const p = userProfile.birthDate.split('-');
+                    if (p.length === 3) {
+                        celebrationSettings.birthdayMonth = String(parseInt(p[1], 10));
+                        celebrationSettings.birthdayDay = String(parseInt(p[2], 10));
+                    }
+                } else {
+                    celebrationSettings.birthdayMonth = '';
+                    celebrationSettings.birthdayDay = '';
+                }
+                try { localStorage.setItem(DB_CELEBRATION, JSON.stringify(celebrationSettings)); } catch(e) {}
+            }
+            try { renderDashCalendar(); } catch(e) {}
+            try { renderLargeCalendar(); } catch(e) {}
+            try { renderDashboardTodayEventsBanner(); } catch(e) {}
+            try { checkAndRenderCelebration(); } catch(e) {}
+            const st = document.getElementById('pv-profile-status');
+            if (st) {
+                st.innerText = '✓ Profil bilgileri yerel cihaza kaydedildi.';
+                st.classList.remove('hidden');
+            }
+        }
+
+        async function handleVaultFileUpload(e) {
+            const file = e.target.files && e.target.files[0];
+            if (!file) return;
+            const msgEl = document.getElementById('pv-upload-msg');
+            const nameInput = document.getElementById('pv-doc-name');
+            const expInput = document.getElementById('pv-doc-expiry');
+            const docName = (nameInput?.value || '').trim() || file.name.replace(/\.[^.]+$/, '') || 'Kişisel Evrak';
+            const expiryDate = (expInput?.value || '').trim();
+            if (msgEl) { msgEl.innerText = '⚡ Fotoğraf yüksek çözünürlüklü WebP formatına sıkıştırılıyor...'; msgEl.classList.remove('hidden'); }
+            try {
+                const comp = await compressImageForVault(file, 1600, 0.82);
+                const doc = {
+                    id: 'doc_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+                    name: docName,
+                    expiryDate,
+                    dataUrl: comp.dataUrl,
+                    format: comp.format,
+                    width: comp.width,
+                    height: comp.height,
+                    sizeBytes: comp.sizeBytes,
+                    createdAt: Date.now()
+                };
+                await putVaultDoc(doc);
+                if (nameInput) nameInput.value = '';
+                if (expInput) expInput.value = '';
+                e.target.value = '';
+                if (msgEl) msgEl.classList.add('hidden');
+                renderVaultDocs();
+            } catch (err) {
+                if (msgEl) { msgEl.innerText = 'Hata: ' + (err.message || 'Evrak eklenemedi.'); }
+            }
+        }
+
+        async function renderVaultDocs() {
+            const grid = document.getElementById('pv-docs-grid');
+            const statsEl = document.getElementById('pv-vault-stats');
+            if (!grid) return;
+            try {
+                const docs = await getAllVaultDocs();
+                const totalKb = Math.round(docs.reduce((s, d) => s + (d.sizeBytes || 0), 0) / 1024);
+                syncVaultExpiryMeta(docs);
+                if (statsEl) statsEl.innerText = `${docs.length} Evrak • ${totalKb >= 1024 ? (totalKb / 1024).toFixed(1) + ' MB' : totalKb + ' KB'}`;
+                if (docs.length === 0) {
+                    grid.innerHTML = '<div class="sm:col-span-2 text-center py-8 text-xs text-slate-400 italic border border-slate-200 rounded-xl bg-slate-50">Henüz evrak eklenmedi. Yukarıdan Pasaport, Seaman Book, Vize veya Sertifika fotoğrafı ekleyebilirsiniz.</div>';
+                    return;
+                }
+                const today = new Date(); today.setHours(0, 0, 0, 0);
+                grid.innerHTML = docs.map(d => {
+                    const kb = Math.max(1, Math.round((d.sizeBytes || 0) / 1024));
+                    let sktHtml = '<span class="inline-block text-[10px] font-bold px-2 py-0.5 rounded-full bg-slate-100 text-slate-500">SKT belirtilmedi</span>';
+                    if (d.expiryDate) {
+                        const diff = Math.round((parseYMD(d.expiryDate) - today) / 86400000);
+                        const p = d.expiryDate.split('-');
+                        const trDate = p.length === 3 ? `${p[2]}.${p[1]}.${p[0]}` : d.expiryDate;
+                        if (diff < 0) sktHtml = `<span class="inline-block text-[10px] font-extrabold px-2 py-0.5 rounded-full" style="background:#fee2e2;color:#b91c1c;">⚠ Süresi Doldu (${trDate})</span>`;
+                        else if (diff <= 60) sktHtml = `<span class="inline-block text-[10px] font-extrabold px-2 py-0.5 rounded-full" style="background:#fef3c7;color:#92400e;">⚠ SKT: ${trDate} (${diff} gün)</span>`;
+                        else sktHtml = `<span class="inline-block text-[10px] font-extrabold px-2 py-0.5 rounded-full" style="background:#dcfce7;color:#166534;">SKT: ${trDate} (${diff} gün)</span>`;
+                    }
+                    const safeTitle = String(d.name || 'Evrak').replace(/"/g, '&quot;');
+                    return `<div class="border border-slate-200 rounded-xl p-2.5 bg-white flex gap-3 items-center shadow-sm">
+                        <img src="${d.dataUrl}" alt="${safeTitle}" onclick="openDocLightbox('${d.id}')" class="w-16 h-20 object-cover rounded-lg border border-slate-200 cursor-pointer shrink-0 bg-slate-100">
+                        <div class="min-w-0 flex-1">
+                            <div class="text-xs font-extrabold text-slate-800 truncate">${d.name}</div>
+                            <div class="text-[10px] font-bold text-slate-500 mt-0.5">${kb} KB • ${d.format || 'WEBP'} (${d.width || ''}×${d.height || ''})</div>
+                            <div class="mt-1 mb-2">${sktHtml}</div>
+                            <div class="flex flex-wrap gap-1.5">
+                                <button type="button" onclick="openDocLightbox('${d.id}')" class="px-2 py-1 rounded text-[10px] font-bold" style="background:#e0f2fe;color:#0369a1;">🔍 Büyüt</button>
+                                <button type="button" onclick="downloadVaultDoc('${d.id}')" class="px-2 py-1 rounded text-[10px] font-bold bg-slate-100 text-slate-700 hover:bg-slate-200">⬇ İndir</button>
+                                <button type="button" onclick="removeVaultDoc('${d.id}')" class="px-2 py-1 rounded text-[10px] font-bold" style="background:#fef2f2;color:#b91c1c;">Sil</button>
+                            </div>
+                        </div>
+                    </div>`;
+                }).join('');
+            } catch (err) {
+                grid.innerHTML = '<div class="sm:col-span-2 text-xs text-red-500 p-3">Evrak kasası okunamadı.</div>';
+            }
+        }
+
+        async function openDocLightbox(id) {
+            const docs = await getAllVaultDocs();
+            const doc = docs.find(x => x.id === id);
+            if (!doc) return;
+            const lb = document.getElementById('doc-lightbox-modal');
+            document.getElementById('doc-lb-title').innerText = doc.name + (doc.expiryDate ? ` (SKT: ${doc.expiryDate})` : '');
+            document.getElementById('doc-lb-img').src = doc.dataUrl;
+            document.getElementById('doc-lb-dl').onclick = () => downloadVaultDoc(id);
+            lb.classList.remove('hidden');
+            lb.classList.add('flex');
+        }
+
+        function closeDocLightbox() {
+            const lb = document.getElementById('doc-lightbox-modal');
+            if (!lb) return;
+            lb.classList.add('hidden');
+            lb.classList.remove('flex');
+        }
+
+        async function downloadVaultDoc(id) {
+            const docs = await getAllVaultDocs();
+            const doc = docs.find(x => x.id === id);
+            if (!doc) return;
+            const a = document.createElement('a');
+            a.href = doc.dataUrl;
+            const ext = (doc.format === 'JPEG') ? 'jpg' : 'webp';
+            a.download = `${(doc.name || 'evrak').replace(/[^a-zA-Z0-9ğüşıöçĞÜŞİÖÇ_-]/g, '_')}.${ext}`;
+            a.click();
+        }
+
+        async function removeVaultDoc(id) {
+            if (!confirm('Bu evrakı kasadan silmek istediğinize emin misiniz?')) return;
+            await deleteVaultDocById(id);
+            renderVaultDocs();
+        }
+
+        async function exportVaultBackup() {
+            try {
+                const docs = await getAllVaultDocs();
+                const payload = { version: 'V.10.97', exportedAt: new Date().toISOString(), userProfile, docs };
+                const blob = new Blob([JSON.stringify(payload)], { type: 'application/json' });
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = `finpro-evrak-kasasi-yedek-${dateToStr(new Date())}.json`;
+                a.click();
+                URL.revokeObjectURL(url);
+            } catch (e) { alert('Evrak yedeği oluşturulamadı.'); }
+        }
+
+        function importVaultBackup(e) {
+            const file = e.target.files && e.target.files[0];
+            if (!file) return;
+            const r = new FileReader();
+            r.onload = async (evt) => {
+                try {
+                    const d = JSON.parse(evt.target.result);
+                    if (d.userProfile) {
+                        userProfile = { ...userProfile, ...d.userProfile };
+                        localStorage.setItem(DB_USER_PROFILE, JSON.stringify(userProfile));
+                    }
+                    if (Array.isArray(d.docs)) {
+                        for (const doc of d.docs) {
+                            if (doc && doc.id && doc.dataUrl) await putVaultDoc(doc);
+                        }
+                    }
+                    openProfileVaultModal();
+                    alert('✓ Profil ve evrak kasası yedeği başarıyla geri yüklendi.');
+                } catch (err) { alert('Geçersiz evrak yedeği dosyası.'); }
+            };
+            r.readAsText(file);
+            e.target.value = '';
+        }
+
+    
+        // ==================== V.10.97: OTOMATİK KULLANIM KILAVUZU (PDF) ====================
+        function openUserManualPdf() {
+            const catCount = Array.isArray(categories) ? categories.length : 0;
+            const routeCount = Array.isArray(knownRoutes) ? knownRoutes.length : 0;
+            const portCount = Array.isArray(knownPorts) ? knownPorts.length : 0;
+            const favCount = Array.isArray(favTemplates) ? favTemplates.length : 0;
+            const todayFmt = fmtTrDateShort(dateToStr(new Date()));
+            const w = window.open('', '_blank');
+            if (!w) { alert('Açılır pencere engellendi. Lütfen tarayıcı izinlerini kontrol edin.'); return; }
+            w.document.write(`<!DOCTYPE html><html lang="tr"><head><meta charset="UTF-8"><title>FinPro V.10.97 - Kullanım Kılavuzu</title>
+            <style>
+                @page { size: A4; margin: 11mm 12mm; }
+                * { box-sizing: border-box; margin: 0; padding: 0; }
+                body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; color: #0f172a; font-size: 10.5px; line-height: 1.48; padding: 14px; background: #f8fafc; }
+                .no-print { display: flex; justify-content: flex-end; margin-bottom: 10px; }
+                @media print { .no-print { display: none !important; } body { background: #fff; padding: 0; } }
+                .btn { background: #e11d48; color: #fff; border: none; padding: 8px 16px; border-radius: 8px; font-weight: 700; cursor: pointer; font-size: 12px; }
+                .hero { background: linear-gradient(135deg, #0f172a 0%, #0369a1 100%); color: #fff; border-radius: 12px; padding: 14px 18px; margin-bottom: 12px; display: flex; justify-content: space-between; align-items: center; }
+                .sec { background: #fff; border: 1px solid #cbd5e1; border-radius: 10px; padding: 11px 13px; margin-bottom: 10px; page-break-inside: avoid; }
+                .sec-hdr { display: flex; justify-content: space-between; align-items: center; border-bottom: 1.5px solid #e2e8f0; padding-bottom: 5px; margin-bottom: 7px; }
+                .sec-title { font-size: 12px; font-weight: 800; color: #0f172a; }
+                .sec-tag { font-size: 9px; font-weight: 800; padding: 2px 8px; border-radius: 99px; background: #e0f2fe; color: #0369a1; }
+                ul { padding-left: 16px; }
+                li { margin-bottom: 4px; color: #334155; }
+                li b { color: #0f172a; }
+                .tip { background: #f0fdf4; border: 1px solid #bbf7d0; border-radius: 8px; padding: 7px 10px; font-size: 9.5px; color: #166534; margin-top: 6px; }
+                table { width: 100%; border-collapse: collapse; font-size: 9.5px; margin-top: 4px; }
+                th, td { border-bottom: 1px solid #e2e8f0; padding: 5px 6px; text-align: left; }
+                th { background: #f8fafc; color: #475569; font-size: 8.5px; text-transform: uppercase; }
+                .page-break { page-break-before: always; }
+            </style></head><body>
+            <div class="no-print"><button class="btn" onclick="window.print()">🖨️ PDF Olarak Kaydet / Yazdır</button></div>
+            <div class="hero">
+                <div>
+                    <div style="font-size:17px;font-weight:800;">FinPro • Otomatik Kullanım Kılavuzu</div>
+                    <div style="font-size:10px;color:#bae6fd;margin-top:3px;">Aktif Kurulum: ${catCount} Kategori • ${routeCount} Cruise • ${portCount} Liman • ${favCount} Favori Şablon • Tarih: ${todayFmt}</div>
+                </div>
+                <div style="background:rgba(16,185,129,0.22);border:1px solid rgba(110,231,183,0.55);padding:4px 10px;border-radius:99px;font-size:10px;font-weight:800;">V.10.97</div>
+            </div>
+            <div class="sec">
+                <div class="sec-hdr"><span class="sec-title">1. Dashboard &amp; Hızlı Kontrol Merkezi</span><span class="sec-tag">Ana Ekran</span></div>
+                <ul>
+                    <li><b>Kontrat &amp; Likidite Özeti:</b> Üst banttaki kontrat sayacı kalan gününü ve <b>Toplam Nakit Varlığını (Banka + Cüzdan)</b> gösterir.</li>
+                    <li><b>Aktif Cruise &amp; Gün Planı:</b> Bulunduğun seferin kodunu, gün sayacını (<i>Tamamlandı / Kaldı</i>) ve bugünün <b>Sea Day / Port</b> durumunu gösterir.</li>
+                    <li><b>Tek Tıkla Favori Butonlar:</b> Cruise kartının altında yer alır; tek dokunuşla sık yapılan işlemleri anında kaydeder.</li>
+                    <li><b>Akıllı Uyarılar:</b> Bütçe aşımları, bugünkü takvim etkinlikleri, yaklaşan Evrak/Bavul SKT'leri ve <b>Raporun Hazır</b> kartları üstte belirir.</li>
+                </ul>
+            </div>
+            <div class="sec">
+                <div class="sec-hdr"><span class="sec-title">2. Yeni İşlem Girişi &amp; Hesap Yönetimi</span><span class="sec-tag">İşlemler</span></div>
+                <ul>
+                    <li><b>3 Likidite Havuzu:</b> Her işlem <b>Folio (Gemi İçi)</b>, <b>Banka (Kart)</b> veya <b>Cüzdan (Nakit)</b> hesabına işlenir.</li>
+                    <li><b>Satır İçi Hesap Makinesi:</b> Birim fiyat kutusunun içindeki hesap makinesi ikonuyla toplu tutarları (örn. <code>3*0.65</code>) doğrudan hesaplayabilirsin.</li>
+                    <li><b>Favori Şablonlar:</b> Kategoriler sekmesinden şablon tanımlayıp Dashboard'da göster/gizle seçeneğini yönetebilirsin.</li>
+                </ul>
+            </div>
+            <div class="sec">
+                <div class="sec-hdr"><span class="sec-title">3. Takvim, Doğum Günü &amp; Etkinlik Düzenleme</span><span class="sec-tag">Takvim</span></div>
+                <ul>
+                    <li><b>Etkinlik Ekleme &amp; Düzenleme:</b> Takvimde herhangi bir güne tıklayıp yeni etkinlik ekleyebilir, <b>✏️ Düzenle</b> ikonuyla adını, tarihini, rengini veya tekrarını güncelleyebilirsin.</li>
+                    <li><b>Özel İşaretler:</b> <b>★</b> işareti sıfır harcamalı günü gösterir. <b>Payday</b>, kilometre taşları, Bavul/Evrak SKT'leri ve profildeki <b>🎂 Doğum Günü</b> takvime otomatik işlenir.</li>
+                </ul>
+                <div class="tip"><b>İpucu:</b> Doğum günün geldiğinde Dashboard'da Doğum Günü kutlama teması otomatik aktif olur.</div>
+            </div>
+            <div class="sec">
+                <div class="sec-hdr"><span class="sec-title">4. Cruise Yönetimi &amp; Sea/Port Planlayıcısı</span><span class="sec-tag">Sefer &amp; Rota</span></div>
+                <ul>
+                    <li><b>Kodlama:</b> Normal seferler <code>BR05...</code>, Drydock <code>BRDD...</code>, Wetdock <code>BRWD...</code> formatındadır; Drydock/Wetdock günleri ortalamaları bozmaz.</li>
+                    <li><b>Otomatik Cruise &amp; Güncelleme:</b> <b>Otomatik Cruise</b> ile döngüleri ileriye üretebilir, <b>Cruise Update</b> ile toplu tarih/liman güncellemesi yapabilirsin.</li>
+                    <li><b>Tek Tıkla Cruise PDF:</b> <b>Cruise (Sefer/Rota) Yönetimi</b> listesindeki herhangi bir sefere dokunduğunda o seferin PDF raporu açılır.</li>
+                </ul>
+            </div>
+            <div class="page-break"></div>
+            <div class="sec">
+                <div class="sec-hdr"><span class="sec-title">5. Raporlar &amp; Anlık PDF Rapor Merkezi</span><span class="sec-tag">Raporlar</span></div>
+                <ul>
+                    <li><b>Cruise Sonu Raporu (PDF):</b> Sefer geliri, gideri, net tasarruf, <b>★</b> gün, günlük harcama grafiği ve Sea Day vs Port Day karşılaştırmasını sunar.</li>
+                    <li><b>Gelişmiş Aylık Rapor (PDF):</b> Ödeme dönemlerine göre <b>Maaş &amp; Bahşiş Seyri</b>, <b>Cruise Sefer Gelir/Gider</b> ve <b>Altın/Gümüş % Değişim</b> grafiklerini içerir.</li>
+                    <li><b>Otomatik Hazır Bildirimi:</b> Bir Cruise veya ay tamamlandığında Dashboard'da <b>"Raporun Hazır"</b> kartı çıkar; PDF'ler hafızada yer kaplamaz.</li>
+                </ul>
+            </div>
+            <div class="sec">
+                <div class="sec-hdr"><span class="sec-title">6. Kullanıcı Profili &amp; Kişisel Evrak Kasası</span><span class="sec-tag">Logo Menüsü</span></div>
+                <ul>
+                    <li><b>Nasıl Açılır?</b> Sol üstteki <b>FinPro</b> logosuna tıkladığında Profil &amp; Evrak Kasası penceresi açılır.</li>
+                    <li><b>Akıllı Sıkıştırma:</b> Evrak fotoğrafları tarayıcıda <b>1600px • WebP (%82)</b> formatına küçültülür ve <b>IndexedDB</b>'de saklanır (sistemi yormaz).</li>
+                </ul>
+            </div>
+            <div class="sec">
+                <div class="sec-hdr"><span class="sec-title">7. Yedekleme Stratejisi (JSON vs Seçimli ZIP)</span><span class="sec-tag">Veri Güvenliği</span></div>
+                <table>
+                    <thead><tr><th>Yedek Türü</th><th>Kapsam</th><th>Ne Zaman Kullanılır?</th></tr></thead>
+                    <tbody>
+                        <tr><td><b>Yedek Al (JSON)</b></td><td>Tüm bütçe, kategori, cruise, takvim ve simülasyon verileri</td><td>Tek tıkla klasik yedek almak veya yapay zekaya analiz dosyası göndermek için.</td></tr>
+                        <tr><td><b>Seçimli / ZIP Yedek</b></td><td>7 modülden seçilenler (Altın/Gümüş, Bavul, Evrak Kasası dahil)</td><td>Tüm verileri ve evrak fotoğraflarını tek bir <code>.zip</code> arşivinde saklamak için.</td></tr>
+                        <tr><td><b>Evrak Yedeği Al</b></td><td>Yalnızca Profil + IndexedDB evrak fotoğrafları</td><td>Cihaz değiştirirken sadece kişisel evrak kasasını taşımak için.</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            </body></html>`);
+            w.document.close();
+        }
+
     </script>
 
     <div id="celebration-overlay" style="position:fixed;inset:0;pointer-events:none;z-index:9990;overflow:hidden;" class="hidden"></div>
     <button type="button" id="celebration-stop-btn" onclick="dismissCelebrationToday()" style="position:fixed;bottom:16px;right:16px;z-index:9995;" class="hidden px-3 py-1.5 rounded-full bg-slate-900 text-white text-xs font-bold shadow-lg border border-white/20">✕ Efekti Durdur</button>
+
+    <!-- V.10.97: Kullanıcı Profili & Kişisel Evrak Kasası Modal -->
+    <div id="profile-vault-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-5" style="background:rgba(15,23,42,0.72);backdrop-filter:blur(4px);" onclick="if(event.target===this) closeProfileVaultModal()">
+        <div class="bg-white w-full max-w-5xl rounded-2xl shadow-2xl overflow-hidden flex flex-col" style="max-height:92vh;border:1px solid #cbd5e1;">
+            <div class="px-5 py-4 flex items-center justify-between text-white shrink-0" style="background:linear-gradient(135deg,#0f172a 0%,#0369a1 100%);">
+                <div>
+                    <h2 class="text-base sm:text-lg font-extrabold flex items-center gap-2">
+                        <span class="material-icons text-sky-300">badge</span> Kullanıcı Profili &amp; Kişisel Evrak Kasası
+                    </h2>
+                    <p class="text-[11px] text-sky-200 mt-0.5">Kimlik bilgileri ve yüksek çözünürlüklü sıkıştırılmış evrak arşivi (Çevrimdışı IndexedDB)</p>
+                </div>
+                <button type="button" onclick="closeProfileVaultModal()" class="w-8 h-8 rounded-lg flex items-center justify-center font-bold text-sm hover:bg-white/20 transition" style="background:rgba(255,255,255,0.14);">✕</button>
+            </div>
+            <div class="p-4 sm:p-5 overflow-y-auto grid grid-cols-1 lg:grid-cols-12 gap-5 bg-slate-50">
+                <!-- Sol: Kullanıcı Bilgileri -->
+                <div class="lg:col-span-4 bg-white border border-slate-200 rounded-xl p-4 flex flex-col justify-between gap-3">
+                    <div>
+                        <div class="flex items-center justify-between mb-3">
+                            <h3 class="text-xs font-black text-slate-700 uppercase tracking-wider flex items-center gap-1.5">
+                                <span class="material-icons text-sm text-sky-600">person</span> Kullanıcı Bilgileri
+                            </h3>
+                            <span class="text-[10px] font-bold text-sky-600">Yerel Depolama</span>
+                        </div>
+                        <div class="space-y-2.5">
+                            <div>
+                                <label class="text-[10px] font-bold text-slate-500 uppercase block mb-1">Adı</label>
+                                <input type="text" id="pv-first-name" placeholder="Adınız" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-xs font-bold text-slate-700 bg-slate-50">
+                            </div>
+                            <div>
+                                <label class="text-[10px] font-bold text-slate-500 uppercase block mb-1">Soyadı</label>
+                                <input type="text" id="pv-last-name" placeholder="Soyadınız" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-xs font-bold text-slate-700 bg-slate-50">
+                            </div>
+                            <div>
+                                <label class="text-[10px] font-bold text-slate-500 uppercase block mb-1">Doğum Tarihi</label>
+                                <input type="date" id="pv-birth-date" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-xs font-bold text-slate-700 bg-slate-50">
+                            </div>
+                            <div>
+                                <label class="text-[10px] font-bold text-slate-500 uppercase block mb-1">Gemi / Görev (Opsiyonel)</label>
+                                <input type="text" id="pv-role" placeholder="Örn: BREEZE • Görev" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-xs font-bold text-slate-700 bg-slate-50">
+                            </div>
+                        </div>
+                        <div id="pv-profile-status" class="hidden mt-2.5 text-[11px] font-bold px-2.5 py-1.5 rounded-lg" style="background:#ecfdf5;color:#065f46;border:1px solid #a7f3d0;"></div>
+                    </div>
+                    <div class="space-y-2 pt-2 border-t border-slate-100">
+                        <button type="button" onclick="saveUserProfile()" style="background:#0284c7;color:#ffffff;" class="w-full py-2.5 rounded-xl text-xs font-extrabold shadow hover:opacity-90 transition">✓ Profil Bilgilerini Kaydet</button>
+                        <div class="grid grid-cols-2 gap-2">
+                            <button type="button" onclick="exportVaultBackup()" class="py-2 px-2 rounded-lg text-[11px] font-bold border border-slate-300 bg-white text-slate-700 hover:bg-slate-100 transition flex items-center justify-center gap-1">
+                                <span class="material-icons text-xs">download</span> Evrak Yedeği Al
+                            </button>
+                            <label class="py-2 px-2 rounded-lg text-[11px] font-bold border border-slate-300 bg-white text-slate-700 hover:bg-slate-100 transition flex items-center justify-center gap-1 cursor-pointer">
+                                <span class="material-icons text-xs">upload</span> Yedek Yükle
+                                <input type="file" accept=".json" onchange="importVaultBackup(event)" class="hidden">
+                            </label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Sağ: Kişisel Evrak Kasası -->
+                <div class="lg:col-span-8 bg-white border border-slate-200 rounded-xl p-4 flex flex-col gap-3">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <h3 class="text-xs font-black text-slate-700 uppercase tracking-wider flex items-center gap-1.5">
+                            <span class="material-icons text-sm" style="color:#0f766e;">folder_special</span> Kişisel Evrak Kasası
+                        </h3>
+                        <span id="pv-vault-stats" class="text-[11px] font-bold px-2.5 py-0.5 rounded-full" style="background:#f0fdf4;color:#166534;border:1px solid #bbf7d0;">0 Evrak • 0 KB</span>
+                    </div>
+                    <div class="text-[11px] px-3 py-2 rounded-lg flex flex-wrap items-center justify-between gap-2" style="background:#eff6ff;border:1px solid #bfdbfe;color:#1e3a8a;">
+                        <span><b>⚡ Akıllı Sıkıştırma:</b> Fotoğraflar tarayıcıda <b>1600px • WebP (%82)</b> formatına küçültülür, <b>IndexedDB</b>'de saklanır (sistemi yormaz).</span>
+                    </div>
+                    <div class="p-3 rounded-xl grid grid-cols-1 sm:grid-cols-12 gap-2.5 items-end" style="background:#f8fafc;border:1.5px dashed #38bdf8;">
+                        <div class="sm:col-span-5">
+                            <label class="text-[10px] font-bold text-slate-500 uppercase block mb-1">Evrak Adı / Türü</label>
+                            <input type="text" id="pv-doc-name" list="pv-doc-presets" placeholder="Örn: Pasaport, Seaman Book, C1/D Vize" class="w-full border border-slate-300 rounded-lg px-2.5 py-2 text-xs font-bold bg-white">
+                            <datalist id="pv-doc-presets">
+                                <option value="Pasaport (Ana Sayfa)">
+                                <option value="Gemi Adamı Cüzdanı (Seaman Book)">
+                                <option value="C1/D Gemi Adamı Vizesi">
+                                <option value="Sağlık Raporu (PEM / ENG1)">
+                                <option value="STCW Sertifikaları">
+                                <option value="Sözleşme / Kontrat Belgesi">
+                            </datalist>
+                        </div>
+                        <div class="sm:col-span-4">
+                            <label class="text-[10px] font-bold text-slate-500 uppercase block mb-1">Geçerlilik Tarihi (SKT - Opsiyonel)</label>
+                            <input type="date" id="pv-doc-expiry" class="w-full border border-slate-300 rounded-lg px-2.5 py-2 text-xs font-bold bg-white">
+                        </div>
+                        <div class="sm:col-span-3">
+                            <label style="background:#0f766e;color:#ffffff;" class="w-full py-2 px-3 rounded-lg text-xs font-extrabold shadow hover:opacity-90 transition flex items-center justify-center gap-1 cursor-pointer whitespace-nowrap">
+                                <span class="material-icons text-sm">add_a_photo</span> Fotoğraf Ekle
+                                <input type="file" id="pv-doc-file" accept="image/*" onchange="handleVaultFileUpload(event)" class="hidden">
+                            </label>
+                        </div>
+                    </div>
+                    <div id="pv-upload-msg" class="hidden text-[11px] font-bold px-3 py-1.5 rounded-lg" style="background:#fef3c7;color:#92400e;"></div>
+                    <div id="pv-docs-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Evrak Tam Ekran Lightbox -->
+    <div id="doc-lightbox-modal" class="fixed inset-0 hidden items-center justify-center p-4" style="z-index:60;background:rgba(2,6,23,0.88);" onclick="if(event.target===this) closeDocLightbox()">
+        <div class="relative max-w-4xl w-full flex flex-col items-center gap-3">
+            <div class="w-full flex items-center justify-between text-white px-2">
+                <div id="doc-lb-title" class="text-sm font-extrabold"></div>
+                <div class="flex items-center gap-2">
+                    <button type="button" id="doc-lb-dl" class="px-3 py-1.5 rounded-lg text-xs font-bold" style="background:#0284c7;color:#fff;">⬇ İndir</button>
+                    <button type="button" onclick="closeDocLightbox()" class="px-3 py-1.5 rounded-lg text-xs font-bold" style="background:rgba(255,255,255,0.16);color:#fff;">✕ Kapat</button>
+                </div>
+            </div>
+            <img id="doc-lb-img" src="" alt="Evrak Önizleme" class="max-h-[82vh] max-w-full rounded-xl shadow-2xl border border-slate-700 bg-white object-contain">
+        </div>
+    </div>
+
+
+    <!-- V.10.97: Modüler & ZIP Yedekleme Merkezi Modal -->
+    <div id="backup-export-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-5" style="background:rgba(15,23,42,0.72);backdrop-filter:blur(4px);" onclick="if(event.target===this) closeBackupExportModal()">
+        <div class="bg-white w-full max-w-xl rounded-2xl shadow-2xl overflow-hidden flex flex-col" style="max-height:90vh;border:1px solid #cbd5e1;">
+            <div class="px-5 py-4 flex items-center justify-between text-white shrink-0" style="background:linear-gradient(135deg,#0f172a 0%,#0f766e 100%);">
+                <div>
+                    <h2 class="text-base font-extrabold flex items-center gap-2">
+                        <span class="material-icons text-emerald-300">inventory_2</span> Yedekleme Merkezi (Seçimli &amp; ZIP)
+                    </h2>
+                    <p class="text-[11px] text-emerald-100 mt-0.5">Yedeğini almak istediğin modülleri seç; tek dosyada ZIP veya JSON olarak indir.</p>
+                </div>
+                <button type="button" onclick="closeBackupExportModal()" class="w-8 h-8 rounded-lg flex items-center justify-center font-bold text-sm hover:bg-white/20 transition" style="background:rgba(255,255,255,0.14);">✕</button>
+            </div>
+            <div class="p-4 sm:p-5 overflow-y-auto space-y-3 bg-slate-50">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                    <div class="flex items-center gap-2">
+                        <button type="button" onclick="setBackupPreset('all')" class="px-2.5 py-1 rounded-lg text-[11px] font-bold" style="background:#0f766e;color:#fff;">✓ Tümünü Seç</button>
+                        <button type="button" onclick="setBackupPreset('finance')" class="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-white border border-slate-300 text-slate-700 hover:bg-slate-100">Sadece Finans</button>
+                    </div>
+                    <span id="bk-selected-count" class="text-[11px] font-extrabold text-slate-600">7 Modül Seçili</span>
+                </div>
+
+                <div class="space-y-2" id="bk-module-list">
+                    <label class="flex items-center justify-between gap-3 p-3 rounded-xl bg-white border border-slate-200 cursor-pointer hover:border-teal-400">
+                        <div class="flex items-center gap-2.5 min-w-0">
+                            <input type="checkbox" class="bk-chk w-4 h-4 accent-teal-600" value="finance" checked onchange="updateBackupCount()">
+                            <div class="min-w-0">
+                                <div class="text-xs font-extrabold text-slate-800">💳 Finans, Bütçe, Şablonlar &amp; Alışveriş</div>
+                                <div id="bk-meta-finance" class="text-[10px] text-slate-500 font-semibold">Kayıtlar, kategoriler, transferler, favori şablonlar</div>
+                            </div>
+                        </div>
+                    </label>
+                    <label class="flex items-center justify-between gap-3 p-3 rounded-xl bg-white border border-slate-200 cursor-pointer hover:border-teal-400">
+                        <div class="flex items-center gap-2.5 min-w-0">
+                            <input type="checkbox" class="bk-chk w-4 h-4 accent-teal-600" value="cruises" checked onchange="updateBackupCount()">
+                            <div class="min-w-0">
+                                <div class="text-xs font-extrabold text-slate-800">🚢 Cruise, Rota, Limanlar &amp; Kontrat</div>
+                                <div id="bk-meta-cruises" class="text-[10px] text-slate-500 font-semibold">Seferler, limanlar, Sea/Port planları, kontrat geçmişi</div>
+                            </div>
+                        </div>
+                    </label>
+                    <label class="flex items-center justify-between gap-3 p-3 rounded-xl bg-white border border-slate-200 cursor-pointer hover:border-teal-400">
+                        <div class="flex items-center gap-2.5 min-w-0">
+                            <input type="checkbox" class="bk-chk w-4 h-4 accent-teal-600" value="calendar" checked onchange="updateBackupCount()">
+                            <div class="min-w-0">
+                                <div class="text-xs font-extrabold text-slate-800">📅 Takvim Etkinlikleri, Sayaçlar &amp; Kutlamalar</div>
+                                <div id="bk-meta-calendar" class="text-[10px] text-slate-500 font-semibold">Payday, özel etkinlikler, kişisel sayaçlar</div>
+                            </div>
+                        </div>
+                    </label>
+                    <label class="flex items-center justify-between gap-3 p-3 rounded-xl bg-white border border-slate-200 cursor-pointer hover:border-teal-400">
+                        <div class="flex items-center gap-2.5 min-w-0">
+                            <input type="checkbox" class="bk-chk w-4 h-4 accent-teal-600" value="simulation" checked onchange="updateBackupCount()">
+                            <div class="min-w-0">
+                                <div class="text-xs font-extrabold text-slate-800">🧮 Bütçe Simülasyonu &amp; Senaryolar</div>
+                                <div id="bk-meta-simulation" class="text-[10px] text-slate-500 font-semibold">Projeksiyon ve senaryo verileri</div>
+                            </div>
+                        </div>
+                    </label>
+                    <label class="flex items-center justify-between gap-3 p-3 rounded-xl bg-white border border-slate-200 cursor-pointer hover:border-teal-400">
+                        <div class="flex items-center gap-2.5 min-w-0">
+                            <input type="checkbox" class="bk-chk w-4 h-4 accent-teal-600" value="goldsilver" checked onchange="updateBackupCount()">
+                            <div class="min-w-0">
+                                <div class="text-xs font-extrabold text-slate-800">🪙 Altın &amp; Gümüş Portföyü</div>
+                                <div id="bk-meta-goldsilver" class="text-[10px] text-slate-500 font-semibold">İşlem geçmişi, fiyat geçmişi, RSI ve kişiler</div>
+                            </div>
+                        </div>
+                    </label>
+                    <label class="flex items-center justify-between gap-3 p-3 rounded-xl bg-white border border-slate-200 cursor-pointer hover:border-teal-400">
+                        <div class="flex items-center gap-2.5 min-w-0">
+                            <input type="checkbox" class="bk-chk w-4 h-4 accent-teal-600" value="luggage" checked onchange="updateBackupCount()">
+                            <div class="min-w-0">
+                                <div class="text-xs font-extrabold text-slate-800">🧳 Bavul Organizatörü</div>
+                                <div id="bk-meta-luggage" class="text-[10px] text-slate-500 font-semibold">Valizler, paketler, eşyalar ve eksik listesi</div>
+                            </div>
+                        </div>
+                    </label>
+                    <label class="flex items-center justify-between gap-3 p-3 rounded-xl bg-white border border-slate-200 cursor-pointer hover:border-teal-400">
+                        <div class="flex items-center gap-2.5 min-w-0">
+                            <input type="checkbox" class="bk-chk w-4 h-4 accent-teal-600" value="vault" checked onchange="updateBackupCount()">
+                            <div class="min-w-0">
+                                <div class="text-xs font-extrabold text-slate-800">🪪 Kullanıcı Profili &amp; Kişisel Evrak Kasası</div>
+                                <div id="bk-meta-vault" class="text-[10px] text-slate-500 font-semibold">Profil bilgileri ve sıkıştırılmış evrak fotoğrafları</div>
+                            </div>
+                        </div>
+                    </label>
+                </div>
+
+                <div class="p-3 rounded-xl bg-white border border-slate-200">
+                    <div class="text-[10px] font-black text-slate-500 uppercase mb-2">Yedek Dosya Formatı</div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                        <label class="flex items-center gap-2 p-2.5 rounded-lg border border-teal-500 bg-teal-50 cursor-pointer">
+                            <input type="radio" name="bk-format" value="zip" checked class="accent-teal-600">
+                            <div>
+                                <div class="text-xs font-extrabold text-teal-900">🗜️ Tek Dosyada ZIP (.zip)</div>
+                                <div class="text-[10px] text-teal-700">Tüm seçili modülleri tek pakette toplar</div>
+                            </div>
+                        </label>
+                        <label class="flex items-center gap-2 p-2.5 rounded-lg border border-slate-200 bg-slate-50 cursor-pointer">
+                            <input type="radio" name="bk-format" value="json" class="accent-teal-600">
+                            <div>
+                                <div class="text-xs font-extrabold text-slate-800">📄 Standart JSON (.json)</div>
+                                <div class="text-[10px] text-slate-500">Tek bir JSON dosyası olarak indirir</div>
+                            </div>
+                        </label>
+                    </div>
+                </div>
+            </div>
+            <div class="px-5 py-3.5 bg-white border-t border-slate-200 flex items-center justify-end gap-2 shrink-0">
+                <button type="button" onclick="closeBackupExportModal()" class="px-4 py-2 rounded-xl text-xs font-bold text-slate-600 bg-slate-100 hover:bg-slate-200 transition">İptal</button>
+                <button type="button" onclick="executeSelectedBackup()" style="background:#0f766e;color:#ffffff;" class="px-5 py-2 rounded-xl text-xs font-extrabold shadow hover:opacity-90 transition flex items-center gap-1.5">
+                    <span class="material-icons text-sm">download</span> Seçilenlerin Yedeğini Al
+                </button>
+            </div>
+        </div>
+    </div>
+
 </body>
 </html>
