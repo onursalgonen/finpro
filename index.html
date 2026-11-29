@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>FinPro (V.10.88) - Ultimate Master Sync</title>
+    <title>FinPro (V.10.89) - Ultimate Master Sync</title>
     <link rel="manifest" href="./manifest.json">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -912,7 +912,7 @@ img, svg, video, canvas { display: block; vertical-align: middle; max-width: 100
                 <h1 class="font-bold text-2xl text-white tracking-wide truncate flex items-center">
                     <span class="material-icons mr-2 text-blue-500">account_balance_wallet</span>Fin<span class="text-blue-500">Pro</span>
                 </h1>
-                <p class="text-[10px] text-blue-400 mt-0.5 uppercase tracking-widest font-bold flex items-center">V.10.88 <span class="text-slate-400 font-normal ml-1">Master</span></p>
+                <p class="text-[10px] text-blue-400 mt-0.5 uppercase tracking-widest font-bold flex items-center">V.10.89 <span class="text-slate-400 font-normal ml-1">Master</span></p>
             </div>
             <button onclick="toggleSidebar()" class="text-slate-400 hover:text-white p-1 rounded hover:bg-slate-700"><span class="material-icons">menu</span></button>
         </div>
@@ -1157,6 +1157,7 @@ img, svg, video, canvas { display: block; vertical-align: middle; max-width: 100
                 <div id="active-contract-banner" class="mb-6 card p-5 flex flex-col md:flex-row justify-between items-center bg-slate-900 shadow-xl border-none"></div>
                 <div id="dash-budget-alerts" class="hidden mb-6 space-y-2"></div>
                 <div id="dash-today-events-alert" class="hidden mb-6 space-y-2"></div>
+                <div id="dash-report-ready-alert" class="hidden mb-6 space-y-2"></div>
                 <div id="dash-cruise-card" class="mb-6 card p-5 flex flex-col md:flex-row justify-between items-center gap-3 border-t-4 border-fuchsia-500"><div class="flex items-center w-full md:w-auto min-w-0"><span id="dash-cruise-icon" class="material-icons text-3xl mr-4 text-fuchsia-500">map</span><div class="min-w-0"><p id="dash-current-cruise-label" class="text-[10px] font-bold text-slate-400 uppercase tracking-widest">Şu An Bulunduğum Cruise</p><h3 id="dash-current-cruise" class="text-lg font-bold text-slate-700">-</h3><div id="dash-current-cruise-sub" class="text-xs text-slate-500 font-semibold mt-0.5"></div></div></div><div id="dash-current-cruise-port" class="w-full md:w-auto flex justify-center"></div><div class="flex flex-col gap-1.5 items-stretch"><button onclick="openRouteModal()" class="bg-fuchsia-500 hover:bg-fuchsia-600 text-white text-sm px-6 py-2.5 rounded-lg font-bold shadow-lg transition flex items-center justify-center whitespace-nowrap"><span class="material-icons text-sm mr-2">add_location_alt</span> Yeni Cruise Ekle</button><button onclick="openAutoCruiseModal()" class="bg-indigo-600 hover:bg-indigo-700 text-white text-xs px-5 py-2 rounded-lg font-bold shadow transition flex items-center justify-center whitespace-nowrap"><span class="material-icons text-sm mr-1.5">autorenew</span> Otomatik Cruise</button></div></div>
                 <div id="dash-fav-buttons" class="hidden mb-6 p-3 rounded-xl bg-white border border-slate-200 shadow-sm flex flex-wrap items-center gap-2"></div>
                 <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
@@ -1214,6 +1215,44 @@ img, svg, video, canvas { display: block; vertical-align: middle; max-width: 100
 
             <!-- VIEW: RAPORLAR -->
             <section id="view-reports" class="view-section space-y-8">
+                <div id="pdf-report-hub-card" class="card p-0 overflow-hidden shadow-md" style="border-top:4px solid #0f766e;">
+                    <div class="p-4 border-b bg-slate-50 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+                        <h3 class="font-bold text-slate-700 flex items-center">
+                            <span class="material-icons mr-2" style="color:#0f766e;">picture_as_pdf</span> PDF Rapor Merkezi (Cruise Sonu &amp; Gelişmiş Aylık Rapor)
+                        </h3>
+                        <span class="text-[10px] font-bold text-slate-400">Hafızada yer kaplamaz • Anlık PDF üretir</span>
+                    </div>
+                    <div class="p-4 sm:p-5 grid grid-cols-1 md:grid-cols-2 gap-4 bg-white">
+                        <div class="p-3.5 rounded-xl border border-slate-200 bg-slate-50 flex flex-col justify-between gap-3">
+                            <div>
+                                <div class="text-xs font-black text-slate-700 flex items-center gap-1.5 mb-1">
+                                    <span class="material-icons text-sm" style="color:#0284c7;">directions_boat</span> Cruise Sonu Raporu (PDF)
+                                </div>
+                                <p class="text-[11px] text-slate-500">Seçili seferin gelir, gider, günlük harcama ve Port/Sea Day analizini tek sayfa PDF olarak açar.</p>
+                            </div>
+                            <div class="flex flex-col sm:flex-row gap-2">
+                                <select id="pdf-cruise-select" class="flex-1 border p-2 rounded-lg bg-white font-bold text-xs text-slate-700"></select>
+                                <button type="button" onclick="openCruisePdfReport(document.getElementById('pdf-cruise-select').value, false)" style="background:#0284c7;color:#ffffff;" class="px-3.5 py-2 rounded-lg text-xs font-bold shadow hover:opacity-90 transition flex items-center justify-center gap-1 whitespace-nowrap">
+                                    <span class="material-icons text-sm">print</span> Cruise PDF Aç
+                                </button>
+                            </div>
+                        </div>
+                        <div class="p-3.5 rounded-xl border border-slate-200 bg-slate-50 flex flex-col justify-between gap-3">
+                            <div>
+                                <div class="text-xs font-black text-slate-700 flex items-center gap-1.5 mb-1">
+                                    <span class="material-icons text-sm" style="color:#0f766e;">analytics</span> Gelişmiş Aylık Finansal Rapor (PDF)
+                                </div>
+                                <p class="text-[11px] text-slate-500">Maaş seyri, Cruise harcama ve Altın/Gümüş değişim grafikleriyle aylık PDF raporu açar.</p>
+                            </div>
+                            <div class="flex flex-col sm:flex-row gap-2">
+                                <select id="pdf-month-select" class="flex-1 border p-2 rounded-lg bg-white font-bold text-xs text-slate-700"></select>
+                                <button type="button" onclick="openMonthlyPdfReport(document.getElementById('pdf-month-select').value, false)" style="background:#0f766e;color:#ffffff;" class="px-3.5 py-2 rounded-lg text-xs font-bold shadow hover:opacity-90 transition flex items-center justify-center gap-1 whitespace-nowrap">
+                                    <span class="material-icons text-sm">print</span> Aylık PDF Aç
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
                 <div class="card p-0 border-t-4 border-rose-500 overflow-hidden shadow-md">
                     <div class="p-4 border-b bg-slate-50 flex items-center justify-between">
                         <h3 class="font-bold text-slate-700 flex items-center" id="cr-form-title">
@@ -2515,6 +2554,8 @@ img, svg, video, canvas { display: block; vertical-align: middle; max-width: 100
         }
 
         const DB_REC = 'finAppV79_Records'; const DB_CAT = 'finAppV79_Categories'; const DB_SHOP = 'finAppV79_Shopping'; const DB_WAL = 'finAppV79_WalletNotes'; const DB_SIM = 'finAppV79_Sim'; const DB_SFK = 'finAppV79_Safak'; const DB_PAST = 'finAppV79_PastContracts'; const DB_EXT = 'finAppV79_ExtTransfers'; const DB_CR = 'finAppV81_CustomReports'; const DB_CRU = 'finAppV82_KnownCruises'; const DB_ROUTE = 'finAppV83_KnownRoutes'; const DB_LAST_ROUTE = 'finAppV83_LastEntryRoute'; const DB_EVENTS = 'finAppV84_CalendarEvents'; const DB_PAYDAY_SEEDED = 'finAppV84_PaydaySeeded'; const DB_EXT_FEE_FIXED = 'finAppV85_ExtFeeFixed'; const DB_ROUTE_META = 'finAppV86_RouteMeta'; const DB_ROUTE_AUTO = 'finAppV87_RouteAutoFollow'; const DB_SHIP_CODES = 'finAppV86_ShipCodes'; const DB_LIMITS = 'finAppV88_BudgetLimits'; const DB_COUNTDOWNS = 'finAppV89_PersonalCountdowns'; const DB_SIM_SCENARIOS = 'finAppV90_SimScenarios'; const DB_SIM_ACTIVE = 'finAppV90_SimActive'; const DB_SHOP_PLATFORMS = 'finAppV91_ShopPlatforms'; const DB_CELEBRATION = 'finAppV92_Celebration'; const DB_PORTS = 'finAppV93_KnownPorts'; const DB_FAV_TPL = 'finAppV94_FavTemplates'; const DB_FAV_DASH = 'finAppV94_FavDashEnabled';
+        const DB_SEEN_REPORTS = 'finAppV95_SeenReports';
+        let seenReports = {}; try { seenReports = JSON.parse(localStorage.getItem(DB_SEEN_REPORTS) || '{}') || {}; } catch(e) { seenReports = {}; }
         let records = JSON.parse(localStorage.getItem(DB_REC)) || [];
         let shoppingRecords = JSON.parse(localStorage.getItem(DB_SHOP)) || [];
         let extTransfers = JSON.parse(localStorage.getItem(DB_EXT)) || [];
@@ -2773,6 +2814,7 @@ img, svg, video, canvas { display: block; vertical-align: middle; max-width: 100
                 try { renderWeeklySpendingCards(); } catch(e){}
                 try { renderDashboardBudgetAlerts(); } catch(e){}
                 try { renderDashboardTodayEventsBanner(); } catch(e){}
+                try { renderDashboardReportReadyBanner(); } catch(e){}
                 try { renderFavButtons(); } catch(e){}
                 try { checkAndRenderCelebration(); } catch(e){}
             } else if(tab === 'entries') {
@@ -2794,6 +2836,7 @@ img, svg, video, canvas { display: block; vertical-align: middle; max-width: 100
                 try { renderFavTemplatesTable(); updateFavCatSelect(); } catch(e){}
             } else if(tab === 'reports') {
                 try { renderCustomReports(); } catch(e){}
+                try { populatePdfReportSelectors(); } catch(e){}
                 try { renderIndicators('indicator-grid'); } catch(e){}
                 try { renderIncomeIndicators('indicator-grid-income'); } catch(e){}
                 try { renderReportsTab(); } catch(e){}
@@ -5539,6 +5582,7 @@ let qtyReportFilter = 'ALL';
                     }
                     renderUpcomingEventsList();
                     try { renderDashboardTodayEventsBanner(); } catch(e){}
+                try { renderDashboardReportReadyBanner(); } catch(e){}
                     renderCurrentCruiseCard();
                     const largeModal = document.getElementById('large-cal-modal');
                     if(largeModal && !largeModal.classList.contains('hidden')) renderLargeCalendar();
@@ -9663,7 +9707,600 @@ let qtyReportFilter = 'ALL';
       renderAll();
     })();
 
-</script>
+
+        // ==================== V.10.89: DASHBOARD RAPOR HAZIR BİLDİRİMİ & PDF RAPORLAR ====================
+        function saveSeenReports() {
+            try { localStorage.setItem(DB_SEEN_REPORTS, JSON.stringify(seenReports)); } catch(e) {}
+        }
+        function markReportSeen(key) {
+            if (!key) return;
+            seenReports[key] = Date.now();
+            saveSeenReports();
+        }
+        function dismissReportReadyAlert(key) {
+            markReportSeen(key);
+            renderDashboardReportReadyBanner();
+        }
+        function fmtTrDateShort(ymd) {
+            if (!ymd) return '-';
+            const p = String(ymd).split('-');
+            if (p.length !== 3) return ymd;
+            const m = {'01':'Oca','02':'Şub','03':'Mar','04':'Nis','05':'May','06':'Haz','07':'Tem','08':'Ağu','09':'Eyl','10':'Eki','11':'Kas','12':'Ara'};
+            return `${parseInt(p[2], 10)} ${m[p[1]] || p[1]}`;
+        }
+        function fmtTrMonthFull(ym) {
+            if (!ym) return '-';
+            const p = String(ym).split('-');
+            if (p.length !== 2) return ym;
+            const m = {'01':'Ocak','02':'Şubat','03':'Mart','04':'Nisan','05':'Mayıs','06':'Haziran','07':'Temmuz','08':'Ağustos','09':'Eylül','10':'Ekim','11':'Kasım','12':'Aralık'};
+            return `${m[p[1]] || p[1]} ${p[0]}`;
+        }
+        function getPrevYearMonth(today) {
+            let y = today.getFullYear();
+            let m = today.getMonth(); // 0-11; previous month in 1-12 is m, if m===0 -> Dec of y-1
+            if (m === 0) { y -= 1; m = 12; }
+            return `${y}-${String(m).padStart(2, '0')}`;
+        }
+        function getCruiseReportData(routeCode) {
+            const meta = (typeof routeMeta !== 'undefined' && routeMeta[routeCode]) ? routeMeta[routeCode] : {};
+            const start = meta.start || '';
+            const end = meta.end || '';
+            let days = 0;
+            if (start && end) {
+                days = Math.max(1, Math.round((parseYMD(end) - parseYMD(start)) / 86400000) + 1);
+            }
+            const ship = (typeof safakData !== 'undefined' && safakData.name) ? safakData.name : (document.getElementById('global-ship')?.value || 'GEMİ');
+            const cRecs = (records || []).filter(r => {
+                if (isTransferCategory(r) || r.isTransfer) return false;
+                const eff = r.route || (r.date ? getCruiseForDate(String(r.date).substring(0, 10)) : null);
+                if (eff === routeCode) return true;
+                if (!r.route && start && end && r.date) {
+                    const ds = String(r.date).substring(0, 10);
+                    return ds >= start && ds <= end;
+                }
+                return false;
+            });
+            let income = 0, expense = 0;
+            const byCat = {}, byAcc = { BANK: { in: 0, out: 0 }, WALLET: { in: 0, out: 0 }, FOLIO: { in: 0, out: 0 } };
+            const byDay = {};
+            cRecs.forEach(r => {
+                const v = Number(r.value) || 0;
+                const acc = r.account || 'WALLET';
+                if (!byAcc[acc]) byAcc[acc] = { in: 0, out: 0 };
+                const ds = String(r.date || '').substring(0, 10);
+                if (r.type === 'INCOME') {
+                    income += v;
+                    byAcc[acc].in += v;
+                } else if (r.type === 'OUTGOING') {
+                    expense += v;
+                    byAcc[acc].out += v;
+                    const cn = r.categoryName || 'Diğer';
+                    byCat[cn] = (byCat[cn] || 0) + v;
+                    if (ds) byDay[ds] = (byDay[ds] || 0) + v;
+                }
+            });
+            // Build daily list
+            const dailyList = [];
+            if (start && end && days > 0 && days <= 60) {
+                const cur = parseYMD(start);
+                for (let i = 0; i < days; i++) {
+                    const ds = dateToStr(cur);
+                    const dp = (meta.dayPlan && meta.dayPlan[ds]) ? meta.dayPlan[ds] : { type: 'port', port: '' };
+                    dailyList.push({ date: ds, label: fmtTrDateShort(ds), spend: byDay[ds] || 0, dayType: dp.type || 'port', port: dp.port || '' });
+                    cur.setDate(cur.getDate() + 1);
+                }
+            } else {
+                Object.keys(byDay).sort().forEach(ds => {
+                    const dp = (meta.dayPlan && meta.dayPlan[ds]) ? meta.dayPlan[ds] : { type: 'port', port: '' };
+                    dailyList.push({ date: ds, label: fmtTrDateShort(ds), spend: byDay[ds] || 0, dayType: dp.type || 'port', port: dp.port || '' });
+                });
+            }
+            const zeroSpendDays = dailyList.filter(d => d.spend === 0).length;
+            const seaDays = dailyList.filter(d => d.dayType === 'sea');
+            const portDays = dailyList.filter(d => d.dayType !== 'sea');
+            const seaAvg = seaDays.length ? seaDays.reduce((s, d) => s + d.spend, 0) / seaDays.length : 0;
+            const portAvg = portDays.length ? portDays.reduce((s, d) => s + d.spend, 0) / portDays.length : 0;
+            const net = income - expense;
+            const dailyAvg = days > 0 ? expense / days : (dailyList.length ? expense / dailyList.length : 0);
+            const topCats = Object.entries(byCat).sort((a, b) => b[1] - a[1]).slice(0, 6);
+            return { routeCode, start, end, days: days || dailyList.length, ship, income, expense, net, dailyAvg, zeroSpendDays, seaAvg, portAvg, seaCount: seaDays.length, portCount: portDays.length, dailyList, topCats, byAcc, txCount: cRecs.length };
+        }
+
+        function renderDashboardReportReadyBanner() {
+            const box = document.getElementById('dash-report-ready-alert');
+            if (!box) return;
+            const today = new Date(); today.setHours(0, 0, 0, 0);
+            const todayStr = dateToStr(today);
+            const alerts = [];
+
+            // 1. En son tamamlanan Cruise raporu
+            const finishedCruises = (typeof knownRoutes !== 'undefined' ? knownRoutes : []).filter(r => {
+                const m = routeMeta && routeMeta[r];
+                if (!m || !m.start || !m.end) return false;
+                if (typeof getRouteKind === 'function' && getRouteKind(r) !== 'cruise') return false;
+                if (m.end >= todayStr) return false;
+                const diffDays = Math.round((today - parseYMD(m.end)) / 86400000);
+                return diffDays >= 1 && diffDays <= 45;
+            }).sort((a, b) => (routeMeta[b].end || '').localeCompare(routeMeta[a].end || ''));
+
+            if (finishedCruises.length > 0) {
+                const latest = finishedCruises[0];
+                const key = 'cruise:' + latest;
+                if (!seenReports[key]) {
+                    const d = getCruiseReportData(latest);
+                    const netSign = d.net >= 0 ? '+$' : '-$';
+                    alerts.push(`
+                        <div class="rounded-xl p-3.5 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-3" style="background:linear-gradient(135deg,#f0f9ff 0%,#e0f2fe 100%);border:1px solid #7dd3fc;">
+                            <div class="flex items-start gap-3 min-w-0">
+                                <div class="w-9 h-9 rounded-lg flex items-center justify-center shrink-0" style="background:#0284c7;color:#ffffff;">
+                                    <span class="material-icons text-lg">directions_boat</span>
+                                </div>
+                                <div class="min-w-0">
+                                    <div class="text-xs font-black" style="color:#0c4a6e;">📊 Cruise Sonu Raporun Hazır — ${latest}</div>
+                                    <div class="text-[11px] font-semibold mt-0.5" style="color:#0369a1;">${fmtTrDateShort(d.start)} – ${fmtTrDateShort(d.end)} (${d.days} Gün) • ${d.txCount} İşlem • Gelir: $${d.income.toFixed(0)} • Gider: $${d.expense.toFixed(0)} • Net: ${netSign}${Math.abs(d.net).toFixed(0)}</div>
+                                </div>
+                            </div>
+                            <div class="flex items-center gap-2 shrink-0">
+                                <button type="button" onclick="openCruisePdfReport('${latest}', true)" style="background:#0284c7;color:#ffffff;" class="px-3 py-1.5 rounded-lg text-xs font-bold shadow hover:opacity-90 transition flex items-center gap-1 whitespace-nowrap">
+                                    <span class="material-icons text-sm">picture_as_pdf</span> PDF Raporu Aç
+                                </button>
+                                <button type="button" onclick="dismissReportReadyAlert('${key}')" title="Kapat" style="color:#0369a1;" class="p-1.5 rounded-lg hover:bg-sky-200/60 font-bold text-xs transition">✕</button>
+                            </div>
+                        </div>
+                    `);
+                }
+            }
+
+            // 2. Bir önceki ayın Aylık Finansal Raporu
+            const prevYM = getPrevYearMonth(today);
+            const prevRecs = (records || []).filter(r => String(r.date || '').startsWith(prevYM) && !isTransferCategory(r) && !r.isTransfer);
+            if (prevRecs.length > 0 && !seenReports['month:' + prevYM]) {
+                let inc = 0, exp = 0;
+                prevRecs.forEach(r => { const v = Number(r.value) || 0; if (r.type === 'INCOME') inc += v; else if (r.type === 'OUTGOING') exp += v; });
+                const net = inc - exp;
+                const netSign = net >= 0 ? '+$' : '-$';
+                const key = 'month:' + prevYM;
+                alerts.push(`
+                    <div class="rounded-xl p-3.5 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-3" style="background:linear-gradient(135deg,#ecfdf5 0%,#d1fae5 100%);border:1px solid #6ee7b7;">
+                        <div class="flex items-start gap-3 min-w-0">
+                            <div class="w-9 h-9 rounded-lg flex items-center justify-center shrink-0" style="background:#0f766e;color:#ffffff;">
+                                <span class="material-icons text-lg">analytics</span>
+                            </div>
+                            <div class="min-w-0">
+                                <div class="text-xs font-black" style="color:#064e3b;">📈 Aylık Finansal Raporun Hazır — ${fmtTrMonthFull(prevYM)}</div>
+                                <div class="text-[11px] font-semibold mt-0.5" style="color:#047857;">${prevRecs.length} İşlem • Gelir: $${inc.toFixed(0)} • Gider: $${exp.toFixed(0)} • Net: ${netSign}${Math.abs(net).toFixed(0)} • Maaş, Cruise &amp; Altın/Gümüş Grafikleri</div>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-2 shrink-0">
+                            <button type="button" onclick="openMonthlyPdfReport('${prevYM}', true)" style="background:#0f766e;color:#ffffff;" class="px-3 py-1.5 rounded-lg text-xs font-bold shadow hover:opacity-90 transition flex items-center gap-1 whitespace-nowrap">
+                                <span class="material-icons text-sm">picture_as_pdf</span> PDF Raporu Aç
+                            </button>
+                            <button type="button" onclick="dismissReportReadyAlert('${key}')" title="Kapat" style="color:#047857;" class="p-1.5 rounded-lg hover:bg-emerald-200/60 font-bold text-xs transition">✕</button>
+                        </div>
+                    </div>
+                `);
+            }
+
+            if (alerts.length === 0) {
+                box.classList.add('hidden');
+                box.innerHTML = '';
+            } else {
+                box.innerHTML = alerts.join('');
+                box.classList.remove('hidden');
+            }
+        }
+
+        function populatePdfReportSelectors() {
+            const cSel = document.getElementById('pdf-cruise-select');
+            const mSel = document.getElementById('pdf-month-select');
+            const todayStr = dateToStr(new Date());
+            if (cSel) {
+                const routes = [...(knownRoutes || [])].sort((a, b) => {
+                    const sa = (routeMeta[a] && routeMeta[a].start) || '';
+                    const sb = (routeMeta[b] && routeMeta[b].start) || '';
+                    return sb.localeCompare(sa);
+                });
+                if (routes.length === 0) {
+                    cSel.innerHTML = '<option value="">Kayıtlı Cruise bulunamadı</option>';
+                } else {
+                    cSel.innerHTML = routes.map(r => {
+                        const m = routeMeta[r] || {};
+                        const st = m.end && m.end < todayStr ? 'Tamamlandı' : (m.start && m.start <= todayStr && m.end >= todayStr ? 'Aktif' : 'Planlı');
+                        const range = m.start && m.end ? ` (${fmtTrDateShort(m.start)}–${fmtTrDateShort(m.end)})` : '';
+                        return `<option value="${r}">${r}${range} • ${st}</option>`;
+                    }).join('');
+                }
+            }
+            if (mSel) {
+                const ymSet = new Set();
+                const now = new Date();
+                ymSet.add(`${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}`);
+                ymSet.add(getPrevYearMonth(now));
+                (records || []).forEach(r => { if (r.date && String(r.date).length >= 7) ymSet.add(String(r.date).substring(0, 7)); });
+                const yms = [...ymSet].sort((a, b) => b.localeCompare(a));
+                mSel.innerHTML = yms.map(ym => `<option value="${ym}">${fmtTrMonthFull(ym)} (${ym})</option>`).join('');
+            }
+        }
+
+        function openCruisePdfReport(routeCode, markSeen) {
+            if (!routeCode) { alert('Lütfen geçerli bir Cruise seçin.'); return; }
+            if (markSeen) { markReportSeen('cruise:' + routeCode); renderDashboardReportReadyBanner(); }
+            const d = getCruiseReportData(routeCode);
+            const savRate = d.income > 0 ? Math.max(0, Math.round((d.net / d.income) * 1000) / 10) : 0;
+
+            // SVG Daily Spend Chart
+            const W = 720, H = 175, padL = 42, padR = 14, padT = 20, padB = 34;
+            const cW = W - padL - padR, cH = H - padT - padB;
+            const maxS = Math.max(10, ...d.dailyList.map(x => x.spend), d.dailyAvg * 1.2);
+            const n = Math.max(1, d.dailyList.length);
+            const step = cW / n;
+            const barW = Math.min(38, Math.max(10, step * 0.62));
+            let barsSvg = '';
+            d.dailyList.forEach((item, i) => {
+                const bx = padL + i * step + (step - barW) / 2;
+                const bh = Math.max(2, (item.spend / maxS) * cH);
+                const by = padT + cH - bh;
+                const col = item.spend === 0 ? '#10b981' : (item.dayType === 'sea' ? '#0284c7' : '#f97316');
+                barsSvg += `<rect x="${bx.toFixed(1)}" y="${by.toFixed(1)}" width="${barW.toFixed(1)}" height="${bh.toFixed(1)}" rx="3" fill="${col}"/>`;
+                if (item.spend > 0) {
+                    barsSvg += `<text x="${(bx + barW / 2).toFixed(1)}" y="${(by - 4).toFixed(1)}" text-anchor="middle" font-size="8.5" font-weight="700" fill="#334155">$${item.spend.toFixed(0)}</text>`;
+                } else {
+                    barsSvg += `<text x="${(bx + barW / 2).toFixed(1)}" y="${(by - 4).toFixed(1)}" text-anchor="middle" font-size="9" font-weight="800" fill="#059669">★</text>`;
+                }
+                if (n <= 16 || i % Math.ceil(n / 12) === 0) {
+                    barsSvg += `<text x="${(bx + barW / 2).toFixed(1)}" y="${H - 12}" text-anchor="middle" font-size="8.5" fill="#64748b">${item.label}</text>`;
+                }
+            });
+            const avgY = padT + cH - (d.dailyAvg / maxS) * cH;
+            const chartSvg = `<svg viewBox="0 0 ${W} ${H}" width="100%" height="${H}" xmlns="http://www.w3.org/2000/svg">
+                <line x1="${padL}" y1="${padT + cH}" x2="${W - padR}" y2="${padT + cH}" stroke="#cbd5e1" stroke-width="1"/>
+                <line x1="${padL}" y1="${avgY.toFixed(1)}" x2="${W - padR}" y2="${avgY.toFixed(1)}" stroke="#0f766e" stroke-width="1.4" stroke-dasharray="5,4"/>
+                <text x="${W - padR}" y="${(avgY - 4).toFixed(1)}" text-anchor="end" font-size="8.5" font-weight="700" fill="#0f766e">Ort: $${d.dailyAvg.toFixed(2)}</text>
+                ${barsSvg}
+            </svg>`;
+
+            const catRows = d.topCats.length ? d.topCats.map(([cn, val], i) => {
+                const pct = d.expense > 0 ? Math.round((val / d.expense) * 1000) / 10 : 0;
+                const colors = ['#f97316', '#0284c7', '#10b981', '#8b5cf6', '#ec4899', '#64748b'];
+                return `<div style="margin-bottom:7px;">
+                    <div style="display:flex;justify-content:space-between;font-size:11px;font-weight:700;color:#1e293b;margin-bottom:2px;">
+                        <span>${i + 1}. ${cn}</span><span>$${val.toFixed(2)} (%${pct})</span>
+                    </div>
+                    <div style="height:6px;background:#e2e8f0;border-radius:99px;overflow:hidden;">
+                        <div style="height:100%;width:${Math.min(100, pct)}%;background:${colors[i % colors.length]};border-radius:99px;"></div>
+                    </div>
+                </div>`;
+            }).join('') : '<p style="font-size:11px;color:#94a3b8;">Bu seferde gider kaydı bulunamadı.</p>';
+
+            const w = window.open('', '_blank');
+            if (!w) { alert('Açılır pencere engellendi. Lütfen tarayıcı izinlerini kontrol edin.'); return; }
+            w.document.write(`<!DOCTYPE html><html lang="tr"><head><meta charset="UTF-8"><title>Cruise Sonu Raporu - ${routeCode}</title>
+            <style>
+                @page { size: A4; margin: 10mm; }
+                body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; color: #0f172a; margin: 0; padding: 14px; background: #f8fafc; }
+                .no-print { display: flex; justify-content: flex-end; gap: 8px; margin-bottom: 10px; }
+                @media print { .no-print { display: none !important; } body { background: #fff; padding: 0; } }
+                .btn { background: #0284c7; color: #fff; border: none; padding: 8px 16px; border-radius: 8px; font-weight: 700; cursor: pointer; font-size: 12px; }
+                .hdr { background: linear-gradient(135deg, #0f172a 0%, #0369a1 100%); color: #fff; padding: 14px 18px; border-radius: 12px; display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+                .grid4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 12px; }
+                .kpi { background: #fff; border: 1px solid #e2e8f0; border-radius: 10px; padding: 10px 12px; }
+                .card { background: #fff; border: 1px solid #e2e8f0; border-radius: 10px; padding: 12px 14px; margin-bottom: 12px; }
+                .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 12px; }
+                table { width: 100%; border-collapse: collapse; font-size: 11px; }
+                th, td { padding: 6px 4px; border-bottom: 1px solid #f1f5f9; text-align: left; }
+                th { color: #64748b; font-size: 10px; text-transform: uppercase; }
+            </style></head><body>
+            <div class="no-print"><button class="btn" onclick="window.print()">🖨️ PDF Olarak Kaydet / Yazdır</button></div>
+            <div class="hdr">
+                <div>
+                    <div style="font-size:17px;font-weight:800;">FinPro • Cruise Sonu Finansal Raporu</div>
+                    <div style="font-size:11px;opacity:0.85;margin-top:3px;">Sefer: <b>${routeCode}</b> • Tarih: ${fmtTrDateShort(d.start)} – ${fmtTrDateShort(d.end)} (${d.days} Gün) • Gemi: <b>${d.ship}</b></div>
+                </div>
+                <div style="text-align:right;">
+                    <div style="background:rgba(16,185,129,0.25);border:1px solid rgba(110,231,183,0.5);padding:3px 10px;border-radius:99px;font-size:11px;font-weight:800;">TASARRUF: %${savRate}</div>
+                    <div style="font-size:10px;opacity:0.8;margin-top:4px;">Oluşturulma: ${fmtTrDateShort(dateToStr(new Date()))}</div>
+                </div>
+            </div>
+            <div class="grid4">
+                <div class="kpi"><div style="font-size:9.5px;font-weight:700;color:#64748b;">SEFER GELİRİ</div><div style="font-size:19px;font-weight:900;color:#059669;">$${d.income.toFixed(2)}</div><div style="font-size:10px;color:#64748b;">${d.txCount} toplam işlem</div></div>
+                <div class="kpi"><div style="font-size:9.5px;font-weight:700;color:#64748b;">SEFER GİDERİ</div><div style="font-size:19px;font-weight:900;color:#dc2626;">$${d.expense.toFixed(2)}</div><div style="font-size:10px;color:#64748b;">${d.zeroSpendDays} ★ harcamasız gün</div></div>
+                <div class="kpi"><div style="font-size:9.5px;font-weight:700;color:#64748b;">NET TASARRUF</div><div style="font-size:19px;font-weight:900;color:${d.net >= 0 ? '#2563eb' : '#dc2626'};">${d.net >= 0 ? '+$' : '-$'}${Math.abs(d.net).toFixed(2)}</div><div style="font-size:10px;color:#64748b;">Tasarruf oranı %${savRate}</div></div>
+                <div class="kpi"><div style="font-size:9.5px;font-weight:700;color:#64748b;">GÜNLÜK HARCAMA ORT.</div><div style="font-size:19px;font-weight:900;color:#d97706;">$${d.dailyAvg.toFixed(2)}</div><div style="font-size:10px;color:#64748b;">Sea: $${d.seaAvg.toFixed(0)} • Port: $${d.portAvg.toFixed(0)}</div></div>
+            </div>
+            <div class="card">
+                <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+                    <div style="font-size:12px;font-weight:800;color:#0f172a;">1. Günlük Harcama &amp; Sea / Port Dağılımı</div>
+                    <div style="font-size:10px;color:#64748b;">🟢 ★ Harcamasız • 🔵 Sea Day • 🟠 Port Day</div>
+                </div>
+                ${chartSvg}
+            </div>
+            <div class="grid2">
+                <div class="card" style="margin-bottom:0;">
+                    <div style="font-size:12px;font-weight:800;color:#0f172a;margin-bottom:8px;">2. Kategori Bazlı Harcama</div>
+                    ${catRows}
+                </div>
+                <div class="card" style="margin-bottom:0;">
+                    <div style="font-size:12px;font-weight:800;color:#0f172a;margin-bottom:8px;">3. Hesap Akışı &amp; Gün Tipi Özeti</div>
+                    <table>
+                        <thead><tr><th>HESAP</th><th style="text-align:right;">GİRİŞ</th><th style="text-align:right;">ÇIKIŞ</th><th style="text-align:right;">NET</th></tr></thead>
+                        <tbody>
+                            <tr><td><b>Banka (Kart)</b></td><td style="text-align:right;">$${d.byAcc.BANK.in.toFixed(2)}</td><td style="text-align:right;">-$${d.byAcc.BANK.out.toFixed(2)}</td><td style="text-align:right;font-weight:800;">$${(d.byAcc.BANK.in - d.byAcc.BANK.out).toFixed(2)}</td></tr>
+                            <tr><td><b>Cüzdan (Nakit)</b></td><td style="text-align:right;">$${d.byAcc.WALLET.in.toFixed(2)}</td><td style="text-align:right;">-$${d.byAcc.WALLET.out.toFixed(2)}</td><td style="text-align:right;font-weight:800;">$${(d.byAcc.WALLET.in - d.byAcc.WALLET.out).toFixed(2)}</td></tr>
+                            <tr><td><b>Folio (Gemi İçi)</b></td><td style="text-align:right;">$${d.byAcc.FOLIO.in.toFixed(2)}</td><td style="text-align:right;">-$${d.byAcc.FOLIO.out.toFixed(2)}</td><td style="text-align:right;font-weight:800;">$${(d.byAcc.FOLIO.in - d.byAcc.FOLIO.out).toFixed(2)}</td></tr>
+                        </tbody>
+                    </table>
+                    <div style="margin-top:10px;padding:8px 10px;background:#f8fafc;border-radius:8px;font-size:11px;color:#334155;">
+                        <b>Sea Day (${d.seaCount}g):</b> Ort. $${d.seaAvg.toFixed(2)}/gün &nbsp;|&nbsp; <b>Port Day (${d.portCount}g):</b> Ort. $${d.portAvg.toFixed(2)}/gün
+                    </div>
+                </div>
+            </div>
+            <div style="background:#ecfdf5;border:1px solid #6ee7b7;border-radius:10px;padding:10px 14px;font-size:11px;color:#065f46;">
+                <b>Sefer Değerlendirmesi:</b> ${routeCode} seferinde <b>${d.zeroSpendDays} harcamasız gün (★)</b> ile toplam gelirin <b>%${savRate}</b>'i net tasarrufa dönüştü.
+            </div>
+            </body></html>`);
+            w.document.close();
+        }
+
+        function openMonthlyPdfReport(ym, markSeen) {
+            if (!ym) { alert('Lütfen geçerli bir ay seçin.'); return; }
+            if (markSeen) { markReportSeen('month:' + ym); renderDashboardReportReadyBanner(); }
+            const ship = (typeof safakData !== 'undefined' && safakData.name) ? safakData.name : (document.getElementById('global-ship')?.value || 'GEMİ');
+            const mRecs = (records || []).filter(r => String(r.date || '').startsWith(ym) && !isTransferCategory(r) && !r.isTransfer);
+            let income = 0, expense = 0, paySum = 0, tipSum = 0;
+            const byCat = {}, byAcc = { BANK: { in: 0, out: 0 }, WALLET: { in: 0, out: 0 }, FOLIO: { in: 0, out: 0 } }, byDay = {};
+            mRecs.forEach(r => {
+                const v = Number(r.value) || 0;
+                const acc = r.account || 'WALLET';
+                if (!byAcc[acc]) byAcc[acc] = { in: 0, out: 0 };
+                const cn = r.categoryName || 'Diğer';
+                if (r.type === 'INCOME') {
+                    income += v; byAcc[acc].in += v;
+                    const cl = cn.toLowerCase();
+                    if (cl.includes('payroll') || cl.includes('maaş')) paySum += v;
+                    else if (cl.includes('tip') || cl.includes('bahşiş')) tipSum += v;
+                } else if (r.type === 'OUTGOING') {
+                    expense += v; byAcc[acc].out += v;
+                    byCat[cn] = (byCat[cn] || 0) + v;
+                    const ds = String(r.date || '').substring(0, 10);
+                    if (ds) byDay[ds] = (byDay[ds] || 0) + v;
+                }
+            });
+            const [yy, mm] = ym.split('-').map(Number);
+            const daysInMonth = new Date(yy, mm, 0).getDate();
+            let zeroDays = 0;
+            for (let d = 1; d <= daysInMonth; d++) {
+                const ds = `${ym}-${String(d).padStart(2, '0')}`;
+                if (!byDay[ds]) zeroDays++;
+            }
+            const net = income - expense;
+            const savRate = income > 0 ? Math.max(0, Math.round((net / income) * 1000) / 10) : 0;
+            const dailyAvg = daysInMonth > 0 ? expense / daysInMonth : 0;
+
+            // 1. Maaş & Bahşiş Seyri (up to end of ym, last 9 paydays)
+            const ymEnd = `${ym}-${String(daysInMonth).padStart(2, '0')}`;
+            const payByDate = {};
+            (records || []).filter(r => r.type === 'INCOME' && !r.isTransfer && !isTransferCategory(r) && r.date && String(r.date).substring(0, 10) <= ymEnd).forEach(r => {
+                const cl = String(r.categoryName || '').toLowerCase();
+                if (cl.includes('payroll') || cl.includes('maaş') || cl.includes('tip') || cl.includes('bahşiş')) {
+                    const ds = String(r.date).substring(0, 10);
+                    payByDate[ds] = (payByDate[ds] || 0) + (Number(r.value) || 0);
+                }
+            });
+            const payDates = Object.keys(payByDate).sort().slice(-9);
+            const payPts = payDates.map(d => ({ date: d, label: fmtTrDateShort(d), val: payByDate[d] }));
+            let salarySvg = '<div style="font-size:11px;color:#94a3b8;padding:24px 0;text-align:center;">Ödeme dönemi verisi bulunamadı.</div>';
+            let salaryMeta = '';
+            if (payPts.length > 0) {
+                const pAvg = payPts.reduce((s, p) => s + p.val, 0) / payPts.length;
+                const pMax = Math.max(...payPts.map(p => p.val));
+                const pMin = Math.min(...payPts.map(p => p.val));
+                const peak = payPts.reduce((a, b) => b.val > a.val ? b : a, payPts[0]);
+                salaryMeta = `Ort: $${pAvg.toFixed(0)} • Zirve: ${peak.label} ($${peak.val.toFixed(0)})`;
+                const SW = 720, SH = 148, pL = 46, pR = 20, pT = 22, pB = 26;
+                const cW = SW - pL - pR, cH = SH - pT - pB;
+                const lo = Math.max(0, pMin * 0.75), hi = Math.max(lo + 50, pMax * 1.15);
+                const coords = payPts.map((pt, i) => {
+                    const x = payPts.length === 1 ? pL + cW / 2 : pL + (i / (payPts.length - 1)) * cW;
+                    const y = pT + cH - ((pt.val - lo) / (hi - lo)) * cH;
+                    return { ...pt, x, y };
+                });
+                const poly = coords.map(c => `${c.x.toFixed(1)},${c.y.toFixed(1)}`).join(' ');
+                const avgY = pT + cH - ((pAvg - lo) / (hi - lo)) * cH;
+                const dots = coords.map((c, i) => {
+                    const isPeak = c.date === peak.date;
+                    return `<circle cx="${c.x.toFixed(1)}" cy="${c.y.toFixed(1)}" r="${isPeak ? 5 : 3.8}" fill="${isPeak ? '#f59e0b' : '#0f172a'}" stroke="#fff" stroke-width="1.5"/>
+                        <text x="${c.x.toFixed(1)}" y="${(c.y - 8).toFixed(1)}" text-anchor="middle" font-size="8.5" font-weight="700" fill="${isPeak ? '#d97706' : '#334155'}">$${c.val.toFixed(0)}</text>
+                        <text x="${c.x.toFixed(1)}" y="${SH - 8}" text-anchor="middle" font-size="8.5" fill="#64748b">${c.label}</text>`;
+                }).join('');
+                salarySvg = `<svg viewBox="0 0 ${SW} ${SH}" width="100%" height="${SH}" xmlns="http://www.w3.org/2000/svg">
+                    <line x1="${pL}" y1="${avgY.toFixed(1)}" x2="${SW - pR}" y2="${avgY.toFixed(1)}" stroke="#0f766e" stroke-width="1.3" stroke-dasharray="5,4"/>
+                    ${coords.length > 1 ? `<polyline fill="none" stroke="#0f172a" stroke-width="2.2" points="${poly}"/>` : ''}
+                    ${dots}
+                </svg>`;
+            }
+
+            // 2. Cruise Sefer Gelir vs Harcama (cruises overlapping ym)
+            const ymStart = `${ym}-01`;
+            const monthCruises = (knownRoutes || []).filter(r => {
+                const m = routeMeta[r];
+                if (!m || !m.start || !m.end) return false;
+                return m.start <= ymEnd && m.end >= ymStart;
+            }).sort((a, b) => (routeMeta[a].start || '').localeCompare(routeMeta[b].start || '')).slice(0, 6);
+            let cruiseSvg = '<div style="font-size:11px;color:#94a3b8;padding:24px 0;text-align:center;">Bu aya denk gelen Cruise bulunamadı.</div>';
+            let bestCruise = null;
+            if (monthCruises.length > 0) {
+                const cData = monthCruises.map(r => getCruiseReportData(r));
+                bestCruise = cData.reduce((a, b) => b.net > a.net ? b : a, cData[0]);
+                const CW = 350, CH = 135, cpL = 34, cpR = 10, cpT = 18, cpB = 26;
+                const ccW = CW - cpL - cpR, ccH = CH - cpT - cpB;
+                const cMax = Math.max(50, ...cData.flatMap(x => [x.income, x.expense])) * 1.15;
+                const grpW = ccW / cData.length;
+                const bw = Math.min(20, Math.max(8, grpW * 0.3));
+                const gBars = cData.map((cd, i) => {
+                    const gx = cpL + i * grpW + grpW / 2;
+                    const ih = Math.max(2, (cd.income / cMax) * ccH), eh = Math.max(2, (cd.expense / cMax) * ccH);
+                    const iy = cpT + ccH - ih, ey = cpT + ccH - eh;
+                    const shortName = cd.routeCode.length > 8 ? cd.routeCode.slice(0, 6) : cd.routeCode;
+                    return `<rect x="${(gx - bw - 1.5).toFixed(1)}" y="${iy.toFixed(1)}" width="${bw}" height="${ih.toFixed(1)}" rx="2.5" fill="#10b981"/>
+                        <text x="${(gx - bw / 2 - 1.5).toFixed(1)}" y="${(iy - 3).toFixed(1)}" text-anchor="middle" font-size="7.5" font-weight="700" fill="#059669">$${cd.income.toFixed(0)}</text>
+                        <rect x="${(gx + 1.5).toFixed(1)}" y="${ey.toFixed(1)}" width="${bw}" height="${eh.toFixed(1)}" rx="2.5" fill="#ef4444"/>
+                        <text x="${(gx + bw / 2 + 1.5).toFixed(1)}" y="${(ey - 3).toFixed(1)}" text-anchor="middle" font-size="7.5" font-weight="700" fill="#dc2626">$${cd.expense.toFixed(0)}</text>
+                        <text x="${gx.toFixed(1)}" y="${CH - 9}" text-anchor="middle" font-size="8" font-weight="700" fill="#475569">${shortName}</text>`;
+                }).join('');
+                cruiseSvg = `<svg viewBox="0 0 ${CW} ${CH}" width="100%" height="${CH}" xmlns="http://www.w3.org/2000/svg">
+                    <line x1="${cpL}" y1="${cpT + ccH}" x2="${CW - cpR}" y2="${cpT + ccH}" stroke="#cbd5e1" stroke-width="1"/>
+                    ${gBars}
+                </svg><div style="display:flex;justify-content:center;gap:14px;font-size:9.5px;color:#475569;margin-top:2px;"><span>🟢 Sefer Geliri</span><span>🔴 Sefer Gideri</span></div>`;
+            }
+
+            // 3. Altın & Gümüş Değişim Trendi (from gsState)
+            const gs = (typeof gsState !== 'undefined' && gsState) ? gsState : { prices: { gold: { gram: 0 }, silver: { gram: 0 }, usdTry: 34 }, portfolio: { gold: [], silver: [] }, priceHistory: { labels: [], gold: [], silver: [] } };
+            const goldPrice = Number(gs.prices?.gold?.gram || 0);
+            const silverPrice = Number(gs.prices?.silver?.gram || 0);
+            const usdTry = Number(gs.prices?.usdTry || 34) || 34;
+            const calcGrams = (arr) => (arr || []).reduce((s, t) => s + ((t.type === 'sell' ? -1 : 1) * (Number(t.amount || t.gram || 0))), 0);
+            const gGrams = Math.max(0, calcGrams(gs.portfolio?.gold));
+            const sGrams = Math.max(0, calcGrams(gs.portfolio?.silver));
+            const gsTotalTry = gGrams * goldPrice + sGrams * silverPrice;
+            const gsTotalUsd = usdTry > 0 ? gsTotalTry / usdTry : 0;
+
+            const ph = gs.priceHistory || { labels: [], gold: [], silver: [] };
+            let gsSvg = `<div style="font-size:11px;color:#64748b;padding:20px 0;text-align:center;">Güncel Gram Altın: <b>₺${goldPrice.toLocaleString('tr-TR')}</b> • Gram Gümüş: <b>₺${silverPrice.toLocaleString('tr-TR')}</b><br><span style="font-size:10px;color:#94a3b8;">Fiyat geçmişi biriktikçe % değişim eğrisi çizilir.</span></div>`;
+            let gsChangeLabel = '';
+            if (ph.gold && ph.gold.length >= 2) {
+                const len = Math.min(ph.gold.length, 10);
+                const gSlice = ph.gold.slice(-len).map(Number);
+                const sSlice = (ph.silver || []).slice(-len).map(Number);
+                const lSlice = (ph.labels || []).slice(-len);
+                const g0 = gSlice[0] || 1, s0 = (sSlice[0] || 1);
+                const gPct = gSlice.map(v => ((v - g0) / g0) * 100);
+                const sPct = sSlice.length === gSlice.length ? sSlice.map(v => ((v - s0) / s0) * 100) : gPct.map(() => 0);
+                const gLast = gPct[gPct.length - 1], sLast = sPct[sPct.length - 1];
+                gsChangeLabel = `Altın ${gLast >= 0 ? '+' : ''}%${gLast.toFixed(1)} • Gümüş ${sLast >= 0 ? '+' : ''}%${sLast.toFixed(1)}`;
+                const GW = 350, GH = 135, gpL = 34, gpR = 16, gpT = 18, gpB = 26;
+                const gcW = GW - gpL - gpR, gcH = GH - gpT - gpB;
+                const allP = [...gPct, ...sPct, 0];
+                const pMin = Math.min(...allP), pMax = Math.max(...allP, pMin + 2);
+                const mkPts = (arr) => arr.map((v, i) => ({
+                    x: arr.length === 1 ? gpL + gcW / 2 : gpL + (i / (arr.length - 1)) * gcW,
+                    y: gpT + gcH - ((v - pMin) / (pMax - pMin)) * gcH,
+                    v
+                }));
+                const gC = mkPts(gPct), sC = mkPts(sPct);
+                gsSvg = `<svg viewBox="0 0 ${GW} ${GH}" width="100%" height="${GH}" xmlns="http://www.w3.org/2000/svg">
+                    <line x1="${gpL}" y1="${(gpT + gcH - ((0 - pMin) / (pMax - pMin)) * gcH).toFixed(1)}" x2="${GW - gpR}" y2="${(gpT + gcH - ((0 - pMin) / (pMax - pMin)) * gcH).toFixed(1)}" stroke="#cbd5e1" stroke-width="1"/>
+                    <polyline fill="none" stroke="#d97706" stroke-width="2.2" points="${gC.map(c => `${c.x.toFixed(1)},${c.y.toFixed(1)}`).join(' ')}"/>
+                    <polyline fill="none" stroke="#475569" stroke-width="2" stroke-dasharray="4,3" points="${sC.map(c => `${c.x.toFixed(1)},${c.y.toFixed(1)}`).join(' ')}"/>
+                    <circle cx="${gC[gC.length - 1].x.toFixed(1)}" cy="${gC[gC.length - 1].y.toFixed(1)}" r="3.5" fill="#d97706"/>
+                    <circle cx="${sC[sC.length - 1].x.toFixed(1)}" cy="${sC[sC.length - 1].y.toFixed(1)}" r="3.5" fill="#475569"/>
+                    <text x="${gpL}" y="${GH - 8}" font-size="8" fill="#64748b">${lSlice[0] || ''}</text>
+                    <text x="${GW - gpR}" y="${GH - 8}" text-anchor="end" font-size="8" fill="#64748b">${lSlice[lSlice.length - 1] || ''}</text>
+                </svg><div style="display:flex;justify-content:center;gap:14px;font-size:9.5px;color:#475569;margin-top:2px;"><span>🟠 Gram Altın (₺${goldPrice.toLocaleString('tr-TR')})</span><span>⚫ Gram Gümüş (₺${silverPrice.toLocaleString('tr-TR')})</span></div>`;
+            }
+
+            const topCats = Object.entries(byCat).sort((a, b) => b[1] - a[1]).slice(0, 5);
+            const catHtml = topCats.length ? topCats.map(([cn, val], i) => {
+                const pct = expense > 0 ? Math.round((val / expense) * 1000) / 10 : 0;
+                const colors = ['#f97316', '#0284c7', '#10b981', '#8b5cf6', '#64748b'];
+                return `<div style="margin-bottom:6px;">
+                    <div style="display:flex;justify-content:space-between;font-size:10.5px;font-weight:700;color:#1e293b;margin-bottom:2px;">
+                        <span>${i + 1}. ${cn}</span><span>$${val.toFixed(2)} (%${pct})</span>
+                    </div>
+                    <div style="height:5px;background:#e2e8f0;border-radius:99px;overflow:hidden;">
+                        <div style="height:100%;width:${Math.min(100, pct)}%;background:${colors[i % colors.length]};border-radius:99px;"></div>
+                    </div>
+                </div>`;
+            }).join('') : '<p style="font-size:11px;color:#94a3b8;">Bu ayda gider kaydı bulunamadı.</p>';
+
+            const extMonth = (typeof extTransfers !== 'undefined' ? extTransfers : []).filter(e => String(e.date || '').startsWith(ym));
+            const extSum = extMonth.reduce((s, e) => s + (Number(e.total) || 0), 0);
+            const extFee = extMonth.reduce((s, e) => s + (Number(e.fee) || 0), 0);
+
+            const w = window.open('', '_blank');
+            if (!w) { alert('Açılır pencere engellendi. Lütfen tarayıcı izinlerini kontrol edin.'); return; }
+            w.document.write(`<!DOCTYPE html><html lang="tr"><head><meta charset="UTF-8"><title>Gelişmiş Aylık Finansal Rapor - ${ym}</title>
+            <style>
+                @page { size: A4; margin: 9mm; }
+                body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; color: #0f172a; margin: 0; padding: 12px; background: #f8fafc; }
+                .no-print { display: flex; justify-content: flex-end; margin-bottom: 8px; }
+                @media print { .no-print { display: none !important; } body { background: #fff; padding: 0; } }
+                .btn { background: #0f766e; color: #fff; border: none; padding: 8px 16px; border-radius: 8px; font-weight: 700; cursor: pointer; font-size: 12px; }
+                .hdr { background: linear-gradient(135deg, #0f172a 0%, #0f766e 100%); color: #fff; padding: 13px 16px; border-radius: 11px; display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+                .grid4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 10px; }
+                .kpi { background: #fff; border: 1px solid #e2e8f0; border-radius: 9px; padding: 9px 11px; }
+                .card { background: #fff; border: 1px solid #e2e8f0; border-radius: 9px; padding: 10px 12px; margin-bottom: 10px; }
+                .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 10px; }
+                table { width: 100%; border-collapse: collapse; font-size: 10.5px; }
+                th, td { padding: 4.5px 3px; border-bottom: 1px solid #f1f5f9; text-align: left; }
+                th { color: #64748b; font-size: 9.5px; text-transform: uppercase; }
+            </style></head><body>
+            <div class="no-print"><button class="btn" onclick="window.print()">🖨️ PDF Olarak Kaydet / Yazdır</button></div>
+            <div class="hdr">
+                <div>
+                    <div style="font-size:16px;font-weight:800;">FinPro • Gelişmiş Aylık Finansal Rapor</div>
+                    <div style="font-size:11px;opacity:0.85;margin-top:2px;">Dönem: <b>${fmtTrMonthFull(ym)} (${daysInMonth} Gün)</b> • Gemi: <b>${ship}</b> • Maaş, Cruise &amp; Altın/Gümüş Analizi</div>
+                </div>
+                <div style="text-align:right;">
+                    <div style="background:rgba(16,185,129,0.25);border:1px solid rgba(110,231,183,0.5);padding:3px 10px;border-radius:99px;font-size:10.5px;font-weight:800;">TASARRUF: %${savRate}</div>
+                    <div style="font-size:9.5px;opacity:0.8;margin-top:3px;">Oluşturulma: ${fmtTrDateShort(dateToStr(new Date()))}</div>
+                </div>
+            </div>
+            <div class="grid4">
+                <div class="kpi"><div style="font-size:9px;font-weight:700;color:#64748b;">AYLIK TOPLAM GELİR</div><div style="font-size:18px;font-weight:900;color:#059669;">$${income.toFixed(2)}</div><div style="font-size:9.5px;color:#64748b;">Maaş: $${paySum.toFixed(0)} • Bahşiş: $${tipSum.toFixed(0)}</div></div>
+                <div class="kpi"><div style="font-size:9px;font-weight:700;color:#64748b;">AYLIK TOPLAM GİDER</div><div style="font-size:18px;font-weight:900;color:#dc2626;">$${expense.toFixed(2)}</div><div style="font-size:9.5px;color:#64748b;">Günlük Ort: $${dailyAvg.toFixed(2)} • ${zeroDays} ★ Gün</div></div>
+                <div class="kpi"><div style="font-size:9px;font-weight:700;color:#64748b;">AYLIK NET BİRİKİM</div><div style="font-size:18px;font-weight:900;color:${net >= 0 ? '#2563eb' : '#dc2626'};">${net >= 0 ? '+$' : '-$'}${Math.abs(net).toFixed(2)}</div><div style="font-size:9.5px;color:#64748b;">${mRecs.length} toplam işlem</div></div>
+                <div class="kpi"><div style="font-size:9px;font-weight:700;color:#64748b;">ALTIN &amp; GÜMÜŞ DEĞER</div><div style="font-size:18px;font-weight:900;color:#d97706;">$${gsTotalUsd.toFixed(0)}</div><div style="font-size:9.5px;color:#64748b;">${gGrams.toFixed(1)}g Altın • ${sGrams.toFixed(0)}g Gümüş</div></div>
+            </div>
+            <div class="card">
+                <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;">
+                    <div style="font-size:11.5px;font-weight:800;">1. Ödeme Dönemlerine Göre Maaş &amp; Bahşiş Seyri</div>
+                    <div style="font-size:9.5px;font-weight:700;color:#0f766e;">${salaryMeta}</div>
+                </div>
+                ${salarySvg}
+            </div>
+            <div class="grid2">
+                <div class="card" style="margin-bottom:0;">
+                    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;">
+                        <div style="font-size:11.5px;font-weight:800;">2. Cruise Sefer Gelir vs Harcama</div>
+                        <div style="font-size:9.5px;color:#64748b;">${fmtTrMonthFull(ym)}</div>
+                    </div>
+                    ${cruiseSvg}
+                </div>
+                <div class="card" style="margin-bottom:0;">
+                    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;">
+                        <div style="font-size:11.5px;font-weight:800;">3. Altın &amp; Gümüş Değişim Trendi</div>
+                        <div style="font-size:9.5px;font-weight:700;color:#d97706;">${gsChangeLabel}</div>
+                    </div>
+                    ${gsSvg}
+                </div>
+            </div>
+            <div class="grid2">
+                <div class="card" style="margin-bottom:0;">
+                    <div style="display:flex;justify-content:space-between;margin-bottom:6px;"><span style="font-size:11.5px;font-weight:800;">En Yüksek 5 Harcama Kategorisi</span><span style="font-size:10.5px;font-weight:700;">$${expense.toFixed(2)}</span></div>
+                    ${catHtml}
+                </div>
+                <div class="card" style="margin-bottom:0;">
+                    <div style="font-size:11.5px;font-weight:800;margin-bottom:6px;">Hesap Akışı &amp; Varlık Özeti</div>
+                    <table>
+                        <thead><tr><th>HESAP / VARLIK</th><th style="text-align:right;">GİRİŞ</th><th style="text-align:right;">ÇIKIŞ</th><th style="text-align:right;">NET</th></tr></thead>
+                        <tbody>
+                            <tr><td><b>Banka (Kart)</b></td><td style="text-align:right;">$${byAcc.BANK.in.toFixed(2)}</td><td style="text-align:right;">-$${byAcc.BANK.out.toFixed(2)}</td><td style="text-align:right;font-weight:800;">$${(byAcc.BANK.in - byAcc.BANK.out).toFixed(2)}</td></tr>
+                            <tr><td><b>Cüzdan (Nakit)</b></td><td style="text-align:right;">$${byAcc.WALLET.in.toFixed(2)}</td><td style="text-align:right;">-$${byAcc.WALLET.out.toFixed(2)}</td><td style="text-align:right;font-weight:800;">$${(byAcc.WALLET.in - byAcc.WALLET.out).toFixed(2)}</td></tr>
+                            <tr><td><b>Folio (Gemi İçi)</b></td><td style="text-align:right;">$${byAcc.FOLIO.in.toFixed(2)}</td><td style="text-align:right;">-$${byAcc.FOLIO.out.toFixed(2)}</td><td style="text-align:right;font-weight:800;">$${(byAcc.FOLIO.in - byAcc.FOLIO.out).toFixed(2)}</td></tr>
+                            <tr><td><b>Dış Transfer</b></td><td style="text-align:right;">${extMonth.length} İşlem</td><td style="text-align:right;">Masraf: $${extFee.toFixed(0)}</td><td style="text-align:right;font-weight:800;">$${extSum.toFixed(2)}</td></tr>
+                            <tr><td><b>Altın &amp; Gümüş</b></td><td style="text-align:right;">${gGrams.toFixed(1)}g Au</td><td style="text-align:right;">${sGrams.toFixed(0)}g Ag</td><td style="text-align:right;font-weight:800;">$${gsTotalUsd.toFixed(0)}</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            <div style="background:#ecfdf5;border:1px solid #6ee7b7;border-radius:9px;padding:9px 12px;font-size:10.5px;color:#065f46;">
+                <b>Aylık Değerlendirme:</b> ${fmtTrMonthFull(ym)} ayında <b>${zeroDays} harcamasız gün (★)</b> ile gelirin <b>%${savRate}</b>'i net birikime ayrıldı.${bestCruise ? ` En verimli sefer <b>${bestCruise.net >= 0 ? '+$' : '-$'}${Math.abs(bestCruise.net).toFixed(2)}</b> netle <b>${bestCruise.routeCode}</b> oldu.` : ''}
+            </div>
+            </body></html>`);
+            w.document.close();
+        }
+
+    </script>
 
     <div id="celebration-overlay" style="position:fixed;inset:0;pointer-events:none;z-index:9990;overflow:hidden;" class="hidden"></div>
     <button type="button" id="celebration-stop-btn" onclick="dismissCelebrationToday()" style="position:fixed;bottom:16px;right:16px;z-index:9995;" class="hidden px-3 py-1.5 rounded-full bg-slate-900 text-white text-xs font-bold shadow-lg border border-white/20">✕ Efekti Durdur</button>
