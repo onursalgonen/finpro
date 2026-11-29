@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>FinPro (V.10.97) - Ultimate Master Sync</title>
+    <title>FinPro (V.10.99) - Ultimate Master Sync</title>
     <link rel="manifest" href="./manifest.json">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -904,6 +904,124 @@ img, svg, video, canvas { display: block; vertical-align: middle; max-width: 100
 }
 
     </style>
+
+    <style id="finpro-pdf-modal-style">
+        #finpro-pdf-preview-body .hdr { background: linear-gradient(135deg, #0f172a 0%, #0369a1 100%); color: #fff; padding: 14px 18px; border-radius: 12px; display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; gap: 10px; flex-wrap: wrap; }
+        #finpro-pdf-preview-body .grid4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin-bottom: 12px; }
+        #finpro-pdf-preview-body .grid2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-bottom: 12px; }
+        @media (max-width: 720px) {
+            #finpro-pdf-preview-body .grid4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+            #finpro-pdf-preview-body .grid2 { grid-template-columns: 1fr; }
+        }
+        #finpro-pdf-preview-body .kpi { background: #fff; border: 1px solid #e2e8f0; border-radius: 10px; padding: 10px 12px; }
+        #finpro-pdf-preview-body .card { background: #fff; border: 1px solid #e2e8f0; border-radius: 10px; padding: 12px 14px; margin-bottom: 12px; }
+        #finpro-pdf-preview-body .hero { background: linear-gradient(135deg, #0f172a 0%, #0369a1 100%); color: #fff; border-radius: 12px; padding: 14px 18px; margin-bottom: 12px; display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+        #finpro-pdf-preview-body .sec { background: #fff; border: 1px solid #cbd5e1; border-radius: 10px; padding: 11px 13px; margin-bottom: 10px; page-break-inside: avoid; }
+        #finpro-pdf-preview-body .sec-hdr { display: flex; justify-content: space-between; align-items: center; border-bottom: 1.5px solid #e2e8f0; padding-bottom: 5px; margin-bottom: 7px; }
+        #finpro-pdf-preview-body .sec-title { font-size: 12px; font-weight: 800; color: #0f172a; }
+        #finpro-pdf-preview-body .sec-tag { font-size: 9px; font-weight: 800; padding: 2px 8px; border-radius: 99px; background: #e0f2fe; color: #0369a1; }
+        #finpro-pdf-preview-body ul { padding-left: 16px; list-style: disc; font-size: 11px; line-height: 1.5; }
+        #finpro-pdf-preview-body li { margin-bottom: 4px; color: #334155; }
+        #finpro-pdf-preview-body li b { color: #0f172a; }
+        #finpro-pdf-preview-body .tip { background: #f0fdf4; border: 1px solid #bbf7d0; border-radius: 8px; padding: 7px 10px; font-size: 10px; color: #166534; margin-top: 6px; }
+        #finpro-pdf-preview-body table { width: 100%; border-collapse: collapse; font-size: 11px; }
+        #finpro-pdf-preview-body th, #finpro-pdf-preview-body td { padding: 6px 4px; border-bottom: 1px solid #f1f5f9; text-align: left; }
+        #finpro-pdf-preview-body th { color: #64748b; font-size: 10px; text-transform: uppercase; }
+        @media print {
+            body.finpro-printing-pdf > *:not(#finpro-pdf-preview-modal) { display: none !important; }
+            body.finpro-printing-pdf #finpro-pdf-preview-modal {
+                position: static !important; inset: auto !important; background: #ffffff !important;
+                padding: 0 !important; display: block !important; overflow: visible !important;
+            }
+            body.finpro-printing-pdf .pdf-no-print { display: none !important; }
+            body.finpro-printing-pdf #finpro-pdf-preview-box {
+                box-shadow: none !important; border: none !important; max-height: none !important;
+                overflow: visible !important; width: 100% !important; max-width: none !important; border-radius: 0 !important;
+            }
+            body.finpro-printing-pdf #finpro-pdf-preview-body { overflow: visible !important; padding: 0 !important; background: #fff !important; }
+            #finpro-pdf-preview-body .page-break { page-break-before: always; }
+        }
+    </style>
+
+
+    <style id="finpro-gs-light-style">
+        .goldsilver-wrap.gs-light-theme {
+            background: #ffffff !important;
+            color: #0f172a !important;
+            border: 1px solid #e2e8f0 !important;
+        }
+        .goldsilver-wrap.gs-light-theme header,
+        .goldsilver-wrap.gs-light-theme .bg-slate-900,
+        .goldsilver-wrap.gs-light-theme .bg-slate-900\/80,
+        .goldsilver-wrap.gs-light-theme .bg-slate-900\/60,
+        .goldsilver-wrap.gs-light-theme .bg-slate-900\/50 {
+            background: #ffffff !important;
+            color: #0f172a !important;
+            border-color: #cbd5e1 !important;
+        }
+        .goldsilver-wrap.gs-light-theme .bg-slate-950,
+        .goldsilver-wrap.gs-light-theme .bg-slate-950\/50,
+        .goldsilver-wrap.gs-light-theme .bg-slate-950\/60,
+        .goldsilver-wrap.gs-light-theme .bg-slate-800,
+        .goldsilver-wrap.gs-light-theme .bg-slate-800\/50,
+        .goldsilver-wrap.gs-light-theme .bg-slate-800\/60 {
+            background: #f8fafc !important;
+            color: #0f172a !important;
+            border-color: #cbd5e1 !important;
+        }
+        .goldsilver-wrap.gs-light-theme .border-slate-800,
+        .goldsilver-wrap.gs-light-theme .border-slate-700,
+        .goldsilver-wrap.gs-light-theme .border-slate-700\/50 {
+            border-color: #cbd5e1 !important;
+        }
+        .goldsilver-wrap.gs-light-theme .text-slate-50,
+        .goldsilver-wrap.gs-light-theme .text-slate-100,
+        .goldsilver-wrap.gs-light-theme .text-slate-200,
+        .goldsilver-wrap.gs-light-theme .text-white {
+            color: #0f172a !important;
+        }
+        .goldsilver-wrap.gs-light-theme .text-slate-300,
+        .goldsilver-wrap.gs-light-theme .text-slate-400,
+        .goldsilver-wrap.gs-light-theme .text-slate-500 {
+            color: #475569 !important;
+        }
+        .goldsilver-wrap.gs-light-theme .text-amber-400,
+        .goldsilver-wrap.gs-light-theme .text-amber-500 {
+            color: #b45309 !important;
+        }
+        .goldsilver-wrap.gs-light-theme .text-emerald-400 {
+            color: #047857 !important;
+        }
+        .goldsilver-wrap.gs-light-theme .text-rose-400 {
+            color: #be123c !important;
+        }
+        .goldsilver-wrap.gs-light-theme .text-sky-400 {
+            color: #0369a1 !important;
+        }
+        .goldsilver-wrap.gs-light-theme input,
+        .goldsilver-wrap.gs-light-theme select,
+        .goldsilver-wrap.gs-light-theme textarea {
+            background: #ffffff !important;
+            color: #0f172a !important;
+            border: 1px solid #cbd5e1 !important;
+        }
+        .goldsilver-wrap.gs-light-theme #btnActiveGold.bg-amber-500,
+        .goldsilver-wrap.gs-light-theme .bg-amber-500,
+        .goldsilver-wrap.gs-light-theme .bg-emerald-600,
+        .goldsilver-wrap.gs-light-theme .bg-rose-600,
+        .goldsilver-wrap.gs-light-theme .bg-sky-600,
+        .goldsilver-wrap.gs-light-theme .bg-indigo-600 {
+            color: #ffffff !important;
+        }
+        .goldsilver-wrap.gs-light-theme #btnActiveGold.bg-amber-500 {
+            color: #0f172a !important;
+        }
+        .goldsilver-wrap.gs-light-theme table th,
+        .goldsilver-wrap.gs-light-theme table td {
+            border-color: #e2e8f0 !important;
+        }
+    </style>
+
 </head>
 <body class="flex h-screen w-full overflow-hidden">
     <aside id="sidebar" class="w-64 bg-slate-900 text-slate-300 flex flex-col shadow-xl z-10 relative shrink-0">
@@ -912,7 +1030,7 @@ img, svg, video, canvas { display: block; vertical-align: middle; max-width: 100
                 <h1 class="font-bold text-2xl text-white tracking-wide truncate flex items-center">
                     <span class="material-icons mr-2 text-blue-500">account_balance_wallet</span>Fin<span class="text-blue-500">Pro</span>
                 </h1>
-                <p class="text-[10px] text-blue-400 mt-0.5 uppercase tracking-widest font-bold flex items-center">V.10.97 <span class="text-slate-400 font-normal ml-1">Master</span></p>
+                <p class="text-[10px] text-blue-400 mt-0.5 uppercase tracking-widest font-bold flex items-center">V.10.99 <span class="text-slate-400 font-normal ml-1">Master</span></p>
             </div>
             <button onclick="toggleSidebar()" class="text-slate-400 hover:text-white p-1 rounded hover:bg-slate-700"><span class="material-icons">menu</span></button>
         </div>
@@ -1342,7 +1460,10 @@ img, svg, video, canvas { display: block; vertical-align: middle; max-width: 100
                     <div id="gsEmailSelectModal" class="fixed inset-0 bg-slate-950/80 backdrop-blur-md hidden flex items-center justify-center p-4 z-[60]"><div class="bg-slate-900 border border-slate-800 p-6 rounded-2xl max-w-md w-full space-y-4 shadow-2xl"><div class="text-center"><span class="text-3xl block mb-1">📩</span><h3 class="text-base font-bold text-slate-100">Yedek Gönderilecek Kişiyi Seçin</h3></div><div id="gsEmailModalList" class="space-y-2 max-h-[200px] overflow-y-auto p-1 text-sm"></div><div class="pt-2"><button onclick="closeGsEmailModal()" class="w-full py-2 bg-slate-800 hover:bg-slate-700 text-slate-300 rounded-xl text-xs font-bold transition-all">Kapat</button></div></div></div>
                     <div class="max-w-7xl mx-auto w-full space-y-6">
                         <header class="bg-slate-900 border border-slate-800 rounded-2xl p-4 flex flex-col md:flex-row justify-between items-start md:items-center gap-4 shadow-xl">
-                            <div><h1 class="text-xl font-bold tracking-tight text-amber-500 flex items-center gap-2">🏆 ALTIN & GÜMÜŞ PLATFORMU <span class="text-xs bg-slate-800 text-slate-400 px-2 py-0.5 rounded-md">v9.4</span></h1><p class="text-xs text-slate-400 mt-0.5 font-sans">Yazar: Onursal Gönen | <span id="lastUpdated">Kalıcı Veritabanı (IndexedDB)</span></p></div>
+                            <div><div class="flex flex-wrap items-center gap-2">
+                                <h1 class="text-xl font-bold tracking-tight text-amber-500 flex items-center gap-2">🏆 ALTIN & GÜMÜŞ PLATFORMU <span class="text-xs bg-slate-800 text-slate-400 px-2 py-0.5 rounded-md">v9.4</span></h1>
+                                <button type="button" id="gs-theme-toggle-btn" onclick="toggleGsLightTheme()" style="background:#ffffff;color:#0f172a;border:1px solid #cbd5e1;" class="px-2.5 py-1 rounded-lg text-[11px] font-extrabold shadow-sm hover:opacity-90 transition">☀️ Beyaz Tema</button>
+                            </div><p class="text-xs text-slate-400 mt-0.5 font-sans">Yazar: Onursal Gönen | <span id="lastUpdated">Kalıcı Veritabanı (IndexedDB)</span></p></div>
                             <div class="flex bg-slate-950 p-1 rounded-xl border border-slate-800 w-full md:w-auto">
                                 <button id="btnActiveGold" onclick="setGsActiveAsset('gold')" class="flex-1 md:flex-none px-4 py-2 rounded-lg font-bold text-xs md:text-sm transition-all duration-200 bg-amber-500 text-slate-950 shadow-lg">🟡 ALTIN</button>
                                 <button id="btnActiveSilver" onclick="setGsActiveAsset('silver')" class="flex-1 md:flex-none px-4 py-2 rounded-lg font-bold text-xs md:text-sm transition-all duration-200 text-slate-400 hover:text-slate-200">⚪ GÜMÜŞ</button>
@@ -2763,7 +2884,7 @@ img, svg, video, canvas { display: block; vertical-align: middle; max-width: 100
         function debouncedSaveData(delay = 250) { clearTimeout(_saveTimer); _saveTimer = setTimeout(() => { saveData(); }, delay); }
         
         
-        // ==================== V.10.97: PURE-JS OFFLINE ZIP & MODÜLER YEDEKLEME ====================
+        // ==================== V.10.99: PURE-JS OFFLINE ZIP & MODÜLER YEDEKLEME ====================
         const _crcTable = (() => {
             const t = new Uint32Array(256);
             for (let n = 0; n < 256; n++) {
@@ -2956,7 +3077,7 @@ img, svg, video, canvas { display: block; vertical-align: middle; max-width: 100
                 if (gsPayload) zipFiles.push({ name: 'finpro-altin-gumus.json', content: JSON.stringify(gsPayload, null, 2) });
                 if (bavulPayload) zipFiles.push({ name: 'finpro-bavul.json', content: JSON.stringify(bavulPayload, null, 2) });
                 if (vaultPayload) zipFiles.push({ name: 'finpro-evrak-kasasi.json', content: JSON.stringify(vaultPayload, null, 2) });
-                zipFiles.push({ name: 'yedek-bilgi.txt', content: `FinPro V.10.97 Yedek Paketi\nTarih: ${new Date().toISOString()}\nModuller: ${[...selected].join(', ')}\n` });
+                zipFiles.push({ name: 'yedek-bilgi.txt', content: `FinPro V.10.99 Yedek Paketi\nTarih: ${new Date().toISOString()}\nModuller: ${[...selected].join(', ')}\n` });
                 const blob = buildFinProZip(zipFiles);
                 const fileName = `finpro-yedek-${todayStr}.zip`;
                 closeBackupExportModal();
@@ -10094,7 +10215,7 @@ let qtyReportFilter = 'ALL';
     })();
 
 
-        // ==================== V.10.97: DASHBOARD RAPOR HAZIR BİLDİRİMİ & PDF RAPORLAR ====================
+        // ==================== V.10.99: DASHBOARD RAPOR HAZIR BİLDİRİMİ & PDF RAPORLAR ====================
         function saveSeenReports() {
             try { localStorage.setItem(DB_SEEN_REPORTS, JSON.stringify(seenReports)); } catch(e) {}
         }
@@ -10358,25 +10479,7 @@ let qtyReportFilter = 'ALL';
                 </div>`;
             }).join('') : '<p style="font-size:11px;color:#94a3b8;">Bu seferde gider kaydı bulunamadı.</p>';
 
-            const w = window.open('', '_blank');
-            if (!w) { alert('Açılır pencere engellendi. Lütfen tarayıcı izinlerini kontrol edin.'); return; }
-            w.document.write(`<!DOCTYPE html><html lang="tr"><head><meta charset="UTF-8"><title>Cruise Sonu Raporu - ${routeCode}</title>
-            <style>
-                @page { size: A4; margin: 10mm; }
-                body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; color: #0f172a; margin: 0; padding: 14px; background: #f8fafc; }
-                .no-print { display: flex; justify-content: flex-end; gap: 8px; margin-bottom: 10px; }
-                @media print { .no-print { display: none !important; } body { background: #fff; padding: 0; } }
-                .btn { background: #0284c7; color: #fff; border: none; padding: 8px 16px; border-radius: 8px; font-weight: 700; cursor: pointer; font-size: 12px; }
-                .hdr { background: linear-gradient(135deg, #0f172a 0%, #0369a1 100%); color: #fff; padding: 14px 18px; border-radius: 12px; display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
-                .grid4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 12px; }
-                .kpi { background: #fff; border: 1px solid #e2e8f0; border-radius: 10px; padding: 10px 12px; }
-                .card { background: #fff; border: 1px solid #e2e8f0; border-radius: 10px; padding: 12px 14px; margin-bottom: 12px; }
-                .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 12px; }
-                table { width: 100%; border-collapse: collapse; font-size: 11px; }
-                th, td { padding: 6px 4px; border-bottom: 1px solid #f1f5f9; text-align: left; }
-                th { color: #64748b; font-size: 10px; text-transform: uppercase; }
-            </style></head><body>
-            <div class="no-print"><button class="btn" onclick="window.print()">🖨️ PDF Olarak Kaydet / Yazdır</button></div>
+            openFinProPdfModal(`Cruise Sonu Raporu - ${routeCode}`, `
             <div class="hdr">
                 <div>
                     <div style="font-size:17px;font-weight:800;">FinPro • Cruise Sonu Finansal Raporu</div>
@@ -10423,8 +10526,7 @@ let qtyReportFilter = 'ALL';
             <div style="background:#ecfdf5;border:1px solid #6ee7b7;border-radius:10px;padding:10px 14px;font-size:11px;color:#065f46;">
                 <b>Sefer Değerlendirmesi:</b> ${routeCode} seferinde <b>${d.zeroSpendDays} harcamasız gün (★)</b> ile toplam gelirin <b>%${savRate}</b>'i net tasarrufa dönüştü.
             </div>
-            </body></html>`);
-            w.document.close();
+            `);
         }
 
         function openMonthlyPdfReport(ym, markSeen) {
@@ -10602,25 +10704,7 @@ let qtyReportFilter = 'ALL';
             const extSum = extMonth.reduce((s, e) => s + (Number(e.total) || 0), 0);
             const extFee = extMonth.reduce((s, e) => s + (Number(e.fee) || 0), 0);
 
-            const w = window.open('', '_blank');
-            if (!w) { alert('Açılır pencere engellendi. Lütfen tarayıcı izinlerini kontrol edin.'); return; }
-            w.document.write(`<!DOCTYPE html><html lang="tr"><head><meta charset="UTF-8"><title>Gelişmiş Aylık Finansal Rapor - ${ym}</title>
-            <style>
-                @page { size: A4; margin: 9mm; }
-                body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; color: #0f172a; margin: 0; padding: 12px; background: #f8fafc; }
-                .no-print { display: flex; justify-content: flex-end; margin-bottom: 8px; }
-                @media print { .no-print { display: none !important; } body { background: #fff; padding: 0; } }
-                .btn { background: #0f766e; color: #fff; border: none; padding: 8px 16px; border-radius: 8px; font-weight: 700; cursor: pointer; font-size: 12px; }
-                .hdr { background: linear-gradient(135deg, #0f172a 0%, #0f766e 100%); color: #fff; padding: 13px 16px; border-radius: 11px; display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
-                .grid4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 10px; }
-                .kpi { background: #fff; border: 1px solid #e2e8f0; border-radius: 9px; padding: 9px 11px; }
-                .card { background: #fff; border: 1px solid #e2e8f0; border-radius: 9px; padding: 10px 12px; margin-bottom: 10px; }
-                .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 10px; }
-                table { width: 100%; border-collapse: collapse; font-size: 10.5px; }
-                th, td { padding: 4.5px 3px; border-bottom: 1px solid #f1f5f9; text-align: left; }
-                th { color: #64748b; font-size: 9.5px; text-transform: uppercase; }
-            </style></head><body>
-            <div class="no-print"><button class="btn" onclick="window.print()">🖨️ PDF Olarak Kaydet / Yazdır</button></div>
+            openFinProPdfModal(`Gelişmiş Aylık Rapor - ${fmtTrMonthFull(ym)}`, `
             <div class="hdr">
                 <div>
                     <div style="font-size:16px;font-weight:800;">FinPro • Gelişmiş Aylık Finansal Rapor</div>
@@ -10682,12 +10766,11 @@ let qtyReportFilter = 'ALL';
             <div style="background:#ecfdf5;border:1px solid #6ee7b7;border-radius:9px;padding:9px 12px;font-size:10.5px;color:#065f46;">
                 <b>Aylık Değerlendirme:</b> ${fmtTrMonthFull(ym)} ayında <b>${zeroDays} harcamasız gün (★)</b> ile gelirin <b>%${savRate}</b>'i net birikime ayrıldı.${bestCruise ? ` En verimli sefer <b>${bestCruise.net >= 0 ? '+$' : '-$'}${Math.abs(bestCruise.net).toFixed(2)}</b> netle <b>${bestCruise.routeCode}</b> oldu.` : ''}
             </div>
-            </body></html>`);
-            w.document.close();
+            `);
         }
 
     
-        // ==================== V.10.97: KULLANICI PROFİLİ & KİŞİSEL EVRAK KASASI (IndexedDB + WebP) ====================
+        // ==================== V.10.99: KULLANICI PROFİLİ & KİŞİSEL EVRAK KASASI (IndexedDB + WebP) ====================
         const DOCS_DB_NAME = 'FinProDocsDB';
         const DOCS_STORE = 'docs';
 
@@ -10959,7 +11042,7 @@ let qtyReportFilter = 'ALL';
         async function exportVaultBackup() {
             try {
                 const docs = await getAllVaultDocs();
-                const payload = { version: 'V.10.97', exportedAt: new Date().toISOString(), userProfile, docs };
+                const payload = { version: 'V.10.99', exportedAt: new Date().toISOString(), userProfile, docs };
                 const blob = new Blob([JSON.stringify(payload)], { type: 'application/json' });
                 const url = URL.createObjectURL(blob);
                 const a = document.createElement('a');
@@ -10995,44 +11078,20 @@ let qtyReportFilter = 'ALL';
         }
 
     
-        // ==================== V.10.97: OTOMATİK KULLANIM KILAVUZU (PDF) ====================
+        // ==================== V.10.99: OTOMATİK KULLANIM KILAVUZU (PDF) ====================
         function openUserManualPdf() {
             const catCount = Array.isArray(categories) ? categories.length : 0;
             const routeCount = Array.isArray(knownRoutes) ? knownRoutes.length : 0;
             const portCount = Array.isArray(knownPorts) ? knownPorts.length : 0;
             const favCount = Array.isArray(favTemplates) ? favTemplates.length : 0;
             const todayFmt = fmtTrDateShort(dateToStr(new Date()));
-            const w = window.open('', '_blank');
-            if (!w) { alert('Açılır pencere engellendi. Lütfen tarayıcı izinlerini kontrol edin.'); return; }
-            w.document.write(`<!DOCTYPE html><html lang="tr"><head><meta charset="UTF-8"><title>FinPro V.10.97 - Kullanım Kılavuzu</title>
-            <style>
-                @page { size: A4; margin: 11mm 12mm; }
-                * { box-sizing: border-box; margin: 0; padding: 0; }
-                body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; color: #0f172a; font-size: 10.5px; line-height: 1.48; padding: 14px; background: #f8fafc; }
-                .no-print { display: flex; justify-content: flex-end; margin-bottom: 10px; }
-                @media print { .no-print { display: none !important; } body { background: #fff; padding: 0; } }
-                .btn { background: #e11d48; color: #fff; border: none; padding: 8px 16px; border-radius: 8px; font-weight: 700; cursor: pointer; font-size: 12px; }
-                .hero { background: linear-gradient(135deg, #0f172a 0%, #0369a1 100%); color: #fff; border-radius: 12px; padding: 14px 18px; margin-bottom: 12px; display: flex; justify-content: space-between; align-items: center; }
-                .sec { background: #fff; border: 1px solid #cbd5e1; border-radius: 10px; padding: 11px 13px; margin-bottom: 10px; page-break-inside: avoid; }
-                .sec-hdr { display: flex; justify-content: space-between; align-items: center; border-bottom: 1.5px solid #e2e8f0; padding-bottom: 5px; margin-bottom: 7px; }
-                .sec-title { font-size: 12px; font-weight: 800; color: #0f172a; }
-                .sec-tag { font-size: 9px; font-weight: 800; padding: 2px 8px; border-radius: 99px; background: #e0f2fe; color: #0369a1; }
-                ul { padding-left: 16px; }
-                li { margin-bottom: 4px; color: #334155; }
-                li b { color: #0f172a; }
-                .tip { background: #f0fdf4; border: 1px solid #bbf7d0; border-radius: 8px; padding: 7px 10px; font-size: 9.5px; color: #166534; margin-top: 6px; }
-                table { width: 100%; border-collapse: collapse; font-size: 9.5px; margin-top: 4px; }
-                th, td { border-bottom: 1px solid #e2e8f0; padding: 5px 6px; text-align: left; }
-                th { background: #f8fafc; color: #475569; font-size: 8.5px; text-transform: uppercase; }
-                .page-break { page-break-before: always; }
-            </style></head><body>
-            <div class="no-print"><button class="btn" onclick="window.print()">🖨️ PDF Olarak Kaydet / Yazdır</button></div>
+            openFinProPdfModal('FinPro V.10.99 - Kullanım Kılavuzu', `
             <div class="hero">
                 <div>
                     <div style="font-size:17px;font-weight:800;">FinPro • Otomatik Kullanım Kılavuzu</div>
                     <div style="font-size:10px;color:#bae6fd;margin-top:3px;">Aktif Kurulum: ${catCount} Kategori • ${routeCount} Cruise • ${portCount} Liman • ${favCount} Favori Şablon • Tarih: ${todayFmt}</div>
                 </div>
-                <div style="background:rgba(16,185,129,0.22);border:1px solid rgba(110,231,183,0.55);padding:4px 10px;border-radius:99px;font-size:10px;font-weight:800;">V.10.97</div>
+                <div style="background:rgba(16,185,129,0.22);border:1px solid rgba(110,231,183,0.55);padding:4px 10px;border-radius:99px;font-size:10px;font-weight:800;">V.10.99</div>
             </div>
             <div class="sec">
                 <div class="sec-hdr"><span class="sec-title">1. Dashboard &amp; Hızlı Kontrol Merkezi</span><span class="sec-tag">Ana Ekran</span></div>
@@ -11094,16 +11153,68 @@ let qtyReportFilter = 'ALL';
                     </tbody>
                 </table>
             </div>
-            </body></html>`);
-            w.document.close();
+            `);
         }
+
+    
+        // ==================== V.10.99: IN-APP PDF MODAL (SAFE CLOSE ON iPAD PWA) ====================
+        function openFinProPdfModal(title, innerHtml) {
+            const m = document.getElementById('finpro-pdf-preview-modal');
+            const t = document.getElementById('finpro-pdf-modal-title');
+            const b = document.getElementById('finpro-pdf-preview-body');
+            if (!m || !b) return;
+            if (t) t.innerText = title || 'PDF Rapor Önizleme';
+            b.innerHTML = innerHtml;
+            m.classList.remove('hidden');
+            m.classList.add('flex');
+        }
+        function closeFinProPdfModal() {
+            const m = document.getElementById('finpro-pdf-preview-modal');
+            if (!m) return;
+            m.classList.add('hidden');
+            m.classList.remove('flex');
+            document.body.classList.remove('finpro-printing-pdf');
+        }
+        function printFinProPdfModal() {
+            document.body.classList.add('finpro-printing-pdf');
+            setTimeout(() => {
+                window.print();
+                setTimeout(() => document.body.classList.remove('finpro-printing-pdf'), 500);
+            }, 80);
+        }
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') closeFinProPdfModal();
+        });
+
+    
+        // ==================== V.10.99: ALTIN & GÜMÜŞ BEYAZ TEMA ====================
+        const DB_GS_LIGHT_THEME = 'finAppV97_GS_LightTheme';
+        function applyGsTheme() {
+            const wrap = document.querySelector('#view-goldsilver .goldsilver-wrap');
+            const btn = document.getElementById('gs-theme-toggle-btn');
+            if (!wrap) return;
+            const isLight = localStorage.getItem(DB_GS_LIGHT_THEME) === '1';
+            wrap.classList.toggle('gs-light-theme', isLight);
+            if (btn) {
+                btn.innerHTML = isLight ? '🌙 Koyu Tema' : '☀️ Beyaz Tema';
+                btn.style.background = isLight ? '#0f172a' : '#ffffff';
+                btn.style.color = isLight ? '#ffffff' : '#0f172a';
+            }
+        }
+        function toggleGsLightTheme() {
+            const cur = localStorage.getItem(DB_GS_LIGHT_THEME) === '1';
+            try { localStorage.setItem(DB_GS_LIGHT_THEME, cur ? '0' : '1'); } catch(e) {}
+            applyGsTheme();
+        }
+        document.addEventListener('DOMContentLoaded', () => { try { applyGsTheme(); } catch(e) {} });
+        try { applyGsTheme(); } catch(e) {}
 
     </script>
 
     <div id="celebration-overlay" style="position:fixed;inset:0;pointer-events:none;z-index:9990;overflow:hidden;" class="hidden"></div>
     <button type="button" id="celebration-stop-btn" onclick="dismissCelebrationToday()" style="position:fixed;bottom:16px;right:16px;z-index:9995;" class="hidden px-3 py-1.5 rounded-full bg-slate-900 text-white text-xs font-bold shadow-lg border border-white/20">✕ Efekti Durdur</button>
 
-    <!-- V.10.97: Kullanıcı Profili & Kişisel Evrak Kasası Modal -->
+    <!-- V.10.99: Kullanıcı Profili & Kişisel Evrak Kasası Modal -->
     <div id="profile-vault-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-5" style="background:rgba(15,23,42,0.72);backdrop-filter:blur(4px);" onclick="if(event.target===this) closeProfileVaultModal()">
         <div class="bg-white w-full max-w-5xl rounded-2xl shadow-2xl overflow-hidden flex flex-col" style="max-height:92vh;border:1px solid #cbd5e1;">
             <div class="px-5 py-4 flex items-center justify-between text-white shrink-0" style="background:linear-gradient(135deg,#0f172a 0%,#0369a1 100%);">
@@ -11216,7 +11327,7 @@ let qtyReportFilter = 'ALL';
     </div>
 
 
-    <!-- V.10.97: Modüler & ZIP Yedekleme Merkezi Modal -->
+    <!-- V.10.99: Modüler & ZIP Yedekleme Merkezi Modal -->
     <div id="backup-export-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-5" style="background:rgba(15,23,42,0.72);backdrop-filter:blur(4px);" onclick="if(event.target===this) closeBackupExportModal()">
         <div class="bg-white w-full max-w-xl rounded-2xl shadow-2xl overflow-hidden flex flex-col" style="max-height:90vh;border:1px solid #cbd5e1;">
             <div class="px-5 py-4 flex items-center justify-between text-white shrink-0" style="background:linear-gradient(135deg,#0f172a 0%,#0f766e 100%);">
@@ -11329,6 +11440,25 @@ let qtyReportFilter = 'ALL';
                     <span class="material-icons text-sm">download</span> Seçilenlerin Yedeğini Al
                 </button>
             </div>
+        </div>
+    </div>
+
+
+    <!-- V.10.99: Kapatılabilir Uygulama İçi PDF Rapor Önizleme Modalı -->
+    <div id="finpro-pdf-preview-modal" class="fixed inset-0 hidden items-center justify-center p-2 sm:p-5" style="z-index:80;background:rgba(15,23,42,0.78);backdrop-filter:blur(4px);" onclick="if(event.target===this) closeFinProPdfModal()">
+        <div id="finpro-pdf-preview-box" class="bg-white w-full max-w-4xl rounded-2xl shadow-2xl overflow-hidden flex flex-col" style="max-height:94vh;border:1px solid #cbd5e1;">
+            <div class="pdf-no-print px-4 py-3 flex flex-wrap items-center justify-between gap-2 shrink-0" style="background:#0f172a;color:#ffffff;">
+                <div id="finpro-pdf-modal-title" class="text-xs sm:text-sm font-extrabold truncate">PDF Rapor Önizleme</div>
+                <div class="flex items-center gap-2 shrink-0">
+                    <button type="button" onclick="printFinProPdfModal()" style="background:#0284c7;color:#ffffff;" class="px-3.5 py-2 rounded-lg text-xs font-extrabold shadow hover:opacity-90 transition flex items-center gap-1.5">
+                        <span class="material-icons text-sm">print</span> PDF Kaydet / Yazdır
+                    </button>
+                    <button type="button" onclick="closeFinProPdfModal()" style="background:#dc2626;color:#ffffff;" class="px-3.5 py-2 rounded-lg text-xs font-extrabold shadow hover:opacity-90 transition flex items-center gap-1">
+                        ✕ Kapat
+                    </button>
+                </div>
+            </div>
+            <div id="finpro-pdf-preview-body" class="p-4 sm:p-5 overflow-y-auto bg-slate-50"></div>
         </div>
     </div>
 
