@@ -1,4 +1,4 @@
-const CACHE_NAME = 'finpro-sync-cache-v42';
+const CACHE_NAME = 'finpro-sync-cache-v90';
 
 const CORE_ASSETS = [
   './',
@@ -58,7 +58,24 @@ self.addEventListener('fetch', (event) => {
   const request = event.request;
   if (!request.url.startsWith('http')) return;
 
-  // Canlı kur / altın / gümüş API istekleri için Network-First (offline'da önbellek fallback)
+  // Sayfa açılışı (navigate): Network-First, çevrimdışı/hata durumunda güvenli önbellek fallback
+  if (request.mode === 'navigate' || request.url.endsWith('/index.html')) {
+    event.respondWith(
+      fetch(request)
+        .then((response) => {
+          if (response && response.status === 200) {
+            const clone = response.clone();
+            caches.open(CACHE_NAME).then((cache) => cache.put('./index.html', clone)).catch(() => {});
+            return response;
+          }
+          return caches.match('./index.html').then((c) => c || response);
+        })
+        .catch(() => caches.match('./index.html').then((c) => c || caches.match('./')))
+    );
+    return;
+  }
+
+  // Canlı kur / altın / gümüş API istekleri için Network-First
   if (isLiveApiRequest(request.url)) {
     event.respondWith(
       fetch(request)
@@ -94,9 +111,6 @@ self.addEventListener('fetch', (event) => {
 
       return networkFetch.then((response) => {
         if (response) return response;
-        if (request.mode === 'navigate') {
-          return caches.match('./index.html');
-        }
         return new Response('', { status: 504, statusText: 'Offline ve önbellekte yok' });
       });
     })
