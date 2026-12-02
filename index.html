@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>FinPro (V.11.7) - Ultimate Master Sync</title>
+    <title>FinPro (V.11.6) - Ultimate Master Sync</title>
     <link rel="manifest" href="./manifest.json">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -1030,7 +1030,7 @@ img, svg, video, canvas { display: block; vertical-align: middle; max-width: 100
                 <h1 class="font-bold text-2xl text-white tracking-wide truncate flex items-center">
                     <span class="material-icons mr-2 text-blue-500">account_balance_wallet</span>Fin<span class="text-blue-500">Pro</span>
                 </h1>
-                <p class="text-[10px] text-blue-400 mt-0.5 uppercase tracking-widest font-bold flex items-center">V.11.7 <span class="text-slate-400 font-normal ml-1">Master</span></p>
+                <p class="text-[10px] text-blue-400 mt-0.5 uppercase tracking-widest font-bold flex items-center">V.11.6 <span class="text-slate-400 font-normal ml-1">Master</span></p>
             </div>
             <button onclick="toggleSidebar()" class="text-slate-400 hover:text-white p-1 rounded hover:bg-slate-700"><span class="material-icons">menu</span></button>
         </div>
@@ -1579,29 +1579,6 @@ img, svg, video, canvas { display: block; vertical-align: middle; max-width: 100
                             </div>
                         </header>
                         <div id="gs-ratio-banner" class="my-4 p-3.5 rounded-2xl border border-slate-800 bg-slate-900 flex flex-col sm:flex-row sm:items-center justify-between gap-2 shadow-lg"></div>
-                        <div id="gs-tv-hybrid-card" class="mb-6 rounded-2xl border border-slate-800 bg-slate-900 p-4 shadow-xl space-y-3">
-                            <div class="flex flex-wrap items-center justify-between gap-2">
-                                <div class="flex flex-wrap items-center gap-1.5">
-                                    <span class="text-xs font-black text-amber-400 mr-1">📈 Piyasa Grafiği:</span>
-                                    <button type="button" id="tv-sym-XAUUSD" onclick="setTvHybridSymbol('XAUUSD')" style="background:#2563eb;color:#ffffff;" class="px-2.5 py-1 rounded-lg text-[11px] font-extrabold transition">XAUUSD</button>
-                                    <button type="button" id="tv-sym-XAGUSD" onclick="setTvHybridSymbol('XAGUSD')" class="px-2.5 py-1 rounded-lg text-[11px] font-extrabold bg-slate-800 text-slate-300 transition">XAGUSD</button>
-                                    <button type="button" id="tv-sym-USDTRY" onclick="setTvHybridSymbol('USDTRY')" class="px-2.5 py-1 rounded-lg text-[11px] font-extrabold bg-slate-800 text-slate-300 transition">USDTRY</button>
-                                </div>
-                                <div class="flex flex-wrap items-center gap-1.5">
-                                    <span id="tv-mode-badge" class="px-2.5 py-1 rounded-full text-[10px] font-extrabold" style="background:#065f46;color:#6ee7b7;">● CANLI</span>
-                                    <button type="button" id="tv-btn-live" onclick="setTvHybridMode('live')" style="background:#0284c7;color:#ffffff;" class="px-2.5 py-1 rounded-lg text-[11px] font-extrabold transition">TradingView Canlı</button>
-                                    <button type="button" id="tv-btn-off" onclick="setTvHybridMode('offline')" class="px-2.5 py-1 rounded-lg text-[11px] font-extrabold bg-slate-800 text-slate-300 transition">📡 Offline Önbellek</button>
-                                    <label style="background:#4338ca;color:#ffffff;" class="px-2.5 py-1 rounded-lg text-[11px] font-extrabold cursor-pointer transition hover:opacity-90">
-                                        📥 CSV Yükle
-                                        <input type="file" accept=".csv" onchange="importTvCsvToCache(event)" class="hidden">
-                                    </label>
-                                </div>
-                            </div>
-                            <div id="tv-live-pane" class="rounded-xl overflow-hidden border border-slate-800 bg-slate-950" style="height:340px;">
-                                <iframe id="tv-widget-iframe" title="TradingView Grafik" style="width:100%;height:100%;border:0;" loading="lazy" allowfullscreen></iframe>
-                            </div>
-                            <div id="tv-offline-pane" class="hidden rounded-xl border border-slate-800 p-3" style="background:#0b1220;color:#e2e8f0;"></div>
-                        </div>
                         <div id="mainDashboardGrid" class="grid grid-cols-1 lg:grid-cols-2 gap-6">
                             <div id="leftColumnSingle" class="space-y-6">
                                 <div class="grid grid-cols-3 gap-3">
@@ -3014,7 +2991,7 @@ img, svg, video, canvas { display: block; vertical-align: middle; max-width: 100
         function debouncedSaveData(delay = 250) { clearTimeout(_saveTimer); _saveTimer = setTimeout(() => { saveData(); }, delay); }
         
         
-        // ==================== V.11.7: PURE-JS OFFLINE ZIP & MODÜLER YEDEKLEME ====================
+        // ==================== V.11.6: PURE-JS OFFLINE ZIP & MODÜLER YEDEKLEME ====================
         const _crcTable = (() => {
             const t = new Uint32Array(256);
             for (let n = 0; n < 256; n++) {
@@ -3207,7 +3184,7 @@ img, svg, video, canvas { display: block; vertical-align: middle; max-width: 100
                 if (gsPayload) zipFiles.push({ name: 'finpro-altin-gumus.json', content: JSON.stringify(gsPayload, null, 2) });
                 if (bavulPayload) zipFiles.push({ name: 'finpro-bavul.json', content: JSON.stringify(bavulPayload, null, 2) });
                 if (vaultPayload) zipFiles.push({ name: 'finpro-evrak-kasasi.json', content: JSON.stringify(vaultPayload, null, 2) });
-                zipFiles.push({ name: 'yedek-bilgi.txt', content: `FinPro V.11.7 Yedek Paketi\nTarih: ${new Date().toISOString()}\nModuller: ${[...selected].join(', ')}\n` });
+                zipFiles.push({ name: 'yedek-bilgi.txt', content: `FinPro V.11.6 Yedek Paketi\nTarih: ${new Date().toISOString()}\nModuller: ${[...selected].join(', ')}\n` });
                 const blob = buildFinProZip(zipFiles);
                 const fileName = `finpro-yedek-${todayStr}.zip`;
                 closeBackupExportModal();
@@ -3323,7 +3300,7 @@ img, svg, video, canvas { display: block; vertical-align: middle; max-width: 100
 
             try {
                 const wb = new ExcelJS.Workbook();
-                wb.creator = 'FinPro V.11.7 Master';
+                wb.creator = 'FinPro V.11.6 Master';
                 wb.created = new Date();
                 const headerFont = { bold: true, color: { argb: 'FFFFFFFF' } };
                 const usdFmt = '"$"#,##0.00';
@@ -3335,7 +3312,7 @@ img, svg, video, canvas { display: block; vertical-align: middle; max-width: 100
                 wsDash.columns = [{ width: 4 }, { width: 34 }, { width: 24 }, { width: 26 }];
                 wsDash.mergeCells('B2:D2');
                 const titleCell = wsDash.getCell('B2');
-                titleCell.value = 'FINPRO V.11.7 - MASTER FİNANSAL RAPOR';
+                titleCell.value = 'FINPRO V.11.6 - MASTER FİNANSAL RAPOR';
                 titleCell.font = { size: 15, bold: true, color: { argb: 'FFFFFFFF' } };
                 titleCell.fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: 'FF0F172A' } };
                 titleCell.alignment = { vertical: 'middle', horizontal: 'center' };
@@ -3603,7 +3580,7 @@ img, svg, video, canvas { display: block; vertical-align: middle; max-width: 100
                 if (navigator.canShare) {
                     const file = new File([blob], fileName, { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' });
                     if (navigator.canShare({ files: [file] })) {
-                        try { await navigator.share({ files: [file], title: 'FinPro V.11.7 Gelişmiş Excel Raporu' }); setTimeout(restoreBtn, 400); return; } catch (e) {}
+                        try { await navigator.share({ files: [file], title: 'FinPro V.11.6 Gelişmiş Excel Raporu' }); setTimeout(restoreBtn, 400); return; } catch (e) {}
                     }
                 }
                 const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = fileName;
@@ -3673,7 +3650,7 @@ img, svg, video, canvas { display: block; vertical-align: middle; max-width: 100
                 try { renderFavTemplatesTable(); updateFavCatSelect(); } catch(e){}
             } else if(tab === 'budget') {
                 try { renderBudgetProView(); } catch(e){}
-            } else if(tab === 'goldsilver') { try { renderGoldSilverRatioBanner(); } catch(e){} try { initTvHybridChart(); } catch(e){} } else if(tab === 'reports') {
+            } else if(tab === 'reports') {
                 try { renderCustomReports(); } catch(e){}
                 try { populatePdfReportSelectors(); } catch(e){}
                 try { renderIndicators('indicator-grid'); } catch(e){}
@@ -10662,7 +10639,7 @@ let qtyReportFilter = 'ALL';
     })();
 
 
-        // ==================== V.11.7: DASHBOARD RAPOR HAZIR BİLDİRİMİ & PDF RAPORLAR ====================
+        // ==================== V.11.6: DASHBOARD RAPOR HAZIR BİLDİRİMİ & PDF RAPORLAR ====================
         function saveSeenReports() {
             try { localStorage.setItem(DB_SEEN_REPORTS, JSON.stringify(seenReports)); } catch(e) {}
         }
@@ -11314,7 +11291,7 @@ let qtyReportFilter = 'ALL';
         }
 
     
-        // ==================== V.11.7: KULLANICI PROFİLİ & KİŞİSEL EVRAK KASASI (IndexedDB + WebP) ====================
+        // ==================== V.11.6: KULLANICI PROFİLİ & KİŞİSEL EVRAK KASASI (IndexedDB + WebP) ====================
         const DOCS_DB_NAME = 'FinProDocsDB';
         const DOCS_STORE = 'docs';
 
@@ -11586,7 +11563,7 @@ let qtyReportFilter = 'ALL';
         async function exportVaultBackup() {
             try {
                 const docs = await getAllVaultDocs();
-                const payload = { version: 'V.11.7', exportedAt: new Date().toISOString(), userProfile, docs };
+                const payload = { version: 'V.11.6', exportedAt: new Date().toISOString(), userProfile, docs };
                 const blob = new Blob([JSON.stringify(payload)], { type: 'application/json' });
                 const url = URL.createObjectURL(blob);
                 const a = document.createElement('a');
@@ -11622,20 +11599,20 @@ let qtyReportFilter = 'ALL';
         }
 
     
-        // ==================== V.11.7: OTOMATİK KULLANIM KILAVUZU (PDF) ====================
+        // ==================== V.11.6: OTOMATİK KULLANIM KILAVUZU (PDF) ====================
         function openUserManualPdf() {
             const catCount = Array.isArray(categories) ? categories.length : 0;
             const routeCount = Array.isArray(knownRoutes) ? knownRoutes.length : 0;
             const portCount = Array.isArray(knownPorts) ? knownPorts.length : 0;
             const favCount = Array.isArray(favTemplates) ? favTemplates.length : 0;
             const todayFmt = fmtTrDateShort(dateToStr(new Date()));
-            openFinProPdfModal('FinPro V.11.7 - Kullanım Kılavuzu', `
+            openFinProPdfModal('FinPro V.11.6 - Kullanım Kılavuzu', `
             <div class="hero">
                 <div>
                     <div style="font-size:17px;font-weight:800;">FinPro • Otomatik Kullanım Kılavuzu</div>
                     <div style="font-size:10px;color:#bae6fd;margin-top:3px;">Aktif Kurulum: ${catCount} Kategori • ${routeCount} Cruise • ${portCount} Liman • ${favCount} Favori Şablon • Tarih: ${todayFmt}</div>
                 </div>
-                <div style="background:rgba(16,185,129,0.22);border:1px solid rgba(110,231,183,0.55);padding:4px 10px;border-radius:99px;font-size:10px;font-weight:800;">V.11.7</div>
+                <div style="background:rgba(16,185,129,0.22);border:1px solid rgba(110,231,183,0.55);padding:4px 10px;border-radius:99px;font-size:10px;font-weight:800;">V.11.6</div>
             </div>
             <div class="sec">
                 <div class="sec-hdr"><span class="sec-title">1. Dashboard &amp; Hızlı Kontrol Merkezi</span><span class="sec-tag">Ana Ekran</span></div>
@@ -11701,7 +11678,7 @@ let qtyReportFilter = 'ALL';
         }
 
     
-        // ==================== V.11.7: IN-APP PDF MODAL (SAFE CLOSE ON iPAD PWA) ====================
+        // ==================== V.11.6: IN-APP PDF MODAL (SAFE CLOSE ON iPAD PWA) ====================
         function openFinProPdfModal(title, innerHtml) {
             const m = document.getElementById('finpro-pdf-preview-modal');
             const t = document.getElementById('finpro-pdf-modal-title');
@@ -11756,7 +11733,7 @@ let qtyReportFilter = 'ALL';
         });
 
     
-        // ==================== V.11.7: ALTIN & GÜMÜŞ BEYAZ TEMA ====================
+        // ==================== V.11.6: ALTIN & GÜMÜŞ BEYAZ TEMA ====================
         const DB_GS_LIGHT_THEME = 'finAppV97_GS_LightTheme';
         function applyGsTheme() {
             const wrap = document.querySelector('#view-goldsilver .goldsilver-wrap');
@@ -11779,7 +11756,7 @@ let qtyReportFilter = 'ALL';
         try { applyGsTheme(); } catch(e) {}
 
     
-        // ==================== V.11.7: AKILLI BÜTÇE, ESNEK DEVİR & HEDEF KUMBARA ====================
+        // ==================== V.11.6: AKILLI BÜTÇE, ESNEK DEVİR & HEDEF KUMBARA ====================
         function saveBudgetPro() {
             try { localStorage.setItem(DB_BUDGET_PRO, JSON.stringify(budgetPro)); } catch(e) {}
         }
@@ -12043,7 +12020,7 @@ let qtyReportFilter = 'ALL';
         }
 
     
-        // ==================== V.11.7: İNTERAKTİF KONUM & LİMAN/SEA DAY POPUP SİSTEMİ ====================
+        // ==================== V.11.6: İNTERAKTİF KONUM & LİMAN/SEA DAY POPUP SİSTEMİ ====================
         function closeCruiseRouteTimelineModal() {
             const m = document.getElementById('cruise-route-timeline-modal');
             if (!m) return;
@@ -12187,7 +12164,7 @@ let qtyReportFilter = 'ALL';
         }
 
     
-        // ==================== V.11.7: BÜTÇE <-> KAZANÇ SİMÜLASYONU ENTEGRASYONU ====================
+        // ==================== V.11.6: BÜTÇE <-> KAZANÇ SİMÜLASYONU ENTEGRASYONU ====================
         function renderBudgetProjectionEocCard() {
             const el = document.getElementById('proj-budget-eoc-card');
             if (!el || typeof calcBudgetProRows !== 'function') return;
@@ -12280,7 +12257,7 @@ let qtyReportFilter = 'ALL';
         }
 
     
-        // ==================== V.11.7: ALTIN/GÜMÜŞ RASYOSU & PORTFÖY PDF KARNESİ ====================
+        // ==================== V.11.6: ALTIN/GÜMÜŞ RASYOSU & PORTFÖY PDF KARNESİ ====================
         function getGoldSilverStats() {
             const gs = (typeof gsState !== 'undefined' && gsState) ? gsState : { prices: { gold: { gram: 0, ons: 0 }, silver: { gram: 0, ons: 0 }, usdTry: 40 }, portfolio: { gold: [], silver: [] }, rsi: { gold: { current: 55, target: 70 }, silver: { current: 50, target: 65 } }, priceHistory: { labels: [], gold: [], silver: [] } };
             const gGramP = Number(gs.prices?.gold?.gram || 0);
@@ -12480,274 +12457,12 @@ let qtyReportFilter = 'ALL';
         document.addEventListener('DOMContentLoaded', () => { try { renderGoldSilverRatioBanner(); } catch(e) {} });
         try { setTimeout(() => { try { renderGoldSilverRatioBanner(); } catch(e) {} }, 300); } catch(e) {}
 
-    
-        // ==================== V.11.7: HİBRİT TRADINGVIEW + OFFLINE ÖNBELLEK GRAFİĞİ ====================
-        const TV_CACHE_DB = 'FinProTVCacheDB';
-        const TV_CACHE_STORE = 'candles';
-        let tvHybridState = { symbol: 'XAUUSD', mode: navigator.onLine ? 'live' : 'offline', loadedOnce: false };
-
-        function openTvCacheDB() {
-            return new Promise((resolve, reject) => {
-                if (!window.indexedDB) { reject(new Error('IndexedDB yok')); return; }
-                const req = indexedDB.open(TV_CACHE_DB, 1);
-                req.onupgradeneeded = (e) => {
-                    const db = e.target.result;
-                    if (!db.objectStoreNames.contains(TV_CACHE_STORE)) db.createObjectStore(TV_CACHE_STORE, { keyPath: 'symbol' });
-                };
-                req.onsuccess = () => resolve(req.result);
-                req.onerror = () => reject(req.error);
-            });
-        }
-        async function saveTvCandlesCache(symbol, candles, source) {
-            try {
-                const db = await openTvCacheDB();
-                return new Promise((resolve) => {
-                    const tx = db.transaction(TV_CACHE_STORE, 'readwrite');
-                    tx.objectStore(TV_CACHE_STORE).put({ symbol, candles, source: source || 'auto', updatedAt: Date.now() });
-                    tx.oncomplete = () => resolve(true);
-                    tx.onerror = () => resolve(false);
-                });
-            } catch (e) { return false; }
-        }
-        async function getTvCandlesCache(symbol) {
-            try {
-                const db = await openTvCacheDB();
-                return new Promise((resolve) => {
-                    const tx = db.transaction(TV_CACHE_STORE, 'readonly');
-                    const req = tx.objectStore(TV_CACHE_STORE).get(symbol);
-                    req.onsuccess = () => resolve(req.result || null);
-                    req.onerror = () => resolve(null);
-                });
-            } catch (e) { return null; }
-        }
-
-        function syncGsHistoryToTvCache() {
-            if (typeof gsState === 'undefined' || !gsState || !gsState.priceHistory) return;
-            const ph = gsState.priceHistory;
-            const labels = ph.labels || [];
-            if (Array.isArray(ph.gold) && ph.gold.length >= 2) {
-                const usd = Number(gsState.prices?.usdTry || 40) || 40;
-                const gCandles = ph.gold.map((v, i) => {
-                    const c = Number(v) || 0;
-                    const prev = i > 0 ? (Number(ph.gold[i - 1]) || c) : c;
-                    return { t: labels[i] || `G${i + 1}`, o: prev, h: Math.max(prev, c) * 1.004, l: Math.min(prev, c) * 0.996, c };
-                });
-                saveTvCandlesCache('XAUUSD', gCandles, 'FinPro Fiyat Geçmişi (₺/gr)');
-                if (Array.isArray(ph.silver) && ph.silver.length >= 2) {
-                    const sCandles = ph.silver.map((v, i) => {
-                        const c = Number(v) || 0;
-                        const prev = i > 0 ? (Number(ph.silver[i - 1]) || c) : c;
-                        return { t: labels[i] || `G${i + 1}`, o: prev, h: Math.max(prev, c) * 1.006, l: Math.min(prev, c) * 0.994, c };
-                    });
-                    saveTvCandlesCache('XAGUSD', sCandles, 'FinPro Fiyat Geçmişi (₺/gr)');
-                }
-                if (usd > 0) {
-                    saveTvCandlesCache('USDTRY', [{ t: 'Güncel', o: usd, h: usd, l: usd, c: usd }], 'FinPro Kur');
-                }
-            }
-        }
-
-        function setTvHybridSymbol(sym) {
-            tvHybridState.symbol = sym;
-            ['XAUUSD', 'XAGUSD', 'USDTRY'].forEach(s => {
-                const b = document.getElementById('tv-sym-' + s);
-                if (!b) return;
-                if (s === sym) { b.style.background = '#2563eb'; b.style.color = '#ffffff'; }
-                else { b.style.background = '#1e293b'; b.style.color = '#cbd5e1'; }
-            });
-            renderTvHybridChart();
-        }
-
-        function setTvHybridMode(mode) {
-            if (mode === 'live' && !navigator.onLine) {
-                mode = 'offline';
-            }
-            tvHybridState.mode = mode;
-            renderTvHybridChart();
-        }
-
-        function initTvHybridChart() {
-            syncGsHistoryToTvCache();
-            if (!tvHybridState.loadedOnce) {
-                tvHybridState.mode = navigator.onLine ? 'live' : 'offline';
-                tvHybridState.loadedOnce = true;
-            }
-            renderTvHybridChart();
-        }
-
-        function calcEmaSeries(vals, period) {
-            if (!vals.length) return [];
-            const k = 2 / (period + 1);
-            const res = [vals[0]];
-            for (let i = 1; i < vals.length; i++) res.push(vals[i] * k + res[i - 1] * (1 - k));
-            return res;
-        }
-        function calcLastRsi(vals, period = 14) {
-            if (vals.length < 3) return 50;
-            let gains = 0, losses = 0;
-            const start = Math.max(1, vals.length - period);
-            for (let i = start; i < vals.length; i++) {
-                const d = vals[i] - vals[i - 1];
-                if (d >= 0) gains += d; else losses -= d;
-            }
-            if (losses === 0) return gains > 0 ? 78 : 50;
-            const rs = gains / losses;
-            return 100 - (100 / (1 + rs));
-        }
-
-        async function renderTvHybridChart() {
-            const livePane = document.getElementById('tv-live-pane');
-            const offPane = document.getElementById('tv-offline-pane');
-            const badge = document.getElementById('tv-mode-badge');
-            const btnLive = document.getElementById('tv-btn-live');
-            const btnOff = document.getElementById('tv-btn-off');
-            if (!livePane || !offPane) return;
-
-            const isLive = tvHybridState.mode === 'live' && navigator.onLine;
-            if (btnLive && btnOff) {
-                btnLive.style.background = isLive ? '#0284c7' : '#1e293b';
-                btnLive.style.color = isLive ? '#ffffff' : '#cbd5e1';
-                btnOff.style.background = !isLive ? '#b45309' : '#1e293b';
-                btnOff.style.color = !isLive ? '#ffffff' : '#cbd5e1';
-            }
-
-            if (isLive) {
-                livePane.classList.remove('hidden');
-                offPane.classList.add('hidden');
-                if (badge) { badge.innerText = '● CANLI TRADINGVIEW'; badge.style.background = '#065f46'; badge.style.color = '#6ee7b7'; }
-                const tvSymMap = { XAUUSD: 'OANDA:XAUUSD', XAGUSD: 'OANDA:XAGUSD', USDTRY: 'FX:USDTRY' };
-                const isLight = localStorage.getItem('finAppV97_GS_LightTheme') === '1';
-                const targetSrc = `https://s.tradingview.com/widgetembed/?symbol=${encodeURIComponent(tvSymMap[tvHybridState.symbol] || 'OANDA:XAUUSD')}&interval=D&hidesidetoolbar=0&symboledit=1&saveimage=0&theme=${isLight ? 'light' : 'dark'}&style=1&timezone=Etc%2FUTC&locale=tr`;
-                const ifr = document.getElementById('tv-widget-iframe');
-                if (ifr && ifr.src !== targetSrc) ifr.src = targetSrc;
-            } else {
-                livePane.classList.add('hidden');
-                offPane.classList.remove('hidden');
-                if (badge) { badge.innerText = navigator.onLine ? '📡 ÖNBELLEK MODU' : '📡 ÇEVRİMDIŞI ÖNBELLEK'; badge.style.background = '#78350f'; badge.style.color = '#fde68a'; }
-
-                let cached = await getTvCandlesCache(tvHybridState.symbol);
-                if (!cached || !Array.isArray(cached.candles) || cached.candles.length === 0) {
-                    syncGsHistoryToTvCache();
-                    cached = await getTvCandlesCache(tvHybridState.symbol);
-                }
-
-                if (!cached || !Array.isArray(cached.candles) || cached.candles.length === 0) {
-                    offPane.innerHTML = `<div class="py-10 text-center text-xs text-slate-400">
-                        <b>${tvHybridState.symbol}</b> için önbellekte henüz mum verisi yok.<br>
-                        <span class="text-[11px] text-slate-500">İnternet varken fiyatları güncelleyebilir veya sağ üstten TradingView <b>CSV Yükle</b> ile 90 günlük mum aktarabilirsiniz.</span>
-                    </div>`;
-                    return;
-                }
-
-                const candles = cached.candles.slice(-60);
-                const closes = candles.map(c => Number(c.c) || 0);
-                const ema20 = calcEmaSeries(closes, 20);
-                const ema50 = calcEmaSeries(closes, 50);
-                const rsiVal = calcLastRsi(closes);
-                const lastC = candles[candles.length - 1];
-                const firstC = candles[0];
-                const chgPct = firstC.c > 0 ? ((lastC.c - firstC.c) / firstC.c) * 100 : 0;
-                const updStr = cached.updatedAt ? new Date(cached.updatedAt).toLocaleString('tr-TR') : '-';
-
-                const W = 720, H = 220, pL = 16, pR = 56, pT = 18, pB = 34;
-                const cW = W - pL - pR, cH = H - pT - pB;
-                const allVals = candles.flatMap(c => [Number(c.h) || c.c, Number(c.l) || c.c]).concat(ema20, ema50);
-                const vMin = Math.min(...allVals), vMax = Math.max(...allVals, vMin + 0.01);
-                const yOf = (v) => pT + cH - ((v - vMin) / (vMax - vMin)) * cH;
-                const step = cW / Math.max(1, candles.length);
-                const bw = Math.max(3, Math.min(12, step * 0.62));
-
-                let candlesSvg = '';
-                candles.forEach((c, i) => {
-                    const cx = pL + i * step + step / 2;
-                    const up = c.c >= c.o;
-                    const col = up ? '#10b981' : '#ef4444';
-                    const yH = yOf(c.h), yL = yOf(c.l), yO = yOf(c.o), yC = yOf(c.c);
-                    const top = Math.min(yO, yC), bh = Math.max(2, Math.abs(yO - yC));
-                    candlesSvg += `<line x1="${cx.toFixed(1)}" y1="${yH.toFixed(1)}" x2="${cx.toFixed(1)}" y2="${yL.toFixed(1)}" stroke="${col}" stroke-width="1.2"/>
-                        <rect x="${(cx - bw / 2).toFixed(1)}" y="${top.toFixed(1)}" width="${bw.toFixed(1)}" height="${bh.toFixed(1)}" fill="${col}" rx="1"/>`;
-                });
-                const polyOf = (arr) => arr.map((v, i) => `${(pL + i * step + step / 2).toFixed(1)},${yOf(v).toFixed(1)}`).join(' ');
-
-                offPane.innerHTML = `
-                    <div class="flex flex-wrap items-center justify-between gap-2 mb-2 text-xs">
-                        <div class="flex items-center gap-2">
-                            <span class="font-black text-amber-400">${tvHybridState.symbol}</span>
-                            <span class="font-black text-white">${lastC.c.toLocaleString('tr-TR', { maximumFractionDigits: 2 })}</span>
-                            <span class="font-extrabold ${chgPct >= 0 ? 'text-emerald-400' : 'text-rose-400'}">(${chgPct >= 0 ? '+' : ''}%${chgPct.toFixed(2)})</span>
-                        </div>
-                        <div class="text-[10px] text-slate-400 font-semibold">${cached.source || 'Önbellek'} • Güncelleme: ${updStr}</div>
-                    </div>
-                    <svg viewBox="0 0 ${W} ${H}" width="100%" height="${H}" xmlns="http://www.w3.org/2000/svg">
-                        <line x1="${pL}" y1="${pT}" x2="${W - pR}" y2="${pT}" stroke="#1e293b"/>
-                        <line x1="${pL}" y1="${pT + cH / 2}" x2="${W - pR}" y2="${pT + cH / 2}" stroke="#1e293b"/>
-                        <line x1="${pL}" y1="${pT + cH}" x2="${W - pR}" y2="${pT + cH}" stroke="#334155"/>
-                        <text x="${W - pR + 4}" y="${pT + 4}" font-size="9" fill="#94a3b8">${vMax.toFixed(1)}</text>
-                        <text x="${W - pR + 4}" y="${pT + cH / 2 + 4}" font-size="9" fill="#94a3b8">${((vMax + vMin) / 2).toFixed(1)}</text>
-                        <text x="${W - pR + 4}" y="${pT + cH}" font-size="9" fill="#94a3b8">${vMin.toFixed(1)}</text>
-                        ${candlesSvg}
-                        <polyline fill="none" stroke="#38bdf8" stroke-width="1.6" points="${polyOf(ema20)}"/>
-                        <polyline fill="none" stroke="#f59e0b" stroke-width="1.4" stroke-dasharray="4,3" points="${polyOf(ema50)}"/>
-                        <text x="${pL}" y="${H - 8}" font-size="8.5" fill="#94a3b8">${candles[0].t || ''}</text>
-                        <text x="${W - pR}" y="${H - 8}" text-anchor="end" font-size="8.5" fill="#94a3b8">${lastC.t || ''}</text>
-                    </svg>
-                    <div class="flex flex-wrap justify-between gap-2 text-[10px] text-slate-400 mt-1 pt-2 border-t border-slate-800">
-                        <span>🟦 EMA 20: <b class="text-sky-400">${ema20[ema20.length - 1].toFixed(2)}</b> &nbsp;|&nbsp; 🟧 EMA 50: <b class="text-amber-400">${ema50[ema50.length - 1].toFixed(2)}</b></span>
-                        <span>🟪 RSI(14): <b class="text-purple-400">${rsiVal.toFixed(1)}</b> (${candles.length} Mum • IndexedDB)</span>
-                    </div>`;
-            }
-        }
-
-        function importTvCsvToCache(e) {
-            const file = e.target.files && e.target.files[0];
-            if (!file) return;
-            const reader = new FileReader();
-            reader.onload = async (ev) => {
-                try {
-                    const lines = String(ev.target.result || '').split(/\r?\n/).filter(l => l.trim());
-                    if (lines.length < 2) throw new Error('CSV içinde yeterli satır yok.');
-                    const hdr = lines[0].toLowerCase().split(',').map(s => s.trim().replace(/"/g, ''));
-                    const idxT = hdr.findIndex(h => h.includes('time') || h.includes('date') || h.includes('tarih'));
-                    const idxO = hdr.findIndex(h => h === 'open' || h.includes('açılış'));
-                    const idxH = hdr.findIndex(h => h === 'high' || h.includes('yüksek'));
-                    const idxL = hdr.findIndex(h => h === 'low' || h.includes('düşük'));
-                    const idxC = hdr.findIndex(h => h === 'close' || h.includes('kapanış'));
-                    if (idxC === -1) throw new Error('CSV içinde "close" sütunu bulunamadı.');
-                    const candles = [];
-                    for (let i = 1; i < lines.length; i++) {
-                        const cols = lines[i].split(',').map(s => s.trim().replace(/"/g, ''));
-                        const c = parseFloat(cols[idxC]);
-                        if (isNaN(c)) continue;
-                        const o = idxO !== -1 && !isNaN(parseFloat(cols[idxO])) ? parseFloat(cols[idxO]) : c;
-                        const h = idxH !== -1 && !isNaN(parseFloat(cols[idxH])) ? parseFloat(cols[idxH]) : Math.max(o, c);
-                        const l = idxL !== -1 && !isNaN(parseFloat(cols[idxL])) ? parseFloat(cols[idxL]) : Math.min(o, c);
-                        let t = idxT !== -1 ? cols[idxT] : `#${i}`;
-                        if (/^\d{10}$/.test(t)) t = new Date(Number(t) * 1000).toISOString().substring(0, 10);
-                        else if (t.length > 10) t = t.substring(0, 10);
-                        candles.push({ t, o, h, l, c });
-                    }
-                    if (candles.length < 2) throw new Error('Geçerli mum verisi okunamadı.');
-                    await saveTvCandlesCache(tvHybridState.symbol, candles.slice(-120), `TradingView CSV (${file.name})`);
-                    tvHybridState.mode = 'offline';
-                    renderTvHybridChart();
-                    alert(`✓ ${tvHybridState.symbol} için ${candles.length} mum verisi çevrimdışı önbelleğe kaydedildi!`);
-                } catch (err) {
-                    alert('CSV okuma hatası: ' + err.message);
-                }
-            };
-            reader.readAsText(file);
-            e.target.value = '';
-        }
-
-        window.addEventListener('online', () => { if (document.getElementById('view-goldsilver')?.classList.contains('active')) renderTvHybridChart(); });
-        window.addEventListener('offline', () => { if (document.getElementById('view-goldsilver')?.classList.contains('active')) { tvHybridState.mode = 'offline'; renderTvHybridChart(); } });
-
     </script>
 
     <div id="celebration-overlay" style="position:fixed;inset:0;pointer-events:none;z-index:9990;overflow:hidden;" class="hidden"></div>
     <button type="button" id="celebration-stop-btn" onclick="dismissCelebrationToday()" style="position:fixed;bottom:16px;right:16px;z-index:9995;" class="hidden px-3 py-1.5 rounded-full bg-slate-900 text-white text-xs font-bold shadow-lg border border-white/20">✕ Efekti Durdur</button>
 
-    <!-- V.11.7: Kullanıcı Profili & Kişisel Evrak Kasası Modal -->
+    <!-- V.11.6: Kullanıcı Profili & Kişisel Evrak Kasası Modal -->
     <div id="profile-vault-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-5" style="background:rgba(15,23,42,0.72);backdrop-filter:blur(4px);" onclick="if(event.target===this) closeProfileVaultModal()">
         <div class="bg-white w-full max-w-5xl rounded-2xl shadow-2xl overflow-hidden flex flex-col" style="max-height:92vh;border:1px solid #cbd5e1;">
             <div class="px-5 py-4 flex items-center justify-between text-white shrink-0" style="background:linear-gradient(135deg,#0f172a 0%,#0369a1 100%);">
@@ -12860,7 +12575,7 @@ let qtyReportFilter = 'ALL';
     </div>
 
 
-    <!-- V.11.7: Modüler & ZIP Yedekleme Merkezi Modal -->
+    <!-- V.11.6: Modüler & ZIP Yedekleme Merkezi Modal -->
     <div id="backup-export-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-5" style="background:rgba(15,23,42,0.72);backdrop-filter:blur(4px);" onclick="if(event.target===this) closeBackupExportModal()">
         <div class="bg-white w-full max-w-xl rounded-2xl shadow-2xl overflow-hidden flex flex-col" style="max-height:90vh;border:1px solid #cbd5e1;">
             <div class="px-5 py-4 flex items-center justify-between text-white shrink-0" style="background:linear-gradient(135deg,#0f172a 0%,#0f766e 100%);">
@@ -12977,7 +12692,7 @@ let qtyReportFilter = 'ALL';
     </div>
 
 
-    <!-- V.11.7: Kapatılabilir Uygulama İçi PDF Rapor Önizleme Modalı -->
+    <!-- V.11.6: Kapatılabilir Uygulama İçi PDF Rapor Önizleme Modalı -->
     <div id="finpro-pdf-preview-modal" class="fixed inset-0 hidden items-center justify-center p-2 sm:p-5" style="z-index:80;background:rgba(15,23,42,0.78);backdrop-filter:blur(4px);" onclick="if(event.target===this) closeFinProPdfModal()">
         <div id="finpro-pdf-preview-box" class="bg-white w-full max-w-4xl rounded-2xl shadow-2xl overflow-hidden flex flex-col" style="max-height:94vh;border:1px solid #cbd5e1;">
             <div class="pdf-no-print px-4 py-3 flex flex-wrap items-center justify-between gap-2 shrink-0" style="background:#0f172a;color:#ffffff;">
@@ -12999,7 +12714,7 @@ let qtyReportFilter = 'ALL';
     </div>
 
 
-    <!-- V.11.7: 1. Popup - Sefer Rotası & Günlük Giriş/Çıkış Akışı -->
+    <!-- V.11.6: 1. Popup - Sefer Rotası & Günlük Giriş/Çıkış Akışı -->
     <div id="cruise-route-timeline-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-5" style="background:rgba(15,23,42,0.72);backdrop-filter:blur(4px);" onclick="if(event.target===this) closeCruiseRouteTimelineModal()">
         <div class="bg-white w-full max-w-2xl rounded-2xl shadow-2xl overflow-hidden flex flex-col" style="max-height:90vh;border:1px solid #cbd5e1;">
             <div class="px-5 py-3.5 flex items-center justify-between text-white shrink-0" style="background:linear-gradient(135deg,#0f172a 0%,#0284c7 100%);">
@@ -13013,7 +12728,7 @@ let qtyReportFilter = 'ALL';
         </div>
     </div>
 
-    <!-- V.11.7: 2. Popup - Seçili Liman / Gün İşlem Kalemleri -->
+    <!-- V.11.6: 2. Popup - Seçili Liman / Gün İşlem Kalemleri -->
     <div id="port-day-detail-modal" class="fixed inset-0 hidden items-center justify-center p-3 sm:p-5" style="z-index:65;background:rgba(15,23,42,0.78);backdrop-filter:blur(4px);" onclick="if(event.target===this) closePortDayDetailModal()">
         <div class="bg-white w-full max-w-xl rounded-2xl shadow-2xl overflow-hidden flex flex-col" style="max-height:88vh;border:1px solid #7dd3fc;">
             <div class="px-5 py-3.5 flex items-center justify-between text-white shrink-0" style="background:linear-gradient(135deg,#0369a1 0%,#0f766e 100%);">
