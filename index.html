@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>FinPro (V.11.8) - Ultimate Master Sync</title>
+<title>FinPro (V.11.9) - Ultimate Master Sync</title>
 <link rel="manifest" href="./manifest.json">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -27,7 +27,7 @@
 <h1 class="font-bold text-2xl text-white tracking-wide truncate flex items-center">
 <span class="material-icons mr-2 text-blue-500">account_balance_wallet</span>Fin<span class="text-blue-500">Pro</span>
 </h1>
-<p class="text-[10px] text-blue-400 mt-0.5 uppercase tracking-widest font-bold flex items-center">V.11.8 <span class="text-slate-400 font-normal ml-1">Master</span></p>
+<p class="text-[10px] text-blue-400 mt-0.5 uppercase tracking-widest font-bold flex items-center">V.11.9 <span class="text-slate-400 font-normal ml-1">Master</span></p>
 </div>
 <button onclick="toggleSidebar()" class="text-slate-400 hover:text-white p-1 rounded hover:bg-slate-700"><span class="material-icons">menu</span></button>
 </div>
@@ -328,7 +328,7 @@
 <h2 class="text-xl font-black flex items-center gap-2">
 <span class="material-icons text-emerald-300">savings</span> Akıllı Bütçe, Esnek Devir &amp; Hedef Kumbara
 </h2>
-<p class="text-xs text-emerald-100 mt-1">Geçen ay (veya yeni kontratta önceki kontrat) ortalamasına göre otomatik bütçe, harcanmayan tutar devri ve gelir/gider projeksiyonu.</p>
+<p class="text-xs text-emerald-100 mt-1">Tüm geçmiş ayların harcama ortalamasına (yeni kontratta önceki kontrat ortalamasına) göre otomatik bütçe, kullanılmayan tutar devri ve projeksiyon.</p>
 </div>
 <div class="flex flex-wrap items-center gap-2">
 <select id="bp-mode-select" onchange="setBudgetProMode(this.value)" class="px-3 py-2 rounded-lg text-xs font-extrabold text-slate-800 bg-white">
@@ -2072,7 +2072,7 @@ if (Object.keys(mainData).length > 0) zipFiles.push({ name: 'finpro-ana-veri.jso
 if (gsPayload) zipFiles.push({ name: 'finpro-altin-gumus.json', content: JSON.stringify(gsPayload, null, 2) });
 if (bavulPayload) zipFiles.push({ name: 'finpro-bavul.json', content: JSON.stringify(bavulPayload, null, 2) });
 if (vaultPayload) zipFiles.push({ name: 'finpro-evrak-kasasi.json', content: JSON.stringify(vaultPayload, null, 2) });
-zipFiles.push({ name: 'yedek-bilgi.txt', content: `FinPro V.11.8 Yedek Paketi\nTarih: ${new Date().toISOString()}\nModuller: ${[...selected].join(', ')}\n` });
+zipFiles.push({ name: 'yedek-bilgi.txt', content: `FinPro V.11.9 Yedek Paketi\nTarih: ${new Date().toISOString()}\nModuller: ${[...selected].join(', ')}\n` });
 const blob = buildFinProZip(zipFiles);
 const fileName = `finpro-yedek-${todayStr}.zip`;
 closeBackupExportModal();
@@ -2182,7 +2182,7 @@ return;
 }
 try {
 const wb = new ExcelJS.Workbook();
-wb.creator = 'FinPro V.11.8 Master';
+wb.creator = 'FinPro V.11.9 Master';
 wb.created = new Date();
 const headerFont = { bold: true, color: { argb: 'FFFFFFFF' } };
 const usdFmt = '"$"#,##0.00';
@@ -2192,7 +2192,7 @@ const wsDash = wb.addWorksheet('Dashboard');
 wsDash.columns = [{ width: 4 }, { width: 34 }, { width: 24 }, { width: 26 }];
 wsDash.mergeCells('B2:D2');
 const titleCell = wsDash.getCell('B2');
-titleCell.value = 'FINPRO V.11.8 - MASTER FİNANSAL RAPOR';
+titleCell.value = 'FINPRO V.11.9 - MASTER FİNANSAL RAPOR';
 titleCell.font = { size: 15, bold: true, color: { argb: 'FFFFFFFF' } };
 titleCell.fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: 'FF0F172A' } };
 titleCell.alignment = { vertical: 'middle', horizontal: 'center' };
@@ -2439,7 +2439,7 @@ const fileName = `FinPro_V11.5_Master_Export_${dateToStr(new Date())}.xlsx`;
 if (navigator.canShare) {
 const file = new File([blob], fileName, { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' });
 if (navigator.canShare({ files: [file] })) {
-try { await navigator.share({ files: [file], title: 'FinPro V.11.8 Gelişmiş Excel Raporu' }); setTimeout(restoreBtn, 400); return; } catch (e) {}
+try { await navigator.share({ files: [file], title: 'FinPro V.11.9 Gelişmiş Excel Raporu' }); setTimeout(restoreBtn, 400); return; } catch (e) {}
 }
 }
 const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = fileName;
@@ -9887,7 +9887,7 @@ renderVaultDocs();
 async function exportVaultBackup() {
 try {
 const docs = await getAllVaultDocs();
-const payload = { version: 'V.11.8', exportedAt: new Date().toISOString(), userProfile, docs };
+const payload = { version: 'V.11.9', exportedAt: new Date().toISOString(), userProfile, docs };
 const blob = new Blob([JSON.stringify(payload)], { type: 'application/json' });
 const url = URL.createObjectURL(blob);
 const a = document.createElement('a');
@@ -9926,13 +9926,13 @@ const routeCount = Array.isArray(knownRoutes) ? knownRoutes.length : 0;
 const portCount = Array.isArray(knownPorts) ? knownPorts.length : 0;
 const favCount = Array.isArray(favTemplates) ? favTemplates.length : 0;
 const todayFmt = fmtTrDateShort(dateToStr(new Date()));
-openFinProPdfModal('FinPro V.11.8 - Kullanım Kılavuzu', `
+openFinProPdfModal('FinPro V.11.9 - Kullanım Kılavuzu', `
 <div class="hero">
 <div>
 <div style="font-size:17px;font-weight:800;">FinPro • Otomatik Kullanım Kılavuzu</div>
 <div style="font-size:10px;color:#bae6fd;margin-top:3px;">Aktif Kurulum: ${catCount} Kategori • ${routeCount} Cruise • ${portCount} Liman • ${favCount} Favori Şablon • Tarih: ${todayFmt}</div>
 </div>
-<div style="background:rgba(16,185,129,0.22);border:1px solid rgba(110,231,183,0.55);padding:4px 10px;border-radius:99px;font-size:10px;font-weight:800;">V.11.8</div>
+<div style="background:rgba(16,185,129,0.22);border:1px solid rgba(110,231,183,0.55);padding:4px 10px;border-radius:99px;font-size:10px;font-weight:800;">V.11.9</div>
 </div>
 <div class="sec">
 <div class="sec-hdr"><span class="sec-title">1. Dashboard &amp; Hızlı Kontrol Merkezi</span><span class="sec-tag">Ana Ekran</span></div>
@@ -10082,11 +10082,14 @@ const curYm = targetYm || `${now.getFullYear()}-${String(now.getMonth() + 1).pad
 const [yy, mm] = curYm.split('-').map(Number);
 const prevDt = new Date(yy, mm - 2, 1);
 const prevYm = `${prevDt.getFullYear()}-${String(prevDt.getMonth() + 1).padStart(2, '0')}`;
-const prev2Dt = new Date(yy, mm - 3, 1);
-const prev2Ym = `${prev2Dt.getFullYear()}-${String(prev2Dt.getMonth() + 1).padStart(2, '0')}`;
 const curShipStart = (typeof safakData !== 'undefined' && safakData.isActive && safakData.start) ? safakData.start : '';
 const outCats = [...new Set((categories || []).filter(c => c.type === 'OUTGOING' && !String(c.name||'').toLowerCase().includes('transfer')).map(c => c.name))];
 const mult = 1 + ((Number(budgetPro.mode) || 0) / 100);
+
+const allHistMonths = [...new Set((records || []).filter(r => r.date).map(r => String(r.date).substring(0, 7)))].filter(m => m < curYm).sort();
+const curContractHistMonths = curShipStart ? allHistMonths.filter(m => m >= curShipStart.substring(0, 7)) : allHistMonths;
+const pastContractHistMonths = curShipStart ? allHistMonths.filter(m => m < curShipStart.substring(0, 7)) : [];
+
 const catMonth = {};
 const catPastContract = {};
 (records || []).filter(r => r.type === 'OUTGOING' && !r.isTransfer && !isTransferCategory(r) && r.date).forEach(r => {
@@ -10097,11 +10100,11 @@ const v = Number(r.value) || 0;
 if (!catMonth[cn]) catMonth[cn] = {};
 catMonth[cn][rym] = (catMonth[cn][rym] || 0) + v;
 if (curShipStart && ds < curShipStart) {
-if (!catPastContract[cn]) catPastContract[cn] = { sum: 0, months: new Set() };
+if (!catPastContract[cn]) catPastContract[cn] = { sum: 0 };
 catPastContract[cn].sum += v;
-catPastContract[cn].months.add(rym);
 }
 });
+
 const incByMonth = {};
 (records || []).filter(r => r.type === 'INCOME' && !r.isTransfer && !isTransferCategory(r) && r.date).forEach(r => {
 const rym = String(r.date).substring(0, 7);
@@ -10109,34 +10112,41 @@ incByMonth[rym] = (incByMonth[rym] || 0) + (Number(r.value) || 0);
 });
 const incMonths = Object.keys(incByMonth).filter(m => m <= curYm).sort().slice(-3);
 const expectedMonthlyIncome = incMonths.length ? incMonths.reduce((s, m) => s + incByMonth[m], 0) / incMonths.length : 0;
+
 const rows = [];
 outCats.forEach(cn => {
 const cm = catMonth[cn] || {};
 const prevSpent = cm[prevYm] || 0;
 const curSpent = cm[curYm] || 0;
-const prev2Spent = cm[prev2Ym] || 0;
-const pastC = catPastContract[cn];
-const pastContAvg = (pastC && pastC.months.size > 0) ? (pastC.sum / pastC.months.size) : 0;
+const allHistSum = allHistMonths.reduce((s, m) => s + (cm[m] || 0), 0);
+const allMonthsAvg = allHistMonths.length > 0 ? (allHistSum / allHistMonths.length) : 0;
+const pastContAvg = (catPastContract[cn] && pastContractHistMonths.length > 0) ? (catPastContract[cn].sum / pastContractHistMonths.length) : 0;
 const manualLimit = Number((typeof budgetLimits !== 'undefined' && budgetLimits[cn]) || 0);
+
 let baseAvg = 0, sourceLabel = 'Manuel / Yeni';
-if (prevSpent > 0) {
-baseAvg = prevSpent;
-sourceLabel = 'Geçen Ay Ort.';
+if (curContractHistMonths.length > 0 && allMonthsAvg > 0) {
+baseAvg = allMonthsAvg;
+sourceLabel = `Tüm Aylar Ort. (${allHistMonths.length} ay)`;
 } else if (pastContAvg > 0) {
 baseAvg = pastContAvg;
-sourceLabel = 'Önceki Kontrat';
+sourceLabel = 'Önceki Kontrat Ort.';
+} else if (allMonthsAvg > 0) {
+baseAvg = allMonthsAvg;
+sourceLabel = `Tüm Aylar Ort. (${allHistMonths.length} ay)`;
 } else if (manualLimit > 0) {
 baseAvg = manualLimit;
 sourceLabel = 'Kayıtlı Limit';
 }
 baseAvg = Math.round(baseAvg * mult * 100) / 100;
-const prevBudget = manualLimit > 0 ? manualLimit : (prev2Spent > 0 ? prev2Spent : baseAvg);
+
+const prevBudget = manualLimit > 0 ? manualLimit : baseAvg;
 const lockKey = `${curYm}:${cn}`;
 const isLocked = !!(budgetPro.lockedSurplus && budgetPro.lockedSurplus[lockKey]);
 let rawRollover = (prevBudget > 0 && prevSpent >= 0 && prevBudget > prevSpent) ? (prevBudget - prevSpent) : 0;
-if (baseAvg > 0 && rawRollover > baseAvg * 2) rawRollover = baseAvg * 2; // Max 3x cap total
+if (baseAvg > 0 && rawRollover > baseAvg * 2) rawRollover = baseAvg * 2;
 const rollover = isLocked ? 0 : Math.round(rawRollover * 100) / 100;
 const flexBudget = Math.round((baseAvg + rollover) * 100) / 100;
+
 if (baseAvg > 0 || curSpent > 0 || prevSpent > 0) {
 rows.push({ category: cn, sourceLabel, baseAvg, prevSpent, rollover, rawRollover: Math.round(rawRollover * 100) / 100, flexBudget, curSpent, isLocked, lockKey });
 }
