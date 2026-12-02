@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>FinPro (V.11.0) - Ultimate Master Sync</title>
+    <title>FinPro (V.11.7) - Ultimate Master Sync</title>
     <link rel="manifest" href="./manifest.json">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -1030,7 +1030,7 @@ img, svg, video, canvas { display: block; vertical-align: middle; max-width: 100
                 <h1 class="font-bold text-2xl text-white tracking-wide truncate flex items-center">
                     <span class="material-icons mr-2 text-blue-500">account_balance_wallet</span>Fin<span class="text-blue-500">Pro</span>
                 </h1>
-                <p class="text-[10px] text-blue-400 mt-0.5 uppercase tracking-widest font-bold flex items-center">V.11.0 <span class="text-slate-400 font-normal ml-1">Master</span></p>
+                <p class="text-[10px] text-blue-400 mt-0.5 uppercase tracking-widest font-bold flex items-center">V.11.7 <span class="text-slate-400 font-normal ml-1">Master</span></p>
             </div>
             <button onclick="toggleSidebar()" class="text-slate-400 hover:text-white p-1 rounded hover:bg-slate-700"><span class="material-icons">menu</span></button>
         </div>
@@ -1061,6 +1061,9 @@ img, svg, video, canvas { display: block; vertical-align: middle; max-width: 100
                 <span class="material-icons mr-3 nav-icon text-purple-400">category</span> <span class="nav-text whitespace-nowrap text-ellipsis">Kategoriler</span>
             </button>
             <div class="my-2 border-t border-slate-700"></div>
+            <button id="nav-budget" onclick="switchTab('budget', this)" class="btn-sidebar w-full flex items-center p-3 hover:bg-slate-800 hover:text-white rounded-lg transition" title="Bütçe">
+                <span class="material-icons mr-3 nav-icon text-emerald-400">savings</span> <span class="nav-text whitespace-nowrap text-ellipsis">Bütçe</span>
+            </button>
             <button id="nav-reports" onclick="switchTab('reports', this)" class="btn-sidebar w-full flex items-center p-3 hover:bg-slate-800 hover:text-white rounded-lg transition" title="Raporlar">
                 <span class="material-icons mr-3 nav-icon text-teal-400">insert_chart</span> <span class="nav-text whitespace-nowrap text-ellipsis">Raporlar</span>
             </button>
@@ -1334,6 +1337,105 @@ img, svg, video, canvas { display: block; vertical-align: middle; max-width: 100
             </section>
 
             <!-- VIEW: RAPORLAR -->
+            <section id="view-budget" class="view-section space-y-6">
+                <!-- Üst Başlık & Mod Seçici -->
+                <div class="card p-5 border-none shadow-lg text-white flex flex-col md:flex-row md:items-center justify-between gap-4" style="background:linear-gradient(135deg,#0f172a 0%,#0f766e 100%);">
+                    <div>
+                        <h2 class="text-xl font-black flex items-center gap-2">
+                            <span class="material-icons text-emerald-300">savings</span> Akıllı Bütçe, Esnek Devir &amp; Hedef Kumbara
+                        </h2>
+                        <p class="text-xs text-emerald-100 mt-1">Geçen ay (veya yeni kontratta önceki kontrat) ortalamasına göre otomatik bütçe, harcanmayan tutar devri ve gelir/gider projeksiyonu.</p>
+                    </div>
+                    <div class="flex flex-wrap items-center gap-2">
+                        <select id="bp-mode-select" onchange="setBudgetProMode(this.value)" class="px-3 py-2 rounded-lg text-xs font-extrabold text-slate-800 bg-white">
+                            <option value="0">Birebir Ortalama (%0)</option>
+                            <option value="-10">Sıkı Tasarruf (-%10)</option>
+                            <option value="10">Esnek (+%10)</option>
+                        </select>
+                        <button type="button" onclick="applySmartBudgetsToLimits()" style="background:#10b981;color:#ffffff;" class="px-4 py-2 rounded-lg text-xs font-extrabold shadow hover:opacity-90 transition whitespace-nowrap">✓ Tüm Limitlere Uygula</button>
+                    </div>
+                </div>
+
+                <!-- 1. Gelir vs Harcama Projeksiyonu Kıyaslaması -->
+                <div class="card p-0 overflow-hidden shadow-md" style="border-top:4px solid #0284c7;">
+                    <div class="p-4 border-b bg-slate-50 flex flex-wrap items-center justify-between gap-2">
+                        <h3 class="font-bold text-slate-700 flex items-center gap-1.5 text-sm">
+                            <span class="material-icons text-sky-600 text-base">trending_up</span> Aylık Gelir vs Harcama Projeksiyonu (Kıyaslama)
+                        </h3>
+                        <span id="bp-proj-badge" class="text-[11px] font-extrabold px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800"></span>
+                    </div>
+                    <div id="bp-projection-body" class="p-4 sm:p-5 bg-white"></div>
+                </div>
+
+                <!-- 2. Kategori Bazlı Esnek Bütçe Tablosu -->
+                <div class="card p-0 overflow-hidden shadow-md" style="border-top:4px solid #0f766e;">
+                    <div class="p-4 border-b bg-slate-50 flex flex-wrap items-center justify-between gap-2">
+                        <h3 class="font-bold text-slate-700 flex items-center gap-1.5 text-sm">
+                            <span class="material-icons text-teal-600 text-base">account_balance_wallet</span> Kategori Bazlı Esnek Bütçe &amp; Devir Tablosu
+                        </h3>
+                        <span class="text-[10px] font-bold text-slate-500">Devir Tavanı: Max 3× Baz • Kullanılmayan tutar sonraki aya devreder</span>
+                    </div>
+                    <div id="bp-alerts-wrap" class="hidden px-4 pt-3 space-y-1.5"></div>
+                    <div class="p-4 overflow-x-auto bg-white">
+                        <table class="w-full text-left border-collapse text-xs">
+                            <thead>
+                                <tr class="border-b bg-slate-50 text-[10px] text-slate-500 uppercase">
+                                    <th class="p-2.5">Kategori</th>
+                                    <th class="p-2.5">Baz Kaynak</th>
+                                    <th class="p-2.5 text-right">Baz Ort.</th>
+                                    <th class="p-2.5 text-right">Geçen Ay</th>
+                                    <th class="p-2.5 text-right">Devreden</th>
+                                    <th class="p-2.5 text-right">Esnek Bütçe</th>
+                                    <th class="p-2.5 text-right">Bu Ay Harcanan</th>
+                                    <th class="p-2.5 text-right">İşlem</th>
+                                </tr>
+                            </thead>
+                            <tbody id="bp-table-body"></tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- 3. Nakit Sıkmayan Hedef Kumbara -->
+                <div class="card p-0 overflow-hidden shadow-md" style="border-top:4px solid #2563eb;">
+                    <div class="p-4 border-b bg-slate-50 flex flex-wrap items-center justify-between gap-2">
+                        <h3 class="font-bold text-slate-700 flex items-center gap-1.5 text-sm">
+                            <span class="material-icons text-blue-600 text-base">laptop_mac</span> Nakit Sıkmayan Hedef Kumbara (Bilgisayar vb.)
+                        </h3>
+                        <span class="text-[10px] font-bold text-slate-500">Alt Tampon Korumalı Kademeli Birikim</span>
+                    </div>
+                    <div class="p-4 sm:p-5 bg-white grid grid-cols-1 lg:grid-cols-12 gap-4">
+                        <div class="lg:col-span-4 space-y-2.5 bg-slate-50 p-3.5 rounded-xl border border-slate-200">
+                            <div>
+                                <label class="text-[10px] font-bold text-slate-500 uppercase block mb-1">Hedef Adı</label>
+                                <input type="text" id="bp-goal-name" placeholder="Örn: Bilgisayar" class="w-full border border-slate-300 rounded-lg px-2.5 py-2 text-xs font-bold bg-white">
+                            </div>
+                            <div class="grid grid-cols-2 gap-2">
+                                <div>
+                                    <label class="text-[10px] font-bold text-slate-500 uppercase block mb-1">Hedef Tutar ($)</label>
+                                    <input type="number" id="bp-goal-target" min="0" step="10" class="w-full border border-slate-300 rounded-lg px-2.5 py-2 text-xs font-bold bg-white">
+                                </div>
+                                <div>
+                                    <label class="text-[10px] font-bold text-slate-500 uppercase block mb-1">Alt Tampon ($)</label>
+                                    <input type="number" id="bp-goal-buffer" min="0" step="50" class="w-full border border-slate-300 rounded-lg px-2.5 py-2 text-xs font-bold bg-white">
+                                </div>
+                            </div>
+                            <div class="grid grid-cols-2 gap-2">
+                                <div>
+                                    <label class="text-[10px] font-bold text-slate-500 uppercase block mb-1">Biriken ($)</label>
+                                    <input type="number" id="bp-goal-saved" min="0" step="10" class="w-full border border-slate-300 rounded-lg px-2.5 py-2 text-xs font-bold bg-white">
+                                </div>
+                                <div>
+                                    <label class="text-[10px] font-bold text-slate-500 uppercase block mb-1">Aylık Hedef Pay ($)</label>
+                                    <input type="number" id="bp-goal-monthly" min="0" step="10" class="w-full border border-slate-300 rounded-lg px-2.5 py-2 text-xs font-bold bg-white">
+                                </div>
+                            </div>
+                            <button type="button" onclick="saveBudgetProGoal()" style="background:#2563eb;color:#ffffff;" class="w-full py-2 rounded-lg text-xs font-extrabold shadow hover:opacity-90 transition">✓ Hedef Ayarlarını Kaydet</button>
+                        </div>
+                        <div id="bp-goal-status" class="lg:col-span-8"></div>
+                    </div>
+                </div>
+            </section>
+            
             <section id="view-reports" class="view-section space-y-8">
                 <div id="pdf-report-hub-card" class="card p-0 overflow-hidden shadow-md" style="border-top:4px solid #0f766e;">
                     <div class="p-4 border-b bg-slate-50 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
@@ -1463,6 +1565,7 @@ img, svg, video, canvas { display: block; vertical-align: middle; max-width: 100
                             <div><div class="flex flex-wrap items-center gap-2">
                                 <h1 class="text-xl font-bold tracking-tight text-amber-500 flex items-center gap-2">🏆 ALTIN & GÜMÜŞ PLATFORMU <span class="text-xs bg-slate-800 text-slate-400 px-2 py-0.5 rounded-md">v9.4</span></h1>
                                 <button type="button" id="gs-theme-toggle-btn" onclick="toggleGsLightTheme()" style="background:#ffffff;color:#0f172a;border:1px solid #cbd5e1;" class="px-2.5 py-1 rounded-lg text-[11px] font-extrabold shadow-sm hover:opacity-90 transition">☀️ Beyaz Tema</button>
+                                <button type="button" onclick="openGoldSilverPdfReport()" style="background:#d97706;color:#ffffff;" class="px-2.5 py-1 rounded-lg text-[11px] font-extrabold shadow-sm hover:opacity-90 transition">📄 Portföy PDF</button>
                             </div><p class="text-xs text-slate-400 mt-0.5 font-sans">Yazar: Onursal Gönen | <span id="lastUpdated">Kalıcı Veritabanı (IndexedDB)</span></p></div>
                             <div class="flex bg-slate-950 p-1 rounded-xl border border-slate-800 w-full md:w-auto">
                                 <button id="btnActiveGold" onclick="setGsActiveAsset('gold')" class="flex-1 md:flex-none px-4 py-2 rounded-lg font-bold text-xs md:text-sm transition-all duration-200 bg-amber-500 text-slate-950 shadow-lg">🟡 ALTIN</button>
@@ -1475,6 +1578,30 @@ img, svg, video, canvas { display: block; vertical-align: middle; max-width: 100
                                 <div id="manualPriceContainer" class="flex items-center gap-2 bg-slate-950 px-2 py-1 rounded-xl border border-slate-800"><label id="manualPriceLabel" class="text-[10px] uppercase text-slate-400 font-bold px-1">Manuel Altın:</label><input type="number" id="manualPriceInput" inputmode="decimal" class="bg-slate-800 text-amber-400 font-bold border border-slate-700 rounded-lg px-2 py-1 text-sm w-24 text-center focus:outline-none focus:border-amber-500" value="3000"></div>
                             </div>
                         </header>
+                        <div id="gs-ratio-banner" class="my-4 p-3.5 rounded-2xl border border-slate-800 bg-slate-900 flex flex-col sm:flex-row sm:items-center justify-between gap-2 shadow-lg"></div>
+                        <div id="gs-tv-hybrid-card" class="mb-6 rounded-2xl border border-slate-800 bg-slate-900 p-4 shadow-xl space-y-3">
+                            <div class="flex flex-wrap items-center justify-between gap-2">
+                                <div class="flex flex-wrap items-center gap-1.5">
+                                    <span class="text-xs font-black text-amber-400 mr-1">📈 Piyasa Grafiği:</span>
+                                    <button type="button" id="tv-sym-XAUUSD" onclick="setTvHybridSymbol('XAUUSD')" style="background:#2563eb;color:#ffffff;" class="px-2.5 py-1 rounded-lg text-[11px] font-extrabold transition">XAUUSD</button>
+                                    <button type="button" id="tv-sym-XAGUSD" onclick="setTvHybridSymbol('XAGUSD')" class="px-2.5 py-1 rounded-lg text-[11px] font-extrabold bg-slate-800 text-slate-300 transition">XAGUSD</button>
+                                    <button type="button" id="tv-sym-USDTRY" onclick="setTvHybridSymbol('USDTRY')" class="px-2.5 py-1 rounded-lg text-[11px] font-extrabold bg-slate-800 text-slate-300 transition">USDTRY</button>
+                                </div>
+                                <div class="flex flex-wrap items-center gap-1.5">
+                                    <span id="tv-mode-badge" class="px-2.5 py-1 rounded-full text-[10px] font-extrabold" style="background:#065f46;color:#6ee7b7;">● CANLI</span>
+                                    <button type="button" id="tv-btn-live" onclick="setTvHybridMode('live')" style="background:#0284c7;color:#ffffff;" class="px-2.5 py-1 rounded-lg text-[11px] font-extrabold transition">TradingView Canlı</button>
+                                    <button type="button" id="tv-btn-off" onclick="setTvHybridMode('offline')" class="px-2.5 py-1 rounded-lg text-[11px] font-extrabold bg-slate-800 text-slate-300 transition">📡 Offline Önbellek</button>
+                                    <label style="background:#4338ca;color:#ffffff;" class="px-2.5 py-1 rounded-lg text-[11px] font-extrabold cursor-pointer transition hover:opacity-90">
+                                        📥 CSV Yükle
+                                        <input type="file" accept=".csv" onchange="importTvCsvToCache(event)" class="hidden">
+                                    </label>
+                                </div>
+                            </div>
+                            <div id="tv-live-pane" class="rounded-xl overflow-hidden border border-slate-800 bg-slate-950" style="height:340px;">
+                                <iframe id="tv-widget-iframe" title="TradingView Grafik" style="width:100%;height:100%;border:0;" loading="lazy" allowfullscreen></iframe>
+                            </div>
+                            <div id="tv-offline-pane" class="hidden rounded-xl border border-slate-800 p-3" style="background:#0b1220;color:#e2e8f0;"></div>
+                        </div>
                         <div id="mainDashboardGrid" class="grid grid-cols-1 lg:grid-cols-2 gap-6">
                             <div id="leftColumnSingle" class="space-y-6">
                                 <div class="grid grid-cols-3 gap-3">
@@ -1592,6 +1719,7 @@ img, svg, video, canvas { display: block; vertical-align: middle; max-width: 100
             <section id="view-projection" class="view-section space-y-6">
                 <div id="proj-weekly-spend-card" class="card p-0 overflow-hidden border-t-4 border-indigo-500"></div>
                 <div id="proj-eoc-liquid-card" class="card p-0 overflow-hidden border-t-4 border-emerald-600"></div>
+                <div id="proj-budget-eoc-card" class="card p-0 overflow-hidden" style="border-top:4px solid #0f766e;"></div>
                 <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
                     <div class="card border-t-4 border-emerald-500"><p class="text-[10px] font-bold text-slate-400 uppercase mb-2">Toplam Gelir (Tüm Zamanlar)</p><p class="text-2xl font-black text-emerald-600" id="proj-total-income">$0.00</p></div>
                     <div class="card border-t-4 border-red-500"><p class="text-[10px] font-bold text-slate-400 uppercase mb-2">Toplam Gider (Tüm Zamanlar)</p><p class="text-2xl font-black text-red-500" id="proj-total-expense">$0.00</p></div>
@@ -2680,6 +2808,8 @@ img, svg, video, canvas { display: block; vertical-align: middle; max-width: 100
         const DB_SEEN_REPORTS = 'finAppV95_SeenReports';
         const DB_USER_PROFILE = 'finAppV96_UserProfile';
         const DB_DOC_EXPIRY_META = 'finAppV96_DocExpiryMeta';
+        const DB_BUDGET_PRO = 'finAppV98_BudgetPro';
+        let budgetPro = { mode: 0, lockedSurplus: {}, goal: { name: 'Bilgisayar', target: 1500, buffer: 1000, saved: 0, monthly: 200 } }; try { const bp = JSON.parse(localStorage.getItem(DB_BUDGET_PRO) || 'null'); if (bp) budgetPro = { ...budgetPro, ...bp, goal: { ...budgetPro.goal, ...(bp.goal || {}) } }; } catch(e) {}
         let vaultDocExpiryMeta = []; try { vaultDocExpiryMeta = JSON.parse(localStorage.getItem(DB_DOC_EXPIRY_META) || '[]') || []; } catch(e) { vaultDocExpiryMeta = []; }
         let userProfile = { firstName: '', lastName: '', birthDate: '', role: '' }; try { const up = JSON.parse(localStorage.getItem(DB_USER_PROFILE) || 'null'); if (up) userProfile = { ...userProfile, ...up }; } catch(e) {}
         let seenReports = {}; try { seenReports = JSON.parse(localStorage.getItem(DB_SEEN_REPORTS) || '{}') || {}; } catch(e) { seenReports = {}; }
@@ -2884,7 +3014,7 @@ img, svg, video, canvas { display: block; vertical-align: middle; max-width: 100
         function debouncedSaveData(delay = 250) { clearTimeout(_saveTimer); _saveTimer = setTimeout(() => { saveData(); }, delay); }
         
         
-        // ==================== V.11.0: PURE-JS OFFLINE ZIP & MODÜLER YEDEKLEME ====================
+        // ==================== V.11.7: PURE-JS OFFLINE ZIP & MODÜLER YEDEKLEME ====================
         const _crcTable = (() => {
             const t = new Uint32Array(256);
             for (let n = 0; n < 256; n++) {
@@ -3077,7 +3207,7 @@ img, svg, video, canvas { display: block; vertical-align: middle; max-width: 100
                 if (gsPayload) zipFiles.push({ name: 'finpro-altin-gumus.json', content: JSON.stringify(gsPayload, null, 2) });
                 if (bavulPayload) zipFiles.push({ name: 'finpro-bavul.json', content: JSON.stringify(bavulPayload, null, 2) });
                 if (vaultPayload) zipFiles.push({ name: 'finpro-evrak-kasasi.json', content: JSON.stringify(vaultPayload, null, 2) });
-                zipFiles.push({ name: 'yedek-bilgi.txt', content: `FinPro V.11.0 Yedek Paketi\nTarih: ${new Date().toISOString()}\nModuller: ${[...selected].join(', ')}\n` });
+                zipFiles.push({ name: 'yedek-bilgi.txt', content: `FinPro V.11.7 Yedek Paketi\nTarih: ${new Date().toISOString()}\nModuller: ${[...selected].join(', ')}\n` });
                 const blob = buildFinProZip(zipFiles);
                 const fileName = `finpro-yedek-${todayStr}.zip`;
                 closeBackupExportModal();
@@ -3158,25 +3288,335 @@ img, svg, video, canvas { display: block; vertical-align: middle; max-width: 100
             const r = new FileReader(); const _applyLegacyImportJson = async (evt) => { try { const d = JSON.parse(evt.target.result); await applyImportedDataObj(d); if(d.records) records = d.records; if(d.shoppingRecords) shoppingRecords = d.shoppingRecords; if(d.categories) categories = d.categories; if(d.walletNotes) walletNotes = d.walletNotes; if(d.simulation) simulation = d.simulation; if(d.safakData) safakData = d.safakData; if(d.pastContracts) pastContracts = d.pastContracts; if(d.extTransfers) extTransfers = d.extTransfers; if(d.customReports) customReports = d.customReports; if(d.knownCruises) knownCruises = d.knownCruises; if(d.knownRoutes) knownRoutes = d.knownRoutes; if(d.routeMeta) routeMeta = d.routeMeta; if(d.shipCodes) shipCodes = d.shipCodes; if(d.calendarEvents) calendarEvents = d.calendarEvents; if(d.budgetLimits) budgetLimits = d.budgetLimits; if(d.personalCountdowns) personalCountdowns = d.personalCountdowns; if(Array.isArray(d.simScenarios) && d.simScenarios.length > 0) simScenarios = d.simScenarios; if(d.activeSimScenarioId) activeSimScenarioId = d.activeSimScenarioId; if(Array.isArray(d.shopPlatforms) && d.shopPlatforms.length > 0) shopPlatforms = d.shopPlatforms; if(d.celebrationSettings) celebrationSettings = d.celebrationSettings; if(Array.isArray(d.knownPorts)) knownPorts = d.knownPorts; if(Array.isArray(d.favTemplates)) favTemplates = d.favTemplates; if(typeof d.favDashEnabled === 'boolean') favDashEnabled = d.favDashEnabled; saveData(); alert("Yedek yüklendi!"); refreshAllViews(); } catch(error) { alert("Format hatası!"); } }; r.onload = _applyLegacyImportJson; r.readAsText(f); e.target.value = ''; }
 
         async function exportAdvancedExcel(event) {
-            if (typeof ExcelJS === 'undefined') { alert("ExcelJS yüklenemedi. İnternet bağlantınızı kontrol edin."); return; }
-            const btn = event.currentTarget; const originalHTML = btn.innerHTML;
-            btn.innerHTML = `<span class="material-icons text-sm mr-2 nav-icon animate-spin">sync</span> <span class="nav-text">Hesaplanıyor...</span>`;
-            btn.disabled = true;
+            const btn = event && event.currentTarget ? event.currentTarget : null;
+            const originalHTML = btn ? btn.innerHTML : '';
+            if (btn) {
+                btn.innerHTML = `<span class="material-icons text-sm mr-2 nav-icon animate-spin">sync</span> <span class="nav-text">Hesaplanıyor...</span>`;
+                btn.disabled = true;
+            }
+            const restoreBtn = () => {
+                if (btn) { btn.innerHTML = originalHTML; btn.disabled = false; }
+            };
+
+            // Offline fallback: if ExcelJS CDN is unavailable (e.g. at sea without internet), export UTF-8 BOM CSV
+            if (typeof ExcelJS === 'undefined') {
+                try {
+                    const esc = (v) => `"${String(v ?? '').replace(/"/g, '""')}"`;
+                    const lines = [['Tarih', 'Hesap', 'Tür', 'Kategori', 'Alt Detay', 'Gemi', 'Cruise Kodu', 'Gün Türü', 'Adet', 'Tutar ($)'].map(esc).join(',')];
+                    (records || []).forEach(r => {
+                        const ds = String(r.date || '').substring(0, 10);
+                        const effRoute = r.route || (typeof getCruiseForDate === 'function' ? getCruiseForDate(ds) : '') || '';
+                        const dp = (effRoute && typeof getRouteDayInfo === 'function') ? getRouteDayInfo(effRoute, ds) : null;
+                        const dayKind = dp ? (String(dp.type).toLowerCase() === 'sea' ? 'Sea Day' : `Port (${dp.port || 'Liman'})`) : '-';
+                        const tLabel = (r.isTransfer || (typeof isTransferCategory === 'function' && isTransferCategory(r))) ? 'İç Transfer' : (r.type === 'INCOME' ? 'Gelir' : 'Gider');
+                        lines.push([ds, r.account || '', tLabel, r.categoryName || '', r.subCategory || '', r.cruise || '', effRoute, dayKind, Number(r.quantity) || 1, Number(r.value) || 0].map(esc).join(','));
+                    });
+                    const csvBlob = new Blob(['\uFEFF' + lines.join('\r\n')], { type: 'text/csv;charset=utf-8;' });
+                    const csvName = `FinPro_V11.5_Offline_Yedek_${dateToStr(new Date())}.csv`;
+                    const a = document.createElement('a'); a.href = URL.createObjectURL(csvBlob); a.download = csvName;
+                    document.body.appendChild(a); a.click(); document.body.removeChild(a); URL.revokeObjectURL(a.href);
+                    alert('İnternet bağlantısı olmadığı için Excel uyumlu Offline CSV yedeği indirildi.');
+                } catch (err) { alert('Offline dışa aktarma hatası: ' + err.message); }
+                setTimeout(restoreBtn, 400);
+                return;
+            }
+
             try {
-                const wb = new ExcelJS.Workbook(); wb.creator = 'FinPro V8.2 Master'; wb.created = new Date();
+                const wb = new ExcelJS.Workbook();
+                wb.creator = 'FinPro V.11.7 Master';
+                wb.created = new Date();
                 const headerFont = { bold: true, color: { argb: 'FFFFFFFF' } };
-                const wsDash = wb.addWorksheet('Dashboard'); wsDash.columns = [ { width: 5 }, { width: 30 }, { width: 25 }, { width: 25 } ]; wsDash.mergeCells('B2:D2'); const titleCell = wsDash.getCell('B2'); titleCell.value = 'FINPRO V8.2 - MASTER BÜTÇE RAPORU'; titleCell.font = { size: 16, bold: true, color: { argb: 'FFFFFFFF' } }; titleCell.fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: 'FF0F172A' } }; titleCell.alignment = { vertical: 'middle', horizontal: 'center' }; wsDash.getCell('B4').value = 'Aktif Kontrat (Gemi):'; wsDash.getCell('B4').font = { bold: true }; wsDash.getCell('C4').value = safakData.isActive ? safakData.name : 'Aktif Değil'; wsDash.getCell('B5').value = 'Rapor Oluşturulma:'; wsDash.getCell('B5').font = { bold: true }; wsDash.getCell('C5').value = new Date().toLocaleDateString('tr-TR');
-                const wsRec = wb.addWorksheet('Tüm Kayıtlar'); wsRec.columns = [ { header: 'Tarih', key: 'date', width: 15 }, { header: 'Hesap', key: 'acc', width: 15 }, { header: 'Kategori', key: 'cat', width: 25 }, { header: 'Alt Detay', key: 'sub', width: 30 }, { header: 'Gemi / Kontrat', key: 'ship', width: 20 }, { header: 'Tür', key: 'type', width: 15 }, { header: 'Tutar ($)', key: 'val', width: 15 } ]; wsRec.getRow(1).font = headerFont; wsRec.getRow(1).fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: 'FF10B981' } }; wsRec.autoFilter = 'A1:G1'; records.forEach(r => { const row = wsRec.addRow({ date: r.date, acc: r.account, cat: r.categoryName, sub: r.subCategory, ship: r.cruise, type: r.type === 'INCOME' ? 'Gelir' : 'Gider', val: r.value }); row.getCell('val').numFmt = '"$"#,##0.00'; row.getCell('val').font = { color: r.type === 'INCOME' ? { argb: 'FF059669' } : { argb: 'FFDC2626' } }; });
-                const wsExt = wb.addWorksheet('Dış Transfer (Wire)'); wsExt.columns = [ { header: 'Tarih', key: 'd', width: 15 }, { header: 'Kime', key: 'r', width: 15 }, { header: 'Gemi', key: 's', width: 20 }, { header: 'Açıklama', key: 'c', width: 35 }, { header: 'Sub Total ($)', key: 'sub', width: 15 }, { header: 'Masraf ($)', key: 'fee', width: 15 }, { header: 'Genel Toplam ($)', key: 'tot', width: 20 } ]; wsExt.getRow(1).font = headerFont; wsExt.getRow(1).fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: 'FF4F46E5' } }; wsExt.autoFilter = 'A1:G1'; extTransfers.forEach(e => { const r = wsExt.addRow({ d: e.date, r: e.ref, s: e.ship, c: e.comment, sub: e.subTotal, fee: e.fee }); const rn = r.number; r.getCell('tot').value = { formula: `E${rn}+F${rn}`, result: e.total }; r.getCell('sub').numFmt = '"$"#,##0.00'; r.getCell('fee').numFmt = '"$"#,##0.00'; r.getCell('tot').numFmt = '"$"#,##0.00'; r.getCell('tot').font = { bold: true }; });
-                const wsWal = wb.addWorksheet('Cüzdan ve Simülasyon'); wsWal.columns = [ { header: 'Banknot', width: 15 }, { header: 'Adet', width: 15 }, { header: 'Toplam Değer ($)', width: 20 } ]; wsWal.getRow(1).font = headerFont; wsWal.getRow(1).fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: 'FF059669' } }; const bills = [100, 50, 20, 10, 5, 2, 1]; bills.forEach((b, idx) => { const cnt = walletNotes[b] || 0; const r = wsWal.addRow([`$${b}`, cnt, 0]); const rn = r.number; r.getCell(3).value = { formula: `B${rn}*${b}`, result: cnt * b }; r.getCell(3).numFmt = '"$"#,##0.00'; }); const totalRow = wsWal.addRow(['GENEL TOPLAM', '', { formula: 'SUM(C2:C8)' }]); totalRow.font = { bold: true, size: 14 }; totalRow.getCell(3).numFmt = '"$"#,##0.00'; wsWal.addRow([]); wsWal.addRow(['BÜTÇE SİMÜLASYONU', '', '']); const simStart = wsWal.lastRow.number; wsWal.getCell(`A${simStart}`).font = { bold: true }; wsWal.addRow(['Açıklama', 'Tutar ($)', 'Tutar (TL)']); const rate = parseFloat(document.getElementById('sim-rate').value) || 40; simulation.forEach(s => { const r = wsWal.addRow([s.desc, s.val, 0]); const rn = r.number; r.getCell(3).value = { formula: `B${rn}*${rate}`, result: s.val * rate }; r.getCell(2).numFmt = '"$"#,##0.00'; r.getCell(3).numFmt = '"₺"#,##0.00'; });
-                const wsShop = wb.addWorksheet('Alışveriş'); wsShop.columns = [ { header: 'Tarih', key: 'd', width:15 }, { header: 'Platform', key: 'p', width:15 }, { header: 'Gemi', key: 's', width:20 }, { header: 'Durum', key: 'st', width:15 }, { header: 'Açıklama', key: 'desc', width:40 }, { header: 'Tutar ($)', key: 'tot', width:15 } ]; wsShop.getRow(1).font = headerFont; wsShop.getRow(1).fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: 'FF0284C7' } }; shoppingRecords.forEach(s => { const r = wsShop.addRow({ d: s.date, p: s.platform, s: s.ship, st: s.status, desc: s.desc, tot: s.total }); r.getCell('tot').numFmt = '"$"#,##0.00'; });
-                const buffer = await wb.xlsx.writeBuffer(); const blob = new Blob([buffer], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' }); const fileName = `FinPro_V8.2_Master_Export_${new Date().toISOString().split('T')[0]}.xlsx`;
-                if (navigator.canShare) { const file = new File([blob], fileName, { type: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" }); if (navigator.canShare({ files: [file] })) { try { await navigator.share({ files: [file], title: 'Gelişmiş Excel Raporu' }); setTimeout(() => { btn.innerHTML = originalHTML; btn.disabled = false; }, 500); return; } catch (e) { console.log("Paylaşım başarısız, indirme deneniyor."); } } }
-                const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = fileName; document.body.appendChild(a); a.click(); document.body.removeChild(a); URL.revokeObjectURL(a.href); setTimeout(() => { btn.innerHTML = originalHTML; btn.disabled = false; }, 1000);
-            } catch(e) { alert("Excel hatası: " + e.message); btn.innerHTML = originalHTML; btn.disabled = false; }
+                const usdFmt = '"$"#,##0.00';
+                const tryFmt = '"₺"#,##0.00';
+                const pctFmt = '0.0%';
+
+                // 1. DASHBOARD (Canlı Excel Formülleri ile)
+                const wsDash = wb.addWorksheet('Dashboard');
+                wsDash.columns = [{ width: 4 }, { width: 34 }, { width: 24 }, { width: 26 }];
+                wsDash.mergeCells('B2:D2');
+                const titleCell = wsDash.getCell('B2');
+                titleCell.value = 'FINPRO V.11.7 - MASTER FİNANSAL RAPOR';
+                titleCell.font = { size: 15, bold: true, color: { argb: 'FFFFFFFF' } };
+                titleCell.fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: 'FF0F172A' } };
+                titleCell.alignment = { vertical: 'middle', horizontal: 'center' };
+                wsDash.getRow(2).height = 30;
+
+                wsDash.getCell('B4').value = 'Aktif Kontrat (Gemi):'; wsDash.getCell('B4').font = { bold: true };
+                wsDash.getCell('C4').value = (typeof safakData !== 'undefined' && safakData.isActive) ? `${safakData.name} (${safakData.start || ''} → ${safakData.end || ''})` : 'Aktif Değil';
+                wsDash.getCell('B5').value = 'Rapor Oluşturulma:'; wsDash.getCell('B5').font = { bold: true };
+                wsDash.getCell('C5').value = new Date().toLocaleDateString('tr-TR');
+
+                wsDash.getCell('B7').value = 'CANLI ÖZET (FORMÜLLÜ)'; wsDash.getCell('B7').font = { bold: true, color: { argb: 'FF0F766E' } };
+                wsDash.getCell('B8').value = 'Toplam Gerçek Gelir (Transfer Hariç)';
+                wsDash.getCell('C8').value = { formula: `SUMIFS('Tüm Kayıtlar'!J:J,'Tüm Kayıtlar'!C:C,"Gelir")` };
+                wsDash.getCell('C8').numFmt = usdFmt; wsDash.getCell('C8').font = { bold: true, color: { argb: 'FF059669' } };
+
+                wsDash.getCell('B9').value = 'Toplam Tüketim Gideri (Transfer Hariç)';
+                wsDash.getCell('C9').value = { formula: `SUMIFS('Tüm Kayıtlar'!J:J,'Tüm Kayıtlar'!C:C,"Gider")` };
+                wsDash.getCell('C9').numFmt = usdFmt; wsDash.getCell('C9').font = { bold: true, color: { argb: 'FFDC2626' } };
+
+                wsDash.getCell('B10').value = 'Net Finansal Fark (Gelir - Gider)'; wsDash.getCell('B10').font = { bold: true };
+                wsDash.getCell('C10').value = { formula: 'C8-C9' };
+                wsDash.getCell('C10').numFmt = usdFmt; wsDash.getCell('C10').font = { bold: true, size: 12, color: { argb: 'FF2563EB' } };
+
+                wsDash.getCell('B12').value = 'HESAP BAZLI NET BAKİYE (FORMÜLLÜ)'; wsDash.getCell('B12').font = { bold: true, color: { argb: 'FF0369A1' } };
+                [['BANK', 'Banka (Kart) Net', 13], ['WALLET', 'Cüzdan (Nakit) Net', 14], ['FOLIO', 'Folio (Gemi İçi) Net', 15]].forEach(([accCode, lbl, rNum]) => {
+                    wsDash.getCell(`B${rNum}`).value = lbl;
+                    wsDash.getCell(`C${rNum}`).value = { formula: `SUMIFS('Tüm Kayıtlar'!J:J,'Tüm Kayıtlar'!B:B,"${accCode}",'Tüm Kayıtlar'!C:C,"Gelir")-SUMIFS('Tüm Kayıtlar'!J:J,'Tüm Kayıtlar'!B:B,"${accCode}",'Tüm Kayıtlar'!C:C,"Gider")` };
+                    wsDash.getCell(`C${rNum}`).numFmt = usdFmt; wsDash.getCell(`C${rNum}`).font = { bold: true };
+                });
+
+                // 2. TÜM KAYITLAR (Cruise Kodu, Gün Türü & Adet dahil)
+                const wsRec = wb.addWorksheet('Tüm Kayıtlar');
+                wsRec.columns = [
+                    { header: 'Tarih', key: 'date', width: 13 },
+                    { header: 'Hesap', key: 'acc', width: 11 },
+                    { header: 'Tür', key: 'type', width: 13 },
+                    { header: 'Kategori', key: 'cat', width: 22 },
+                    { header: 'Alt Detay', key: 'sub', width: 28 },
+                    { header: 'Gemi', key: 'ship', width: 14 },
+                    { header: 'Cruise Kodu', key: 'route', width: 16 },
+                    { header: 'Gün Türü', key: 'dayKind', width: 20 },
+                    { header: 'Adet', key: 'qty', width: 9 },
+                    { header: 'Tutar ($)', key: 'val', width: 14 }
+                ];
+                wsRec.getRow(1).font = headerFont;
+                wsRec.getRow(1).fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: 'FF10B981' } };
+                wsRec.autoFilter = 'A1:J1';
+                (records || []).forEach(r => {
+                    const ds = String(r.date || '').substring(0, 10);
+                    const effRoute = r.route || (typeof getCruiseForDate === 'function' ? getCruiseForDate(ds) : '') || '';
+                    const dp = (effRoute && typeof getRouteDayInfo === 'function') ? getRouteDayInfo(effRoute, ds) : null;
+                    const dayKind = dp ? (String(dp.type).toLowerCase() === 'sea' ? 'Sea Day' : `Port (${dp.port || 'Liman'})`) : '-';
+                    const isTr = !!(r.isTransfer || (typeof isTransferCategory === 'function' && isTransferCategory(r)));
+                    const typeLbl = isTr ? 'İç Transfer' : (r.type === 'INCOME' ? 'Gelir' : 'Gider');
+                    const row = wsRec.addRow({
+                        date: ds,
+                        acc: r.account || '',
+                        type: typeLbl,
+                        cat: r.categoryName || '',
+                        sub: r.subCategory || '',
+                        ship: r.cruise || '',
+                        route: effRoute,
+                        dayKind,
+                        qty: Number(r.quantity) || 1,
+                        val: Number(r.value) || 0
+                    });
+                    row.getCell('val').numFmt = usdFmt;
+                    if (isTr) {
+                        row.font = { color: { argb: 'FF64748B' } };
+                    } else {
+                        row.getCell('val').font = { bold: true, color: r.type === 'INCOME' ? { argb: 'FF059669' } : { argb: 'FFDC2626' } };
+                    }
+                });
+
+                // 3. AYLIK ÖZET
+                const wsMonth = wb.addWorksheet('Aylık Özet');
+                wsMonth.columns = [
+                    { header: 'Yıl-Ay', key: 'ym', width: 13 },
+                    { header: 'Gelir ($)', key: 'inc', width: 15 },
+                    { header: 'Gider ($)', key: 'exp', width: 15 },
+                    { header: 'Net Birikim ($)', key: 'net', width: 17 },
+                    { header: 'Tasarruf Oranı', key: 'rate', width: 16 },
+                    { header: 'Harcamasız Gün (★)', key: 'zero', width: 20 }
+                ];
+                wsMonth.getRow(1).font = headerFont;
+                wsMonth.getRow(1).fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: 'FF0F766E' } };
+                wsMonth.autoFilter = 'A1:F1';
+                const mMap = {};
+                (records || []).filter(r => !r.isTransfer && !isTransferCategory(r) && r.date).forEach(r => {
+                    const ds = String(r.date).substring(0, 10);
+                    const ym = ds.substring(0, 7);
+                    if (!mMap[ym]) mMap[ym] = { inc: 0, exp: 0, expDays: new Set() };
+                    const v = Number(r.value) || 0;
+                    if (r.type === 'INCOME') mMap[ym].inc += v;
+                    else if (r.type === 'OUTGOING') { mMap[ym].exp += v; mMap[ym].expDays.add(ds); }
+                });
+                Object.keys(mMap).sort().forEach(ym => {
+                    const [yy, mm] = ym.split('-').map(Number);
+                    const dim = (yy && mm) ? new Date(yy, mm, 0).getDate() : 30;
+                    const zeroCnt = Math.max(0, dim - mMap[ym].expDays.size);
+                    const row = wsMonth.addRow({ ym, inc: mMap[ym].inc, exp: mMap[ym].exp, net: 0, rate: 0, zero: zeroCnt });
+                    const rn = row.number;
+                    row.getCell('net').value = { formula: `B${rn}-C${rn}` };
+                    row.getCell('rate').value = { formula: `IF(B${rn}>0,(B${rn}-C${rn})/B${rn},0)` };
+                    row.getCell('inc').numFmt = usdFmt;
+                    row.getCell('exp').numFmt = usdFmt;
+                    row.getCell('net').numFmt = usdFmt;
+                    row.getCell('rate').numFmt = pctFmt;
+                });
+
+                // 4. CRUISE & SEA-PORT (Payroll hariç)
+                const wsCruise = wb.addWorksheet('Cruise & Sea-Port');
+                wsCruise.columns = [
+                    { header: 'Sefer Kodu', key: 'code', width: 18 },
+                    { header: 'Tür', key: 'kind', width: 12 },
+                    { header: 'Başlangıç', key: 'start', width: 13 },
+                    { header: 'Bitiş', key: 'end', width: 13 },
+                    { header: 'Gün', key: 'days', width: 8 },
+                    { header: 'Saf Gelir ($)', key: 'inc', width: 15 },
+                    { header: 'Saf Gider ($)', key: 'exp', width: 15 },
+                    { header: 'Net ($)', key: 'net', width: 15 },
+                    { header: 'Sea Ort. ($)', key: 'sea', width: 14 },
+                    { header: 'Port Ort. ($)', key: 'port', width: 14 }
+                ];
+                wsCruise.getRow(1).font = headerFont;
+                wsCruise.getRow(1).fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: 'FF0284C7' } };
+                wsCruise.autoFilter = 'A1:J1';
+                (knownRoutes || []).forEach(rc => {
+                    if (typeof getCruiseReportData !== 'function') return;
+                    const d = getCruiseReportData(rc);
+                    const k = typeof getRouteKind === 'function' ? getRouteKind(rc).toUpperCase() : 'CRUISE';
+                    const row = wsCruise.addRow({ code: rc, kind: k, start: d.start, end: d.end, days: d.days, inc: d.income, exp: d.expense, net: 0, sea: d.seaAvg, port: d.portAvg });
+                    const rn = row.number;
+                    row.getCell('net').value = { formula: `F${rn}-G${rn}` };
+                    ['inc', 'exp', 'net', 'sea', 'port'].forEach(col => { row.getCell(col).numFmt = usdFmt; });
+                });
+
+                // 5. ESNEK BÜTÇE & KUMBARA
+                const wsBudget = wb.addWorksheet('Esnek Bütçe & Kumbara');
+                wsBudget.columns = [
+                    { header: 'Kategori', key: 'cat', width: 24 },
+                    { header: 'Baz Kaynak', key: 'src', width: 18 },
+                    { header: 'Baz Ort. ($)', key: 'base', width: 14 },
+                    { header: 'Geçen Ay ($)', key: 'prev', width: 14 },
+                    { header: 'Devreden ($)', key: 'roll', width: 14 },
+                    { header: 'Esnek Bütçe ($)', key: 'flex', width: 16 },
+                    { header: 'Bu Ay Harcanan ($)', key: 'cur', width: 18 },
+                    { header: 'Kalan ($)', key: 'rem', width: 14 }
+                ];
+                wsBudget.getRow(1).font = headerFont;
+                wsBudget.getRow(1).fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: 'FF0D9488' } };
+                if (typeof calcBudgetProRows === 'function') {
+                    const bp = calcBudgetProRows();
+                    (bp.rows || []).forEach(r => {
+                        const row = wsBudget.addRow({ cat: r.category, src: r.sourceLabel, base: r.baseAvg, prev: r.prevSpent, roll: r.rollover, flex: 0, cur: r.curSpent, rem: 0 });
+                        const rn = row.number;
+                        row.getCell('flex').value = { formula: `C${rn}+E${rn}` };
+                        row.getCell('rem').value = { formula: `F${rn}-G${rn}` };
+                        ['base', 'prev', 'roll', 'flex', 'cur', 'rem'].forEach(col => { row.getCell(col).numFmt = usdFmt; });
+                    });
+                }
+                if (typeof budgetPro !== 'undefined' && budgetPro.goal) {
+                    wsBudget.addRow([]);
+                    const gh = wsBudget.addRow(['HEDEF KUMBARA', 'Hedef ($)', 'Alt Tampon ($)', 'Biriken ($)', 'Güvenli Eşik ($)']);
+                    gh.font = { bold: true };
+                    const g = budgetPro.goal;
+                    const gr = wsBudget.addRow([g.name || 'Hedef', Number(g.target) || 0, Number(g.buffer) || 0, Number(g.saved) || 0, 0]);
+                    const grn = gr.number;
+                    gr.getCell(5).value = { formula: `B${grn}+C${grn}` };
+                    [2, 3, 4, 5].forEach(c => { gr.getCell(c).numFmt = usdFmt; });
+                }
+
+                // 6. DIŞ TRANSFER (DİNA)
+                const wsExt = wb.addWorksheet('Dış Transfer (DİNA)');
+                wsExt.columns = [
+                    { header: 'Tarih', key: 'd', width: 13 },
+                    { header: 'Kime / Ref', key: 'r', width: 15 },
+                    { header: 'Gemi', key: 's', width: 16 },
+                    { header: 'Açıklama', key: 'c', width: 32 },
+                    { header: 'Brüt ($)', key: 'sub', width: 14 },
+                    { header: 'Masraf ($)', key: 'fee', width: 14 },
+                    { header: 'Net Ulaşan ($)', key: 'tot', width: 16 }
+                ];
+                wsExt.getRow(1).font = headerFont;
+                wsExt.getRow(1).fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: 'FF4F46E5' } };
+                wsExt.autoFilter = 'A1:G1';
+                (extTransfers || []).forEach(e => {
+                    const r = wsExt.addRow({ d: e.date, r: e.ref, s: e.ship, c: e.comment, sub: Number(e.subTotal) || 0, fee: Number(e.fee) || 0, tot: 0 });
+                    const rn = r.number;
+                    r.getCell('tot').value = { formula: `E${rn}-F${rn}` };
+                    r.getCell('sub').numFmt = usdFmt; r.getCell('fee').numFmt = usdFmt; r.getCell('tot').numFmt = usdFmt; r.getCell('tot').font = { bold: true };
+                });
+
+                // 7. ALTIN & GÜMÜŞ + ALIŞVERİŞ
+                const wsGS = wb.addWorksheet('Altın & Gümüş');
+                wsGS.columns = [
+                    { header: 'Varlık', key: 'asset', width: 12 },
+                    { header: 'İşlem', key: 'type', width: 10 },
+                    { header: 'Tarih', key: 'date', width: 14 },
+                    { header: 'Miktar (gr)', key: 'amt', width: 14 },
+                    { header: 'Birim Fiyat (₺)', key: 'price', width: 16 },
+                    { header: 'Toplam (₺)', key: 'tot', width: 16 }
+                ];
+                wsGS.getRow(1).font = headerFont;
+                wsGS.getRow(1).fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: 'FFD97706' } };
+                if (typeof gsState !== 'undefined' && gsState && gsState.portfolio) {
+                    [['Altın', gsState.portfolio.gold || []], ['Gümüş', gsState.portfolio.silver || []]].forEach(([lbl, arr]) => {
+                        arr.forEach(t => {
+                            const amt = Number(t.amount || t.gram || 0);
+                            const pr = Number(t.price || t.unitPrice || 0);
+                            const r = wsGS.addRow({ asset: lbl, type: t.type === 'sell' ? 'Satış' : 'Alış', date: t.date || '-', amt, price: pr, tot: 0 });
+                            const rn = r.number;
+                            r.getCell('tot').value = { formula: `D${rn}*E${rn}` };
+                            r.getCell('price').numFmt = tryFmt; r.getCell('tot').numFmt = tryFmt;
+                        });
+                    });
+                }
+
+                // 8. CÜZDAN, SİMÜLASYON & ALIŞVERİŞ
+                const wsWal = wb.addWorksheet('Cüzdan ve Simülasyon');
+                wsWal.columns = [{ header: 'Banknot', width: 15 }, { header: 'Adet', width: 15 }, { header: 'Toplam Değer ($)', width: 20 }];
+                wsWal.getRow(1).font = headerFont;
+                wsWal.getRow(1).fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: 'FF059669' } };
+                [100, 50, 20, 10, 5, 2, 1].forEach(b => {
+                    const cnt = (walletNotes && walletNotes[b]) || 0;
+                    const r = wsWal.addRow([`$${b}`, cnt, 0]);
+                    const rn = r.number;
+                    r.getCell(3).value = { formula: `B${rn}*${b}` };
+                    r.getCell(3).numFmt = usdFmt;
+                });
+                const totalRow = wsWal.addRow(['GENEL TOPLAM', '', { formula: 'SUM(C2:C8)' }]);
+                totalRow.font = { bold: true, size: 12 }; totalRow.getCell(3).numFmt = usdFmt;
+                wsWal.addRow([]);
+                wsWal.addRow(['BÜTÇE SİMÜLASYONU', '', '']).font = { bold: true };
+                wsWal.addRow(['Açıklama', 'Tutar ($)', 'Tutar (TL)']).font = { bold: true };
+                const rate = parseFloat(document.getElementById('sim-rate')?.value) || 40;
+                (simulation || []).forEach(s => {
+                    const r = wsWal.addRow([s.desc, Number(s.val) || 0, 0]);
+                    const rn = r.number;
+                    r.getCell(3).value = { formula: `B${rn}*${rate}` };
+                    r.getCell(2).numFmt = usdFmt; r.getCell(3).numFmt = tryFmt;
+                });
+
+                const wsShop = wb.addWorksheet('Alışveriş');
+                wsShop.columns = [
+                    { header: 'Tarih', key: 'd', width: 13 },
+                    { header: 'Platform', key: 'p', width: 15 },
+                    { header: 'Kime', key: 'rec', width: 15 },
+                    { header: 'Gemi', key: 's', width: 15 },
+                    { header: 'Durum', key: 'st', width: 15 },
+                    { header: 'Açıklama', key: 'desc', width: 34 },
+                    { header: 'Tutar ($)', key: 'tot', width: 14 }
+                ];
+                wsShop.getRow(1).font = headerFont;
+                wsShop.getRow(1).fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: 'FF0284C7' } };
+                wsShop.autoFilter = 'A1:G1';
+                (shoppingRecords || []).forEach(s => {
+                    const r = wsShop.addRow({ d: s.date, p: s.platform, rec: s.recipient || '-', s: s.ship, st: s.status, desc: s.desc, tot: Number(s.total) || 0 });
+                    r.getCell('tot').numFmt = usdFmt;
+                });
+
+                const buffer = await wb.xlsx.writeBuffer();
+                const blob = new Blob([buffer], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' });
+                const fileName = `FinPro_V11.5_Master_Export_${dateToStr(new Date())}.xlsx`;
+                if (navigator.canShare) {
+                    const file = new File([blob], fileName, { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' });
+                    if (navigator.canShare({ files: [file] })) {
+                        try { await navigator.share({ files: [file], title: 'FinPro V.11.7 Gelişmiş Excel Raporu' }); setTimeout(restoreBtn, 400); return; } catch (e) {}
+                    }
+                }
+                const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = fileName;
+                document.body.appendChild(a); a.click(); document.body.removeChild(a); URL.revokeObjectURL(a.href);
+                setTimeout(restoreBtn, 800);
+            } catch (e) {
+                alert('Excel hatası: ' + e.message);
+                restoreBtn();
+            }
         }
 
-        let editCRId = null;
+
+                let editCRId = null;
         function saveCR() { const name = document.getElementById('cr-name').value.trim(); const acc = document.getElementById('cr-acc').value; const type = document.getElementById('cr-type').value; const cat = document.getElementById('cr-cat').value; if(!name) return alert('Lütfen rapor için bir isim giriniz.'); if(editCRId) { const idx = customReports.findIndex(c => c.id === editCRId); if(idx > -1) customReports[idx] = { id: editCRId, name, acc, type, cat }; cancelCR(); } else { customReports.push({ id: Date.now(), name, acc, type, cat }); document.getElementById('cr-name').value = ''; } saveData(); refreshAllViews(); }
         function cancelCR() { editCRId = null; document.getElementById('cr-name').value = ''; document.getElementById('cr-acc').value = 'ALL'; document.getElementById('cr-type').value = 'ALL'; document.getElementById('cr-cat').value = 'ALL'; document.getElementById('btn-save-cr').innerText = "Rapor Şablonunu Kaydet"; document.getElementById('btn-cr-cancel').classList.add('hidden'); document.getElementById('cr-form-title').innerHTML = '<span class="material-icons mr-2 text-rose-500">query_builder</span> İsteğe Bağlı Özel Rapor Oluşturucu'; }
         function editCR(id) { const cr = customReports.find(c => c.id === id); if(!cr) return; editCRId = cr.id; document.getElementById('cr-name').value = cr.name; document.getElementById('cr-acc').value = cr.acc; document.getElementById('cr-type').value = cr.type; document.getElementById('cr-cat').value = cr.cat; document.getElementById('btn-save-cr').innerText = "Raporu Güncelle"; document.getElementById('btn-cr-cancel').classList.remove('hidden'); document.getElementById('cr-form-title').innerHTML = '<span class="material-icons mr-2 text-yellow-500">edit</span> Özel Raporu Düzenle'; document.getElementById('view-reports').scrollIntoView({behavior: "smooth"}); }
@@ -3231,7 +3671,9 @@ img, svg, video, canvas { display: block; vertical-align: middle; max-width: 100
                 try { renderShopPlatforms(); } catch(e){}
                 try { renderKnownPorts(); } catch(e){}
                 try { renderFavTemplatesTable(); updateFavCatSelect(); } catch(e){}
-            } else if(tab === 'reports') {
+            } else if(tab === 'budget') {
+                try { renderBudgetProView(); } catch(e){}
+            } else if(tab === 'goldsilver') { try { renderGoldSilverRatioBanner(); } catch(e){} try { initTvHybridChart(); } catch(e){} } else if(tab === 'reports') {
                 try { renderCustomReports(); } catch(e){}
                 try { populatePdfReportSelectors(); } catch(e){}
                 try { renderIndicators('indicator-grid'); } catch(e){}
@@ -6156,7 +6598,7 @@ let qtyReportFilter = 'ALL';
                     const lblEl = document.getElementById('dash-current-cruise-label');
                     const portEl = document.getElementById('dash-current-cruise-port');
                     if (lblEl) lblEl.innerText = 'Şu An Bulunduğum Cruise';
-                    if (portEl) portEl.innerHTML = '';
+                    if (portEl) { portEl.innerHTML = ''; portEl.onclick = null; portEl.style.cursor = ''; }
                     if(active.length > 0) {
                         const n = active[0], m = routeMeta[n];
                         const k = getRouteKind(n);
@@ -6165,6 +6607,10 @@ let qtyReportFilter = 'ALL';
                         titleEl.innerHTML = `<span class="inline-block w-3 h-3 rounded-full mr-2 align-middle" style="background:${m.color}"></span><span class="font-mono">${n}</span><button onclick="openRouteEdit('${n}')" class="ml-2 text-slate-400 hover:text-fuchsia-600 align-middle" title="Cruise'ı düzenle"><span class="material-icons text-base">edit</span></button>`;
                         subEl.innerHTML = `<div>${m.ship ? 'Gemi: <b>' + m.ship + '</b> • ' : ''}${fmt(m.start)} → ${fmt(m.end)}</div><div><b style="color:${m.color}">${dayNo}/${m.days}. gün</b> • ${left > 0 ? left + ' gün kaldı' : 'son gün'}</div><div class="w-full max-w-xs bg-slate-100 rounded-full h-1.5 mt-1.5 overflow-hidden"><div class="h-1.5 rounded-full" style="width:${pct.toFixed(0)}%;background:${m.color}"></div></div>${active.length > 1 ? '<div class="text-[10px] text-slate-400 mt-1">Aynı gün biten/başlayan: ' + active.slice(1).join(', ') + '</div>' : ''}`;
                         if (portEl) {
+                            const safeRouteArg = String(n).replace(/'/g, "\\'");
+                            portEl.onclick = () => openCruiseRouteTimelineModal(safeRouteArg);
+                            portEl.title = 'Sefer rotasını ve günlük giriş/çıkış akışını gör';
+                            portEl.style.cursor = 'pointer';
                             const todayPlan = getRouteDayInfo(n, todayStr);
                             const tmrStr = dateToStr(new Date(today.getTime() + 86400000));
                             const tmrPlan = getRouteDayInfo(n, tmrStr);
@@ -7016,6 +7462,7 @@ let qtyReportFilter = 'ALL';
 
                 function renderProjection() {
                     try { renderEndOfContractLiquidCard(); } catch(e){}
+                    try { renderBudgetProjectionEocCard(); } catch(e){}
                     const totalIncomeEl = document.getElementById('proj-total-income'); if(!totalIncomeEl) return;
                     // Transferler (içi transfer + "transfer" kategorili dış transfer) hiçbir yerde gider/gelir olarak sayılmaz.
                     const recs = records.filter(r => !r.isTransfer && !isTransferCategory(r));
@@ -10215,7 +10662,7 @@ let qtyReportFilter = 'ALL';
     })();
 
 
-        // ==================== V.11.0: DASHBOARD RAPOR HAZIR BİLDİRİMİ & PDF RAPORLAR ====================
+        // ==================== V.11.7: DASHBOARD RAPOR HAZIR BİLDİRİMİ & PDF RAPORLAR ====================
         function saveSeenReports() {
             try { localStorage.setItem(DB_SEEN_REPORTS, JSON.stringify(seenReports)); } catch(e) {}
         }
@@ -10256,9 +10703,12 @@ let qtyReportFilter = 'ALL';
             if (start && end) {
                 days = Math.max(1, Math.round((parseYMD(end) - parseYMD(start)) / 86400000) + 1);
             }
-            const ship = (typeof safakData !== 'undefined' && safakData.name) ? safakData.name : (document.getElementById('global-ship')?.value || 'GEMİ');
+            const ship = (meta.ship) || (typeof safakData !== 'undefined' && safakData.name) ? (meta.ship || safakData.name) : (document.getElementById('global-ship')?.value || 'GEMİ');
             const cRecs = (records || []).filter(r => {
                 if (isTransferCategory(r) || r.isTransfer) return false;
+                // Cruise raporunda Payroll / Maaş (Payday) hesaba katılmaz
+                const cl = String(r.categoryName || '').toLowerCase();
+                if (r.type === 'INCOME' && (cl.includes('payroll') || cl.includes('maaş'))) return false;
                 const eff = r.route || (r.date ? getCruiseForDate(String(r.date).substring(0, 10)) : null);
                 if (eff === routeCode) return true;
                 if (!r.route && start && end && r.date) {
@@ -10267,9 +10717,9 @@ let qtyReportFilter = 'ALL';
                 }
                 return false;
             });
-            let income = 0, expense = 0;
+            let income = 0, expense = 0, barTotal = 0, barQtyTotal = 0;
             const byCat = {}, byAcc = { BANK: { in: 0, out: 0 }, WALLET: { in: 0, out: 0 }, FOLIO: { in: 0, out: 0 } };
-            const byDay = {};
+            const byDay = {}, barItems = {};
             cRecs.forEach(r => {
                 const v = Number(r.value) || 0;
                 const acc = r.account || 'WALLET';
@@ -10284,22 +10734,41 @@ let qtyReportFilter = 'ALL';
                     const cn = r.categoryName || 'Diğer';
                     byCat[cn] = (byCat[cn] || 0) + v;
                     if (ds) byDay[ds] = (byDay[ds] || 0) + v;
+                    if (cn.toLowerCase().includes('bar')) {
+                        const itemName = String(r.subCategory || r.note || r.desc || 'Bar Ürünü').trim() || 'Bar Ürünü';
+                        const q = Number(r.quantity) || 1;
+                        if (!barItems[itemName]) barItems[itemName] = { name: itemName, qty: 0, total: 0 };
+                        barItems[itemName].qty += q;
+                        barItems[itemName].total += v;
+                        barTotal += v;
+                        barQtyTotal += q;
+                    }
                 }
             });
-            // Build daily list
+            // Build daily list using getRouteDayInfo (dayPlan is an array indexed from meta.start)
             const dailyList = [];
+            const resolveDayPlan = (ds) => {
+                if (typeof getRouteDayInfo === 'function') {
+                    const info = getRouteDayInfo(routeCode, ds);
+                    if (info) return info;
+                }
+                if (meta.dayPlan && !Array.isArray(meta.dayPlan) && meta.dayPlan[ds]) return meta.dayPlan[ds];
+                return { type: 'port', port: '' };
+            };
             if (start && end && days > 0 && days <= 60) {
                 const cur = parseYMD(start);
                 for (let i = 0; i < days; i++) {
                     const ds = dateToStr(cur);
-                    const dp = (meta.dayPlan && meta.dayPlan[ds]) ? meta.dayPlan[ds] : { type: 'port', port: '' };
-                    dailyList.push({ date: ds, label: fmtTrDateShort(ds), spend: byDay[ds] || 0, dayType: dp.type || 'port', port: dp.port || '' });
+                    const dp = resolveDayPlan(ds);
+                    const dtType = String(dp.type || 'port').toLowerCase() === 'sea' ? 'sea' : 'port';
+                    dailyList.push({ date: ds, label: fmtTrDateShort(ds), spend: byDay[ds] || 0, dayType: dtType, port: dp.port || '' });
                     cur.setDate(cur.getDate() + 1);
                 }
             } else {
                 Object.keys(byDay).sort().forEach(ds => {
-                    const dp = (meta.dayPlan && meta.dayPlan[ds]) ? meta.dayPlan[ds] : { type: 'port', port: '' };
-                    dailyList.push({ date: ds, label: fmtTrDateShort(ds), spend: byDay[ds] || 0, dayType: dp.type || 'port', port: dp.port || '' });
+                    const dp = resolveDayPlan(ds);
+                    const dtType = String(dp.type || 'port').toLowerCase() === 'sea' ? 'sea' : 'port';
+                    dailyList.push({ date: ds, label: fmtTrDateShort(ds), spend: byDay[ds] || 0, dayType: dtType, port: dp.port || '' });
                 });
             }
             const zeroSpendDays = dailyList.filter(d => d.spend === 0).length;
@@ -10310,7 +10779,8 @@ let qtyReportFilter = 'ALL';
             const net = income - expense;
             const dailyAvg = days > 0 ? expense / days : (dailyList.length ? expense / dailyList.length : 0);
             const topCats = Object.entries(byCat).sort((a, b) => b[1] - a[1]).slice(0, 6);
-            return { routeCode, start, end, days: days || dailyList.length, ship, income, expense, net, dailyAvg, zeroSpendDays, seaAvg, portAvg, seaCount: seaDays.length, portCount: portDays.length, dailyList, topCats, byAcc, txCount: cRecs.length };
+            const barList = Object.values(barItems).sort((a, b) => b.total - a.total);
+            return { routeCode, start, end, days: days || dailyList.length, ship, income, expense, net, dailyAvg, zeroSpendDays, seaAvg, portAvg, seaCount: seaDays.length, portCount: portDays.length, dailyList, topCats, byAcc, txCount: cRecs.length, barList, barTotal, barQtyTotal };
         }
 
         function renderDashboardReportReadyBanner() {
@@ -10483,7 +10953,7 @@ let qtyReportFilter = 'ALL';
             <div class="hdr">
                 <div>
                     <div style="font-size:17px;font-weight:800;">FinPro • Cruise Sonu Finansal Raporu</div>
-                    <div style="font-size:11px;opacity:0.85;margin-top:3px;">Sefer: <b>${routeCode}</b> • Tarih: ${fmtTrDateShort(d.start)} – ${fmtTrDateShort(d.end)} (${d.days} Gün) • Gemi: <b>${d.ship}</b></div>
+                    <div style="font-size:11px;opacity:0.85;margin-top:3px;">Sefer: <b>${routeCode}</b> • Tarih: ${fmtTrDateShort(d.start)} – ${fmtTrDateShort(d.end)} (${d.days} Gün) • Gemi: <b>${d.ship}</b> • Payroll (Payday) Hariç</div>
                 </div>
                 <div style="text-align:right;">
                     <div style="background:rgba(16,185,129,0.25);border:1px solid rgba(110,231,183,0.5);padding:3px 10px;border-radius:99px;font-size:11px;font-weight:800;">TASARRUF: %${savRate}</div>
@@ -10523,6 +10993,18 @@ let qtyReportFilter = 'ALL';
                     </div>
                 </div>
             </div>
+            <div class="card">
+                <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+                    <div style="font-size:12px;font-weight:800;color:#0f172a;">4. Cruise Boyunca Bar Harcama &amp; Ürün Analizi</div>
+                    <div style="font-size:10.5px;font-weight:800;color:#b45309;">Toplam: ${d.barQtyTotal} Adet • $${d.barTotal.toFixed(2)}</div>
+                </div>
+                ${d.barList.length ? `<table>
+                    <thead><tr><th>BAR ÜRÜNÜ / İÇERİK</th><th style="text-align:center;">ADET</th><th style="text-align:right;">TUTAR ($)</th><th style="text-align:right;">BİRİM ORT.</th></tr></thead>
+                    <tbody>
+                        ${d.barList.map(b => `<tr><td><b>${b.name}</b></td><td style="text-align:center;font-weight:800;">${b.qty}</td><td style="text-align:right;font-weight:800;color:#dc2626;">$${b.total.toFixed(2)}</td><td style="text-align:right;color:#64748b;">$${(b.total / Math.max(1, b.qty)).toFixed(2)}</td></tr>`).join('')}
+                    </tbody>
+                </table>` : '<p style="font-size:11px;color:#64748b;">Bu seferde Bar kategorisinde harcama kaydı bulunamadı.</p>'}
+            </div>
             <div style="background:#ecfdf5;border:1px solid #6ee7b7;border-radius:10px;padding:10px 14px;font-size:11px;color:#065f46;">
                 <b>Sefer Değerlendirmesi:</b> ${routeCode} seferinde <b>${d.zeroSpendDays} harcamasız gün (★)</b> ile toplam gelirin <b>%${savRate}</b>'i net tasarrufa dönüştü.
             </div>
@@ -10555,11 +11037,61 @@ let qtyReportFilter = 'ALL';
             });
             const [yy, mm] = ym.split('-').map(Number);
             const daysInMonth = new Date(yy, mm, 0).getDate();
-            let zeroDays = 0;
+            let zeroDays = 0, mSeaDays = 0, mPortDays = 0, mSeaSpend = 0, mPortSpend = 0;
+            const wdNames = ['Paz', 'Pzt', 'Sal', 'Çar', 'Per', 'Cum', 'Cmt'];
+            const wdOrder = [1, 2, 3, 4, 5, 6, 0]; // Pzt -> Paz
+            const wdStats = Array.from({ length: 7 }, () => ({ inc: 0, exp: 0 }));
+            const incByDay = {};
+            mRecs.forEach(r => {
+                const v = Number(r.value) || 0;
+                const ds = String(r.date || '').substring(0, 10);
+                if (!ds) return;
+                const dt = parseYMD(ds);
+                if (!isNaN(dt)) {
+                    const wd = dt.getDay();
+                    if (r.type === 'INCOME') { wdStats[wd].inc += v; incByDay[ds] = (incByDay[ds] || 0) + v; }
+                    else if (r.type === 'OUTGOING') { wdStats[wd].exp += v; }
+                }
+            });
             for (let d = 1; d <= daysInMonth; d++) {
                 const ds = `${ym}-${String(d).padStart(2, '0')}`;
-                if (!byDay[ds]) zeroDays++;
+                const dayExp = byDay[ds] || 0;
+                if (!dayExp) zeroDays++;
+                const rt = typeof getCruiseForDate === 'function' ? getCruiseForDate(ds) : null;
+                if (rt && typeof getRouteDayInfo === 'function') {
+                    const info = getRouteDayInfo(rt, ds);
+                    if (info) {
+                        if (String(info.type || '').toLowerCase() === 'sea') { mSeaDays++; mSeaSpend += dayExp; }
+                        else { mPortDays++; mPortSpend += dayExp; }
+                    }
+                }
             }
+            const mSeaAvg = mSeaDays > 0 ? mSeaSpend / mSeaDays : 0;
+            const mPortAvg = mPortDays > 0 ? mPortSpend / mPortDays : 0;
+            const topIncWdIdx = wdOrder.reduce((a, b) => wdStats[b].inc > wdStats[a].inc ? b : a, 1);
+            const topExpWdIdx = wdOrder.reduce((a, b) => wdStats[b].exp > wdStats[a].exp ? b : a, 1);
+            const topIncDateEnt = Object.entries(incByDay).sort((a, b) => b[1] - a[1])[0] || null;
+            const topExpDateEnt = Object.entries(byDay).sort((a, b) => b[1] - a[1])[0] || null;
+            // SVG Weekday Income vs Expense Chart
+            const WW = 720, WH = 135, wpL = 36, wpR = 14, wpT = 18, wpB = 26;
+            const wcW = WW - wpL - wpR, wcH = WH - wpT - wpB;
+            const wMax = Math.max(20, ...wdOrder.flatMap(i => [wdStats[i].inc, wdStats[i].exp])) * 1.18;
+            const wGrp = wcW / 7, wBw = 20;
+            const wdBars = wdOrder.map((wdIdx, pos) => {
+                const gx = wpL + pos * wGrp + wGrp / 2;
+                const iv = wdStats[wdIdx].inc, ev = wdStats[wdIdx].exp;
+                const ih = Math.max(2, (iv / wMax) * wcH), eh = Math.max(2, (ev / wMax) * wcH);
+                const iy = wpT + wcH - ih, ey = wpT + wcH - eh;
+                return `<rect x="${(gx - wBw - 1.5).toFixed(1)}" y="${iy.toFixed(1)}" width="${wBw}" height="${ih.toFixed(1)}" rx="2.5" fill="#10b981"/>
+                    ${iv > 0 ? `<text x="${(gx - wBw / 2 - 1.5).toFixed(1)}" y="${(iy - 3).toFixed(1)}" text-anchor="middle" font-size="7.5" font-weight="700" fill="#059669">$${iv.toFixed(0)}</text>` : ''}
+                    <rect x="${(gx + 1.5).toFixed(1)}" y="${ey.toFixed(1)}" width="${wBw}" height="${eh.toFixed(1)}" rx="2.5" fill="#ef4444"/>
+                    ${ev > 0 ? `<text x="${(gx + wBw / 2 + 1.5).toFixed(1)}" y="${(ey - 3).toFixed(1)}" text-anchor="middle" font-size="7.5" font-weight="700" fill="#dc2626">$${ev.toFixed(0)}</text>` : ''}
+                    <text x="${gx.toFixed(1)}" y="${WH - 8}" text-anchor="middle" font-size="9" font-weight="800" fill="#334155">${wdNames[wdIdx]}</text>`;
+            }).join('');
+            const wdChartSvg = `<svg viewBox="0 0 ${WW} ${WH}" width="100%" height="${WH}" xmlns="http://www.w3.org/2000/svg">
+                <line x1="${wpL}" y1="${wpT + wcH}" x2="${WW - wpR}" y2="${wpT + wcH}" stroke="#cbd5e1" stroke-width="1"/>
+                ${wdBars}
+            </svg>`;
             const net = income - expense;
             const savRate = income > 0 ? Math.max(0, Math.round((net / income) * 1000) / 10) : 0;
             const dailyAvg = daysInMonth > 0 ? expense / daysInMonth : 0;
@@ -10763,6 +11295,18 @@ let qtyReportFilter = 'ALL';
                     </table>
                 </div>
             </div>
+            ${typeof buildMonthlyBudgetPdfSection === 'function' ? buildMonthlyBudgetPdfSection(ym) : ''}
+            <div class="card">
+                <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px;margin-bottom:4px;">
+                    <div style="font-size:11.5px;font-weight:800;">4. Günlere Göre En Yüksek Gelir &amp; Harcama Analizi (Pzt–Paz)</div>
+                    <div style="font-size:9.5px;font-weight:700;color:#475569;">🟢 En Çok Gelir: <b>${wdNames[topIncWdIdx]}</b> ($${wdStats[topIncWdIdx].inc.toFixed(0)}) • 🔴 En Çok Harcama: <b>${wdNames[topExpWdIdx]}</b> ($${wdStats[topExpWdIdx].exp.toFixed(0)})</div>
+                </div>
+                ${wdChartSvg}
+                <div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;margin-top:6px;padding-top:6px;border-top:1px solid #f1f5f9;font-size:10px;color:#334155;">
+                    <span>🏆 <b>Zirve Gelir Günü:</b> ${topIncDateEnt ? `${fmtTrDateShort(topIncDateEnt[0])} ($${topIncDateEnt[1].toFixed(2)})` : '-'} &nbsp;|&nbsp; 💸 <b>Zirve Harcama Günü:</b> ${topExpDateEnt ? `${fmtTrDateShort(topExpDateEnt[0])} ($${topExpDateEnt[1].toFixed(2)})` : '-'}</span>
+                    <span>⚓ <b>Sea Day (${mSeaDays}g):</b> Ort. $${mSeaAvg.toFixed(2)}/gün &nbsp;|&nbsp; <b>Port Day (${mPortDays}g):</b> Ort. $${mPortAvg.toFixed(2)}/gün</span>
+                </div>
+            </div>
             <div style="background:#ecfdf5;border:1px solid #6ee7b7;border-radius:9px;padding:9px 12px;font-size:10.5px;color:#065f46;">
                 <b>Aylık Değerlendirme:</b> ${fmtTrMonthFull(ym)} ayında <b>${zeroDays} harcamasız gün (★)</b> ile gelirin <b>%${savRate}</b>'i net birikime ayrıldı.${bestCruise ? ` En verimli sefer <b>${bestCruise.net >= 0 ? '+$' : '-$'}${Math.abs(bestCruise.net).toFixed(2)}</b> netle <b>${bestCruise.routeCode}</b> oldu.` : ''}
             </div>
@@ -10770,7 +11314,7 @@ let qtyReportFilter = 'ALL';
         }
 
     
-        // ==================== V.11.0: KULLANICI PROFİLİ & KİŞİSEL EVRAK KASASI (IndexedDB + WebP) ====================
+        // ==================== V.11.7: KULLANICI PROFİLİ & KİŞİSEL EVRAK KASASI (IndexedDB + WebP) ====================
         const DOCS_DB_NAME = 'FinProDocsDB';
         const DOCS_STORE = 'docs';
 
@@ -11042,7 +11586,7 @@ let qtyReportFilter = 'ALL';
         async function exportVaultBackup() {
             try {
                 const docs = await getAllVaultDocs();
-                const payload = { version: 'V.11.0', exportedAt: new Date().toISOString(), userProfile, docs };
+                const payload = { version: 'V.11.7', exportedAt: new Date().toISOString(), userProfile, docs };
                 const blob = new Blob([JSON.stringify(payload)], { type: 'application/json' });
                 const url = URL.createObjectURL(blob);
                 const a = document.createElement('a');
@@ -11078,20 +11622,20 @@ let qtyReportFilter = 'ALL';
         }
 
     
-        // ==================== V.11.0: OTOMATİK KULLANIM KILAVUZU (PDF) ====================
+        // ==================== V.11.7: OTOMATİK KULLANIM KILAVUZU (PDF) ====================
         function openUserManualPdf() {
             const catCount = Array.isArray(categories) ? categories.length : 0;
             const routeCount = Array.isArray(knownRoutes) ? knownRoutes.length : 0;
             const portCount = Array.isArray(knownPorts) ? knownPorts.length : 0;
             const favCount = Array.isArray(favTemplates) ? favTemplates.length : 0;
             const todayFmt = fmtTrDateShort(dateToStr(new Date()));
-            openFinProPdfModal('FinPro V.11.0 - Kullanım Kılavuzu', `
+            openFinProPdfModal('FinPro V.11.7 - Kullanım Kılavuzu', `
             <div class="hero">
                 <div>
                     <div style="font-size:17px;font-weight:800;">FinPro • Otomatik Kullanım Kılavuzu</div>
                     <div style="font-size:10px;color:#bae6fd;margin-top:3px;">Aktif Kurulum: ${catCount} Kategori • ${routeCount} Cruise • ${portCount} Liman • ${favCount} Favori Şablon • Tarih: ${todayFmt}</div>
                 </div>
-                <div style="background:rgba(16,185,129,0.22);border:1px solid rgba(110,231,183,0.55);padding:4px 10px;border-radius:99px;font-size:10px;font-weight:800;">V.11.0</div>
+                <div style="background:rgba(16,185,129,0.22);border:1px solid rgba(110,231,183,0.55);padding:4px 10px;border-radius:99px;font-size:10px;font-weight:800;">V.11.7</div>
             </div>
             <div class="sec">
                 <div class="sec-hdr"><span class="sec-title">1. Dashboard &amp; Hızlı Kontrol Merkezi</span><span class="sec-tag">Ana Ekran</span></div>
@@ -11157,7 +11701,7 @@ let qtyReportFilter = 'ALL';
         }
 
     
-        // ==================== V.11.0: IN-APP PDF MODAL (SAFE CLOSE ON iPAD PWA) ====================
+        // ==================== V.11.7: IN-APP PDF MODAL (SAFE CLOSE ON iPAD PWA) ====================
         function openFinProPdfModal(title, innerHtml) {
             const m = document.getElementById('finpro-pdf-preview-modal');
             const t = document.getElementById('finpro-pdf-modal-title');
@@ -11212,7 +11756,7 @@ let qtyReportFilter = 'ALL';
         });
 
     
-        // ==================== V.11.0: ALTIN & GÜMÜŞ BEYAZ TEMA ====================
+        // ==================== V.11.7: ALTIN & GÜMÜŞ BEYAZ TEMA ====================
         const DB_GS_LIGHT_THEME = 'finAppV97_GS_LightTheme';
         function applyGsTheme() {
             const wrap = document.querySelector('#view-goldsilver .goldsilver-wrap');
@@ -11234,12 +11778,976 @@ let qtyReportFilter = 'ALL';
         document.addEventListener('DOMContentLoaded', () => { try { applyGsTheme(); } catch(e) {} });
         try { applyGsTheme(); } catch(e) {}
 
+    
+        // ==================== V.11.7: AKILLI BÜTÇE, ESNEK DEVİR & HEDEF KUMBARA ====================
+        function saveBudgetPro() {
+            try { localStorage.setItem(DB_BUDGET_PRO, JSON.stringify(budgetPro)); } catch(e) {}
+        }
+        function setBudgetProMode(val) {
+            budgetPro.mode = Number(val) || 0;
+            saveBudgetPro();
+            renderBudgetProView();
+        }
+        function calcBudgetProRows(targetYm) {
+            const now = new Date();
+            const curYm = targetYm || `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}`;
+            const [yy, mm] = curYm.split('-').map(Number);
+            const prevDt = new Date(yy, mm - 2, 1);
+            const prevYm = `${prevDt.getFullYear()}-${String(prevDt.getMonth() + 1).padStart(2, '0')}`;
+            const prev2Dt = new Date(yy, mm - 3, 1);
+            const prev2Ym = `${prev2Dt.getFullYear()}-${String(prev2Dt.getMonth() + 1).padStart(2, '0')}`;
+
+            const curShipStart = (typeof safakData !== 'undefined' && safakData.isActive && safakData.start) ? safakData.start : '';
+            const outCats = [...new Set((categories || []).filter(c => c.type === 'OUTGOING' && !String(c.name||'').toLowerCase().includes('transfer')).map(c => c.name))];
+            const mult = 1 + ((Number(budgetPro.mode) || 0) / 100);
+
+            // Group outgoing expenses by category and month
+            const catMonth = {};
+            const catPastContract = {};
+            (records || []).filter(r => r.type === 'OUTGOING' && !r.isTransfer && !isTransferCategory(r) && r.date).forEach(r => {
+                const cn = r.categoryName || 'Diğer';
+                const ds = String(r.date).substring(0, 10);
+                const rym = ds.substring(0, 7);
+                const v = Number(r.value) || 0;
+                if (!catMonth[cn]) catMonth[cn] = {};
+                catMonth[cn][rym] = (catMonth[cn][rym] || 0) + v;
+                if (curShipStart && ds < curShipStart) {
+                    if (!catPastContract[cn]) catPastContract[cn] = { sum: 0, months: new Set() };
+                    catPastContract[cn].sum += v;
+                    catPastContract[cn].months.add(rym);
+                }
+            });
+
+            // Expected monthly income (avg of last 3 months Payroll + Tips)
+            const incByMonth = {};
+            (records || []).filter(r => r.type === 'INCOME' && !r.isTransfer && !isTransferCategory(r) && r.date).forEach(r => {
+                const rym = String(r.date).substring(0, 7);
+                incByMonth[rym] = (incByMonth[rym] || 0) + (Number(r.value) || 0);
+            });
+            const incMonths = Object.keys(incByMonth).filter(m => m <= curYm).sort().slice(-3);
+            const expectedMonthlyIncome = incMonths.length ? incMonths.reduce((s, m) => s + incByMonth[m], 0) / incMonths.length : 0;
+
+            const rows = [];
+            outCats.forEach(cn => {
+                const cm = catMonth[cn] || {};
+                const prevSpent = cm[prevYm] || 0;
+                const curSpent = cm[curYm] || 0;
+                const prev2Spent = cm[prev2Ym] || 0;
+                const pastC = catPastContract[cn];
+                const pastContAvg = (pastC && pastC.months.size > 0) ? (pastC.sum / pastC.months.size) : 0;
+                const manualLimit = Number((typeof budgetLimits !== 'undefined' && budgetLimits[cn]) || 0);
+
+                let baseAvg = 0, sourceLabel = 'Manuel / Yeni';
+                if (prevSpent > 0) {
+                    baseAvg = prevSpent;
+                    sourceLabel = 'Geçen Ay Ort.';
+                } else if (pastContAvg > 0) {
+                    baseAvg = pastContAvg;
+                    sourceLabel = 'Önceki Kontrat';
+                } else if (manualLimit > 0) {
+                    baseAvg = manualLimit;
+                    sourceLabel = 'Kayıtlı Limit';
+                }
+                baseAvg = Math.round(baseAvg * mult * 100) / 100;
+
+                // Rollover from previous month: prevBudget - prevSpent
+                const prevBudget = manualLimit > 0 ? manualLimit : (prev2Spent > 0 ? prev2Spent : baseAvg);
+                const lockKey = `${curYm}:${cn}`;
+                const isLocked = !!(budgetPro.lockedSurplus && budgetPro.lockedSurplus[lockKey]);
+                let rawRollover = (prevBudget > 0 && prevSpent >= 0 && prevBudget > prevSpent) ? (prevBudget - prevSpent) : 0;
+                if (baseAvg > 0 && rawRollover > baseAvg * 2) rawRollover = baseAvg * 2; // Max 3x cap total
+                const rollover = isLocked ? 0 : Math.round(rawRollover * 100) / 100;
+                const flexBudget = Math.round((baseAvg + rollover) * 100) / 100;
+
+                if (baseAvg > 0 || curSpent > 0 || prevSpent > 0) {
+                    rows.push({ category: cn, sourceLabel, baseAvg, prevSpent, rollover, rawRollover: Math.round(rawRollover * 100) / 100, flexBudget, curSpent, isLocked, lockKey });
+                }
+            });
+            rows.sort((a, b) => b.flexBudget - a.flexBudget);
+            return { curYm, prevYm, expectedMonthlyIncome, rows };
+        }
+
+        function lockRolloverToGoal(lockKey, amount, catName) {
+            if (!budgetPro.lockedSurplus) budgetPro.lockedSurplus = {};
+            if (budgetPro.lockedSurplus[lockKey]) return;
+            budgetPro.lockedSurplus[lockKey] = amount;
+            if (!budgetPro.goal) budgetPro.goal = { name: 'Bilgisayar', target: 1500, buffer: 1000, saved: 0, monthly: 200 };
+            budgetPro.goal.saved = Math.round(((Number(budgetPro.goal.saved) || 0) + amount) * 100) / 100;
+            saveBudgetPro();
+            renderBudgetProView();
+            alert(`✓ ${catName} kategorisinden devreden $${amount.toFixed(2)} tutarı "${budgetPro.goal.name}" kumbarasına kilitlendi!`);
+        }
+
+        function applySmartBudgetsToLimits() {
+            const data = calcBudgetProRows();
+            let count = 0;
+            data.rows.forEach(r => {
+                if (r.flexBudget > 0 && typeof budgetLimits !== 'undefined') {
+                    budgetLimits[r.category] = r.flexBudget;
+                    count++;
+                }
+            });
+            if (count > 0) {
+                saveData();
+                try { renderDashboardBudgetAlerts(); } catch(e) {}
+                alert(`✓ ${count} kategorinin Esnek Bütçe limiti güncellendi.`);
+                renderBudgetProView();
+            }
+        }
+
+        function saveBudgetProGoal() {
+            budgetPro.goal = {
+                name: (document.getElementById('bp-goal-name')?.value || 'Bilgisayar').trim(),
+                target: Number(document.getElementById('bp-goal-target')?.value) || 0,
+                buffer: Number(document.getElementById('bp-goal-buffer')?.value) || 0,
+                saved: Number(document.getElementById('bp-goal-saved')?.value) || 0,
+                monthly: Number(document.getElementById('bp-goal-monthly')?.value) || 0
+            };
+            saveBudgetPro();
+            renderBudgetProView();
+        }
+
+        function renderBudgetProView() {
+            const sel = document.getElementById('bp-mode-select');
+            if (sel) sel.value = String(budgetPro.mode || 0);
+            const data = calcBudgetProRows();
+            const { curYm, expectedMonthlyIncome, rows } = data;
+
+            // 1. Projection Comparison
+            const totalBase = rows.reduce((s, r) => s + r.baseAvg, 0);
+            const totalRollover = rows.reduce((s, r) => s + r.rollover, 0);
+            const totalFlex = rows.reduce((s, r) => s + r.flexBudget, 0);
+            const totalCurSpent = rows.reduce((s, r) => s + r.curSpent, 0);
+            const now = new Date();
+            const daysPassed = Math.max(1, now.getDate());
+            const daysInMonth = new Date(now.getFullYear(), now.getMonth() + 1, 0).getDate();
+            const projectedSpend = Math.round(((totalCurSpent / daysPassed) * daysInMonth) * 100) / 100;
+            const projNet = expectedMonthlyIncome - projectedSpend;
+            const projSavRate = expectedMonthlyIncome > 0 ? Math.max(0, Math.round((projNet / expectedMonthlyIncome) * 1000) / 10) : 0;
+
+            const badge = document.getElementById('bp-proj-badge');
+            if (badge) badge.innerText = `Projeksiyon Tasarruf Oranı: %${projSavRate}`;
+
+            const maxBar = Math.max(100, expectedMonthlyIncome, totalFlex, projectedSpend);
+            const pctW = (v) => Math.min(100, Math.max(2, Math.round((v / maxBar) * 100)));
+            const projEl = document.getElementById('bp-projection-body');
+            if (projEl) {
+                projEl.innerHTML = `
+                    <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 mb-4">
+                        <div class="p-3 rounded-xl bg-slate-50 border border-slate-200"><div class="text-[10px] font-bold text-slate-500 uppercase">Beklenen Aylık Gelir</div><div class="text-lg font-black text-emerald-600">$${expectedMonthlyIncome.toFixed(2)}</div></div>
+                        <div class="p-3 rounded-xl bg-slate-50 border border-slate-200"><div class="text-[10px] font-bold text-slate-500 uppercase">Esnek Bütçe Toplamı</div><div class="text-lg font-black text-sky-700">$${totalFlex.toFixed(2)}</div><div class="text-[10px] text-slate-400 font-semibold">Baz $${totalBase.toFixed(0)} + Devir $${totalRollover.toFixed(0)}</div></div>
+                        <div class="p-3 rounded-xl bg-slate-50 border border-slate-200"><div class="text-[10px] font-bold text-slate-500 uppercase">Harcama Projeksiyonu</div><div class="text-lg font-black text-red-600">$${projectedSpend.toFixed(2)}</div><div class="text-[10px] text-slate-400 font-semibold">Bu ay şu an: $${totalCurSpent.toFixed(2)}</div></div>
+                        <div class="p-3 rounded-xl bg-slate-50 border border-slate-200"><div class="text-[10px] font-bold text-slate-500 uppercase">Projeksiyon Net Kalan</div><div class="text-lg font-black text-blue-600">${projNet >= 0 ? '+$' : '-$'}${Math.abs(projNet).toFixed(2)}</div><div class="text-[10px] text-slate-400 font-semibold">Gelirin %${projSavRate}'i</div></div>
+                    </div>
+                    <div class="space-y-2.5 text-xs">
+                        <div><div class="flex justify-between font-bold mb-1"><span class="text-emerald-800">Beklenen Aylık Gelir</span><span>$${expectedMonthlyIncome.toFixed(2)}</span></div><div class="h-3 bg-slate-100 rounded-full overflow-hidden"><div style="width:${pctW(expectedMonthlyIncome)}%;background:#10b981;" class="h-full rounded-full"></div></div></div>
+                        <div><div class="flex justify-between font-bold mb-1"><span class="text-sky-800">Esnek Bütçe Tavanı</span><span>$${totalFlex.toFixed(2)}</span></div><div class="h-3 bg-slate-100 rounded-full overflow-hidden"><div style="width:${pctW(totalFlex)}%;background:#0284c7;" class="h-full rounded-full"></div></div></div>
+                        <div><div class="flex justify-between font-bold mb-1"><span class="text-red-800">Ay Sonu Harcama Projeksiyonu</span><span>$${projectedSpend.toFixed(2)}</span></div><div class="h-3 bg-slate-100 rounded-full overflow-hidden"><div style="width:${pctW(projectedSpend)}%;background:#ef4444;" class="h-full rounded-full"></div></div></div>
+                    </div>`;
+            }
+
+            // 2. Alerts (10% Income Cap Warning)
+            const alertsWrap = document.getElementById('bp-alerts-wrap');
+            if (alertsWrap) {
+                const highCats = expectedMonthlyIncome > 0 ? rows.filter(r => r.flexBudget > expectedMonthlyIncome * 0.10) : [];
+                if (highCats.length > 0) {
+                    alertsWrap.innerHTML = highCats.map(r => `<div class="text-[11px] font-bold px-3 py-2 rounded-lg" style="background:#fffbeb;border:1px solid #fde68a;color:#92400e;">⚠ <b>${r.category}</b> esnek bütçesi ($${r.flexBudget.toFixed(2)}), beklenen aylık gelirinin %${((r.flexBudget / expectedMonthlyIncome) * 100).toFixed(1)}'ine ulaştı. Tek seferde harcamak nakit akışını daraltabilir; dilersen artığı kumbaraya kilitle.</div>`).join('');
+                    alertsWrap.classList.remove('hidden');
+                } else {
+                    alertsWrap.classList.add('hidden');
+                }
+            }
+
+            // 3. Table Rows
+            const tbody = document.getElementById('bp-table-body');
+            if (tbody) {
+                if (rows.length === 0) {
+                    tbody.innerHTML = '<tr><td colspan="8" class="p-4 text-center text-slate-400 italic">Henüz harcama veya bütçe verisi bulunamadı.</td></tr>';
+                } else {
+                    tbody.innerHTML = rows.map(r => {
+                        const srcBadge = r.sourceLabel === 'Önceki Kontrat'
+                            ? '<span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold" style="background:#fef3c7;color:#92400e;">Önceki Kontrat</span>'
+                            : `<span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold" style="background:#dbeafe;color:#1e40af;">${r.sourceLabel}</span>`;
+                        const escCat = r.category.replace(/'/g, "\\'");
+                        const actBtn = r.rollover > 0
+                            ? `<button type="button" onclick="lockRolloverToGoal('${r.lockKey}', ${r.rollover}, '${escCat}')" class="px-2 py-1 rounded text-[10px] font-bold" style="background:#e0f2fe;color:#0369a1;">🔒 Kumbaraya Aktar</button>`
+                            : (r.isLocked ? '<span class="text-[10px] font-bold text-emerald-600">✓ Kilitlendi</span>' : '<span class="text-slate-300">-</span>');
+                        return `<tr class="border-b hover:bg-slate-50">
+                            <td class="p-2.5 font-extrabold text-slate-800">${r.category}</td>
+                            <td class="p-2.5">${srcBadge}</td>
+                            <td class="p-2.5 text-right font-semibold">$${r.baseAvg.toFixed(2)}</td>
+                            <td class="p-2.5 text-right text-slate-500">$${r.prevSpent.toFixed(2)}</td>
+                            <td class="p-2.5 text-right font-extrabold ${r.rollover > 0 ? 'text-emerald-600' : 'text-slate-400'}">${r.rollover > 0 ? '+$' + r.rollover.toFixed(2) : '$0.00'}</td>
+                            <td class="p-2.5 text-right font-black text-teal-700">$${r.flexBudget.toFixed(2)}</td>
+                            <td class="p-2.5 text-right font-bold ${r.curSpent > r.flexBudget && r.flexBudget > 0 ? 'text-red-600' : 'text-slate-700'}">$${r.curSpent.toFixed(2)}</td>
+                            <td class="p-2.5 text-right whitespace-nowrap">${actBtn}</td>
+                        </tr>`;
+                    }).join('');
+                }
+            }
+
+            // 4. Goal Jar
+            const g = budgetPro.goal || { name: 'Bilgisayar', target: 1500, buffer: 1000, saved: 0, monthly: 200 };
+            if (document.getElementById('bp-goal-name')) document.getElementById('bp-goal-name').value = g.name || 'Bilgisayar';
+            if (document.getElementById('bp-goal-target')) document.getElementById('bp-goal-target').value = g.target || 0;
+            if (document.getElementById('bp-goal-buffer')) document.getElementById('bp-goal-buffer').value = g.buffer || 0;
+            if (document.getElementById('bp-goal-saved')) document.getElementById('bp-goal-saved').value = g.saved || 0;
+            if (document.getElementById('bp-goal-monthly')) document.getElementById('bp-goal-monthly').value = g.monthly || 0;
+
+            const pctGoal = g.target > 0 ? Math.min(100, Math.round((g.saved / g.target) * 1000) / 10) : 0;
+            const remaining = Math.max(0, (g.target || 0) - (g.saved || 0));
+            const monthsEst = (g.monthly > 0 && remaining > 0) ? (remaining / g.monthly).toFixed(1) : '0';
+            const safeThreshold = (Number(g.buffer) || 0) + (Number(g.target) || 0);
+            const gStatus = document.getElementById('bp-goal-status');
+            if (gStatus) {
+                gStatus.innerHTML = `
+                    <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-3">
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <div class="text-sm font-black text-slate-800">💻 Hedef: ${g.name} <span class="text-[10px] px-2 py-0.5 rounded-full bg-red-100 text-red-700 ml-1">Alt Tampon: $${Number(g.buffer).toFixed(0)}</span></div>
+                            <div class="text-sm font-black text-blue-700">$${Number(g.saved).toFixed(2)} / $${Number(g.target).toFixed(2)} (%${pctGoal})</div>
+                        </div>
+                        <div class="h-3 bg-slate-200 rounded-full overflow-hidden"><div style="width:${pctGoal}%;background:linear-gradient(90deg,#2563eb,#10b981);" class="h-full rounded-full"></div></div>
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-xs">
+                            <div class="p-2.5 rounded-lg bg-white border border-slate-200"><div class="text-[10px] font-bold text-slate-400">KALAN TUTAR</div><div class="font-black text-slate-800">$${remaining.toFixed(2)}</div></div>
+                            <div class="p-2.5 rounded-lg bg-white border border-slate-200"><div class="text-[10px] font-bold text-slate-400">GÜVENLİ ALIM EŞİĞİ</div><div class="font-black text-emerald-700">$${safeThreshold.toFixed(0)} (Tampon+Hedef)</div></div>
+                            <div class="p-2.5 rounded-lg bg-white border border-slate-200"><div class="text-[10px] font-bold text-slate-400">TAHMİNİ SÜRE</div><div class="font-black text-blue-700">${remaining <= 0 ? '✓ Alıma Hazır!' : `~${monthsEst} Ay`}</div></div>
+                        </div>
+                    </div>`;
+            }
+        }
+
+        function buildMonthlyBudgetPdfSection(ym) {
+            const data = calcBudgetProRows(ym);
+            const rows = data.rows || [];
+            if (rows.length === 0) return '';
+            const totBase = rows.reduce((s, r) => s + r.baseAvg, 0);
+            const totRoll = rows.reduce((s, r) => s + r.rollover, 0);
+            const totFlex = rows.reduce((s, r) => s + r.flexBudget, 0);
+            const totSpent = rows.reduce((s, r) => s + r.curSpent, 0);
+            const nextRoll = rows.reduce((s, r) => s + Math.max(0, r.flexBudget - r.curSpent), 0);
+            return `<div class="card">
+                <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+                    <div style="font-size:11.5px;font-weight:800;">Bütçe &amp; Esnek Devir Özeti (${fmtTrMonthFull(ym)})</div>
+                    <div style="font-size:9.5px;font-weight:800;color:#0f766e;">Esnek Limit: $${totFlex.toFixed(2)} • Harcanan: $${totSpent.toFixed(2)} • Sonraki Aya Devir: +$${nextRoll.toFixed(2)}</div>
+                </div>
+                <table>
+                    <thead><tr><th>KATEGORİ</th><th>KAYNAK</th><th style="text-align:right;">BAZ</th><th style="text-align:right;">DEVREDEN</th><th style="text-align:right;">ESNEK LİMİT</th><th style="text-align:right;">HARCANAN</th><th style="text-align:right;">KALAN / DEVİR</th></tr></thead>
+                    <tbody>
+                        ${rows.slice(0, 6).map(r => {
+                            const rem = r.flexBudget - r.curSpent;
+                            return `<tr><td><b>${r.category}</b></td><td>${r.sourceLabel}</td><td style="text-align:right;">$${r.baseAvg.toFixed(0)}</td><td style="text-align:right;color:#059669;">+$${r.rollover.toFixed(0)}</td><td style="text-align:right;font-weight:800;">$${r.flexBudget.toFixed(2)}</td><td style="text-align:right;">$${r.curSpent.toFixed(2)}</td><td style="text-align:right;font-weight:800;color:${rem >= 0 ? '#059669' : '#dc2626'};">${rem >= 0 ? '+$' : '-$'}${Math.abs(rem).toFixed(2)}</td></tr>`;
+                        }).join('')}
+                    </tbody>
+                </table>
+            </div>`;
+        }
+
+    
+        // ==================== V.11.7: İNTERAKTİF KONUM & LİMAN/SEA DAY POPUP SİSTEMİ ====================
+        function closeCruiseRouteTimelineModal() {
+            const m = document.getElementById('cruise-route-timeline-modal');
+            if (!m) return;
+            m.classList.add('hidden');
+            m.classList.remove('flex');
+        }
+        function closePortDayDetailModal() {
+            const m = document.getElementById('port-day-detail-modal');
+            if (!m) return;
+            m.classList.add('hidden');
+            m.classList.remove('flex');
+        }
+        function openCruiseRouteTimelineModal(routeCode) {
+            const m = document.getElementById('cruise-route-timeline-modal');
+            const titleEl = document.getElementById('crt-title');
+            const subEl = document.getElementById('crt-sub');
+            const bodyEl = document.getElementById('crt-body');
+            if (!m || !bodyEl) return;
+            const meta = (typeof routeMeta !== 'undefined' && routeMeta[routeCode]) ? routeMeta[routeCode] : null;
+            if (!meta || !meta.start || !meta.end) { alert('Bu sefer için rota tarih bilgisi bulunamadı.'); return; }
+
+            const days = Math.max(1, Math.round((parseYMD(meta.end) - parseYMD(meta.start)) / 86400000) + 1);
+            const todayStr = dateToStr(new Date());
+            if (titleEl) titleEl.innerText = `🚢 Sefer Rotası: ${routeCode} (${days} Gün)`;
+            if (subEl) subEl.innerText = `${fmtTrDateShort(meta.start)} – ${fmtTrDateShort(meta.end)} • Detaylı kalemler için gün/liman satırına dokun`;
+
+            // Collect non-transfer records for this cruise/date range
+            const dayMap = {};
+            (records || []).filter(r => !r.isTransfer && !isTransferCategory(r) && r.date).forEach(r => {
+                const ds = String(r.date).substring(0, 10);
+                if (ds < meta.start || ds > meta.end) return;
+                const eff = r.route || getCruiseForDate(ds);
+                if (eff && eff !== routeCode) return;
+                const v = Number(r.value) || 0;
+                if (!dayMap[ds]) dayMap[ds] = { inc: 0, exp: 0, cnt: 0 };
+                if (r.type === 'INCOME') dayMap[ds].inc += v;
+                else if (r.type === 'OUTGOING') dayMap[ds].exp += v;
+                dayMap[ds].cnt++;
+            });
+
+            const rowsHtml = [];
+            const cur = parseYMD(meta.start);
+            for (let i = 0; i < days; i++) {
+                const ds = dateToStr(cur);
+                const dp = (typeof getRouteDayInfo === 'function' ? getRouteDayInfo(routeCode, ds) : null) || { type: 'port', port: '' };
+                const isSea = String(dp.type || '').toLowerCase() === 'sea';
+                const locLabel = isSea ? '🌊 Sea Day (Açık Deniz)' : `⚓ ${dp.port || 'Port Günü'}`;
+                const typeBadge = isSea
+                    ? '<span class="px-2 py-0.5 rounded-full text-[9px] font-extrabold" style="background:#dbeafe;color:#1e40af;">SEA DAY</span>'
+                    : '<span class="px-2 py-0.5 rounded-full text-[9px] font-extrabold" style="background:#ffedd5;color:#9a3412;">PORT</span>';
+                const isToday = ds === todayStr;
+                const todayBadge = isToday ? '<span class="px-1.5 py-0.5 rounded text-[9px] font-black ml-1" style="background:#0284c7;color:#fff;">BUGÜN</span>' : '';
+                const st = dayMap[ds] || { inc: 0, exp: 0, cnt: 0 };
+                const net = st.inc - st.exp;
+                const isFuture = ds > todayStr && st.cnt === 0;
+                const safeLoc = String(isSea ? 'Sea Day' : (dp.port || 'Port Günü')).replace(/'/g, "\\'");
+                const safeRc = String(routeCode).replace(/'/g, "\\'");
+
+                rowsHtml.push(`<div onclick="openPortDayDetailModal('${safeRc}', '${ds}', '${safeLoc}', ${isSea ? 'true' : 'false'})" class="p-3 rounded-xl bg-white border ${isToday ? 'border-sky-500 ring-2 ring-sky-200' : 'border-slate-200'} hover:border-sky-400 hover:bg-sky-50/40 cursor-pointer transition grid grid-cols-1 sm:grid-cols-12 items-center gap-2">
+                    <div class="sm:col-span-5 min-w-0">
+                        <div class="text-xs font-extrabold text-slate-800 flex flex-wrap items-center gap-1">${i + 1}. Gün (${fmtTrDateShort(ds)}) ${typeBadge}${todayBadge}</div>
+                        <div class="text-[11px] font-bold text-slate-600 truncate mt-0.5">${locLabel}</div>
+                    </div>
+                    <div class="sm:col-span-6 grid grid-cols-3 gap-2 text-xs">
+                        <div><span class="text-[9px] text-slate-400 font-bold block">GİRİŞ</span><span class="font-extrabold ${st.inc > 0 ? 'text-emerald-600' : 'text-slate-400'}">${st.inc > 0 ? '+$' + st.inc.toFixed(2) : '$0.00'}</span></div>
+                        <div><span class="text-[9px] text-slate-400 font-bold block">ÇIKIŞ</span><span class="font-extrabold ${st.exp > 0 ? 'text-red-600' : 'text-slate-400'}">${st.exp > 0 ? '-$' + st.exp.toFixed(2) : '$0.00'}</span></div>
+                        <div><span class="text-[9px] text-slate-400 font-bold block">NET</span><span class="font-black ${isFuture ? 'text-slate-400' : (net >= 0 ? 'text-blue-600' : 'text-red-600')}">${isFuture ? 'Planlı' : ((net >= 0 ? '+$' : '-$') + Math.abs(net).toFixed(2))}</span></div>
+                    </div>
+                    <div class="sm:col-span-1 text-right text-[11px] font-extrabold text-sky-600 whitespace-nowrap">${st.cnt > 0 ? `${st.cnt} →` : 'Detay →'}</div>
+                </div>`);
+                cur.setDate(cur.getDate() + 1);
+            }
+            bodyEl.innerHTML = rowsHtml.join('');
+            m.classList.remove('hidden');
+            m.classList.add('flex');
+        }
+
+        function openPortDayDetailModal(routeCode, dateStr, locName, isSea) {
+            const m = document.getElementById('port-day-detail-modal');
+            const titleEl = document.getElementById('pdd-title');
+            const subEl = document.getElementById('pdd-sub');
+            const bodyEl = document.getElementById('pdd-body');
+            const addBtn = document.getElementById('pdd-add-btn');
+            if (!m || !bodyEl) return;
+
+            if (titleEl) titleEl.innerText = `${isSea ? '🌊' : '⚓'} ${locName} • ${fmtTrDateShort(dateStr)}`;
+            if (subEl) subEl.innerText = `Sefer: ${routeCode} • ${isSea ? 'Açık Deniz Günü' : 'Liman Günü'} (${dateStr})`;
+            if (addBtn) {
+                addBtn.onclick = () => {
+                    closePortDayDetailModal();
+                    closeCruiseRouteTimelineModal();
+                    switchTab('entries', document.getElementById('nav-entries'));
+                    const dInp = document.getElementById('entry-date');
+                    if (dInp) dInp.value = dateStr;
+                };
+            }
+
+            const dayRecs = (records || []).filter(r => {
+                if (r.isTransfer || isTransferCategory(r) || !r.date) return false;
+                if (String(r.date).substring(0, 10) !== dateStr) return false;
+                const eff = r.route || getCruiseForDate(dateStr);
+                return !eff || eff === routeCode;
+            });
+
+            let inc = 0, exp = 0;
+            dayRecs.forEach(r => {
+                const v = Number(r.value) || 0;
+                if (r.type === 'INCOME') inc += v;
+                else if (r.type === 'OUTGOING') exp += v;
+            });
+            const net = inc - exp;
+
+            const accLabel = (a) => a === 'BANK' ? 'Banka' : (a === 'FOLIO' ? 'Folio' : 'Cüzdan');
+            const rowsHtml = dayRecs.length ? `<div class="bg-white rounded-xl border border-slate-200 overflow-hidden"><table class="w-full text-left border-collapse text-xs">
+                <thead><tr class="bg-slate-50 border-b text-[10px] text-slate-500 uppercase"><th class="p-2.5">Tür</th><th class="p-2.5">Kategori &amp; Detay</th><th class="p-2.5">Hesap</th><th class="p-2.5 text-right">Tutar</th></tr></thead>
+                <tbody>
+                    ${dayRecs.map(r => {
+                        const isInc = r.type === 'INCOME';
+                        const v = Number(r.value) || 0;
+                        const detail = [r.subCategory, r.note || r.desc, (r.quantity && r.quantity > 1) ? `${r.quantity} adet` : ''].filter(Boolean).join(' • ');
+                        return `<tr class="border-b last:border-b-0">
+                            <td class="p-2.5 font-extrabold ${isInc ? 'text-emerald-600' : 'text-red-600'} whitespace-nowrap">${isInc ? '▲ GELİR' : '▼ GİDER'}</td>
+                            <td class="p-2.5"><div class="font-bold text-slate-800">${r.categoryName || 'Diğer'}</div>${detail ? `<div class="text-[10px] text-slate-500">${detail}</div>` : ''}</td>
+                            <td class="p-2.5 text-[11px] font-semibold text-slate-600">${accLabel(r.account)}</td>
+                            <td class="p-2.5 text-right font-black ${isInc ? 'text-emerald-600' : 'text-red-600'} whitespace-nowrap">${isInc ? '+$' : '-$'}${v.toFixed(2)}</td>
+                        </tr>`;
+                    }).join('')}
+                </tbody>
+            </table></div>` : `<div class="p-6 text-center text-xs text-slate-400 italic bg-white rounded-xl border border-slate-200">Bu günde henüz gelir veya harcama kaydı bulunmuyor.</div>`;
+
+            bodyEl.innerHTML = `
+                <div class="grid grid-cols-3 gap-2.5">
+                    <div class="p-2.5 rounded-xl bg-white border border-slate-200 text-center"><div class="text-[9px] font-bold text-slate-400 uppercase">Toplam Giriş</div><div class="text-sm sm:text-base font-black text-emerald-600">+$${inc.toFixed(2)}</div></div>
+                    <div class="p-2.5 rounded-xl bg-white border border-slate-200 text-center"><div class="text-[9px] font-bold text-slate-400 uppercase">Toplam Çıkış</div><div class="text-sm sm:text-base font-black text-red-600">-$${exp.toFixed(2)}</div></div>
+                    <div class="p-2.5 rounded-xl bg-white border border-slate-200 text-center"><div class="text-[9px] font-bold text-slate-400 uppercase">Gün Net</div><div class="text-sm sm:text-base font-black ${net >= 0 ? 'text-blue-600' : 'text-red-600'}">${net >= 0 ? '+$' : '-$'}${Math.abs(net).toFixed(2)}</div></div>
+                </div>
+                ${rowsHtml}
+            `;
+            m.classList.remove('hidden');
+            m.classList.add('flex');
+        }
+
+    
+        // ==================== V.11.7: BÜTÇE <-> KAZANÇ SİMÜLASYONU ENTEGRASYONU ====================
+        function renderBudgetProjectionEocCard() {
+            const el = document.getElementById('proj-budget-eoc-card');
+            if (!el || typeof calcBudgetProRows !== 'function') return;
+
+            const bpData = calcBudgetProRows();
+            const rows = bpData.rows || [];
+            const totalBase = rows.reduce((s, r) => s + r.baseAvg, 0);
+            const totalFlex = rows.reduce((s, r) => s + r.flexBudget, 0);
+            const dailyBudgetFlex = totalFlex / 30;
+            const dailyBudgetBase = totalBase / 30;
+
+            // Active contract remaining days
+            const today = new Date(); today.setHours(0, 0, 0, 0);
+            let remDays = 0, contractLabel = 'Aktif Kontrat';
+            if (typeof safakData !== 'undefined' && safakData.isActive && safakData.end) {
+                const endDt = parseYMD(safakData.end);
+                remDays = Math.max(0, Math.round((endDt - today) / 86400000));
+                contractLabel = `${safakData.name || 'Kontrat'} (${safakData.end} bitiş • ${remDays} gün kaldı)`;
+            }
+
+            // Historical daily income & actual daily expense (non-transfer)
+            const recs = (records || []).filter(r => !r.isTransfer && !isTransferCategory(r) && r.date);
+            const dates = recs.map(r => String(r.date).substring(0, 10)).sort();
+            const spanDays = dates.length > 0 ? Math.max(1, Math.round((parseYMD(dates[dates.length - 1]) - parseYMD(dates[0])) / 86400000) + 1) : 1;
+            const totInc = recs.filter(r => r.type === 'INCOME').reduce((s, r) => s + (Number(r.value) || 0), 0);
+            const totExp = recs.filter(r => r.type === 'OUTGOING').reduce((s, r) => s + (Number(r.value) || 0), 0);
+            const dailyInc = totInc / spanDays;
+            const dailyActualExp = totExp / spanDays;
+
+            // Current liquid balance (Bank + Wallet)
+            let bankNet = 0, walletNet = 0;
+            (records || []).forEach(r => {
+                const v = Number(r.value) || 0;
+                if (r.account === 'BANK') bankNet += (r.type === 'INCOME' ? v : -v);
+                else if (r.account === 'WALLET') walletNet += (r.type === 'INCOME' ? v : -v);
+            });
+            const curLiquid = bankNet + walletNet;
+
+            const estRemIncome = remDays * dailyInc;
+            const estRemActualExp = remDays * dailyActualExp;
+            const estRemBudgetExp = remDays * dailyBudgetFlex;
+            const estRemBaseExp = remDays * dailyBudgetBase;
+
+            const eocActualNet = curLiquid + estRemIncome - estRemActualExp;
+            const eocBudgetNet = curLiquid + estRemIncome - estRemBudgetExp;
+            const eocBaseNet = curLiquid + estRemIncome - estRemBaseExp;
+            const diffVsActual = eocBudgetNet - eocActualNet;
+
+            const g = (typeof budgetPro !== 'undefined' && budgetPro.goal) ? budgetPro.goal : { name: 'Bilgisayar', target: 1500, buffer: 1000 };
+            const safeReq = (Number(g.target) || 0) + (Number(g.buffer) || 0);
+            const goalCovered = eocBudgetNet >= safeReq;
+
+            const fmt = (v) => `${v < 0 ? '-$' : '$'}${Math.abs(v).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+
+            el.innerHTML = `
+                <div class="p-4 border-b bg-slate-50 flex flex-wrap items-center justify-between gap-2">
+                    <h3 class="font-bold text-slate-700 flex items-center gap-1.5 text-sm">
+                        <span class="material-icons text-teal-600 text-base">account_balance</span> Bütçe Uyumlu Kontrat Sonu Öngörüsü
+                    </h3>
+                    <span class="text-[10px] font-bold text-slate-500">${contractLabel}</span>
+                </div>
+                <div class="p-4 sm:p-5 bg-white space-y-4">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+                        <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
+                            <div class="text-[10px] font-bold text-slate-500 uppercase">Aylık Esnek Bütçe</div>
+                            <div class="text-lg font-black text-teal-700">${fmt(totalFlex)}</div>
+                            <div class="text-[10px] text-slate-500 font-semibold">Günlük: ${fmt(dailyBudgetFlex)} • Baz: ${fmt(totalBase)}</div>
+                        </div>
+                        <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
+                            <div class="text-[10px] font-bold text-slate-500 uppercase">Kalan ${remDays} Gün Bütçe Gideri</div>
+                            <div class="text-lg font-black text-red-600">-${fmt(estRemBudgetExp)}</div>
+                            <div class="text-[10px] text-slate-500 font-semibold">Mevcut hızla: -${fmt(estRemActualExp)}</div>
+                        </div>
+                        <div class="p-3 rounded-xl border" style="background:#f0fdf4;border-color:#86efac;">
+                            <div class="text-[10px] font-bold text-emerald-800 uppercase">Bütçeye Uyarsan Kontrat Sonu</div>
+                            <div class="text-lg font-black text-emerald-700">${fmt(eocBudgetNet)}</div>
+                            <div class="text-[10px] text-emerald-700 font-bold">Baz Bütçeyle (%0 devir): ${fmt(eocBaseNet)}</div>
+                        </div>
+                        <div class="p-3 rounded-xl border" style="background:${diffVsActual >= 0 ? '#eff6ff' : '#fffbeb'};border-color:${diffVsActual >= 0 ? '#93c5fd' : '#fde68a'};">
+                            <div class="text-[10px] font-bold text-slate-600 uppercase">Mevcut Hıza Göre Fark</div>
+                            <div class="text-lg font-black ${diffVsActual >= 0 ? 'text-blue-700' : 'text-amber-700'}">${diffVsActual >= 0 ? '+' : ''}${fmt(diffVsActual)}</div>
+                            <div class="text-[10px] text-slate-600 font-semibold">Mevcut hız tahmini: ${fmt(eocActualNet)}</div>
+                        </div>
+                    </div>
+                    <div class="p-3 rounded-xl text-xs flex flex-wrap items-center justify-between gap-2" style="background:${goalCovered ? '#ecfdf5' : '#fffbeb'};border:1px solid ${goalCovered ? '#6ee7b7' : '#fde68a'};color:${goalCovered ? '#065f46' : '#92400e'};">
+                        <span>💻 <b>${g.name || 'Hedef'} (${fmt(g.target)}) + Alt Tampon (${fmt(g.buffer)}) = ${fmt(safeReq)}:</b> ${goalCovered ? `Bütçe planına uyduğunda kontrat sonunda hedefin ve tamponun <b>rahatlıkla karşılanıyor</b> (+${fmt(eocBudgetNet - safeReq)} fazla).` : `Mevcut bütçe projeksiyonuyla hedef eşiğine ${fmt(safeReq - eocBudgetNet)} kaldı.`}</span>
+                        <button type="button" onclick="switchTab('budget', document.getElementById('nav-budget'))" class="px-3 py-1 rounded-lg text-[11px] font-extrabold" style="background:#0f766e;color:#fff;">Bütçeyi Düzenle</button>
+                    </div>
+                </div>`;
+        }
+
+    
+        // ==================== V.11.7: ALTIN/GÜMÜŞ RASYOSU & PORTFÖY PDF KARNESİ ====================
+        function getGoldSilverStats() {
+            const gs = (typeof gsState !== 'undefined' && gsState) ? gsState : { prices: { gold: { gram: 0, ons: 0 }, silver: { gram: 0, ons: 0 }, usdTry: 40 }, portfolio: { gold: [], silver: [] }, rsi: { gold: { current: 55, target: 70 }, silver: { current: 50, target: 65 } }, priceHistory: { labels: [], gold: [], silver: [] } };
+            const gGramP = Number(gs.prices?.gold?.gram || 0);
+            const sGramP = Number(gs.prices?.silver?.gram || 0);
+            const gOnsP = Number(gs.prices?.gold?.ons || 0);
+            const sOnsP = Number(gs.prices?.silver?.ons || 0);
+            const usdTry = Number(gs.prices?.usdTry || 40) || 40;
+
+            const ratio = (gOnsP > 0 && sOnsP > 0) ? (gOnsP / sOnsP) : ((gGramP > 0 && sGramP > 0) ? (gGramP / sGramP) : 0);
+
+            const summarizeAsset = (arr, curGramPrice) => {
+                let grams = 0, costTry = 0, buyGrams = 0, buyTry = 0;
+                (arr || []).forEach(t => {
+                    const amt = Number(t.amount || t.gram || 0);
+                    const pr = Number(t.price || t.unitPrice || 0);
+                    const tot = amt * pr;
+                    if (t.type === 'sell') {
+                        grams -= amt;
+                        costTry -= tot;
+                    } else {
+                        grams += amt;
+                        costTry += tot;
+                        buyGrams += amt;
+                        buyTry += tot;
+                    }
+                });
+                grams = Math.max(0, grams);
+                const avgCostTry = buyGrams > 0 ? (buyTry / buyGrams) : 0;
+                const valTry = grams * curGramPrice;
+                const valUsd = usdTry > 0 ? (valTry / usdTry) : 0;
+                const netCostTry = Math.max(0, costTry);
+                const netCostUsd = usdTry > 0 ? (netCostTry / usdTry) : 0;
+                const profitTry = valTry - netCostTry;
+                const profitPct = netCostTry > 0 ? (profitTry / netCostTry) * 100 : 0;
+                return { grams, avgCostTry, valTry, valUsd, netCostTry, netCostUsd, profitTry, profitPct };
+            };
+
+            const gold = summarizeAsset(gs.portfolio?.gold, gGramP);
+            const silver = summarizeAsset(gs.portfolio?.silver, sGramP);
+            const totalValTry = gold.valTry + silver.valTry;
+            const totalValUsd = gold.valUsd + silver.valUsd;
+            const totalCostTry = gold.netCostTry + silver.netCostTry;
+            const totalCostUsd = gold.netCostUsd + silver.netCostUsd;
+            const totalProfitUsd = totalValUsd - totalCostUsd;
+            const totalProfitPct = totalCostTry > 0 ? ((totalValTry - totalCostTry) / totalCostTry) * 100 : 0;
+            const goldShare = totalValTry > 0 ? (gold.valTry / totalValTry) * 100 : 0;
+            const silverShare = totalValTry > 0 ? (silver.valTry / totalValTry) * 100 : 0;
+
+            return { gs, gGramP, sGramP, gOnsP, sOnsP, usdTry, ratio, gold, silver, totalValTry, totalValUsd, totalCostTry, totalCostUsd, totalProfitUsd, totalProfitPct, goldShare, silverShare };
+        }
+
+        function renderGoldSilverRatioBanner() {
+            const el = document.getElementById('gs-ratio-banner');
+            if (!el) return;
+            const st = getGoldSilverStats();
+            const r = st.ratio;
+            let sigText = 'Veri bekleniyor', sigBg = '#334155', sigColor = '#f8fafc';
+            if (r >= 80) {
+                sigText = 'Gümüş Altına Göre İskontolu (Gümüş Avantajlı)';
+                sigBg = '#0369a1'; sigColor = '#ffffff';
+            } else if (r >= 65) {
+                sigText = 'Dengeli Tarihsel Bant (Kademeli Birikim)';
+                sigBg = '#0f766e'; sigColor = '#ffffff';
+            } else if (r > 0) {
+                sigText = 'Rasyo Düşük (Altına Geçiş Fırsatı)';
+                sigBg = '#b45309'; sigColor = '#ffffff';
+            }
+            el.innerHTML = `
+                <div class="flex flex-wrap items-center gap-3">
+                    <div class="px-3 py-1.5 rounded-xl font-black text-sm" style="background:rgba(245,158,11,0.16);color:#f59e0b;border:1px solid rgba(245,158,11,0.35);">
+                        ⚖️ Altın / Gümüş Rasyosu: ${r > 0 ? r.toFixed(1) + 'x' : '-'}
+                    </div>
+                    <span class="px-2.5 py-1 rounded-full text-[11px] font-extrabold" style="background:${sigBg};color:${sigColor};">${sigText}</span>
+                </div>
+                <div class="flex flex-wrap items-center gap-3 text-xs font-bold">
+                    <span>Toplam Portföy: <b class="text-amber-400">$${st.totalValUsd.toFixed(2)}</b> (₺${Math.round(st.totalValTry).toLocaleString('tr-TR')})</span>
+                    <span class="${st.totalProfitUsd >= 0 ? 'text-emerald-400' : 'text-rose-400'}">Kâr: ${st.totalProfitUsd >= 0 ? '+$' : '-$'}${Math.abs(st.totalProfitUsd).toFixed(2)} (%${st.totalProfitPct.toFixed(1)})</span>
+                </div>`;
+        }
+
+        function openGoldSilverPdfReport() {
+            const st = getGoldSilverStats();
+            const ph = st.gs.priceHistory || { labels: [], gold: [], silver: [] };
+            let trendSvg = '<div style="font-size:11px;color:#64748b;padding:24px 0;text-align:center;">Fiyat geçmişi verisi biriktikçe % değişim eğrisi çizilir.</div>';
+            if (ph.gold && ph.gold.length >= 2) {
+                const len = Math.min(ph.gold.length, 12);
+                const gSlice = ph.gold.slice(-len).map(Number);
+                const sSlice = (ph.silver || []).slice(-len).map(Number);
+                const lSlice = (ph.labels || []).slice(-len);
+                const g0 = gSlice[0] || 1, s0 = sSlice[0] || 1;
+                const gPct = gSlice.map(v => ((v - g0) / g0) * 100);
+                const sPct = sSlice.length === gSlice.length ? sSlice.map(v => ((v - s0) / s0) * 100) : gPct.map(() => 0);
+                const allP = [...gPct, ...sPct, 0];
+                const pMin = Math.min(...allP), pMax = Math.max(...allP, pMin + 2);
+                const W = 720, H = 128, pL = 40, pR = 20, pT = 18, pB = 26;
+                const cW = W - pL - pR, cH = H - pT - pB;
+                const mk = (arr) => arr.map((v, i) => ({
+                    x: arr.length === 1 ? pL + cW / 2 : pL + (i / (arr.length - 1)) * cW,
+                    y: pT + cH - ((v - pMin) / (pMax - pMin)) * cH,
+                    v
+                }));
+                const gC = mk(gPct), sC = mk(sPct);
+                const zeroY = pT + cH - ((0 - pMin) / (pMax - pMin)) * cH;
+                const gLast = gPct[gPct.length - 1], sLast = sPct[sPct.length - 1];
+                trendSvg = `<svg viewBox="0 0 ${W} ${H}" width="100%" height="${H}" xmlns="http://www.w3.org/2000/svg">
+                    <line x1="${pL}" y1="${zeroY.toFixed(1)}" x2="${W - pR}" y2="${zeroY.toFixed(1)}" stroke="#cbd5e1" stroke-width="1"/>
+                    <polyline fill="none" stroke="#d97706" stroke-width="2.4" points="${gC.map(c => `${c.x.toFixed(1)},${c.y.toFixed(1)}`).join(' ')}"/>
+                    <polyline fill="none" stroke="#475569" stroke-width="2.2" stroke-dasharray="5,3" points="${sC.map(c => `${c.x.toFixed(1)},${c.y.toFixed(1)}`).join(' ')}"/>
+                    <text x="${W - pR}" y="${(gC[gC.length - 1].y - 6).toFixed(1)}" text-anchor="end" font-size="8.5" font-weight="800" fill="#b45309">Altın ${gLast >= 0 ? '+' : ''}%${gLast.toFixed(1)}</text>
+                    <text x="${W - pR}" y="${(sC[sC.length - 1].y - 6).toFixed(1)}" text-anchor="end" font-size="8.5" font-weight="800" fill="#334155">Gümüş ${sLast >= 0 ? '+' : ''}%${sLast.toFixed(1)}</text>
+                    <text x="${pL}" y="${H - 8}" font-size="8" fill="#64748b">${lSlice[0] || ''}</text>
+                    <text x="${W - pR}" y="${H - 8}" text-anchor="end" font-size="8" fill="#64748b">${lSlice[lSlice.length - 1] || ''}</text>
+                </svg>`;
+            }
+
+            const allTx = [
+                ...(st.gs.portfolio?.gold || []).map(t => ({ ...t, asset: '🟡 Altın' })),
+                ...(st.gs.portfolio?.silver || []).map(t => ({ ...t, asset: '⚪ Gümüş' }))
+            ].sort((a, b) => String(b.date || '').localeCompare(String(a.date || ''))).slice(0, 8);
+
+            const txHtml = allTx.length ? `<table>
+                <thead><tr><th>TARİH</th><th>VARLIK</th><th>İŞLEM</th><th style="text-align:right;">MİKTAR</th><th style="text-align:right;">BİRİM (₺)</th><th style="text-align:right;">TOPLAM (₺)</th><th style="text-align:right;">USD KARŞILIĞI</th></tr></thead>
+                <tbody>
+                    ${allTx.map(t => {
+                        const amt = Number(t.amount || t.gram || 0);
+                        const pr = Number(t.price || t.unitPrice || 0);
+                        const totTry = amt * pr;
+                        const totUsd = st.usdTry > 0 ? totTry / st.usdTry : 0;
+                        const isSell = t.type === 'sell';
+                        return `<tr><td>${t.date || '-'}</td><td>${t.asset}</td><td style="font-weight:800;color:${isSell ? '#dc2626' : '#059669'};">${isSell ? 'Satış' : 'Alış'}</td><td style="text-align:right;">${amt.toFixed(2)} gr</td><td style="text-align:right;">₺${pr.toLocaleString('tr-TR')}</td><td style="text-align:right;">₺${Math.round(totTry).toLocaleString('tr-TR')}</td><td style="text-align:right;font-weight:800;">$${totUsd.toFixed(2)}</td></tr>`;
+                    }).join('')}
+                </tbody>
+            </table>` : '<p style="font-size:11px;color:#64748b;">Henüz alım/satım işlemi bulunmuyor.</p>';
+
+            const ratioSig = st.ratio >= 80 ? 'Gümüş altına göre iskontolu' : (st.ratio >= 65 ? 'Dengeli bant' : (st.ratio > 0 ? 'Altın avantajlı' : '-'));
+            const gRsi = st.gs.rsi?.gold || { current: '-', target: '-' };
+            const sRsi = st.gs.rsi?.silver || { current: '-', target: '-' };
+
+            const bodyHtml = `
+                <div class="hdr" style="background:linear-gradient(135deg,#0f172a 0%,#b45309 100%);">
+                    <div>
+                        <div style="font-size:16px;font-weight:800;">FinPro • Altın &amp; Gümüş Portföy Karnesi</div>
+                        <div style="font-size:10.5px;opacity:0.9;margin-top:2px;">USD/TRY: <b>₺${st.usdTry.toFixed(2)}</b> • Gram Altın: <b>₺${st.gGramP.toLocaleString('tr-TR')}</b> • Gram Gümüş: <b>₺${st.sGramP.toLocaleString('tr-TR')}</b></div>
+                    </div>
+                    <div style="text-align:right;">
+                        <div style="background:rgba(255,255,255,0.2);padding:3px 10px;border-radius:99px;font-size:10px;font-weight:800;">RASYO: ${st.ratio > 0 ? st.ratio.toFixed(1) + 'x' : '-'}</div>
+                        <div style="font-size:9.5px;opacity:0.85;margin-top:3px;">${fmtTrDateShort(dateToStr(new Date()))}</div>
+                    </div>
+                </div>
+                <div class="grid4">
+                    <div class="kpi"><div style="font-size:9px;font-weight:700;color:#64748b;">TOPLAM PORTFÖY</div><div style="font-size:18px;font-weight:900;color:#b45309;">$${st.totalValUsd.toFixed(2)}</div><div style="font-size:9.5px;color:#64748b;">₺${Math.round(st.totalValTry).toLocaleString('tr-TR')}</div></div>
+                    <div class="kpi"><div style="font-size:9px;font-weight:700;color:#64748b;">NET MALİYET (USD)</div><div style="font-size:18px;font-weight:900;color:#334155;">$${st.totalCostUsd.toFixed(2)}</div><div style="font-size:9.5px;color:#64748b;">₺${Math.round(st.totalCostTry).toLocaleString('tr-TR')}</div></div>
+                    <div class="kpi"><div style="font-size:9px;font-weight:700;color:#64748b;">NET GERÇEK KÂR</div><div style="font-size:18px;font-weight:900;color:${st.totalProfitUsd >= 0 ? '#059669' : '#dc2626'};">${st.totalProfitUsd >= 0 ? '+$' : '-$'}${Math.abs(st.totalProfitUsd).toFixed(2)}</div><div style="font-size:9.5px;color:#64748b;">Getiri: %${st.totalProfitPct.toFixed(1)}</div></div>
+                    <div class="kpi"><div style="font-size:9px;font-weight:700;color:#64748b;">ALTIN / GÜMÜŞ RASYO</div><div style="font-size:18px;font-weight:900;color:#0369a1;">${st.ratio > 0 ? st.ratio.toFixed(1) + 'x' : '-'}</div><div style="font-size:9.5px;color:#64748b;">${ratioSig}</div></div>
+                </div>
+                <div class="card">
+                    <div style="font-size:11.5px;font-weight:800;margin-bottom:4px;">1. Altın &amp; Gümüş Fiyat Değişim Trendi</div>
+                    ${trendSvg}
+                </div>
+                <div class="grid2">
+                    <div class="card" style="margin-bottom:0;">
+                        <div style="display:flex;justify-content:space-between;margin-bottom:6px;"><span style="font-size:11.5px;font-weight:800;">2. Portföy Ağırlık Dağılımı</span><span style="font-size:10px;color:#64748b;">Au %${st.goldShare.toFixed(1)} • Ag %${st.silverShare.toFixed(1)}</span></div>
+                        <div style="height:9px;background:#e2e8f0;border-radius:99px;overflow:hidden;display:flex;margin-bottom:8px;">
+                            <div style="width:${st.goldShare}%;background:#f59e0b;"></div>
+                            <div style="width:${st.silverShare}%;background:#64748b;"></div>
+                        </div>
+                        <table>
+                            <thead><tr><th>VARLIK</th><th style="text-align:right;">MİKTAR</th><th style="text-align:right;">ORT. MALİYET</th><th style="text-align:right;">GÜNCEL</th></tr></thead>
+                            <tbody>
+                                <tr><td><b>🟡 Altın</b></td><td style="text-align:right;">${st.gold.grams.toFixed(2)} gr</td><td style="text-align:right;">₺${Math.round(st.gold.avgCostTry).toLocaleString('tr-TR')}</td><td style="text-align:right;font-weight:800;color:#b45309;">$${st.gold.valUsd.toFixed(0)}</td></tr>
+                                <tr><td><b>⚪ Gümüş</b></td><td style="text-align:right;">${st.silver.grams.toFixed(1)} gr</td><td style="text-align:right;">₺${st.silver.avgCostTry.toFixed(1)}</td><td style="text-align:right;font-weight:800;color:#334155;">$${st.silver.valUsd.toFixed(0)}</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="card" style="margin-bottom:0;">
+                        <div style="font-size:11.5px;font-weight:800;margin-bottom:6px;">3. RSI &amp; Kâr Durumu Özeti</div>
+                        <table>
+                            <thead><tr><th>METRİK</th><th style="text-align:center;">ALTIN</th><th style="text-align:center;">GÜMÜŞ</th></tr></thead>
+                            <tbody>
+                                <tr><td><b>Güncel / Hedef RSI</b></td><td style="text-align:center;">${gRsi.current} / ${gRsi.target}</td><td style="text-align:center;">${sRsi.current} / ${sRsi.target}</td></tr>
+                                <tr><td><b>Net Kâr (%)</b></td><td style="text-align:center;font-weight:800;color:${st.gold.profitPct >= 0 ? '#059669' : '#dc2626'};">%${st.gold.profitPct.toFixed(1)}</td><td style="text-align:center;font-weight:800;color:${st.silver.profitPct >= 0 ? '#059669' : '#dc2626'};">%${st.silver.profitPct.toFixed(1)}</td></tr>
+                                <tr><td><b>Güncel Gram (₺)</b></td><td style="text-align:center;">₺${st.gGramP.toLocaleString('tr-TR')}</td><td style="text-align:center;">₺${st.sGramP.toLocaleString('tr-TR')}</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+                <div class="card">
+                    <div style="font-size:11.5px;font-weight:800;margin-bottom:6px;">4. Son Alım / Satım İşlemleri</div>
+                    ${txHtml}
+                </div>
+                <div style="background:#fffbeb;border:1px solid #fde68a;border-radius:10px;padding:9px 12px;font-size:10.5px;color:#78350f;">
+                    <b>Portföy Değerlendirmesi:</b> Toplam <b>$${st.totalValUsd.toFixed(2)}</b> değerindeki portföyün güncel net getirisi <b>%${st.totalProfitPct.toFixed(1)}</b> seviyesindedir. Altın/Gümüş rasyosu <b>${st.ratio > 0 ? st.ratio.toFixed(1) + 'x' : '-'}</b> (${ratioSig}).
+                </div>`;
+            openFinProPdfModal('Altın & Gümüş Portföy Karnesi', bodyHtml);
+        }
+
+        document.addEventListener('DOMContentLoaded', () => { try { renderGoldSilverRatioBanner(); } catch(e) {} });
+        try { setTimeout(() => { try { renderGoldSilverRatioBanner(); } catch(e) {} }, 300); } catch(e) {}
+
+    
+        // ==================== V.11.7: HİBRİT TRADINGVIEW + OFFLINE ÖNBELLEK GRAFİĞİ ====================
+        const TV_CACHE_DB = 'FinProTVCacheDB';
+        const TV_CACHE_STORE = 'candles';
+        let tvHybridState = { symbol: 'XAUUSD', mode: navigator.onLine ? 'live' : 'offline', loadedOnce: false };
+
+        function openTvCacheDB() {
+            return new Promise((resolve, reject) => {
+                if (!window.indexedDB) { reject(new Error('IndexedDB yok')); return; }
+                const req = indexedDB.open(TV_CACHE_DB, 1);
+                req.onupgradeneeded = (e) => {
+                    const db = e.target.result;
+                    if (!db.objectStoreNames.contains(TV_CACHE_STORE)) db.createObjectStore(TV_CACHE_STORE, { keyPath: 'symbol' });
+                };
+                req.onsuccess = () => resolve(req.result);
+                req.onerror = () => reject(req.error);
+            });
+        }
+        async function saveTvCandlesCache(symbol, candles, source) {
+            try {
+                const db = await openTvCacheDB();
+                return new Promise((resolve) => {
+                    const tx = db.transaction(TV_CACHE_STORE, 'readwrite');
+                    tx.objectStore(TV_CACHE_STORE).put({ symbol, candles, source: source || 'auto', updatedAt: Date.now() });
+                    tx.oncomplete = () => resolve(true);
+                    tx.onerror = () => resolve(false);
+                });
+            } catch (e) { return false; }
+        }
+        async function getTvCandlesCache(symbol) {
+            try {
+                const db = await openTvCacheDB();
+                return new Promise((resolve) => {
+                    const tx = db.transaction(TV_CACHE_STORE, 'readonly');
+                    const req = tx.objectStore(TV_CACHE_STORE).get(symbol);
+                    req.onsuccess = () => resolve(req.result || null);
+                    req.onerror = () => resolve(null);
+                });
+            } catch (e) { return null; }
+        }
+
+        function syncGsHistoryToTvCache() {
+            if (typeof gsState === 'undefined' || !gsState || !gsState.priceHistory) return;
+            const ph = gsState.priceHistory;
+            const labels = ph.labels || [];
+            if (Array.isArray(ph.gold) && ph.gold.length >= 2) {
+                const usd = Number(gsState.prices?.usdTry || 40) || 40;
+                const gCandles = ph.gold.map((v, i) => {
+                    const c = Number(v) || 0;
+                    const prev = i > 0 ? (Number(ph.gold[i - 1]) || c) : c;
+                    return { t: labels[i] || `G${i + 1}`, o: prev, h: Math.max(prev, c) * 1.004, l: Math.min(prev, c) * 0.996, c };
+                });
+                saveTvCandlesCache('XAUUSD', gCandles, 'FinPro Fiyat Geçmişi (₺/gr)');
+                if (Array.isArray(ph.silver) && ph.silver.length >= 2) {
+                    const sCandles = ph.silver.map((v, i) => {
+                        const c = Number(v) || 0;
+                        const prev = i > 0 ? (Number(ph.silver[i - 1]) || c) : c;
+                        return { t: labels[i] || `G${i + 1}`, o: prev, h: Math.max(prev, c) * 1.006, l: Math.min(prev, c) * 0.994, c };
+                    });
+                    saveTvCandlesCache('XAGUSD', sCandles, 'FinPro Fiyat Geçmişi (₺/gr)');
+                }
+                if (usd > 0) {
+                    saveTvCandlesCache('USDTRY', [{ t: 'Güncel', o: usd, h: usd, l: usd, c: usd }], 'FinPro Kur');
+                }
+            }
+        }
+
+        function setTvHybridSymbol(sym) {
+            tvHybridState.symbol = sym;
+            ['XAUUSD', 'XAGUSD', 'USDTRY'].forEach(s => {
+                const b = document.getElementById('tv-sym-' + s);
+                if (!b) return;
+                if (s === sym) { b.style.background = '#2563eb'; b.style.color = '#ffffff'; }
+                else { b.style.background = '#1e293b'; b.style.color = '#cbd5e1'; }
+            });
+            renderTvHybridChart();
+        }
+
+        function setTvHybridMode(mode) {
+            if (mode === 'live' && !navigator.onLine) {
+                mode = 'offline';
+            }
+            tvHybridState.mode = mode;
+            renderTvHybridChart();
+        }
+
+        function initTvHybridChart() {
+            syncGsHistoryToTvCache();
+            if (!tvHybridState.loadedOnce) {
+                tvHybridState.mode = navigator.onLine ? 'live' : 'offline';
+                tvHybridState.loadedOnce = true;
+            }
+            renderTvHybridChart();
+        }
+
+        function calcEmaSeries(vals, period) {
+            if (!vals.length) return [];
+            const k = 2 / (period + 1);
+            const res = [vals[0]];
+            for (let i = 1; i < vals.length; i++) res.push(vals[i] * k + res[i - 1] * (1 - k));
+            return res;
+        }
+        function calcLastRsi(vals, period = 14) {
+            if (vals.length < 3) return 50;
+            let gains = 0, losses = 0;
+            const start = Math.max(1, vals.length - period);
+            for (let i = start; i < vals.length; i++) {
+                const d = vals[i] - vals[i - 1];
+                if (d >= 0) gains += d; else losses -= d;
+            }
+            if (losses === 0) return gains > 0 ? 78 : 50;
+            const rs = gains / losses;
+            return 100 - (100 / (1 + rs));
+        }
+
+        async function renderTvHybridChart() {
+            const livePane = document.getElementById('tv-live-pane');
+            const offPane = document.getElementById('tv-offline-pane');
+            const badge = document.getElementById('tv-mode-badge');
+            const btnLive = document.getElementById('tv-btn-live');
+            const btnOff = document.getElementById('tv-btn-off');
+            if (!livePane || !offPane) return;
+
+            const isLive = tvHybridState.mode === 'live' && navigator.onLine;
+            if (btnLive && btnOff) {
+                btnLive.style.background = isLive ? '#0284c7' : '#1e293b';
+                btnLive.style.color = isLive ? '#ffffff' : '#cbd5e1';
+                btnOff.style.background = !isLive ? '#b45309' : '#1e293b';
+                btnOff.style.color = !isLive ? '#ffffff' : '#cbd5e1';
+            }
+
+            if (isLive) {
+                livePane.classList.remove('hidden');
+                offPane.classList.add('hidden');
+                if (badge) { badge.innerText = '● CANLI TRADINGVIEW'; badge.style.background = '#065f46'; badge.style.color = '#6ee7b7'; }
+                const tvSymMap = { XAUUSD: 'OANDA:XAUUSD', XAGUSD: 'OANDA:XAGUSD', USDTRY: 'FX:USDTRY' };
+                const isLight = localStorage.getItem('finAppV97_GS_LightTheme') === '1';
+                const targetSrc = `https://s.tradingview.com/widgetembed/?symbol=${encodeURIComponent(tvSymMap[tvHybridState.symbol] || 'OANDA:XAUUSD')}&interval=D&hidesidetoolbar=0&symboledit=1&saveimage=0&theme=${isLight ? 'light' : 'dark'}&style=1&timezone=Etc%2FUTC&locale=tr`;
+                const ifr = document.getElementById('tv-widget-iframe');
+                if (ifr && ifr.src !== targetSrc) ifr.src = targetSrc;
+            } else {
+                livePane.classList.add('hidden');
+                offPane.classList.remove('hidden');
+                if (badge) { badge.innerText = navigator.onLine ? '📡 ÖNBELLEK MODU' : '📡 ÇEVRİMDIŞI ÖNBELLEK'; badge.style.background = '#78350f'; badge.style.color = '#fde68a'; }
+
+                let cached = await getTvCandlesCache(tvHybridState.symbol);
+                if (!cached || !Array.isArray(cached.candles) || cached.candles.length === 0) {
+                    syncGsHistoryToTvCache();
+                    cached = await getTvCandlesCache(tvHybridState.symbol);
+                }
+
+                if (!cached || !Array.isArray(cached.candles) || cached.candles.length === 0) {
+                    offPane.innerHTML = `<div class="py-10 text-center text-xs text-slate-400">
+                        <b>${tvHybridState.symbol}</b> için önbellekte henüz mum verisi yok.<br>
+                        <span class="text-[11px] text-slate-500">İnternet varken fiyatları güncelleyebilir veya sağ üstten TradingView <b>CSV Yükle</b> ile 90 günlük mum aktarabilirsiniz.</span>
+                    </div>`;
+                    return;
+                }
+
+                const candles = cached.candles.slice(-60);
+                const closes = candles.map(c => Number(c.c) || 0);
+                const ema20 = calcEmaSeries(closes, 20);
+                const ema50 = calcEmaSeries(closes, 50);
+                const rsiVal = calcLastRsi(closes);
+                const lastC = candles[candles.length - 1];
+                const firstC = candles[0];
+                const chgPct = firstC.c > 0 ? ((lastC.c - firstC.c) / firstC.c) * 100 : 0;
+                const updStr = cached.updatedAt ? new Date(cached.updatedAt).toLocaleString('tr-TR') : '-';
+
+                const W = 720, H = 220, pL = 16, pR = 56, pT = 18, pB = 34;
+                const cW = W - pL - pR, cH = H - pT - pB;
+                const allVals = candles.flatMap(c => [Number(c.h) || c.c, Number(c.l) || c.c]).concat(ema20, ema50);
+                const vMin = Math.min(...allVals), vMax = Math.max(...allVals, vMin + 0.01);
+                const yOf = (v) => pT + cH - ((v - vMin) / (vMax - vMin)) * cH;
+                const step = cW / Math.max(1, candles.length);
+                const bw = Math.max(3, Math.min(12, step * 0.62));
+
+                let candlesSvg = '';
+                candles.forEach((c, i) => {
+                    const cx = pL + i * step + step / 2;
+                    const up = c.c >= c.o;
+                    const col = up ? '#10b981' : '#ef4444';
+                    const yH = yOf(c.h), yL = yOf(c.l), yO = yOf(c.o), yC = yOf(c.c);
+                    const top = Math.min(yO, yC), bh = Math.max(2, Math.abs(yO - yC));
+                    candlesSvg += `<line x1="${cx.toFixed(1)}" y1="${yH.toFixed(1)}" x2="${cx.toFixed(1)}" y2="${yL.toFixed(1)}" stroke="${col}" stroke-width="1.2"/>
+                        <rect x="${(cx - bw / 2).toFixed(1)}" y="${top.toFixed(1)}" width="${bw.toFixed(1)}" height="${bh.toFixed(1)}" fill="${col}" rx="1"/>`;
+                });
+                const polyOf = (arr) => arr.map((v, i) => `${(pL + i * step + step / 2).toFixed(1)},${yOf(v).toFixed(1)}`).join(' ');
+
+                offPane.innerHTML = `
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-2 text-xs">
+                        <div class="flex items-center gap-2">
+                            <span class="font-black text-amber-400">${tvHybridState.symbol}</span>
+                            <span class="font-black text-white">${lastC.c.toLocaleString('tr-TR', { maximumFractionDigits: 2 })}</span>
+                            <span class="font-extrabold ${chgPct >= 0 ? 'text-emerald-400' : 'text-rose-400'}">(${chgPct >= 0 ? '+' : ''}%${chgPct.toFixed(2)})</span>
+                        </div>
+                        <div class="text-[10px] text-slate-400 font-semibold">${cached.source || 'Önbellek'} • Güncelleme: ${updStr}</div>
+                    </div>
+                    <svg viewBox="0 0 ${W} ${H}" width="100%" height="${H}" xmlns="http://www.w3.org/2000/svg">
+                        <line x1="${pL}" y1="${pT}" x2="${W - pR}" y2="${pT}" stroke="#1e293b"/>
+                        <line x1="${pL}" y1="${pT + cH / 2}" x2="${W - pR}" y2="${pT + cH / 2}" stroke="#1e293b"/>
+                        <line x1="${pL}" y1="${pT + cH}" x2="${W - pR}" y2="${pT + cH}" stroke="#334155"/>
+                        <text x="${W - pR + 4}" y="${pT + 4}" font-size="9" fill="#94a3b8">${vMax.toFixed(1)}</text>
+                        <text x="${W - pR + 4}" y="${pT + cH / 2 + 4}" font-size="9" fill="#94a3b8">${((vMax + vMin) / 2).toFixed(1)}</text>
+                        <text x="${W - pR + 4}" y="${pT + cH}" font-size="9" fill="#94a3b8">${vMin.toFixed(1)}</text>
+                        ${candlesSvg}
+                        <polyline fill="none" stroke="#38bdf8" stroke-width="1.6" points="${polyOf(ema20)}"/>
+                        <polyline fill="none" stroke="#f59e0b" stroke-width="1.4" stroke-dasharray="4,3" points="${polyOf(ema50)}"/>
+                        <text x="${pL}" y="${H - 8}" font-size="8.5" fill="#94a3b8">${candles[0].t || ''}</text>
+                        <text x="${W - pR}" y="${H - 8}" text-anchor="end" font-size="8.5" fill="#94a3b8">${lastC.t || ''}</text>
+                    </svg>
+                    <div class="flex flex-wrap justify-between gap-2 text-[10px] text-slate-400 mt-1 pt-2 border-t border-slate-800">
+                        <span>🟦 EMA 20: <b class="text-sky-400">${ema20[ema20.length - 1].toFixed(2)}</b> &nbsp;|&nbsp; 🟧 EMA 50: <b class="text-amber-400">${ema50[ema50.length - 1].toFixed(2)}</b></span>
+                        <span>🟪 RSI(14): <b class="text-purple-400">${rsiVal.toFixed(1)}</b> (${candles.length} Mum • IndexedDB)</span>
+                    </div>`;
+            }
+        }
+
+        function importTvCsvToCache(e) {
+            const file = e.target.files && e.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = async (ev) => {
+                try {
+                    const lines = String(ev.target.result || '').split(/\r?\n/).filter(l => l.trim());
+                    if (lines.length < 2) throw new Error('CSV içinde yeterli satır yok.');
+                    const hdr = lines[0].toLowerCase().split(',').map(s => s.trim().replace(/"/g, ''));
+                    const idxT = hdr.findIndex(h => h.includes('time') || h.includes('date') || h.includes('tarih'));
+                    const idxO = hdr.findIndex(h => h === 'open' || h.includes('açılış'));
+                    const idxH = hdr.findIndex(h => h === 'high' || h.includes('yüksek'));
+                    const idxL = hdr.findIndex(h => h === 'low' || h.includes('düşük'));
+                    const idxC = hdr.findIndex(h => h === 'close' || h.includes('kapanış'));
+                    if (idxC === -1) throw new Error('CSV içinde "close" sütunu bulunamadı.');
+                    const candles = [];
+                    for (let i = 1; i < lines.length; i++) {
+                        const cols = lines[i].split(',').map(s => s.trim().replace(/"/g, ''));
+                        const c = parseFloat(cols[idxC]);
+                        if (isNaN(c)) continue;
+                        const o = idxO !== -1 && !isNaN(parseFloat(cols[idxO])) ? parseFloat(cols[idxO]) : c;
+                        const h = idxH !== -1 && !isNaN(parseFloat(cols[idxH])) ? parseFloat(cols[idxH]) : Math.max(o, c);
+                        const l = idxL !== -1 && !isNaN(parseFloat(cols[idxL])) ? parseFloat(cols[idxL]) : Math.min(o, c);
+                        let t = idxT !== -1 ? cols[idxT] : `#${i}`;
+                        if (/^\d{10}$/.test(t)) t = new Date(Number(t) * 1000).toISOString().substring(0, 10);
+                        else if (t.length > 10) t = t.substring(0, 10);
+                        candles.push({ t, o, h, l, c });
+                    }
+                    if (candles.length < 2) throw new Error('Geçerli mum verisi okunamadı.');
+                    await saveTvCandlesCache(tvHybridState.symbol, candles.slice(-120), `TradingView CSV (${file.name})`);
+                    tvHybridState.mode = 'offline';
+                    renderTvHybridChart();
+                    alert(`✓ ${tvHybridState.symbol} için ${candles.length} mum verisi çevrimdışı önbelleğe kaydedildi!`);
+                } catch (err) {
+                    alert('CSV okuma hatası: ' + err.message);
+                }
+            };
+            reader.readAsText(file);
+            e.target.value = '';
+        }
+
+        window.addEventListener('online', () => { if (document.getElementById('view-goldsilver')?.classList.contains('active')) renderTvHybridChart(); });
+        window.addEventListener('offline', () => { if (document.getElementById('view-goldsilver')?.classList.contains('active')) { tvHybridState.mode = 'offline'; renderTvHybridChart(); } });
+
     </script>
 
     <div id="celebration-overlay" style="position:fixed;inset:0;pointer-events:none;z-index:9990;overflow:hidden;" class="hidden"></div>
     <button type="button" id="celebration-stop-btn" onclick="dismissCelebrationToday()" style="position:fixed;bottom:16px;right:16px;z-index:9995;" class="hidden px-3 py-1.5 rounded-full bg-slate-900 text-white text-xs font-bold shadow-lg border border-white/20">✕ Efekti Durdur</button>
 
-    <!-- V.11.0: Kullanıcı Profili & Kişisel Evrak Kasası Modal -->
+    <!-- V.11.7: Kullanıcı Profili & Kişisel Evrak Kasası Modal -->
     <div id="profile-vault-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-5" style="background:rgba(15,23,42,0.72);backdrop-filter:blur(4px);" onclick="if(event.target===this) closeProfileVaultModal()">
         <div class="bg-white w-full max-w-5xl rounded-2xl shadow-2xl overflow-hidden flex flex-col" style="max-height:92vh;border:1px solid #cbd5e1;">
             <div class="px-5 py-4 flex items-center justify-between text-white shrink-0" style="background:linear-gradient(135deg,#0f172a 0%,#0369a1 100%);">
@@ -11352,7 +12860,7 @@ let qtyReportFilter = 'ALL';
     </div>
 
 
-    <!-- V.11.0: Modüler & ZIP Yedekleme Merkezi Modal -->
+    <!-- V.11.7: Modüler & ZIP Yedekleme Merkezi Modal -->
     <div id="backup-export-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-5" style="background:rgba(15,23,42,0.72);backdrop-filter:blur(4px);" onclick="if(event.target===this) closeBackupExportModal()">
         <div class="bg-white w-full max-w-xl rounded-2xl shadow-2xl overflow-hidden flex flex-col" style="max-height:90vh;border:1px solid #cbd5e1;">
             <div class="px-5 py-4 flex items-center justify-between text-white shrink-0" style="background:linear-gradient(135deg,#0f172a 0%,#0f766e 100%);">
@@ -11469,7 +12977,7 @@ let qtyReportFilter = 'ALL';
     </div>
 
 
-    <!-- V.11.0: Kapatılabilir Uygulama İçi PDF Rapor Önizleme Modalı -->
+    <!-- V.11.7: Kapatılabilir Uygulama İçi PDF Rapor Önizleme Modalı -->
     <div id="finpro-pdf-preview-modal" class="fixed inset-0 hidden items-center justify-center p-2 sm:p-5" style="z-index:80;background:rgba(15,23,42,0.78);backdrop-filter:blur(4px);" onclick="if(event.target===this) closeFinProPdfModal()">
         <div id="finpro-pdf-preview-box" class="bg-white w-full max-w-4xl rounded-2xl shadow-2xl overflow-hidden flex flex-col" style="max-height:94vh;border:1px solid #cbd5e1;">
             <div class="pdf-no-print px-4 py-3 flex flex-wrap items-center justify-between gap-2 shrink-0" style="background:#0f172a;color:#ffffff;">
@@ -11487,6 +12995,38 @@ let qtyReportFilter = 'ALL';
                 </div>
             </div>
             <div id="finpro-pdf-preview-body" class="p-4 sm:p-5 overflow-y-auto bg-slate-50"></div>
+        </div>
+    </div>
+
+
+    <!-- V.11.7: 1. Popup - Sefer Rotası & Günlük Giriş/Çıkış Akışı -->
+    <div id="cruise-route-timeline-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-5" style="background:rgba(15,23,42,0.72);backdrop-filter:blur(4px);" onclick="if(event.target===this) closeCruiseRouteTimelineModal()">
+        <div class="bg-white w-full max-w-2xl rounded-2xl shadow-2xl overflow-hidden flex flex-col" style="max-height:90vh;border:1px solid #cbd5e1;">
+            <div class="px-5 py-3.5 flex items-center justify-between text-white shrink-0" style="background:linear-gradient(135deg,#0f172a 0%,#0284c7 100%);">
+                <div class="min-w-0">
+                    <h2 id="crt-title" class="text-sm sm:text-base font-extrabold truncate">🚢 Sefer Rotası &amp; Günlük Akış</h2>
+                    <p id="crt-sub" class="text-[11px] text-sky-100 mt-0.5">Detaylı gelir ve harcama kalemleri için bir güne dokun</p>
+                </div>
+                <button type="button" onclick="closeCruiseRouteTimelineModal()" class="w-8 h-8 rounded-lg flex items-center justify-center font-bold text-sm hover:bg-white/20 transition shrink-0" style="background:rgba(255,255,255,0.16);">✕</button>
+            </div>
+            <div id="crt-body" class="p-4 overflow-y-auto space-y-2 bg-slate-50"></div>
+        </div>
+    </div>
+
+    <!-- V.11.7: 2. Popup - Seçili Liman / Gün İşlem Kalemleri -->
+    <div id="port-day-detail-modal" class="fixed inset-0 hidden items-center justify-center p-3 sm:p-5" style="z-index:65;background:rgba(15,23,42,0.78);backdrop-filter:blur(4px);" onclick="if(event.target===this) closePortDayDetailModal()">
+        <div class="bg-white w-full max-w-xl rounded-2xl shadow-2xl overflow-hidden flex flex-col" style="max-height:88vh;border:1px solid #7dd3fc;">
+            <div class="px-5 py-3.5 flex items-center justify-between text-white shrink-0" style="background:linear-gradient(135deg,#0369a1 0%,#0f766e 100%);">
+                <div class="min-w-0">
+                    <h2 id="pdd-title" class="text-sm sm:text-base font-extrabold truncate">⚓ Gün İşlem Detayı</h2>
+                    <p id="pdd-sub" class="text-[11px] text-sky-100 mt-0.5"></p>
+                </div>
+                <div class="flex items-center gap-2 shrink-0">
+                    <button type="button" id="pdd-add-btn" style="background:rgba(255,255,255,0.2);color:#fff;" class="px-2.5 py-1.5 rounded-lg text-[11px] font-extrabold hover:bg-white/30 transition">+ İşlem Ekle</button>
+                    <button type="button" onclick="closePortDayDetailModal()" class="w-8 h-8 rounded-lg flex items-center justify-center font-bold text-sm hover:bg-white/20 transition" style="background:rgba(255,255,255,0.16);">✕</button>
+                </div>
+            </div>
+            <div id="pdd-body" class="p-4 overflow-y-auto space-y-3 bg-slate-50"></div>
         </div>
     </div>
 
