@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>FinPro (V.11.15) - Ultimate Master Sync</title>
+<title>FinPro (V.11.17) - Ultimate Master Sync</title>
 <link rel="manifest" href="./manifest.json">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -27,7 +27,7 @@
 <h1 class="font-bold text-2xl text-white tracking-wide truncate flex items-center">
 <span class="material-icons mr-2 text-blue-500">account_balance_wallet</span>Fin<span class="text-blue-500">Pro</span>
 </h1>
-<p class="text-[10px] text-blue-400 mt-0.5 uppercase tracking-widest font-bold flex items-center">V.11.15 <span class="text-slate-400 font-normal ml-1">Master</span></p>
+<p class="text-[10px] text-blue-400 mt-0.5 uppercase tracking-widest font-bold flex items-center">V.11.17 <span class="text-slate-400 font-normal ml-1">Master</span></p>
 </div>
 <button onclick="toggleSidebar()" class="text-slate-400 hover:text-white p-1 rounded hover:bg-slate-700"><span class="material-icons">menu</span></button>
 </div>
@@ -276,6 +276,7 @@
 <div onclick="document.getElementById('nav-shopping').click()" class="card bg-gradient-to-r from-blue-50 to-white border-blue-200 cursor-pointer hover:shadow-md transition flex items-center justify-between p-4"><div class="flex items-center"><span class="material-icons text-blue-500 mr-3 text-3xl">shopping_cart</span><div><p class="text-[10px] font-bold uppercase text-slate-500">Kayıt vs Siparişler</p><h4 class="font-black text-slate-800">Alışveriş Farkı</h4></div></div><p class="text-2xl font-black text-slate-800" id="dash-link-shop-diff">$0.00</p></div>
 </div>
 <div id="dash-weekly-spend-card" onclick="openIndicatorChart('WEEKLY', 'WEEKLY', 'Haftalık Harcama (Pzt–Paz)')" title="Haftalık harcama grafiğini aç" class="mb-6 card p-4 border-t-4 border-indigo-500 flex flex-col sm:flex-row items-center justify-between gap-4 cursor-pointer hover:shadow-md transition"></div>
+<div id="dash-discipline-card" onclick="openDisciplineScoreModal()" title="Aylık Disiplin Skoru detaylarını aç" class="mb-6 card p-4 border-t-4 border-emerald-500 cursor-pointer hover:shadow-md transition"></div>
 <div class="flex flex-col lg:flex-row gap-6 mb-8 items-start">
 <div class="flex-1 w-full min-w-0">
 <h3 class="text-sm font-bold text-slate-400 uppercase tracking-wider mb-4">Hesap Özetleri <span class="text-indigo-500 ml-2" id="dash-filter-info"></span></h3>
@@ -419,7 +420,7 @@
 <h3 class="font-bold text-slate-700 flex items-center">
 <span class="material-icons mr-2" style="color:#0f766e;">picture_as_pdf</span> PDF Rapor Merkezi (Cruise Sonu &amp; Gelişmiş Aylık Rapor)
 </h3>
-<span class="text-[10px] font-bold text-slate-400">Hafızada yer kaplamaz • Anlık PDF üretir</span>
+<div class="flex flex-wrap items-center gap-2"><button type="button" onclick="openContractEndPdfReport()" style="background:#991b1b;color:#fff;" class="px-3 py-1.5 rounded-lg text-[11px] font-extrabold shadow hover:opacity-90 transition">🚢 Kontrat Final Raporu (5 Sayfa PDF)</button><span class="text-[10px] font-bold text-slate-400">Hafızada yer kaplamaz</span></div>
 </div>
 <div class="p-4 sm:p-5 grid grid-cols-1 md:grid-cols-2 gap-4 bg-white">
 <div class="p-3.5 rounded-xl border border-slate-200 bg-slate-50 flex flex-col justify-between gap-3">
@@ -2073,7 +2074,7 @@ if (Object.keys(mainData).length > 0) zipFiles.push({ name: 'finpro-ana-veri.jso
 if (gsPayload) zipFiles.push({ name: 'finpro-altin-gumus.json', content: JSON.stringify(gsPayload, null, 2) });
 if (bavulPayload) zipFiles.push({ name: 'finpro-bavul.json', content: JSON.stringify(bavulPayload, null, 2) });
 if (vaultPayload) zipFiles.push({ name: 'finpro-evrak-kasasi.json', content: JSON.stringify(vaultPayload, null, 2) });
-zipFiles.push({ name: 'yedek-bilgi.txt', content: `FinPro V.11.15 Yedek Paketi\nTarih: ${new Date().toISOString()}\nModuller: ${[...selected].join(', ')}\n` });
+zipFiles.push({ name: 'yedek-bilgi.txt', content: `FinPro V.11.17 Yedek Paketi\nTarih: ${new Date().toISOString()}\nModuller: ${[...selected].join(', ')}\n` });
 const blob = buildFinProZip(zipFiles);
 const fileName = `finpro-yedek-${todayStr}.zip`;
 closeBackupExportModal();
@@ -2183,7 +2184,7 @@ return;
 }
 try {
 const wb = new ExcelJS.Workbook();
-wb.creator = 'FinPro V.11.15 Master';
+wb.creator = 'FinPro V.11.17 Master';
 wb.created = new Date();
 const headerFont = { bold: true, color: { argb: 'FFFFFFFF' } };
 const usdFmt = '"$"#,##0.00';
@@ -2193,7 +2194,7 @@ const wsDash = wb.addWorksheet('Dashboard');
 wsDash.columns = [{ width: 4 }, { width: 34 }, { width: 24 }, { width: 26 }];
 wsDash.mergeCells('B2:D2');
 const titleCell = wsDash.getCell('B2');
-titleCell.value = 'FINPRO V.11.15 - MASTER FİNANSAL RAPOR';
+titleCell.value = 'FINPRO V.11.17 - MASTER FİNANSAL RAPOR';
 titleCell.font = { size: 15, bold: true, color: { argb: 'FFFFFFFF' } };
 titleCell.fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: 'FF0F172A' } };
 titleCell.alignment = { vertical: 'middle', horizontal: 'center' };
@@ -2440,7 +2441,7 @@ const fileName = `FinPro_V11.5_Master_Export_${dateToStr(new Date())}.xlsx`;
 if (navigator.canShare) {
 const file = new File([blob], fileName, { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' });
 if (navigator.canShare({ files: [file] })) {
-try { await navigator.share({ files: [file], title: 'FinPro V.11.15 Gelişmiş Excel Raporu' }); setTimeout(restoreBtn, 400); return; } catch (e) {}
+try { await navigator.share({ files: [file], title: 'FinPro V.11.17 Gelişmiş Excel Raporu' }); setTimeout(restoreBtn, 400); return; } catch (e) {}
 }
 }
 const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = fileName;
@@ -2459,10 +2460,10 @@ function deleteCR(id) { if(confirm('Emin misiniz?')) { customReports = customRep
 function renderCustomReports() { const tbody = document.getElementById('cr-tbody'); tbody.innerHTML = ''; if(customReports.length === 0) { tbody.innerHTML = '<tr><td colspan="6" class="p-4 text-center italic text-slate-400">Henüz isteğe bağlı rapor oluşturmadınız.</td></tr>'; return; } const baseRecords = getFilteredRecords(records); const _crRows = []; customReports.forEach(cr => { let filtered = baseRecords; if(cr.acc !== 'ALL') filtered = filtered.filter(r => r.account === cr.acc); if(cr.type !== 'ALL') filtered = filtered.filter(r => r.type === cr.type); if(cr.cat !== 'ALL') filtered = filtered.filter(r => String(r.categoryId) === String(cr.cat)); let totalVal = 0; filtered.forEach(r => { if(cr.type === 'ALL') { if(r.type === 'INCOME') totalVal += r.value; else totalVal -= r.value; } else { totalVal += r.value; } }); let filterText = `[H: ${cr.acc}] [T: ${cr.type}] [K: ${cr.cat==='ALL'?'Tümü':(categories.find(c=>c.id==cr.cat)?.name||cr.cat)}]`; let valColor = totalVal >= 0 ? (cr.type==='OUTGOING'?'text-red-500':'text-emerald-600') : 'text-red-600'; _crRows.push(`<tr class="border-b hover:bg-slate-50"><td class="p-3 font-bold text-rose-700">${cr.name}</td><td class="p-3 text-[10px] uppercase font-bold">${cr.acc}</td><td class="p-3 text-[10px] uppercase font-bold">${cr.type}</td><td class="p-3 text-xs font-semibold text-slate-600">${filterText}</td><td class="p-3 text-lg font-black ${valColor}">$${Math.abs(totalVal).toFixed(2)}</td><td class="p-3 space-x-1"><button onclick="editCR(${cr.id})" class="text-yellow-600 p-1 hover:bg-yellow-100 rounded"><span class="material-icons text-sm">edit</span></button><button onclick="deleteCR(${cr.id})" class="text-red-500 p-1 hover:bg-red-100 rounded"><span class="material-icons text-sm">delete</span></button></td></tr>`); }); tbody.innerHTML = _crRows.join(''); }
 function clearAllTimeData() { const isCleared = localStorage.getItem('finAppV79_LegacyCleared') === 'true'; if (isCleared) { if (confirm("Eski verileri tabloya geri yüklemek ister misiniz?")) { localStorage.setItem('finAppV79_LegacyCleared', 'false'); refreshAllViews(); } return; } let pass = prompt("Sıfırlamak için şifreyi girin:"); if (pass === "0000") { localStorage.setItem('finAppV79_LegacyCleared', 'true'); alert("Sıfırlandı!"); refreshAllViews(); } else if (pass !== null) { alert("Hatalı şifre!"); } }
 function confirmNewContract() { const name = document.getElementById('nc-name').value.trim().toUpperCase(); const start = document.getElementById('nc-start').value; const end = document.getElementById('nc-end').value; if(!name || !start || !end) return alert('Lütfen Gemi Adı ve Tarihleri doldurun.'); safakData = { isActive: true, name, start, end }; walletNotes = {100:0, 50:0, 20:0, 10:0, 5:0, 2:0, 1:0}; document.getElementById('global-ship').value = name; document.getElementById('global-year').value = start.substring(0,4); document.getElementById('sf-name').value = name; document.getElementById('sf-start').value = start; document.getElementById('sf-end').value = end; document.getElementById('contract-modal').classList.add('hidden'); saveData(); refreshAllViews(); }
-function endActiveContract() { if(confirm('Mevcut kontratı sonlandırmak istediğinize emin misiniz?')) { if(safakData.name) pastContracts.push({ id: Date.now(), name: safakData.name, start: safakData.start, end: safakData.end }); safakData = { isActive: false, name: '', start: '', end: '' }; document.getElementById('global-ship').value = 'ALL'; const eCruise = document.getElementById('entry-cruise'); if(eCruise) eCruise.value = ''; const trCruise = document.getElementById('tr-cruise'); if(trCruise) trCruise.value = ''; saveData(); refreshAllViews(); } }
+function endActiveContract() { if(confirm('Mevcut kontratı sonlandırmak istediğinize emin misiniz?')) { const closed = safakData.name ? { name: safakData.name, start: safakData.start, end: safakData.end } : null; if(safakData.name) pastContracts.push({ id: Date.now(), name: safakData.name, start: safakData.start, end: safakData.end }); safakData = { isActive: false, name: '', start: '', end: '' }; document.getElementById('global-ship').value = 'ALL'; const eCruise = document.getElementById('entry-cruise'); if(eCruise) eCruise.value = ''; const trCruise = document.getElementById('tr-cruise'); if(trCruise) trCruise.value = ''; saveData(); refreshAllViews(); if(closed && typeof openContractEndPdfReport === 'function') { setTimeout(() => openContractEndPdfReport(closed.name, closed.start, closed.end), 150); } } }
 function deletePastContract(id) { const pc = pastContracts.find(c => c.id === id); if(!pc) return; if(confirm(`Emin misiniz? Tüm geçmiş silinecek!`)) { records = records.filter(r => r.cruise !== pc.name); shoppingRecords = shoppingRecords.filter(s => s.ship !== pc.name); extTransfers = extTransfers.filter(e => e.ship !== pc.name); pastContracts = pastContracts.filter(c => c.id !== id); saveData(); refreshAllViews(); } }
 function editPastContract(id) { const pc = pastContracts.find(c => c.id === id); if(!pc) return; const newName = prompt(`Yeni kontrat/gemi adını girin:`, pc.name); if(newName && newName.trim() !== '' && newName.trim().toUpperCase() !== pc.name.toUpperCase()) { const upperNew = newName.trim().toUpperCase(); records.forEach(r => { if(r.cruise === pc.name) r.cruise = upperNew; }); shoppingRecords.forEach(s => { if(s.ship === pc.name) s.ship = upperNew; }); extTransfers.forEach(e => { if(e.ship === pc.name) e.ship = upperNew; }); pc.name = upperNew; saveData(); refreshAllViews(); } }
-function renderPastContracts() { const tbody = document.getElementById('past-contracts-tbody'); tbody.innerHTML = ''; if(pastContracts.length === 0) { tbody.innerHTML = `<tr><td colspan="5" class="p-4 text-center text-slate-400 italic">Geçmiş kontrat yok.</td></tr>`; return; } const _pcRows = []; pastContracts.forEach(pc => { const recCount = records.filter(r => r.cruise === pc.name).length; const shopCount = shoppingRecords.filter(s => s.ship === pc.name).length; const extCount = extTransfers.filter(e => e.ship === pc.name).length; _pcRows.push(`<tr><td class="font-black text-slate-700 p-3">${pc.name}</td><td class="font-bold text-slate-500 p-3">${pc.start || '-'}</td><td class="font-bold text-slate-500 p-3">${pc.end || '-'}</td><td class="font-bold text-indigo-600 p-3">${recCount} İşlem / ${extCount} Transfer / ${shopCount} Sipariş</td><td class="p-3 text-center space-x-2"><button onclick="editPastContract(${pc.id})" class="text-yellow-600 border border-yellow-200 px-2 py-1 rounded text-[10px] font-bold">İsmi Değiştir</button><button onclick="deletePastContract(${pc.id})" class="text-red-600 border border-red-200 px-2 py-1 rounded text-[10px] font-bold">Verileri Sil</button></td></tr>`); }); tbody.innerHTML = _pcRows.join(''); }
+function renderPastContracts() { const tbody = document.getElementById('past-contracts-tbody'); tbody.innerHTML = ''; if(pastContracts.length === 0) { tbody.innerHTML = `<tr><td colspan="5" class="p-4 text-center text-slate-400 italic">Geçmiş kontrat yok.</td></tr>`; return; } const _pcRows = []; pastContracts.forEach(pc => { const recCount = records.filter(r => r.cruise === pc.name).length; const shopCount = shoppingRecords.filter(s => s.ship === pc.name).length; const extCount = extTransfers.filter(e => e.ship === pc.name).length; _pcRows.push(`<tr><td class="font-black text-slate-700 p-3">${pc.name}</td><td class="font-bold text-slate-500 p-3">${pc.start || '-'}</td><td class="font-bold text-slate-500 p-3">${pc.end || '-'}</td><td class="font-bold text-indigo-600 p-3">${recCount} İşlem / ${extCount} Transfer / ${shopCount} Sipariş</td><td class="p-3 text-center space-x-2"><button type="button" onclick="openContractEndPdfReport('${String(pc.name).replace(/'/g, "\\'")}', '${pc.start || ''}', '${pc.end || ''}')" class="px-2 py-1 rounded text-[10px] font-extrabold mr-1" style="background:#991b1b;color:#fff;">📄 Final PDF</button><button onclick="editPastContract(${pc.id})" class="text-yellow-600 border border-yellow-200 px-2 py-1 rounded text-[10px] font-bold">İsmi Değiştir</button><button onclick="deletePastContract(${pc.id})" class="text-red-600 border border-red-200 px-2 py-1 rounded text-[10px] font-bold">Verileri Sil</button></td></tr>`); }); tbody.innerHTML = _pcRows.join(''); }
 function checkActiveContractForms() { const eCruise = document.getElementById('entry-cruise'); const sShip = document.getElementById('sh-ship'); const extShip = document.getElementById('ext-ship'); const trCruise = document.getElementById('tr-cruise'); if(safakData.isActive) { if(eCruise) { eCruise.value = safakData.name; eCruise.readOnly = true; eCruise.classList.add('bg-indigo-50', 'text-indigo-800'); } if(sShip) { sShip.value = safakData.name; sShip.readOnly = true; sShip.classList.add('bg-indigo-50', 'text-indigo-800'); } if(extShip) { extShip.value = safakData.name; extShip.readOnly = true; extShip.classList.add('bg-indigo-50', 'text-indigo-800'); } if(trCruise) { trCruise.value = safakData.name; trCruise.readOnly = true; trCruise.classList.add('bg-indigo-50', 'text-indigo-800'); } } else { if(eCruise) { eCruise.readOnly = false; eCruise.classList.remove('bg-indigo-50', 'text-indigo-800'); } if(sShip) { sShip.readOnly = false; sShip.classList.remove('bg-indigo-50', 'text-indigo-800'); if(!editShopId) sShip.value = ''; } if(extShip) { extShip.readOnly = false; extShip.classList.remove('bg-indigo-50', 'text-indigo-800'); if(!editExtId) extShip.value = ''; } if(trCruise) { trCruise.readOnly = false; trCruise.classList.remove('bg-indigo-50', 'text-indigo-800'); } } }
 function refreshAllViews() {
 const activeSec = document.querySelector('.view-section.active');
@@ -2481,6 +2482,7 @@ try { renderIncomeIndicators('indicator-grid-income-dash'); } catch(e){}
 try { renderCruiseIndicator('indicator-grid-cruise-dash'); } catch(e){}
 try { renderPayrollIndicator('indicator-grid-payroll-dash'); } catch(e){}
 try { renderWeeklySpendingCards(); } catch(e){}
+try { renderDashboardDisciplineCard(); } catch(e){}
 try { renderDashboardBudgetAlerts(); } catch(e){}
 try { renderDashboardTodayEventsBanner(); } catch(e){}
 try { renderDashboardReportReadyBanner(); } catch(e){}
@@ -9345,6 +9347,219 @@ ${d.barList.map(b => `<tr><td><b>${b.name}</b></td><td style="text-align:center;
 </div>
 `);
 }
+function calcMonthlyDisciplineScore(ym, isLiveMtd) {
+if (!ym) return { score: 0, grade: 'D', color: '#dc2626', bg: '#fef2f2', savRate: 0, savPts: 0, budPts: 0, zeroPts: 0, habPts: 0, zeroDays: 0, evalDays: 30, daysInMonth: 30, budPct: 0, hasBud: false, income: 0, expense: 0, net: 0, tipSelfPct: 0, dinaCount: 0, gsCount: 0, recCount: 0 };
+const [yy, mm] = ym.split('-').map(Number);
+const daysInMonth = new Date(yy, mm, 0).getDate();
+const now = new Date();
+const curYm = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}`;
+const live = isLiveMtd && ym === curYm;
+const evalDays = live ? Math.max(1, Math.min(daysInMonth, now.getDate())) : daysInMonth;
+const evalEnd = `${ym}-${String(evalDays).padStart(2, '0')}`;
+const mRecs = (records || []).filter(r => {
+const ds = String(r.date || '').substring(0, 10);
+return ds.startsWith(ym) && (!live || ds <= evalEnd) && !isTransferCategory(r) && !r.isTransfer;
+});
+let income = 0, expense = 0, tipSum = 0;
+const byDay = {};
+mRecs.forEach(r => {
+const v = Number(r.value) || 0;
+const cn = String(r.categoryName || '').toLowerCase();
+const ds = String(r.date || '').substring(0, 10);
+if (r.type === 'INCOME') {
+income += v;
+if (cn.includes('tip') || cn.includes('bahşiş')) tipSum += v;
+} else if (r.type === 'OUTGOING') {
+expense += v;
+if (ds) byDay[ds] = (byDay[ds] || 0) + v;
+}
+});
+const net = income - expense;
+const savRate = income > 0 ? Math.max(0, Math.round((net / income) * 1000) / 10) : (expense === 0 ? 100 : 0);
+const savPts = income > 0 ? Math.max(0, Math.min(35, (savRate / 70) * 35)) : (expense === 0 ? 25 : 0);
+
+let zeroDays = 0;
+for (let d = 1; d <= evalDays; d++) {
+const ds = `${ym}-${String(d).padStart(2, '0')}`;
+if (!(byDay[ds] > 0)) zeroDays++;
+}
+const zeroPts = Math.min(20, (zeroDays / Math.max(1, evalDays * 0.5)) * 20);
+
+let budPts = 0, budPct = 0, hasBud = false;
+if (typeof calcBudgetProRows === 'function') {
+const bData = calcBudgetProRows(ym);
+const rows = bData?.rows || [];
+if (rows.length > 0) {
+hasBud = true;
+const totFlex = rows.reduce((s, r) => s + (Number(r.flexBudget) || 0), 0);
+const totSpent = rows.reduce((s, r) => s + (Number(r.curSpent) || 0), 0);
+budPct = totFlex > 0 ? Math.round((totSpent / totFlex) * 1000) / 10 : 0;
+const paceFactor = live ? Math.max(0.25, evalDays / daysInMonth) : 1;
+const effLimit = totFlex * paceFactor;
+if (effLimit > 0) {
+const ratio = totSpent / effLimit;
+budPts = ratio <= 1 ? 30 : Math.max(0, 30 - (ratio - 1) * 60);
+} else {
+budPts = totSpent === 0 ? 30 : 15;
+}
+}
+}
+if (!hasBud) {
+if (income > 0) {
+const expRatio = expense / income;
+budPct = Math.round(expRatio * 1000) / 10;
+budPts = expRatio <= 0.35 ? 30 : Math.max(0, 30 * (1 - (expRatio - 0.35) / 0.65));
+} else {
+budPts = expense === 0 ? 20 : 5;
+}
+}
+
+const extMonth = (typeof extTransfers !== 'undefined' ? extTransfers : []).filter(e => String(e.date || '').startsWith(ym));
+const gsTrades = [...(gsState?.portfolio?.gold || []), ...(gsState?.portfolio?.silver || [])].filter(t => String(t.date || '').startsWith(ym));
+let habPts = 0;
+if (extMonth.length > 0 || gsTrades.length > 0) habPts += 8;
+else if (net > 0) habPts += 5;
+if (mRecs.length > 0) habPts += 4;
+let wDiff = 0;
+try {
+const wText = document.getElementById('dash-link-wallet-diff')?.innerText || '0';
+wDiff = Math.abs(parseFloat(wText.replace(/[^0-9.-]/g, '')) || 0);
+} catch(e) {}
+if (wDiff <= 5) habPts += 3;
+
+const score = Math.max(0, Math.min(100, Math.round(savPts + budPts + zeroPts + habPts)));
+let grade = 'D', color = '#dc2626', bg = '#fef2f2';
+if (score >= 90) { grade = 'A+'; color = '#059669'; bg = '#ecfdf5'; }
+else if (score >= 80) { grade = 'A'; color = '#0d9488'; bg = '#f0fdfa'; }
+else if (score >= 70) { grade = 'B'; color = '#2563eb'; bg = '#eff6ff'; }
+else if (score >= 55) { grade = 'C'; color = '#d97706'; bg = '#fffbeb'; }
+const tipSelfPct = expense > 0 ? Math.round((tipSum / expense) * 1000) / 10 : (tipSum > 0 ? 100 : 0);
+return {
+score, grade, color, bg, savRate,
+savPts: Math.round(savPts * 10) / 10,
+budPts: Math.round(budPts * 10) / 10,
+zeroPts: Math.round(zeroPts * 10) / 10,
+habPts: Math.round(habPts * 10) / 10,
+zeroDays, evalDays, daysInMonth, budPct, hasBud,
+income, expense, net, tipSelfPct,
+dinaCount: extMonth.length, gsCount: gsTrades.length, recCount: mRecs.length
+};
+}
+
+function getActiveDashYm() {
+const selY = document.getElementById('global-year')?.value;
+const selM = document.getElementById('global-month')?.value;
+const now = new Date();
+const yy = (selY && selY !== 'ALL') ? selY : String(now.getFullYear());
+const mm = (selM && selM !== 'ALL') ? String(selM).padStart(2, '0') : String(now.getMonth() + 1).padStart(2, '0');
+return `${yy}-${mm}`;
+}
+
+function getPrevYm(ym) {
+const [y, m] = ym.split('-').map(Number);
+const d = new Date(y, m - 2, 1);
+return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}`;
+}
+
+function renderDashboardDisciplineCard() {
+const el = document.getElementById('dash-discipline-card');
+if (!el) return;
+const ym = getActiveDashYm();
+const st = calcMonthlyDisciplineScore(ym, true);
+const prevYm = getPrevYm(ym);
+const prevSt = calcMonthlyDisciplineScore(prevYm, false);
+const hasPrev = prevSt.recCount > 0;
+const diff = st.score - prevSt.score;
+const diffHtml = hasPrev ? `<span class="text-[10px] font-black px-2 py-0.5 rounded-full ${diff >= 0 ? 'bg-emerald-100 text-emerald-700' : 'bg-red-100 text-red-700'}">${diff >= 0 ? '▲ +' : '▼ '}${diff} puan (geçen ay)</span>` : '';
+el.innerHTML = `<div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
+<div class="flex items-center gap-3.5">
+<div class="w-14 h-14 rounded-2xl flex flex-col items-center justify-center shrink-0 border-2" style="background:${st.bg};border-color:${st.color};color:${st.color};">
+<span class="text-xl font-black leading-none">${st.score}</span>
+<span class="text-[10px] font-black uppercase mt-0.5">${st.grade}</span>
+</div>
+<div>
+<div class="flex items-center gap-2 flex-wrap">
+<p class="text-[10px] font-bold text-slate-400 uppercase tracking-wider">Canlı Aylık Disiplin Skoru</p>
+${diffHtml}
+</div>
+<h4 class="text-sm font-black text-slate-800">${fmtTrMonthFull(ym)} (${st.evalDays}/${st.daysInMonth}. Gün)</h4>
+<div class="w-48 sm:w-64 h-1.5 bg-slate-100 rounded-full overflow-hidden mt-1.5">
+<div class="h-full rounded-full transition-all" style="width:${st.score}%;background:${st.color};"></div>
+</div>
+</div>
+</div>
+<div class="flex flex-wrap items-center gap-2">
+<span class="text-[11px] font-bold px-2.5 py-1 rounded-lg bg-emerald-50 text-emerald-700 border border-emerald-200">Tasarruf: %${st.savRate}</span>
+<span class="text-[11px] font-bold px-2.5 py-1 rounded-lg bg-sky-50 text-sky-700 border border-sky-200">${st.hasBud ? 'Bütçe' : 'Gider'}: %${st.budPct}</span>
+<span class="text-[11px] font-bold px-2.5 py-1 rounded-lg bg-amber-50 text-amber-700 border border-amber-200">★ ${st.zeroDays}/${st.evalDays} Gün</span>
+<span class="text-[11px] font-bold px-2.5 py-1 rounded-lg bg-indigo-50 text-indigo-700 border border-indigo-200">DİNA/Kayıt: ${st.habPts}/15</span>
+</div>
+</div>`;
+}
+
+function closeDisciplineScoreModal() {
+const m = document.getElementById('discipline-score-modal');
+if (!m) return;
+m.classList.add('hidden');
+m.classList.remove('flex');
+}
+
+function openDisciplineScoreModal() {
+const m = document.getElementById('discipline-score-modal');
+const b = document.getElementById('disc-modal-body');
+const t = document.getElementById('disc-modal-title');
+if (!m || !b) return;
+const ym = getActiveDashYm();
+const st = calcMonthlyDisciplineScore(ym, true);
+if (t) t.innerText = `${fmtTrMonthFull(ym)} • Disiplin Skoru (${st.score}/100)`;
+const rows = [
+{ label: '1. Tasarruf Oranı', pts: st.savPts, max: 35, desc: `Net birikim oranı %${st.savRate} (Hedef: %70+)`, color: '#059669' },
+{ label: '2. Bütçe & Gider Uyumu', pts: st.budPts, max: 30, desc: st.hasBud ? `Esnek bütçe kullanımı %${st.budPct} (Ay hızına oranlı)` : `Gelire göre gider oranı %${st.budPct}`, color: '#0284c7' },
+{ label: '3. Sıfır Harcama Günü (★)', pts: st.zeroPts, max: 20, desc: `${st.evalDays} günün ${st.zeroDays} günü hiç harcama yapılmadı (Hedef: %50+)`, color: '#d97706' },
+{ label: '4. Kayıt, DİNA & Altın Disiplini', pts: st.habPts, max: 15, desc: `${st.dinaCount} DİNA transferi, ${st.gsCount} değerli maden işlemi, ${st.recCount} kayıt`, color: '#6366f1' }
+];
+const tips = [];
+if (st.savRate < 60) tips.push('Tasarruf oranını %60+ üzerine taşımak için port/bar harcamalarını sınırla.');
+if (st.zeroDays < Math.ceil(st.evalDays * 0.45)) tips.push('Harcamasız gün (★) sayını artırarak puanına hızlıca +4–6 puan ekleyebilirsin.');
+if (st.dinaCount === 0 && st.net > 200) tips.push('Biriken nakdi DİNA veya Altın/Gümüş portföyüne aktararak varlık koruma puanını tamamlayabilirsin.');
+if (tips.length === 0) tips.push('Harika gidiyorsun! Mevcut tempoyu korursan ayı A+ disiplin notuyla kapatacaksın.');
+
+b.innerHTML = `<div class="flex items-center justify-between p-4 rounded-xl border" style="background:${st.bg};border-color:${st.color};">
+<div>
+<div class="text-xs font-bold uppercase text-slate-500">Canlı Performans Notu (${st.evalDays}/${st.daysInMonth}. Gün)</div>
+<div class="text-2xl font-black" style="color:${st.color};">${st.score} / 100 Puan • ${st.grade}</div>
+</div>
+<div class="text-right text-xs font-bold text-slate-600">
+<div>Bahşiş Öz-Yeterliliği</div>
+<div class="text-base font-black text-teal-700">%${st.tipSelfPct}</div>
+</div>
+</div>
+<div class="space-y-3">
+${rows.map(r => {
+const pct = Math.min(100, Math.round((r.pts / r.max) * 100));
+return `<div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
+<div class="flex justify-between text-xs font-bold text-slate-800 mb-1">
+<span>${r.label}</span><span style="color:${r.color};">${r.pts} / ${r.max} Puan</span>
+</div>
+<div class="h-2 bg-slate-200 rounded-full overflow-hidden mb-1">
+<div class="h-full rounded-full" style="width:${pct}%;background:${r.color};"></div>
+</div>
+<div class="text-[11px] text-slate-500">${r.desc}</div>
+</div>`;
+}).join('')}
+</div>
+<div class="p-3 rounded-xl bg-emerald-50 border border-emerald-200 text-xs text-emerald-900">
+<div class="font-bold mb-1">💡 Puanını Yükseltme İpuçları:</div>
+<ul class="list-disc pl-4 space-y-0.5">${tips.map(x => `<li>${x}</li>`).join('')}</ul>
+</div>
+<div class="flex justify-end gap-2 pt-1">
+<button onclick="closeDisciplineScoreModal()" class="px-4 py-2 rounded-lg text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200">Kapat</button>
+<button onclick="closeDisciplineScoreModal();openMonthlyPdfReport('${ym}', false)" class="px-4 py-2 rounded-lg text-xs font-bold bg-teal-700 text-white hover:bg-teal-800">📄 2 Sayfalık Aylık PDF Aç</button>
+</div>`;
+m.classList.remove('hidden');
+m.classList.add('flex');
+}
+
 function openMonthlyPdfReport(ym, markSeen) {
 if (!ym) { alert('Lütfen geçerli bir ay seçin.'); return; }
 if (markSeen) { markReportSeen('month:' + ym); renderDashboardReportReadyBanner(); }
@@ -9352,11 +9567,18 @@ const ship = (typeof safakData !== 'undefined' && safakData.name) ? safakData.na
 const mRecs = (records || []).filter(r => String(r.date || '').startsWith(ym) && !isTransferCategory(r) && !r.isTransfer);
 let income = 0, expense = 0, paySum = 0, tipSum = 0;
 const byCat = {}, byAcc = { BANK: { in: 0, out: 0 }, WALLET: { in: 0, out: 0 }, FOLIO: { in: 0, out: 0 } }, byDay = {};
+const unitStats = {
+internet: { cnt: 0, sum: 0 },
+water: { cnt: 0, sum: 0 },
+bar: { cnt: 0, sum: 0 },
+otherShip: { cnt: 0, sum: 0 }
+};
 mRecs.forEach(r => {
 const v = Number(r.value) || 0;
 const acc = r.account || 'WALLET';
 if (!byAcc[acc]) byAcc[acc] = { in: 0, out: 0 };
 const cn = r.categoryName || 'Diğer';
+const descL = (cn + ' ' + String(r.note || r.description || '')).toLowerCase();
 if (r.type === 'INCOME') {
 income += v; byAcc[acc].in += v;
 const cl = cn.toLowerCase();
@@ -9367,13 +9589,42 @@ expense += v; byAcc[acc].out += v;
 byCat[cn] = (byCat[cn] || 0) + v;
 const ds = String(r.date || '').substring(0, 10);
 if (ds) byDay[ds] = (byDay[ds] || 0) + v;
+if (descL.includes('internet') || descL.includes('wifi') || descL.includes('wi-fi') || descL.includes('voom')) {
+unitStats.internet.cnt++; unitStats.internet.sum += v;
+} else if (descL.includes('su') || descL.includes('water') || descL.includes('damacana') || descL.includes('bottle')) {
+unitStats.water.cnt++; unitStats.water.sum += v;
+} else if (descL.includes('bar') || descL.includes('drink') || descL.includes('beer') || descL.includes('bira') || descL.includes('coffee') || descL.includes('kahve') || descL.includes('alkol') || descL.includes('içki')) {
+unitStats.bar.cnt++; unitStats.bar.sum += v;
+} else if (acc === 'FOLIO' || descL.includes('crew') || descL.includes('laundry') || descL.includes('çamaşır') || descL.includes('gemi')) {
+unitStats.otherShip.cnt++; unitStats.otherShip.sum += v;
+}
 }
 });
+
+// Previous month MoM comparison
+const prevYm = getPrevYm(ym);
+const pRecs = (records || []).filter(r => String(r.date || '').startsWith(prevYm) && !isTransferCategory(r) && !r.isTransfer);
+let pInc = 0, pExp = 0;
+pRecs.forEach(r => {
+const v = Number(r.value) || 0;
+if (r.type === 'INCOME') pInc += v;
+else if (r.type === 'OUTGOING') pExp += v;
+});
+const pNet = pInc - pExp;
+const mkMomBadge = (cur, prev, invertGood) => {
+if (!(prev > 0 || pRecs.length > 0)) return '<span style="font-size:8.5px;color:#94a3b8;">İlk ay verisi</span>';
+if (prev === 0) return '';
+const pct = ((cur - prev) / Math.abs(prev)) * 100;
+const good = invertGood ? pct <= 0 : pct >= 0;
+return `<span style="font-size:8.5px;font-weight:800;padding:1px 6px;border-radius:99px;background:${good ? '#dcfce7' : '#fee2e2'};color:${good ? '#15803d' : '#b91c1c'};">${pct >= 0 ? '▲ +' : '▼ '}${pct.toFixed(1)}% vs ${fmtTrMonthFull(prevYm).split(' ')[0]}</span>`;
+};
+
+const disc = calcMonthlyDisciplineScore(ym, false);
 const [yy, mm] = ym.split('-').map(Number);
 const daysInMonth = new Date(yy, mm, 0).getDate();
 let zeroDays = 0, mSeaDays = 0, mPortDays = 0, mSeaSpend = 0, mPortSpend = 0;
 const wdNames = ['Paz', 'Pzt', 'Sal', 'Çar', 'Per', 'Cum', 'Cmt'];
-const wdOrder = [1, 2, 3, 4, 5, 6, 0]; // Pzt -> Paz
+const wdOrder = [1, 2, 3, 4, 5, 6, 0];
 const wdStats = Array.from({ length: 7 }, () => ({ inc: 0, exp: 0 }));
 const incByDay = {};
 mRecs.forEach(r => {
@@ -9406,7 +9657,8 @@ const topIncWdIdx = wdOrder.reduce((a, b) => wdStats[b].inc > wdStats[a].inc ? b
 const topExpWdIdx = wdOrder.reduce((a, b) => wdStats[b].exp > wdStats[a].exp ? b : a, 1);
 const topIncDateEnt = Object.entries(incByDay).sort((a, b) => b[1] - a[1])[0] || null;
 const topExpDateEnt = Object.entries(byDay).sort((a, b) => b[1] - a[1])[0] || null;
-const WW = 720, WH = 135, wpL = 36, wpR = 14, wpT = 18, wpB = 26;
+
+const WW = 720, WH = 126, wpL = 36, wpR = 14, wpT = 16, wpB = 24;
 const wcW = WW - wpL - wpR, wcH = WH - wpT - wpB;
 const wMax = Math.max(20, ...wdOrder.flatMap(i => [wdStats[i].inc, wdStats[i].exp])) * 1.18;
 const wGrp = wcW / 7, wBw = 20;
@@ -9419,16 +9671,19 @@ return `<rect x="${(gx - wBw - 1.5).toFixed(1)}" y="${iy.toFixed(1)}" width="${w
 ${iv > 0 ? `<text x="${(gx - wBw / 2 - 1.5).toFixed(1)}" y="${(iy - 3).toFixed(1)}" text-anchor="middle" font-size="7.5" font-weight="700" fill="#059669">$${iv.toFixed(0)}</text>` : ''}
 <rect x="${(gx + 1.5).toFixed(1)}" y="${ey.toFixed(1)}" width="${wBw}" height="${eh.toFixed(1)}" rx="2.5" fill="#ef4444"/>
 ${ev > 0 ? `<text x="${(gx + wBw / 2 + 1.5).toFixed(1)}" y="${(ey - 3).toFixed(1)}" text-anchor="middle" font-size="7.5" font-weight="700" fill="#dc2626">$${ev.toFixed(0)}</text>` : ''}
-<text x="${gx.toFixed(1)}" y="${WH - 8}" text-anchor="middle" font-size="9" font-weight="800" fill="#334155">${wdNames[wdIdx]}</text>`;
+<text x="${gx.toFixed(1)}" y="${WH - 6}" text-anchor="middle" font-size="9" font-weight="800" fill="#334155">${wdNames[wdIdx]}</text>`;
 }).join('');
 const wdChartSvg = `<svg viewBox="0 0 ${WW} ${WH}" width="100%" height="${WH}" xmlns="http://www.w3.org/2000/svg">
 <line x1="${wpL}" y1="${wpT + wcH}" x2="${WW - wpR}" y2="${wpT + wcH}" stroke="#cbd5e1" stroke-width="1"/>
 ${wdBars}
 </svg>`;
+
 const net = income - expense;
 const savRate = income > 0 ? Math.max(0, Math.round((net / income) * 1000) / 10) : 0;
 const dailyAvg = daysInMonth > 0 ? expense / daysInMonth : 0;
+const tipSelfPct = expense > 0 ? Math.round((tipSum / expense) * 1000) / 10 : (tipSum > 0 ? 100 : 0);
 const ymEnd = `${ym}-${String(daysInMonth).padStart(2, '0')}`;
+
 const payByDate = {};
 (records || []).filter(r => r.type === 'INCOME' && !r.isTransfer && !isTransferCategory(r) && r.date && String(r.date).substring(0, 10) <= ymEnd).forEach(r => {
 const cl = String(r.categoryName || '').toLowerCase();
@@ -9439,7 +9694,7 @@ payByDate[ds] = (payByDate[ds] || 0) + (Number(r.value) || 0);
 });
 const payDates = Object.keys(payByDate).sort().slice(-9);
 const payPts = payDates.map(d => ({ date: d, label: fmtTrDateShort(d), val: payByDate[d] }));
-let salarySvg = '<div style="font-size:11px;color:#94a3b8;padding:24px 0;text-align:center;">Ödeme dönemi verisi bulunamadı.</div>';
+let salarySvg = '<div style="font-size:11px;color:#94a3b8;padding:20px 0;text-align:center;">Ödeme dönemi verisi bulunamadı.</div>';
 let salaryMeta = '';
 if (payPts.length > 0) {
 const pAvg = payPts.reduce((s, p) => s + p.val, 0) / payPts.length;
@@ -9447,21 +9702,21 @@ const pMax = Math.max(...payPts.map(p => p.val));
 const pMin = Math.min(...payPts.map(p => p.val));
 const peak = payPts.reduce((a, b) => b.val > a.val ? b : a, payPts[0]);
 salaryMeta = `Ort: $${pAvg.toFixed(0)} • Zirve: ${peak.label} ($${peak.val.toFixed(0)})`;
-const SW = 720, SH = 148, pL = 46, pR = 20, pT = 22, pB = 26;
+const SW = 720, SH = 132, pL = 46, pR = 20, pT = 20, pB = 24;
 const cW = SW - pL - pR, cH = SH - pT - pB;
 const lo = Math.max(0, pMin * 0.75), hi = Math.max(lo + 50, pMax * 1.15);
-const coords = payPts.map((pt, i) => {
-const x = payPts.length === 1 ? pL + cW / 2 : pL + (i / (payPts.length - 1)) * cW;
-const y = pT + cH - ((pt.val - lo) / (hi - lo)) * cH;
-return { ...pt, x, y };
-});
+const coords = payPts.map((pt, i) => ({
+...pt,
+x: payPts.length === 1 ? pL + cW / 2 : pL + (i / (payPts.length - 1)) * cW,
+y: pT + cH - ((pt.val - lo) / (hi - lo)) * cH
+}));
 const poly = coords.map(c => `${c.x.toFixed(1)},${c.y.toFixed(1)}`).join(' ');
 const avgY = pT + cH - ((pAvg - lo) / (hi - lo)) * cH;
-const dots = coords.map((c, i) => {
+const dots = coords.map(c => {
 const isPeak = c.date === peak.date;
 return `<circle cx="${c.x.toFixed(1)}" cy="${c.y.toFixed(1)}" r="${isPeak ? 5 : 3.8}" fill="${isPeak ? '#f59e0b' : '#0f172a'}" stroke="#fff" stroke-width="1.5"/>
 <text x="${c.x.toFixed(1)}" y="${(c.y - 8).toFixed(1)}" text-anchor="middle" font-size="8.5" font-weight="700" fill="${isPeak ? '#d97706' : '#334155'}">$${c.val.toFixed(0)}</text>
-<text x="${c.x.toFixed(1)}" y="${SH - 8}" text-anchor="middle" font-size="8.5" fill="#64748b">${c.label}</text>`;
+<text x="${c.x.toFixed(1)}" y="${SH - 6}" text-anchor="middle" font-size="8.5" fill="#64748b">${c.label}</text>`;
 }).join('');
 salarySvg = `<svg viewBox="0 0 ${SW} ${SH}" width="100%" height="${SH}" xmlns="http://www.w3.org/2000/svg">
 <line x1="${pL}" y1="${avgY.toFixed(1)}" x2="${SW - pR}" y2="${avgY.toFixed(1)}" stroke="#0f766e" stroke-width="1.3" stroke-dasharray="5,4"/>
@@ -9469,18 +9724,19 @@ ${coords.length > 1 ? `<polyline fill="none" stroke="#0f172a" stroke-width="2.2"
 ${dots}
 </svg>`;
 }
+
 const ymStart = `${ym}-01`;
 const monthCruises = (knownRoutes || []).filter(r => {
 const m = routeMeta[r];
 if (!m || !m.start || !m.end) return false;
 return m.start <= ymEnd && m.end >= ymStart;
 }).sort((a, b) => (routeMeta[a].start || '').localeCompare(routeMeta[b].start || '')).slice(0, 6);
-let cruiseSvg = '<div style="font-size:11px;color:#94a3b8;padding:24px 0;text-align:center;">Bu aya denk gelen Cruise bulunamadı.</div>';
+let cruiseSvg = '<div style="font-size:11px;color:#94a3b8;padding:20px 0;text-align:center;">Bu aya denk gelen Cruise bulunamadı.</div>';
 let bestCruise = null;
 if (monthCruises.length > 0) {
 const cData = monthCruises.map(r => getCruiseReportData(r));
 bestCruise = cData.reduce((a, b) => b.net > a.net ? b : a, cData[0]);
-const CW = 350, CH = 135, cpL = 34, cpR = 10, cpT = 18, cpB = 26;
+const CW = 350, CH = 124, cpL = 34, cpR = 10, cpT = 16, cpB = 24;
 const ccW = CW - cpL - cpR, ccH = CH - cpT - cpB;
 const cMax = Math.max(50, ...cData.flatMap(x => [x.income, x.expense])) * 1.15;
 const grpW = ccW / cData.length;
@@ -9494,13 +9750,14 @@ return `<rect x="${(gx - bw - 1.5).toFixed(1)}" y="${iy.toFixed(1)}" width="${bw
 <text x="${(gx - bw / 2 - 1.5).toFixed(1)}" y="${(iy - 3).toFixed(1)}" text-anchor="middle" font-size="7.5" font-weight="700" fill="#059669">$${cd.income.toFixed(0)}</text>
 <rect x="${(gx + 1.5).toFixed(1)}" y="${ey.toFixed(1)}" width="${bw}" height="${eh.toFixed(1)}" rx="2.5" fill="#ef4444"/>
 <text x="${(gx + bw / 2 + 1.5).toFixed(1)}" y="${(ey - 3).toFixed(1)}" text-anchor="middle" font-size="7.5" font-weight="700" fill="#dc2626">$${cd.expense.toFixed(0)}</text>
-<text x="${gx.toFixed(1)}" y="${CH - 9}" text-anchor="middle" font-size="8" font-weight="700" fill="#475569">${shortName}</text>`;
+<text x="${gx.toFixed(1)}" y="${CH - 7}" text-anchor="middle" font-size="8" font-weight="700" fill="#475569">${shortName}</text>`;
 }).join('');
 cruiseSvg = `<svg viewBox="0 0 ${CW} ${CH}" width="100%" height="${CH}" xmlns="http://www.w3.org/2000/svg">
 <line x1="${cpL}" y1="${cpT + ccH}" x2="${CW - cpR}" y2="${cpT + ccH}" stroke="#cbd5e1" stroke-width="1"/>
 ${gBars}
 </svg><div style="display:flex;justify-content:center;gap:14px;font-size:9.5px;color:#475569;margin-top:2px;"><span>🟢 Sefer Geliri</span><span>🔴 Sefer Gideri</span></div>`;
 }
+
 const gs = (typeof gsState !== 'undefined' && gsState) ? gsState : { prices: { gold: { gram: 0 }, silver: { gram: 0 }, usdTry: 34 }, portfolio: { gold: [], silver: [] }, priceHistory: { labels: [], gold: [], silver: [] } };
 const goldPrice = Number(gs.prices?.gold?.gram || 0);
 const silverPrice = Number(gs.prices?.silver?.gram || 0);
@@ -9523,7 +9780,7 @@ const gPct = gSlice.map(v => ((v - g0) / g0) * 100);
 const sPct = sSlice.length === gSlice.length ? sSlice.map(v => ((v - s0) / s0) * 100) : gPct.map(() => 0);
 const gLast = gPct[gPct.length - 1], sLast = sPct[sPct.length - 1];
 gsChangeLabel = `Altın ${gLast >= 0 ? '+' : ''}%${gLast.toFixed(1)} • Gümüş ${sLast >= 0 ? '+' : ''}%${sLast.toFixed(1)}`;
-const GW = 350, GH = 135, gpL = 34, gpR = 16, gpT = 18, gpB = 26;
+const GW = 350, GH = 124, gpL = 34, gpR = 16, gpT = 16, gpB = 24;
 const gcW = GW - gpL - gpR, gcH = GH - gpT - gpB;
 const allP = [...gPct, ...sPct, 0];
 const pMin = Math.min(...allP), pMax = Math.max(...allP, pMin + 2);
@@ -9539,10 +9796,11 @@ gsSvg = `<svg viewBox="0 0 ${GW} ${GH}" width="100%" height="${GH}" xmlns="http:
 <polyline fill="none" stroke="#475569" stroke-width="2" stroke-dasharray="4,3" points="${sC.map(c => `${c.x.toFixed(1)},${c.y.toFixed(1)}`).join(' ')}"/>
 <circle cx="${gC[gC.length - 1].x.toFixed(1)}" cy="${gC[gC.length - 1].y.toFixed(1)}" r="3.5" fill="#d97706"/>
 <circle cx="${sC[sC.length - 1].x.toFixed(1)}" cy="${sC[sC.length - 1].y.toFixed(1)}" r="3.5" fill="#475569"/>
-<text x="${gpL}" y="${GH - 8}" font-size="8" fill="#64748b">${lSlice[0] || ''}</text>
-<text x="${GW - gpR}" y="${GH - 8}" text-anchor="end" font-size="8" fill="#64748b">${lSlice[lSlice.length - 1] || ''}</text>
+<text x="${gpL}" y="${GH - 6}" font-size="8" fill="#64748b">${lSlice[0] || ''}</text>
+<text x="${GW - gpR}" y="${GH - 6}" text-anchor="end" font-size="8" fill="#64748b">${lSlice[lSlice.length - 1] || ''}</text>
 </svg><div style="display:flex;justify-content:center;gap:14px;font-size:9.5px;color:#475569;margin-top:2px;"><span>🟠 Gram Altın (₺${goldPrice.toLocaleString('tr-TR')})</span><span>⚫ Gram Gümüş (₺${silverPrice.toLocaleString('tr-TR')})</span></div>`;
 }
+
 const topCats = Object.entries(byCat).sort((a, b) => b[1] - a[1]).slice(0, 5);
 const catHtml = topCats.length ? topCats.map(([cn, val], i) => {
 const pct = expense > 0 ? Math.round((val / expense) * 1000) / 10 : 0;
@@ -9556,25 +9814,44 @@ return `<div style="margin-bottom:6px;">
 </div>
 </div>`;
 }).join('') : '<p style="font-size:11px;color:#94a3b8;">Bu ayda gider kaydı bulunamadı.</p>';
+
 const extMonth = (typeof extTransfers !== 'undefined' ? extTransfers : []).filter(e => String(e.date || '').startsWith(ym));
 const extSum = extMonth.reduce((s, e) => s + (Number(e.total) || 0), 0);
 const extFee = extMonth.reduce((s, e) => s + (Number(e.fee) || 0), 0);
-openFinProPdfModal(`Gelişmiş Aylık Rapor - ${fmtTrMonthFull(ym)}`, `
+
+const shopMonth = (typeof shoppingRecords !== 'undefined' ? shoppingRecords : []).filter(s => String(s.date || '').startsWith(ym));
+const shopSum = shopMonth.reduce((s, x) => s + (Number(x.price || x.amount || x.total) || 0), 0);
+const shopRecipients = [...new Set(shopMonth.map(x => x.forWhom || x.recipient || x.person).filter(Boolean))].slice(0, 4).join(', ');
+
+const adviceItems = [];
+adviceItems.push(`<li><b>Bahşiş Öz-Yeterliliği (%${tipSelfPct}):</b> ${tipSelfPct >= 100 ? 'Bu ayki bahşişlerin tüm tüketim giderlerini karşılayıp üzerine fazla verdi; maaşının büyük kısmını doğrudan DİNA veya yatırıma ayırabilirsin.' : 'Bahşişlerin harcamalarının %' + tipSelfPct + '\'ini karşıladı; gelecek ay Sea/Port harcamalarını hafif kısarak %100 öz-yeterliliğe yaklaşabilirsin.'}</li>`);
+if (mSeaDays > 0 && mPortDays > 0) {
+adviceItems.push(`<li><b>Sea vs Port Dengesi:</b> Sea Day ortalaman <b>$${mSeaAvg.toFixed(2)}/gün</b>, Port Day ortalaman <b>$${mPortAvg.toFixed(2)}/gün</b>.${mPortAvg > mSeaAvg * 1.5 ? ' Liman günlerinde alışveriş ve yeme-içmeye tavan limit koymak aylık tasarrufu belirgin artırır.' : ' Liman ve deniz harcama dengen gayet kontrollü.'}</li>`);
+}
+if (topCats.length > 0) {
+const [tcName, tcVal] = topCats[0];
+adviceItems.push(`<li><b>En Büyük Gider Kalemi (${tcName}):</b> Toplam $${tcVal.toFixed(2)} ile birinci sırada. Gelecek ay bu kalemde %15 kesinti hedeflersen +$${(tcVal * 0.15).toFixed(2)} ek birikim sağlanır.</li>`);
+}
+if (bestCruise) {
+adviceItems.push(`<li><b>Sefer &amp; Disiplin Özeti:</b> ${zeroDays} harcamasız gün (★) kaydedildi; en verimli sefer <b>${bestCruise.net >= 0 ? '+$' : '-$'}${Math.abs(bestCruise.net).toFixed(2)}</b> netle <b>${bestCruise.routeCode}</b> oldu.</li>`);
+}
+
+openFinProPdfModal(`Gelişmiş Aylık Rapor (2 Sayfa) - ${fmtTrMonthFull(ym)}`, `
 <div class="hdr">
 <div>
-<div style="font-size:16px;font-weight:800;">FinPro • Gelişmiş Aylık Finansal Rapor</div>
-<div style="font-size:11px;opacity:0.85;margin-top:2px;">Dönem: <b>${fmtTrMonthFull(ym)} (${daysInMonth} Gün)</b> • Gemi: <b>${ship}</b> • Maaş, Cruise &amp; Altın/Gümüş Analizi</div>
+<div style="font-size:16px;font-weight:800;">FinPro • Gelişmiş Aylık Finansal Rapor (Sayfa 1/2)</div>
+<div style="font-size:10.5px;opacity:0.85;margin-top:2px;">Dönem: <b>${fmtTrMonthFull(ym)} (${daysInMonth} Gün)</b> • Gemi: <b>${ship}</b> • MoM Kıyaslama, Maaş, Cruise &amp; Altın/Gümüş</div>
 </div>
-<div style="text-align:right;">
+<div style="text-align:right;display:flex;gap:6px;align-items:center;flex-wrap:wrap;justify-content:flex-end;">
+<div style="background:${disc.bg};color:${disc.color};border:1px solid ${disc.color};padding:3px 10px;border-radius:99px;font-size:10.5px;font-weight:900;">SKOR: ${disc.score}/100 (${disc.grade})</div>
 <div style="background:rgba(16,185,129,0.25);border:1px solid rgba(110,231,183,0.5);padding:3px 10px;border-radius:99px;font-size:10.5px;font-weight:800;">TASARRUF: %${savRate}</div>
-<div style="font-size:9.5px;opacity:0.8;margin-top:3px;">Oluşturulma: ${fmtTrDateShort(dateToStr(new Date()))}</div>
 </div>
 </div>
 <div class="grid4">
-<div class="kpi"><div style="font-size:9px;font-weight:700;color:#64748b;">AYLIK TOPLAM GELİR</div><div style="font-size:18px;font-weight:900;color:#059669;">$${income.toFixed(2)}</div><div style="font-size:9.5px;color:#64748b;">Maaş: $${paySum.toFixed(0)} • Bahşiş: $${tipSum.toFixed(0)}</div></div>
-<div class="kpi"><div style="font-size:9px;font-weight:700;color:#64748b;">AYLIK TOPLAM GİDER</div><div style="font-size:18px;font-weight:900;color:#dc2626;">$${expense.toFixed(2)}</div><div style="font-size:9.5px;color:#64748b;">Günlük Ort: $${dailyAvg.toFixed(2)} • ${zeroDays} ★ Gün</div></div>
-<div class="kpi"><div style="font-size:9px;font-weight:700;color:#64748b;">AYLIK NET BİRİKİM</div><div style="font-size:18px;font-weight:900;color:${net >= 0 ? '#2563eb' : '#dc2626'};">${net >= 0 ? '+$' : '-$'}${Math.abs(net).toFixed(2)}</div><div style="font-size:9.5px;color:#64748b;">${mRecs.length} toplam işlem</div></div>
-<div class="kpi"><div style="font-size:9px;font-weight:700;color:#64748b;">ALTIN &amp; GÜMÜŞ DEĞER</div><div style="font-size:18px;font-weight:900;color:#d97706;">$${gsTotalUsd.toFixed(0)}</div><div style="font-size:9.5px;color:#64748b;">${gGrams.toFixed(1)}g Altın • ${sGrams.toFixed(0)}g Gümüş</div></div>
+<div class="kpi"><div style="font-size:9px;font-weight:700;color:#64748b;">AYLIK TOPLAM GELİR</div><div style="font-size:17px;font-weight:900;color:#059669;">$${income.toFixed(2)}</div><div style="margin:2px 0;">${mkMomBadge(income, pInc, false)}</div><div style="font-size:9px;color:#64748b;">Maaş: $${paySum.toFixed(0)} • Bahşiş: $${tipSum.toFixed(0)}</div></div>
+<div class="kpi"><div style="font-size:9px;font-weight:700;color:#64748b;">AYLIK TOPLAM GİDER</div><div style="font-size:17px;font-weight:900;color:#dc2626;">$${expense.toFixed(2)}</div><div style="margin:2px 0;">${mkMomBadge(expense, pExp, true)}</div><div style="font-size:9px;color:#64748b;">Günlük: $${dailyAvg.toFixed(2)} • ${zeroDays} ★ Gün</div></div>
+<div class="kpi"><div style="font-size:9px;font-weight:700;color:#64748b;">AYLIK NET BİRİKİM</div><div style="font-size:17px;font-weight:900;color:${net >= 0 ? '#2563eb' : '#dc2626'};">${net >= 0 ? '+$' : '-$'}${Math.abs(net).toFixed(2)}</div><div style="margin:2px 0;">${mkMomBadge(net, pNet, false)}</div><div style="font-size:9px;color:#64748b;">Bahşiş Öz-Yet.: %${tipSelfPct}</div></div>
+<div class="kpi"><div style="font-size:9px;font-weight:700;color:#64748b;">ALTIN &amp; GÜMÜŞ DEĞER</div><div style="font-size:17px;font-weight:900;color:#d97706;">$${gsTotalUsd.toFixed(0)}</div><div style="font-size:9px;color:#64748b;margin-top:4px;">${gGrams.toFixed(1)}g Altın • ${sGrams.toFixed(0)}g Gümüş</div></div>
 </div>
 <div class="card">
 <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;">
@@ -9583,55 +9860,92 @@ openFinProPdfModal(`Gelişmiş Aylık Rapor - ${fmtTrMonthFull(ym)}`, `
 </div>
 ${salarySvg}
 </div>
+<div class="card">
+<div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px;margin-bottom:4px;">
+<div style="font-size:11.5px;font-weight:800;">2. Günlere Göre En Yüksek Gelir &amp; Harcama Analizi (Pzt–Paz)</div>
+<div style="font-size:9.5px;font-weight:700;color:#475569;">🟢 En Çok Gelir: <b>${wdNames[topIncWdIdx]}</b> ($${wdStats[topIncWdIdx].inc.toFixed(0)}) • 🔴 En Çok Harcama: <b>${wdNames[topExpWdIdx]}</b> ($${wdStats[topExpWdIdx].exp.toFixed(0)})</div>
+</div>
+${wdChartSvg}
+<div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;margin-top:5px;padding-top:5px;border-top:1px solid #f1f5f9;font-size:9.5px;color:#334155;">
+<span>🏆 <b>Zirve Gelir:</b> ${topIncDateEnt ? `${fmtTrDateShort(topIncDateEnt[0])} ($${topIncDateEnt[1].toFixed(2)})` : '-'} &nbsp;|&nbsp; 💸 <b>Zirve Harcama:</b> ${topExpDateEnt ? `${fmtTrDateShort(topExpDateEnt[0])} ($${topExpDateEnt[1].toFixed(2)})` : '-'}</span>
+<span>⚓ <b>Sea Day (${mSeaDays}g):</b> $${mSeaAvg.toFixed(2)}/gün &nbsp;|&nbsp; <b>Port Day (${mPortDays}g):</b> $${mPortAvg.toFixed(2)}/gün</span>
+</div>
+</div>
 <div class="grid2">
 <div class="card" style="margin-bottom:0;">
 <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;">
-<div style="font-size:11.5px;font-weight:800;">2. Cruise Sefer Gelir vs Harcama</div>
-<div style="font-size:9.5px;color:#64748b;">${fmtTrMonthFull(ym)}</div>
+<div style="font-size:11.5px;font-weight:800;">3. Cruise Sefer Gelir vs Harcama</div>
+<div style="font-size:9px;color:#64748b;">Payroll Hariç</div>
 </div>
 ${cruiseSvg}
 </div>
 <div class="card" style="margin-bottom:0;">
 <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;">
-<div style="font-size:11.5px;font-weight:800;">3. Altın &amp; Gümüş Değişim Trendi</div>
-<div style="font-size:9.5px;font-weight:700;color:#d97706;">${gsChangeLabel}</div>
+<div style="font-size:11.5px;font-weight:800;">4. Altın &amp; Gümüş Değişim Trendi</div>
+<div style="font-size:9px;font-weight:700;color:#d97706;">${gsChangeLabel}</div>
 </div>
 ${gsSvg}
 </div>
 </div>
+
+<div style="page-break-before:always;margin-top:14px;"></div>
+<div class="hdr" style="background:linear-gradient(135deg,#0f172a 0%,#0f766e 100%);">
+<div>
+<div style="font-size:14px;font-weight:800;">FinPro • Bütçe, Birim Tüketim &amp; Stratejik Aksiyon (Sayfa 2/2)</div>
+<div style="font-size:10px;opacity:0.85;">${fmtTrMonthFull(ym)} • Disiplin Skoru: <b>${disc.score}/100 (${disc.grade})</b> • Tasarruf %${disc.savPts}/35 • Bütçe %${disc.budPts}/30 • ★ %${disc.zeroPts}/20 • DİNA %${disc.habPts}/15</div>
+</div>
+<div style="font-size:10px;font-weight:700;">Oluşturulma: ${fmtTrDateShort(dateToStr(new Date()))}</div>
+</div>
+${typeof buildMonthlyBudgetPdfSection === 'function' ? buildMonthlyBudgetPdfSection(ym) : ''}
 <div class="grid2">
 <div class="card" style="margin-bottom:0;">
-<div style="display:flex;justify-content:space-between;margin-bottom:6px;"><span style="font-size:11.5px;font-weight:800;">En Yüksek 5 Harcama Kategorisi</span><span style="font-size:10.5px;font-weight:700;">$${expense.toFixed(2)}</span></div>
+<div style="display:flex;justify-content:space-between;margin-bottom:6px;"><span style="font-size:11.5px;font-weight:800;">6. Gemi İçi Tüketim Adetleri</span><span style="font-size:9.5px;color:#64748b;">Folio &amp; Nakit</span></div>
+<table>
+<thead><tr><th>TÜKETİM KALEMİ</th><th style="text-align:center;">ADET</th><th style="text-align:right;">TOPLAM</th></tr></thead>
+<tbody>
+<tr><td>📶 İnternet / Wi-Fi / Voom</td><td style="text-align:center;font-weight:800;">${unitStats.internet.cnt}</td><td style="text-align:right;">$${unitStats.internet.sum.toFixed(2)}</td></tr>
+<tr><td>💧 Su / İçecek Şişe</td><td style="text-align:center;font-weight:800;">${unitStats.water.cnt}</td><td style="text-align:right;">$${unitStats.water.sum.toFixed(2)}</td></tr>
+<tr><td>🍹 Crew Bar / Kahve</td><td style="text-align:center;font-weight:800;">${unitStats.bar.cnt}</td><td style="text-align:right;">$${unitStats.bar.sum.toFixed(2)}</td></tr>
+<tr><td>⚓ Diğer Gemi İçi (Laundry/Shop)</td><td style="text-align:center;font-weight:800;">${unitStats.otherShip.cnt}</td><td style="text-align:right;">$${unitStats.otherShip.sum.toFixed(2)}</td></tr>
+</tbody>
+</table>
+</div>
+<div class="card" style="margin-bottom:0;">
+<div style="display:flex;justify-content:space-between;margin-bottom:6px;"><span style="font-size:11.5px;font-weight:800;">7. Online Alışveriş &amp; DİNA Özeti</span><span style="font-size:9.5px;color:#64748b;">Wire &amp; Sipariş</span></div>
+<table>
+<thead><tr><th>KANAL</th><th>DETAY</th><th style="text-align:right;">TUTAR</th></tr></thead>
+<tbody>
+<tr><td><b>Online Alışveriş</b></td><td>${shopMonth.length} Sipariş${shopRecipients ? ` (${shopRecipients})` : ''}</td><td style="text-align:right;font-weight:800;">$${shopSum.toFixed(2)}</td></tr>
+<tr><td><b>Dış Transfer (DİNA)</b></td><td>${extMonth.length} İşlem • Masraf: $${extFee.toFixed(0)}</td><td style="text-align:right;font-weight:800;color:#4338ca;">$${extSum.toFixed(2)}</td></tr>
+<tr><td><b>Bahşiş Öz-Yeterliliği</b></td><td>Bahşiş ($${tipSum.toFixed(0)}) / Gider ($${expense.toFixed(0)})</td><td style="text-align:right;font-weight:800;color:#059669;">%${tipSelfPct}</td></tr>
+<tr><td><b>Toplam İşlem Hacmi</b></td><td>${mRecs.length} Kayıt • ${zeroDays} ★ Gün</td><td style="text-align:right;font-weight:800;">$${(income + expense).toFixed(0)}</td></tr>
+</tbody>
+</table>
+</div>
+</div>
+<div class="grid2">
+<div class="card" style="margin-bottom:0;">
+<div style="display:flex;justify-content:space-between;margin-bottom:6px;"><span style="font-size:11.5px;font-weight:800;">8. En Yüksek 5 Harcama Kategorisi</span><span style="font-size:10px;font-weight:700;">$${expense.toFixed(2)}</span></div>
 ${catHtml}
 </div>
 <div class="card" style="margin-bottom:0;">
-<div style="font-size:11.5px;font-weight:800;margin-bottom:6px;">Hesap Akışı &amp; Varlık Özeti</div>
+<div style="font-size:11.5px;font-weight:800;margin-bottom:6px;">9. Hesap Akışı &amp; Varlık Özeti</div>
 <table>
 <thead><tr><th>HESAP / VARLIK</th><th style="text-align:right;">GİRİŞ</th><th style="text-align:right;">ÇIKIŞ</th><th style="text-align:right;">NET</th></tr></thead>
 <tbody>
 <tr><td><b>Banka (Kart)</b></td><td style="text-align:right;">$${byAcc.BANK.in.toFixed(2)}</td><td style="text-align:right;">-$${byAcc.BANK.out.toFixed(2)}</td><td style="text-align:right;font-weight:800;">$${(byAcc.BANK.in - byAcc.BANK.out).toFixed(2)}</td></tr>
 <tr><td><b>Cüzdan (Nakit)</b></td><td style="text-align:right;">$${byAcc.WALLET.in.toFixed(2)}</td><td style="text-align:right;">-$${byAcc.WALLET.out.toFixed(2)}</td><td style="text-align:right;font-weight:800;">$${(byAcc.WALLET.in - byAcc.WALLET.out).toFixed(2)}</td></tr>
 <tr><td><b>Folio (Gemi İçi)</b></td><td style="text-align:right;">$${byAcc.FOLIO.in.toFixed(2)}</td><td style="text-align:right;">-$${byAcc.FOLIO.out.toFixed(2)}</td><td style="text-align:right;font-weight:800;">$${(byAcc.FOLIO.in - byAcc.FOLIO.out).toFixed(2)}</td></tr>
-<tr><td><b>Dış Transfer</b></td><td style="text-align:right;">${extMonth.length} İşlem</td><td style="text-align:right;">Masraf: $${extFee.toFixed(0)}</td><td style="text-align:right;font-weight:800;">$${extSum.toFixed(2)}</td></tr>
 <tr><td><b>Altın &amp; Gümüş</b></td><td style="text-align:right;">${gGrams.toFixed(1)}g Au</td><td style="text-align:right;">${sGrams.toFixed(0)}g Ag</td><td style="text-align:right;font-weight:800;">$${gsTotalUsd.toFixed(0)}</td></tr>
 </tbody>
 </table>
 </div>
 </div>
-${typeof buildMonthlyBudgetPdfSection === 'function' ? buildMonthlyBudgetPdfSection(ym) : ''}
-<div class="card">
-<div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px;margin-bottom:4px;">
-<div style="font-size:11.5px;font-weight:800;">4. Günlere Göre En Yüksek Gelir &amp; Harcama Analizi (Pzt–Paz)</div>
-<div style="font-size:9.5px;font-weight:700;color:#475569;">🟢 En Çok Gelir: <b>${wdNames[topIncWdIdx]}</b> ($${wdStats[topIncWdIdx].inc.toFixed(0)}) • 🔴 En Çok Harcama: <b>${wdNames[topExpWdIdx]}</b> ($${wdStats[topExpWdIdx].exp.toFixed(0)})</div>
-</div>
-${wdChartSvg}
-<div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;margin-top:6px;padding-top:6px;border-top:1px solid #f1f5f9;font-size:10px;color:#334155;">
-<span>🏆 <b>Zirve Gelir Günü:</b> ${topIncDateEnt ? `${fmtTrDateShort(topIncDateEnt[0])} ($${topIncDateEnt[1].toFixed(2)})` : '-'} &nbsp;|&nbsp; 💸 <b>Zirve Harcama Günü:</b> ${topExpDateEnt ? `${fmtTrDateShort(topExpDateEnt[0])} ($${topExpDateEnt[1].toFixed(2)})` : '-'}</span>
-<span>⚓ <b>Sea Day (${mSeaDays}g):</b> Ort. $${mSeaAvg.toFixed(2)}/gün &nbsp;|&nbsp; <b>Port Day (${mPortDays}g):</b> Ort. $${mPortAvg.toFixed(2)}/gün</span>
-</div>
-</div>
-<div style="background:#ecfdf5;border:1px solid #6ee7b7;border-radius:9px;padding:9px 12px;font-size:10.5px;color:#065f46;">
-<b>Aylık Değerlendirme:</b> ${fmtTrMonthFull(ym)} ayında <b>${zeroDays} harcamasız gün (★)</b> ile gelirin <b>%${savRate}</b>'i net birikime ayrıldı.${bestCruise ? ` En verimli sefer <b>${bestCruise.net >= 0 ? '+$' : '-$'}${Math.abs(bestCruise.net).toFixed(2)}</b> netle <b>${bestCruise.routeCode}</b> oldu.` : ''}
+<div style="background:#ecfdf5;border:1px solid #6ee7b7;border-radius:9px;padding:10px 14px;font-size:10px;color:#065f46;margin-top:10px;">
+<div style="font-size:11px;font-weight:800;margin-bottom:4px;">10. Gelecek Ay İçin Akıllı Aksiyon Tavsiyeleri (Skor: ${disc.score}/100 • ${disc.grade})</div>
+<ul style="margin:0;padding-left:16px;line-height:1.45;">
+${adviceItems.join('')}
+</ul>
 </div>
 `);
 }
@@ -9888,7 +10202,7 @@ renderVaultDocs();
 async function exportVaultBackup() {
 try {
 const docs = await getAllVaultDocs();
-const payload = { version: 'V.11.15', exportedAt: new Date().toISOString(), userProfile, docs };
+const payload = { version: 'V.11.17', exportedAt: new Date().toISOString(), userProfile, docs };
 const blob = new Blob([JSON.stringify(payload)], { type: 'application/json' });
 const url = URL.createObjectURL(blob);
 const a = document.createElement('a');
@@ -9927,13 +10241,13 @@ const routeCount = Array.isArray(knownRoutes) ? knownRoutes.length : 0;
 const portCount = Array.isArray(knownPorts) ? knownPorts.length : 0;
 const favCount = Array.isArray(favTemplates) ? favTemplates.length : 0;
 const todayFmt = fmtTrDateShort(dateToStr(new Date()));
-openFinProPdfModal('FinPro V.11.15 - Kullanım Kılavuzu', `
+openFinProPdfModal('FinPro V.11.17 - Kullanım Kılavuzu', `
 <div class="hero">
 <div>
 <div style="font-size:17px;font-weight:800;">FinPro • Otomatik Kullanım Kılavuzu</div>
 <div style="font-size:10px;color:#bae6fd;margin-top:3px;">Aktif Kurulum: ${catCount} Kategori • ${routeCount} Cruise • ${portCount} Liman • ${favCount} Favori Şablon • Tarih: ${todayFmt}</div>
 </div>
-<div style="background:rgba(16,185,129,0.22);border:1px solid rgba(110,231,183,0.55);padding:4px 10px;border-radius:99px;font-size:10px;font-weight:800;">V.11.15</div>
+<div style="background:rgba(16,185,129,0.22);border:1px solid rgba(110,231,183,0.55);padding:4px 10px;border-radius:99px;font-size:10px;font-weight:800;">V.11.17</div>
 </div>
 <div class="sec">
 <div class="sec-hdr"><span class="sec-title">1. Dashboard &amp; Hızlı Kontrol Merkezi</span><span class="sec-tag">Ana Ekran</span></div>
@@ -11287,7 +11601,257 @@ e.target.value = '';
 }
 window.addEventListener('online', () => { if (document.getElementById('view-goldsilver')?.classList.contains('active')) renderTvHybridChart(); });
 window.addEventListener('offline', () => { if (document.getElementById('view-goldsilver')?.classList.contains('active')) { tvHybridState.mode = 'offline'; renderTvHybridChart(); } });
-</script>
+
+        // ==================== V.11.17: 5 SAYFALIK DETAYLI KONTRAT KAPANIŞ RAPORU (PDF) ====================
+        function openContractEndPdfReport(shipArg, startArg, endArg) {
+            const shipName = (shipArg || (typeof safakData !== 'undefined' && safakData.name) || (document.getElementById('global-ship')?.value) || 'TÜM GEMİLER').trim();
+            const startStr = startArg || (typeof safakData !== 'undefined' ? safakData.start : '') || '';
+            const endStr = endArg || (typeof safakData !== 'undefined' ? safakData.end : '') || '';
+            const allRecs = (records || []).filter(r => {
+                if (shipName && shipName !== 'ALL' && shipName !== 'TÜM GEMİLER' && shipName !== 'TÜM GEMILER') {
+                    if (String(r.cruise || '').toUpperCase() === shipName.toUpperCase()) return true;
+                    if (startStr && endStr && r.date) {
+                        const ds = String(r.date).substring(0, 10);
+                        return ds >= startStr && ds <= endStr;
+                    }
+                    return false;
+                }
+                return true;
+            });
+            const nonTrRecs = allRecs.filter(r => !r.isTransfer && !isTransferCategory(r));
+            let totInc = 0, totExp = 0, paySum = 0, tipSum = 0, signSum = 0;
+            const incCats = {}, expCats = {}, subDetails = {};
+            const accStats = { BANK: { in: 0, out: 0, tr: 0 }, WALLET: { in: 0, out: 0, tr: 0 }, FOLIO: { in: 0, out: 0, tr: 0 } };
+            const monthMap = {}, expDaySet = new Set();
+
+            allRecs.forEach(r => {
+                const v = Number(r.value) || 0;
+                const acc = r.account || 'WALLET';
+                if (!accStats[acc]) accStats[acc] = { in: 0, out: 0, tr: 0 };
+                if (r.isTransfer || isTransferCategory(r)) {
+                    accStats[acc].tr += (r.type === 'INCOME' ? v : -v);
+                    return;
+                }
+                const ds = String(r.date || '').substring(0, 10);
+                const ym = ds.substring(0, 7);
+                if (ym && !monthMap[ym]) monthMap[ym] = { inc: 0, exp: 0, expDays: new Set() };
+                const cn = r.categoryName || 'Diğer';
+                const cl = cn.toLowerCase();
+                if (r.type === 'INCOME') {
+                    totInc += v; accStats[acc].in += v;
+                    if (ym) monthMap[ym].inc += v;
+                    if (!incCats[cn]) incCats[cn] = { cnt: 0, sum: 0 };
+                    incCats[cn].cnt++; incCats[cn].sum += v;
+                    if (cl.includes('payroll') || cl.includes('maaş')) paySum += v;
+                    else if (cl.includes('tip') || cl.includes('bahşiş')) tipSum += v;
+                    else if (cl.includes('sign')) signSum += v;
+                } else if (r.type === 'OUTGOING') {
+                    totExp += v; accStats[acc].out += v;
+                    if (ds) expDaySet.add(ds);
+                    if (ym) { monthMap[ym].exp += v; if (ds) monthMap[ym].expDays.add(ds); }
+                    expCats[cn] = (expCats[cn] || 0) + v;
+                    if (cl.includes('internet') || cl.includes('water') || cl.includes('su') || cl.includes('bar')) {
+                        const key = cn;
+                        if (!subDetails[key]) subDetails[key] = { qty: 0, sum: 0 };
+                        subDetails[key].qty += (Number(r.quantity) || 1);
+                        subDetails[key].sum += v;
+                    }
+                }
+            });
+
+            const extList = (typeof extTransfers !== 'undefined' ? extTransfers : []).filter(e => {
+                if (shipName && shipName !== 'ALL' && shipName !== 'TÜM GEMİLER' && shipName !== 'TÜM GEMILER') {
+                    if (String(e.ship || '').toUpperCase() === shipName.toUpperCase()) return true;
+                    if (startStr && endStr && e.date) return e.date >= startStr && e.date <= endStr;
+                    return false;
+                }
+                return true;
+            });
+            const extGross = extList.reduce((s, e) => s + (Number(e.subTotal) || 0), 0);
+            const extFee = extList.reduce((s, e) => s + (Number(e.fee) || 0), 0);
+            const extNet = extList.reduce((s, e) => s + (Number(e.total) || 0), 0);
+
+            const datesSorted = nonTrRecs.map(r => String(r.date || '').substring(0, 10)).filter(Boolean).sort();
+            const effStart = startStr || datesSorted[0] || dateToStr(new Date());
+            const effEnd = endStr || datesSorted[datesSorted.length - 1] || dateToStr(new Date());
+            const totalDays = Math.max(1, Math.round((parseYMD(effEnd) - parseYMD(effStart)) / 86400000) + 1);
+            const zeroSpendDays = Math.max(0, totalDays - expDaySet.size);
+
+            const bankBal = accStats.BANK.in - accStats.BANK.out + accStats.BANK.tr;
+            const walBal = accStats.WALLET.in - accStats.WALLET.out + accStats.WALLET.tr;
+            const folBal = accStats.FOLIO.in - accStats.FOLIO.out + accStats.FOLIO.tr;
+            const liqEnd = bankBal + walBal;
+            const savRate = totInc > 0 ? Math.max(0, Math.round(((totInc - totExp) / totInc) * 1000) / 10) : 0;
+
+            // Monthly Chart SVG
+            const yms = Object.keys(monthMap).sort();
+            const MW = 720, MH = 135, mpL = 36, mpR = 16, mpT = 18, mpB = 26;
+            const mcW = MW - mpL - mpR, mcH = MH - mpT - mpB;
+            const mMax = Math.max(100, ...yms.flatMap(ym => [monthMap[ym].inc, monthMap[ym].exp])) * 1.15;
+            const mGrp = mcW / Math.max(1, yms.length);
+            const mBw = Math.min(20, Math.max(8, mGrp * 0.3));
+            const mBars = yms.map((ym, i) => {
+                const gx = mpL + i * mGrp + mGrp / 2;
+                const iv = monthMap[ym].inc, ev = monthMap[ym].exp;
+                const ih = Math.max(2, (iv / mMax) * mcH), eh = Math.max(2, (ev / mMax) * mcH);
+                return `<rect x="${(gx - mBw - 1).toFixed(1)}" y="${(mpT + mcH - ih).toFixed(1)}" width="${mBw}" height="${ih.toFixed(1)}" fill="#10b981" rx="2"/>
+                    <rect x="${(gx + 1).toFixed(1)}" y="${(mpT + mcH - eh).toFixed(1)}" width="${mBw}" height="${eh.toFixed(1)}" fill="#ef4444" rx="2"/>
+                    <text x="${gx.toFixed(1)}" y="${MH - 8}" text-anchor="middle" font-size="8" font-weight="700" fill="#475569">${ym.slice(2)}</text>`;
+            }).join('');
+            const monthSvg = yms.length ? `<svg viewBox="0 0 ${MW} ${MH}" width="100%" height="${MH}" xmlns="http://www.w3.org/2000/svg"><line x1="${mpL}" y1="${mpT + mcH}" x2="${MW - mpR}" y2="${mpT + mcH}" stroke="#cbd5e1"/>${mBars}</svg>` : '<p style="font-size:11px;color:#94a3b8;">Aylık veri bulunamadı.</p>';
+
+            // Cruises inside contract
+            const cRoutes = (knownRoutes || []).filter(rc => {
+                const m = routeMeta[rc];
+                if (!m || !m.start) return false;
+                if (shipName && shipName !== 'ALL' && shipName !== 'TÜM GEMİLER' && shipName !== 'TÜM GEMILER' && m.ship && m.ship.toUpperCase() !== shipName.toUpperCase()) return false;
+                if (startStr && endStr) return m.start <= endStr && (m.end || m.start) >= startStr;
+                return true;
+            });
+            const cDetails = cRoutes.map(rc => getCruiseReportData(rc));
+            const bestCruises = [...cDetails].sort((a, b) => b.net - a.net).slice(0, 5);
+            const worstCruises = [...cDetails].sort((a, b) => a.net - b.net).slice(0, 5);
+            let portD = 0, portInc = 0, portExp = 0, seaD = 0, seaInc = 0, seaExp = 0;
+            cDetails.forEach(cd => {
+                cd.dailyList.forEach(dl => {
+                    if (dl.dayType === 'sea') { seaD++; seaExp += dl.spend; }
+                    else { portD++; portExp += dl.spend; }
+                });
+            });
+
+            // Gold/Silver & Goal Jar
+            const gsSt = typeof getGoldSilverStats === 'function' ? getGoldSilverStats() : { totalValUsd: 0, totalProfitPct: 0, ratio: 0, gold: { grams: 0, valUsd: 0 }, silver: { grams: 0, valUsd: 0 } };
+            const goal = (typeof budgetPro !== 'undefined' && budgetPro.goal) ? budgetPro.goal : { name: 'Bilgisayar', target: 1500, buffer: 1000, saved: 0 };
+            const topExpCats = Object.entries(expCats).sort((a, b) => b[1] - a[1]).slice(0, 5);
+            const monthCount = Math.max(1, yms.length);
+            const tipMinusExp = tipSum - totExp;
+
+            const bodyHtml = `
+                <div class="hdr" style="background:linear-gradient(135deg,#0f172a 0%,#991b1b 55%,#b45309 100%);">
+                    <div>
+                        <div style="font-size:16px;font-weight:800;">FinPro • Kontrat Kapanış &amp; Stratejik Performans Raporu (5 Bölüm)</div>
+                        <div style="font-size:10px;opacity:0.9;margin-top:2px;">Gemi: <b>${shipName}</b> • Dönem: <b>${fmtTrDateShort(effStart)} – ${fmtTrDateShort(effEnd)} (${totalDays} Gün)</b> • ${cRoutes.length} Sefer</div>
+                    </div>
+                    <div style="text-align:right;">
+                        <div style="background:rgba(255,255,255,0.2);padding:3px 10px;border-radius:99px;font-size:10px;font-weight:800;">TASARRUF: %${savRate}</div>
+                        <div style="font-size:9px;opacity:0.85;margin-top:3px;">${zeroSpendDays} ★ Harcamasız Gün</div>
+                    </div>
+                </div>
+                <div class="grid4">
+                    <div class="kpi"><div style="font-size:9px;font-weight:700;color:#64748b;">TOPLAM GELİR</div><div style="font-size:17px;font-weight:900;color:#059669;">$${totInc.toFixed(2)}</div><div style="font-size:9px;color:#64748b;">Maaş: $${paySum.toFixed(0)} • Bahşiş: $${tipSum.toFixed(0)}</div></div>
+                    <div class="kpi"><div style="font-size:9px;font-weight:700;color:#64748b;">TÜKETİM GİDERİ</div><div style="font-size:17px;font-weight:900;color:#dc2626;">$${totExp.toFixed(2)}</div><div style="font-size:9px;color:#64748b;">Günlük Ort: $${(totExp / totalDays).toFixed(2)}</div></div>
+                    <div class="kpi"><div style="font-size:9px;font-weight:700;color:#64748b;">DIŞ TRANSFER (DİNA)</div><div style="font-size:17px;font-weight:900;color:#4338ca;">$${extGross.toFixed(2)}</div><div style="font-size:9px;color:#64748b;">${extList.length} İşlem • Masraf: $${extFee.toFixed(0)}</div></div>
+                    <div class="kpi"><div style="font-size:9px;font-weight:700;color:#64748b;">LİKİT KALAN + EMTİA</div><div style="font-size:17px;font-weight:900;color:#2563eb;">$${(liqEnd + gsSt.totalValUsd).toFixed(0)}</div><div style="font-size:9px;color:#64748b;">Nakit: $${liqEnd.toFixed(0)} • Au/Ag: $${gsSt.totalValUsd.toFixed(0)}</div></div>
+                </div>
+
+                <!-- BÖLÜM 1: AYLIK SEYİR -->
+                <div class="card">
+                    <div style="font-size:11.5px;font-weight:800;margin-bottom:4px;">1. Aylık Gelir &amp; Gider Trendi (${yms.length} Dönem)</div>
+                    ${monthSvg}
+                    <table style="margin-top:6px;">
+                        <thead><tr><th>DÖNEM</th><th style="text-align:right;">GELİR</th><th style="text-align:right;">GİDER</th><th style="text-align:right;">NET</th><th style="text-align:right;">TASARRUF %</th></tr></thead>
+                        <tbody>${yms.map(ym => {
+                            const m = monthMap[ym]; const n = m.inc - m.exp; const sr = m.inc > 0 ? Math.max(0, Math.round((n / m.inc) * 1000) / 10) : 0;
+                            return `<tr><td><b>${fmtTrMonthFull(ym)}</b></td><td style="text-align:right;">$${m.inc.toFixed(2)}</td><td style="text-align:right;">$${m.exp.toFixed(2)}</td><td style="text-align:right;font-weight:800;color:${n>=0?'#059669':'#dc2626'};">${n>=0?'+$':'-$'}${Math.abs(n).toFixed(2)}</td><td style="text-align:right;">%${sr}</td></tr>`;
+                        }).join('')}</tbody>
+                    </table>
+                </div>
+
+                <div class="page-break"></div>
+                <!-- BÖLÜM 2: GELİR, GİDER & DİNA -->
+                <div class="grid2">
+                    <div class="card" style="margin-bottom:0;">
+                        <div style="font-size:11.5px;font-weight:800;margin-bottom:6px;">2. Gelir Kaynakları Kırılımı</div>
+                        <table>
+                            <thead><tr><th>KALEM</th><th style="text-align:center;">İŞLEM</th><th style="text-align:right;">TOPLAM</th></tr></thead>
+                            <tbody>${Object.entries(incCats).sort((a,b)=>b[1].sum-a[1].sum).map(([k,v])=>`<tr><td><b>${k}</b></td><td style="text-align:center;">${v.cnt}</td><td style="text-align:right;font-weight:800;color:#059669;">$${v.sum.toFixed(2)}</td></tr>`).join('')}</tbody>
+                        </table>
+                    </div>
+                    <div class="card" style="margin-bottom:0;">
+                        <div style="font-size:11.5px;font-weight:800;margin-bottom:6px;">3. En Yüksek 5 Gider Kategorisi</div>
+                        <table>
+                            <thead><tr><th>KATEGORİ</th><th style="text-align:right;">AYLIK ORT.</th><th style="text-align:right;">TOPLAM</th></tr></thead>
+                            <tbody>${topExpCats.map(([k,v])=>`<tr><td><b>${k}</b></td><td style="text-align:right;">$${(v/monthCount).toFixed(2)}</td><td style="text-align:right;font-weight:800;color:#dc2626;">$${v.toFixed(2)}</td></tr>`).join('')}</tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div style="font-size:11.5px;font-weight:800;margin-bottom:6px;">4. Gemi İçi Tüketim Adetleri &amp; Dış Transfer (DİNA) Özeti</div>
+                    <table>
+                        <thead><tr><th>KALEM / KANAL</th><th style="text-align:center;">ADET / İŞLEM</th><th style="text-align:right;">DETAY / MASRAF</th><th style="text-align:right;">TOPLAM ($)</th></tr></thead>
+                        <tbody>
+                            ${Object.entries(subDetails).map(([k,v])=>`<tr><td><b>${k}</b></td><td style="text-align:center;">${v.qty} Adet</td><td style="text-align:right;">Ort: $${(v.sum/Math.max(1,v.qty)).toFixed(2)}</td><td style="text-align:right;font-weight:800;">$${v.sum.toFixed(2)}</td></tr>`).join('')}
+                            <tr style="background:#eef2ff;"><td><b>Dış Tasarruf Transferi (DİNA)</b></td><td style="text-align:center;">${extList.length} İşlem</td><td style="text-align:right;color:#dc2626;">Komisyon: $${extFee.toFixed(2)}</td><td style="text-align:right;font-weight:900;color:#4338ca;">$${extNet.toFixed(2)} Net</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="page-break"></div>
+                <!-- BÖLÜM 3: SEFER & SEA/PORT -->
+                <div class="card">
+                    <div style="font-size:11.5px;font-weight:800;margin-bottom:6px;">5. Liman (Port) &amp; Açık Deniz (Sea Day) Özeti + Öne Çıkan Seferler</div>
+                    <p style="font-size:10.5px;margin-bottom:8px;">⚓ <b>Port Günleri (${portD}g):</b> Gün Ort. Gider $${portD ? (portExp/portD).toFixed(2) : '0.00'} &nbsp;|&nbsp; 🌊 <b>Sea Days (${seaD}g):</b> Gün Ort. Gider $${seaD ? (seaExp/seaD).toFixed(2) : '0.00'}</p>
+                    <div class="grid2" style="margin-bottom:0;">
+                        <table>
+                            <thead><tr><th>🏆 EN VERİMLİ SEFERLER</th><th style="text-align:right;">NET (PAYROLL HARİÇ)</th></tr></thead>
+                            <tbody>${bestCruises.map(c=>`<tr><td><b>${c.routeCode}</b> (${fmtTrDateShort(c.start)})</td><td style="text-align:right;font-weight:800;color:#059669;">+$${c.net.toFixed(2)}</td></tr>`).join('')}</tbody>
+                        </table>
+                        <table>
+                            <thead><tr><th>💸 EN YÜKSEK HARCAMALI</th><th style="text-align:right;">NET</th></tr></thead>
+                            <tbody>${worstCruises.map(c=>`<tr><td><b>${c.routeCode}</b> (${fmtTrDateShort(c.start)})</td><td style="text-align:right;font-weight:800;color:#dc2626;">${c.net>=0?'+$':'-$'}${Math.abs(c.net).toFixed(2)}</td></tr>`).join('')}</tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div class="page-break"></div>
+                <!-- BÖLÜM 4: HESAPLAR, EMTİA & KUMBARA -->
+                <div class="card">
+                    <div style="font-size:11.5px;font-weight:800;margin-bottom:6px;">6. Hesap Havuzları, Emtia Portföyü &amp; Hedef Kumbara</div>
+                    <table>
+                        <thead><tr><th>HESAP / VARLIK</th><th style="text-align:right;">GİRİŞ / MİKTAR</th><th style="text-align:right;">ÇIKIŞ</th><th style="text-align:right;">NET BAKİYE / DEĞER</th></tr></thead>
+                        <tbody>
+                            <tr><td><b>💳 Banka (BANK)</b></td><td style="text-align:right;">$${accStats.BANK.in.toFixed(2)}</td><td style="text-align:right;">-$${accStats.BANK.out.toFixed(2)}</td><td style="text-align:right;font-weight:800;">$${bankBal.toFixed(2)}</td></tr>
+                            <tr><td><b>💵 Cüzdan (WALLET)</b></td><td style="text-align:right;">$${accStats.WALLET.in.toFixed(2)}</td><td style="text-align:right;">-$${accStats.WALLET.out.toFixed(2)}</td><td style="text-align:right;font-weight:800;">$${walBal.toFixed(2)}</td></tr>
+                            <tr><td><b>🚢 Folio (Gemi İçi)</b></td><td style="text-align:right;">$${accStats.FOLIO.in.toFixed(2)}</td><td style="text-align:right;">-$${accStats.FOLIO.out.toFixed(2)}</td><td style="text-align:right;font-weight:800;">$${folBal.toFixed(2)}</td></tr>
+                            <tr style="background:#fffbeb;"><td><b>🪙 Altın (${gsSt.gold.grams.toFixed(1)}g) &amp; Gümüş (${gsSt.silver.grams.toFixed(0)}g)</b></td><td style="text-align:right;">Rasyo: ${gsSt.ratio > 0 ? gsSt.ratio.toFixed(1)+'x' : '-'}</td><td style="text-align:right;">Getiri: %${gsSt.totalProfitPct.toFixed(1)}</td><td style="text-align:right;font-weight:900;color:#b45309;">$${gsSt.totalValUsd.toFixed(2)}</td></tr>
+                            <tr style="background:#eff6ff;"><td><b>💻 Hedef Kumbara (${goal.name})</b></td><td style="text-align:right;">Hedef: $${Number(goal.target).toFixed(0)}</td><td style="text-align:right;">Tampon: $${Number(goal.buffer).toFixed(0)}</td><td style="text-align:right;font-weight:900;color:#2563eb;">Biriken: $${Number(goal.saved).toFixed(2)}</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="page-break"></div>
+                <!-- BÖLÜM 5: TAM 1 SAYFA KONTRAT SONU TAVSİYELERİ -->
+                <div class="hdr" style="background:linear-gradient(135deg,#065f46 0%,#0f766e 100%);margin-bottom:10px;">
+                    <div><div style="font-size:14px;font-weight:800;">Bölüm 5 • Kontrat Sonu Stratejik Tavsiyeler &amp; Gelecek Kontrat Yol Haritası</div></div>
+                </div>
+                <div class="card" style="background:#f0fdf4;border-left:4px solid #059669;">
+                    <div style="font-size:11px;font-weight:800;color:#065f46;margin-bottom:4px;">1. Genel Tasarruf Başarısı &amp; Gemi İçi Öz-Yeterlilik</div>
+                    <p style="font-size:10.5px;color:#064e3b;">${totalDays} günlük kontratta <b>${zeroSpendDays} harcamasız gün (★)</b> ile toplam gelirin <b>%${savRate}</b>'i birikime dönüştü. Bahşiş gelirlerin ($${tipSum.toFixed(2)}) ile tüm giderlerin ($${totExp.toFixed(2)}) kıyaslandığında gemi içi operasyon netin <b>${tipMinusExp >= 0 ? '+$' : '-$'}${Math.abs(tipMinusExp).toFixed(2)}</b> olarak gerçekleşti.</p>
+                </div>
+                <div class="card" style="background:#eff6ff;border-left:4px solid #0284c7;">
+                    <div style="font-size:11px;font-weight:800;color:#0369a1;margin-bottom:4px;">2. İzin Dönemi Nakit Kalkanı &amp; Yeni Kontrat Tamponu</div>
+                    <p style="font-size:10.5px;color:#1e3a8a;">Kontrat sonu elinde kalan <b>$${liqEnd.toFixed(2)}</b> likit bakiyenin en az <b>$${Number(goal.buffer || 1000).toFixed(0)}</b> kısmını yeni kontrat başlangıç tamponu olarak koru. Hedef alımlarını (${goal.name}) bu tamponun üzerindeki fazladan karşılayarak sonraki kontrata rahat giriş yap.</p>
+                </div>
+                <div class="card" style="background:#fffbeb;border-left:4px solid #d97706;">
+                    <div style="font-size:11px;font-weight:800;color:#92400e;margin-bottom:4px;">3. Yeni Kontrat Bütçe Mirası &amp; Liman/Sea Day Optimizasyonu</div>
+                    <p style="font-size:10.5px;color:#78350f;">Yeni kontrat açıldığında Bütçe sekmesi bu kontratın aylık kategori ortalamalarını (${topExpCats.slice(0,3).map(([k,v])=>`${k}: $${(v/monthCount).toFixed(0)}/ay`).join(', ')}) otomatik baz bütçe olarak devralacaktır. Liman günlerinde $1 Port internet kuralını koruyarak ve online harcamaları dengeli yayarak yeni kontratta da yüksek tasarrufu sürdürebilirsin.</p>
+                </div>
+                <div class="card" style="margin-bottom:0;">
+                    <div style="font-size:11px;font-weight:800;margin-bottom:6px;">4. Kapanış Kontrol Listesi</div>
+                    <table>
+                        <thead><tr><th>ADIM</th><th>İŞLEM</th><th>DURUM / TAVSİYE</th></tr></thead>
+                        <tbody>
+                            <tr><td><b>1. Folio Kontrolü</b></td><td>Gemi çıkışında Folio bakiyesinin $0.00 olduğunu teyit et</td><td style="font-weight:800;color:${Math.abs(folBal)<0.05?'#059669':'#d97706'};">Mevcut Folio: $${folBal.toFixed(2)}</td></tr>
+                            <tr><td><b>2. Tam Yedek (ZIP)</b></td><td>Sol menüden <b>Seçimli / ZIP Yedek</b> ile fotoğraf + finans arşivi indir</td><td style="font-weight:800;color:#0369a1;">iCloud / Drive'a Kaydet</td></tr>
+                            <tr><td><b>3. JSON Analiz Yedeği</b></td><td><b>Yedek Al (JSON)</b> ile bu kontratın arşivini sakla</td><td style="font-weight:800;color:#0369a1;">Yapay Zeka Analizi İçin</td></tr>
+                        </tbody>
+                    </table>
+                </div>`;
+            openFinProPdfModal(`Kontrat Kapanış Raporu (5 Sayfa) - ${shipName}`, bodyHtml);
+        }
+
+    </script>
 <div id="celebration-overlay" style="position:fixed;inset:0;pointer-events:none;z-index:9990;overflow:hidden;" class="hidden"></div>
 <button type="button" id="celebration-stop-btn" onclick="dismissCelebrationToday()" style="position:fixed;bottom:16px;right:16px;z-index:9995;" class="hidden px-3 py-1.5 rounded-full bg-slate-900 text-white text-xs font-bold shadow-lg border border-white/20">✕ Efekti Durdur</button>
 <div id="profile-vault-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-5" style="background:rgba(15,23,42,0.72);backdrop-filter:blur(4px);" onclick="if(event.target===this) closeProfileVaultModal()">
@@ -11505,6 +12069,18 @@ window.addEventListener('offline', () => { if (document.getElementById('view-gol
 <span class="material-icons text-sm">download</span> Seçilenlerin Yedeğini Al
 </button>
 </div>
+</div>
+</div>
+<div id="discipline-score-modal" class="fixed inset-0 bg-slate-900/70 backdrop-blur-sm hidden items-center justify-center z-50 p-4" onclick="if(event.target===this)closeDisciplineScoreModal()">
+<div class="bg-white rounded-2xl shadow-2xl w-full max-w-lg overflow-hidden border border-slate-200">
+<div class="bg-gradient-to-r from-slate-900 to-teal-800 text-white px-5 py-4 flex items-center justify-between">
+<div>
+<p class="text-[10px] font-bold uppercase tracking-widest text-teal-200">FinPro Canlı Performans</p>
+<h3 id="disc-modal-title" class="text-lg font-black">Aylık Disiplin Skoru</h3>
+</div>
+<button onclick="closeDisciplineScoreModal()" class="w-8 h-8 rounded-full bg-white/15 hover:bg-white/25 flex items-center justify-center text-white font-bold">✕</button>
+</div>
+<div id="disc-modal-body" class="p-5 space-y-4 max-h-[75vh] overflow-y-auto"></div>
 </div>
 </div>
 <div id="finpro-pdf-preview-modal" class="fixed inset-0 hidden items-center justify-center p-2 sm:p-5" style="z-index:80;background:rgba(15,23,42,0.78);backdrop-filter:blur(4px);" onclick="if(event.target===this) closeFinProPdfModal()">
