@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>FinPro (V.11.14) - Ultimate Master Sync</title>
+<title>FinPro (V.11.15) - Ultimate Master Sync</title>
 <link rel="manifest" href="./manifest.json">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -27,7 +27,7 @@
 <h1 class="font-bold text-2xl text-white tracking-wide truncate flex items-center">
 <span class="material-icons mr-2 text-blue-500">account_balance_wallet</span>Fin<span class="text-blue-500">Pro</span>
 </h1>
-<p class="text-[10px] text-blue-400 mt-0.5 uppercase tracking-widest font-bold flex items-center">V.11.14 <span class="text-slate-400 font-normal ml-1">Master</span></p>
+<p class="text-[10px] text-blue-400 mt-0.5 uppercase tracking-widest font-bold flex items-center">V.11.15 <span class="text-slate-400 font-normal ml-1">Master</span></p>
 </div>
 <button onclick="toggleSidebar()" class="text-slate-400 hover:text-white p-1 rounded hover:bg-slate-700"><span class="material-icons">menu</span></button>
 </div>
@@ -2073,7 +2073,7 @@ if (Object.keys(mainData).length > 0) zipFiles.push({ name: 'finpro-ana-veri.jso
 if (gsPayload) zipFiles.push({ name: 'finpro-altin-gumus.json', content: JSON.stringify(gsPayload, null, 2) });
 if (bavulPayload) zipFiles.push({ name: 'finpro-bavul.json', content: JSON.stringify(bavulPayload, null, 2) });
 if (vaultPayload) zipFiles.push({ name: 'finpro-evrak-kasasi.json', content: JSON.stringify(vaultPayload, null, 2) });
-zipFiles.push({ name: 'yedek-bilgi.txt', content: `FinPro V.11.14 Yedek Paketi\nTarih: ${new Date().toISOString()}\nModuller: ${[...selected].join(', ')}\n` });
+zipFiles.push({ name: 'yedek-bilgi.txt', content: `FinPro V.11.15 Yedek Paketi\nTarih: ${new Date().toISOString()}\nModuller: ${[...selected].join(', ')}\n` });
 const blob = buildFinProZip(zipFiles);
 const fileName = `finpro-yedek-${todayStr}.zip`;
 closeBackupExportModal();
@@ -2183,7 +2183,7 @@ return;
 }
 try {
 const wb = new ExcelJS.Workbook();
-wb.creator = 'FinPro V.11.14 Master';
+wb.creator = 'FinPro V.11.15 Master';
 wb.created = new Date();
 const headerFont = { bold: true, color: { argb: 'FFFFFFFF' } };
 const usdFmt = '"$"#,##0.00';
@@ -2193,7 +2193,7 @@ const wsDash = wb.addWorksheet('Dashboard');
 wsDash.columns = [{ width: 4 }, { width: 34 }, { width: 24 }, { width: 26 }];
 wsDash.mergeCells('B2:D2');
 const titleCell = wsDash.getCell('B2');
-titleCell.value = 'FINPRO V.11.14 - MASTER FİNANSAL RAPOR';
+titleCell.value = 'FINPRO V.11.15 - MASTER FİNANSAL RAPOR';
 titleCell.font = { size: 15, bold: true, color: { argb: 'FFFFFFFF' } };
 titleCell.fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: 'FF0F172A' } };
 titleCell.alignment = { vertical: 'middle', horizontal: 'center' };
@@ -2440,7 +2440,7 @@ const fileName = `FinPro_V11.5_Master_Export_${dateToStr(new Date())}.xlsx`;
 if (navigator.canShare) {
 const file = new File([blob], fileName, { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' });
 if (navigator.canShare({ files: [file] })) {
-try { await navigator.share({ files: [file], title: 'FinPro V.11.14 Gelişmiş Excel Raporu' }); setTimeout(restoreBtn, 400); return; } catch (e) {}
+try { await navigator.share({ files: [file], title: 'FinPro V.11.15 Gelişmiş Excel Raporu' }); setTimeout(restoreBtn, 400); return; } catch (e) {}
 }
 }
 const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = fileName;
@@ -9888,7 +9888,7 @@ renderVaultDocs();
 async function exportVaultBackup() {
 try {
 const docs = await getAllVaultDocs();
-const payload = { version: 'V.11.14', exportedAt: new Date().toISOString(), userProfile, docs };
+const payload = { version: 'V.11.15', exportedAt: new Date().toISOString(), userProfile, docs };
 const blob = new Blob([JSON.stringify(payload)], { type: 'application/json' });
 const url = URL.createObjectURL(blob);
 const a = document.createElement('a');
@@ -9927,13 +9927,13 @@ const routeCount = Array.isArray(knownRoutes) ? knownRoutes.length : 0;
 const portCount = Array.isArray(knownPorts) ? knownPorts.length : 0;
 const favCount = Array.isArray(favTemplates) ? favTemplates.length : 0;
 const todayFmt = fmtTrDateShort(dateToStr(new Date()));
-openFinProPdfModal('FinPro V.11.14 - Kullanım Kılavuzu', `
+openFinProPdfModal('FinPro V.11.15 - Kullanım Kılavuzu', `
 <div class="hero">
 <div>
 <div style="font-size:17px;font-weight:800;">FinPro • Otomatik Kullanım Kılavuzu</div>
 <div style="font-size:10px;color:#bae6fd;margin-top:3px;">Aktif Kurulum: ${catCount} Kategori • ${routeCount} Cruise • ${portCount} Liman • ${favCount} Favori Şablon • Tarih: ${todayFmt}</div>
 </div>
-<div style="background:rgba(16,185,129,0.22);border:1px solid rgba(110,231,183,0.55);padding:4px 10px;border-radius:99px;font-size:10px;font-weight:800;">V.11.14</div>
+<div style="background:rgba(16,185,129,0.22);border:1px solid rgba(110,231,183,0.55);padding:4px 10px;border-radius:99px;font-size:10px;font-weight:800;">V.11.15</div>
 </div>
 <div class="sec">
 <div class="sec-hdr"><span class="sec-title">1. Dashboard &amp; Hızlı Kontrol Merkezi</span><span class="sec-tag">Ana Ekran</span></div>
@@ -10050,7 +10050,7 @@ document.addEventListener('keydown', (e) => {
 if (e.key === 'Escape') closeFinProPdfModal();
 });
 const DB_GS_LIGHT_THEME = 'finAppV97_GS_LightTheme';
-function applyGsTheme() {
+function applyGsTheme() { setTimeout(() => { try { if (typeof renderTvHybridChart === 'function') renderTvHybridChart(); } catch(e){} }, 50);
 const wrap = document.querySelector('#view-goldsilver .goldsilver-wrap');
 const btn = document.getElementById('gs-theme-toggle-btn');
 if (!wrap) return;
@@ -10789,7 +10789,7 @@ document.addEventListener('DOMContentLoaded', () => { try { renderGoldSilverRati
 try { setTimeout(() => { try { renderGoldSilverRatioBanner(); } catch(e) {} }, 300); } catch(e) {}
 const TV_CACHE_DB = 'FinProTVCacheDB';
 const TV_CACHE_STORE = 'candles';
-let tvHybridState = { symbol: 'XAUUSD', mode: navigator.onLine ? 'live' : 'offline', loadedOnce: false, viewCount: 28, offset: 0, hoverIdx: -1, _candles: [] };
+let tvHybridState = { symbol: 'XAUUSD', mode: navigator.onLine ? 'live' : 'offline', loadedOnce: false, viewCount: 30, offset: 0, hoverIdx: -1, chartType: 'candle', showInd: true, _candles: [] };
 function openTvCacheDB() {
 return new Promise((resolve, reject) => {
 if (!window.indexedDB) { reject(new Error('IndexedDB yok')); return; }
@@ -10974,45 +10974,79 @@ return 100 - (100 / (1 + rs));
 }
 function tvZoom(delta) {
 const maxLen = Math.max(15, (tvHybridState._candles || []).length || 60);
-tvHybridState.viewCount = Math.max(8, Math.min(maxLen, (tvHybridState.viewCount || 28) + delta));
+tvHybridState.viewCount = Math.max(8, Math.min(maxLen, (tvHybridState.viewCount || 30) + delta));
+renderTvHybridChart();
+}
+function tvSetRange(cnt) {
+const maxLen = (tvHybridState._candles || []).length || 60;
+tvHybridState.viewCount = cnt === 'ALL' ? maxLen : Math.min(maxLen, cnt);
+tvHybridState.offset = 0;
+renderTvHybridChart();
+}
+function tvSetChartType(t) {
+tvHybridState.chartType = t;
+renderTvHybridChart();
+}
+function tvToggleInd() {
+tvHybridState.showInd = !tvHybridState.showInd;
 renderTvHybridChart();
 }
 function tvPan(delta) {
 const total = (tvHybridState._candles || []).length;
-const vc = Math.min(total, tvHybridState.viewCount || 28);
+const vc = Math.min(total, tvHybridState.viewCount || 30);
 const maxOff = Math.max(0, total - vc);
 tvHybridState.offset = Math.max(0, Math.min(maxOff, (tvHybridState.offset || 0) + delta));
 renderTvHybridChart();
 }
 function tvResetView() {
-tvHybridState.viewCount = 28;
+tvHybridState.viewCount = 30;
 tvHybridState.offset = 0;
 tvHybridState.hoverIdx = -1;
 renderTvHybridChart();
 }
-function tvAttachChartInteractions(svgEl, visibleCandles, pL, step) {
+function tvAttachChartInteractions(svgEl, visibleCandles, pL, step, yOf, cH, pT, pB, H, isLight) {
 if (!svgEl) return;
 let dragging = false, startX = 0, startOff = 0;
-const showTooltip = (clientX) => {
+const updateCrosshair = (clientX) => {
 const rect = svgEl.getBoundingClientRect();
-if (!rect.width) return;
+if (!rect.width || !visibleCandles.length) return;
 const svgX = ((clientX - rect.left) / rect.width) * 720;
 const idx = Math.max(0, Math.min(visibleCandles.length - 1, Math.floor((svgX - pL) / step)));
 const c = visibleCandles[idx];
+if (!c) return;
+const cx = pL + idx * step + step / 2;
+const cy = yOf(c.c);
+const vLine = document.getElementById('tv-xhair-v');
+const hLine = document.getElementById('tv-xhair-h');
+const dPill = document.getElementById('tv-xhair-date');
+const dTxt = document.getElementById('tv-xhair-date-txt');
+if (vLine) { vLine.setAttribute('x1', cx.toFixed(1)); vLine.setAttribute('x2', cx.toFixed(1)); vLine.style.display = ''; }
+if (hLine) { hLine.setAttribute('y1', cy.toFixed(1)); hLine.setAttribute('y2', cy.toFixed(1)); hLine.style.display = ''; }
+if (dPill && dTxt) {
+const px = Math.max(30, Math.min(600, cx - 28));
+dPill.setAttribute('x', px.toFixed(1));
+dPill.style.display = '';
+dTxt.setAttribute('x', (px + 28).toFixed(1));
+dTxt.textContent = String(c.t || '').slice(5);
+dTxt.style.display = '';
+}
 const tip = document.getElementById('tv-ohlc-readout');
-if (tip && c) {
+if (tip) {
 const up = c.c >= c.o;
-tip.innerHTML = `<span class="text-slate-300 font-bold">${c.t}</span> • A: <b>${c.o}</b> Y: <b class="text-emerald-400">${c.h}</b> D: <b class="text-rose-400">${c.l}</b> K: <b class="${up ? 'text-emerald-400' : 'text-rose-400'}">${c.c}</b>`;
+const colCls = up ? 'color:#089981;' : 'color:#f23645;';
+const diff = c.c - c.o;
+const pct = c.o > 0 ? (diff / c.o) * 100 : 0;
+tip.innerHTML = `A <b style="${colCls}">${c.o}</b> &nbsp;Y <b style="${colCls}">${c.h}</b> &nbsp;D <b style="${colCls}">${c.l}</b> &nbsp;K <b style="${colCls}">${c.c}</b> &nbsp;<span style="${colCls}">${diff >= 0 ? '+' : ''}${diff.toFixed(2)} (${pct >= 0 ? '+' : ''}${pct.toFixed(2)}%)</span>`;
 }
 };
-svgEl.onpointerdown = (e) => { dragging = true; startX = e.clientX; startOff = tvHybridState.offset || 0; showTooltip(e.clientX); };
+svgEl.onpointerdown = (e) => { dragging = true; startX = e.clientX; startOff = tvHybridState.offset || 0; updateCrosshair(e.clientX); };
 svgEl.onpointermove = (e) => {
-showTooltip(e.clientX);
+updateCrosshair(e.clientX);
 if (!dragging) return;
 const dx = e.clientX - startX;
-const candleShift = Math.round(dx / 18);
+const candleShift = Math.round(dx / 16);
 const total = (tvHybridState._candles || []).length;
-const vc = Math.min(total, tvHybridState.viewCount || 28);
+const vc = Math.min(total, tvHybridState.viewCount || 30);
 const maxOff = Math.max(0, total - vc);
 const nextOff = Math.max(0, Math.min(maxOff, startOff + candleShift));
 if (nextOff !== tvHybridState.offset) { tvHybridState.offset = nextOff; renderTvHybridChart(); }
@@ -11030,6 +11064,7 @@ const btnLive = document.getElementById('tv-btn-live');
 const btnOff = document.getElementById('tv-btn-off');
 if (!livePane || !offPane) return;
 
+const isLight = localStorage.getItem('finAppV97_GS_LightTheme') === '1';
 const isLive = tvHybridState.mode === 'live' && navigator.onLine;
 if (btnLive && btnOff) {
 btnLive.style.background = isLive ? '#0284c7' : '#1e293b';
@@ -11043,7 +11078,6 @@ livePane.classList.remove('hidden');
 offPane.classList.add('hidden');
 if (badge) { badge.innerText = '● CANLI TRADINGVIEW'; badge.style.background = '#065f46'; badge.style.color = '#6ee7b7'; }
 const tvSymMap = { XAUUSD: 'OANDA:XAUUSD', XAGUSD: 'OANDA:XAGUSD', USDTRY: 'FX:USDTRY' };
-const isLight = localStorage.getItem('finAppV97_GS_LightTheme') === '1';
 const targetSrc = `https://s.tradingview.com/widgetembed/?symbol=${encodeURIComponent(tvSymMap[tvHybridState.symbol] || 'OANDA:XAUUSD')}&interval=D&hidesidetoolbar=0&symboledit=1&saveimage=0&theme=${isLight ? 'light' : 'dark'}&style=1&timezone=Etc%2FUTC&locale=tr`;
 const ifr = document.getElementById('tv-widget-iframe');
 if (ifr && ifr.src !== targetSrc) ifr.src = targetSrc;
@@ -11051,6 +11085,10 @@ if (ifr && ifr.src !== targetSrc) ifr.src = targetSrc;
 livePane.classList.add('hidden');
 offPane.classList.remove('hidden');
 if (badge) { badge.innerText = navigator.onLine ? '📡 ÖNBELLEK MODU' : '📡 ÇEVRİMDIŞI ÖNBELLEK'; badge.style.background = '#78350f'; badge.style.color = '#fde68a'; }
+
+offPane.style.background = isLight ? '#ffffff' : '#0b1220';
+offPane.style.color = isLight ? '#0f172a' : '#e2e8f0';
+offPane.style.borderColor = isLight ? '#cbd5e1' : '#1e293b';
 
 let cached = await getTvCandlesCache(tvHybridState.symbol);
 if (!cached || !Array.isArray(cached.candles) || cached.candles.length === 0) {
@@ -11069,7 +11107,7 @@ return;
 const allCandles = cached.candles;
 tvHybridState._candles = allCandles;
 const total = allCandles.length;
-const vc = Math.max(5, Math.min(total, tvHybridState.viewCount || 28));
+const vc = Math.max(5, Math.min(total, tvHybridState.viewCount || 30));
 const maxOff = Math.max(0, total - vc);
 tvHybridState.offset = Math.max(0, Math.min(maxOff, tvHybridState.offset || 0));
 const endIdx = total - tvHybridState.offset;
@@ -11084,64 +11122,127 @@ const ema50 = allEma50.slice(startIdx, endIdx);
 const rsiVal = calcLastRsi(allCloses.slice(0, endIdx));
 
 const lastC = candles[candles.length - 1];
-const firstC = candles[0];
-const chgPct = firstC.c > 0 ? ((lastC.c - firstC.c) / firstC.c) * 100 : 0;
+const prevC = candles.length > 1 ? candles[candles.length - 2] : lastC;
+const dayDiff = lastC.c - prevC.c;
+const dayPct = prevC.c > 0 ? (dayDiff / prevC.c) * 100 : 0;
+const isLastUp = dayDiff >= 0;
+const lastCol = isLastUp ? '#089981' : '#f23645';
 const updStr = cached.updatedAt ? new Date(cached.updatedAt).toLocaleString('tr-TR') : '-';
 
-const W = 720, H = 235, pL = 14, pR = 58, pT = 18, pB = 34;
+const symDescMap = { XAUUSD: '🟡 Spot Altın/ABD Doları • 1G • ÖNBELLEK', XAGUSD: '⚪ Spot Gümüş/ABD Doları • 1G • ÖNBELLEK', USDTRY: '💵 ABD Doları/TL • 1G • ÖNBELLEK' };
+const gridCol = isLight ? '#f1f5f9' : '#1e293b';
+const axisCol = isLight ? '#64748b' : '#94a3b8';
+const sepCol = isLight ? '#e2e8f0' : '#334155';
+const toolBg = isLight ? '#f1f5f9' : '#1e293b';
+const toolTxt = isLight ? '#334155' : '#cbd5e1';
+
+const W = 720, H = 250, pL = 12, pR = 66, pT = 16, pB = 34;
 const cW = W - pL - pR, cH = H - pT - pB;
-const allVals = candles.flatMap(c => [Number(c.h) || c.c, Number(c.l) || c.c]).concat(ema20, ema50);
+const priceH = cH * 0.78;
+const momTop = pT + priceH + 6;
+const momH = cH * 0.18;
+
+const allVals = candles.flatMap(c => [Number(c.h) || c.c, Number(c.l) || c.c]).concat(tvHybridState.showInd ? ema20.concat(ema50) : []);
 const vMin = Math.min(...allVals), vMax = Math.max(...allVals, vMin + 0.01);
-const yOf = (v) => pT + cH - ((v - vMin) / (vMax - vMin)) * cH;
+const yOf = (v) => pT + priceH - ((v - vMin) / (vMax - vMin)) * priceH;
 const step = cW / Math.max(1, candles.length);
 const bw = Math.max(3, Math.min(18, step * 0.65));
 
+const maxDelta = Math.max(0.01, ...candles.map(c => Math.abs((Number(c.h) || c.c) - (Number(c.l) || c.c)) + Math.abs(c.c - c.o)));
 let candlesSvg = '';
+let momBarsSvg = '';
 candles.forEach((c, i) => {
 const cx = pL + i * step + step / 2;
 const up = c.c >= c.o;
-const col = up ? '#10b981' : '#ef4444';
+const col = up ? '#089981' : '#f23645';
+const momCol = up ? (isLight ? '#b2dfdb' : 'rgba(8,153,129,0.4)') : (isLight ? '#ffcdd2' : 'rgba(242,54,69,0.4)');
+const delta = Math.abs((Number(c.h) || c.c) - (Number(c.l) || c.c)) + Math.abs(c.c - c.o);
+const mh = Math.max(3, (delta / maxDelta) * momH);
+momBarsSvg += `<rect x="${(cx - bw / 2).toFixed(1)}" y="${(momTop + momH - mh).toFixed(1)}" width="${bw.toFixed(1)}" height="${mh.toFixed(1)}" fill="${momCol}"/>`;
+
+if (tvHybridState.chartType !== 'line') {
 const yH = yOf(c.h), yL = yOf(c.l), yO = yOf(c.o), yC = yOf(c.c);
 const top = Math.min(yO, yC), bh = Math.max(2, Math.abs(yO - yC));
-candlesSvg += `<line x1="${cx.toFixed(1)}" y1="${yH.toFixed(1)}" x2="${cx.toFixed(1)}" y2="${yL.toFixed(1)}" stroke="${col}" stroke-width="1.3"/>
-<rect x="${(cx - bw / 2).toFixed(1)}" y="${top.toFixed(1)}" width="${bw.toFixed(1)}" height="${bh.toFixed(1)}" fill="${col}" rx="1"/>`;
+candlesSvg += `<line x1="${cx.toFixed(1)}" y1="${yH.toFixed(1)}" x2="${cx.toFixed(1)}" y2="${yL.toFixed(1)}" stroke="${col}" stroke-width="1.2"/>
+<rect x="${(cx - bw / 2).toFixed(1)}" y="${top.toFixed(1)}" width="${bw.toFixed(1)}" height="${bh.toFixed(1)}" fill="${col}"/>`;
+}
 });
+
 const polyOf = (arr) => arr.map((v, i) => `${(pL + i * step + step / 2).toFixed(1)},${yOf(v).toFixed(1)}`).join(' ');
+const lineSeriesSvg = tvHybridState.chartType === 'line'
+? `<polyline fill="none" stroke="#2962ff" stroke-width="2.2" points="${polyOf(candles.map(c => c.c))}"/>`
+: '';
+const lastY = yOf(lastC.c);
+const yTicks = [0, 0.25, 0.5, 0.75, 1].map(f => {
+const val = vMax - f * (vMax - vMin);
+const y = pT + f * priceH;
+return `<line x1="${pL}" y1="${y.toFixed(1)}" x2="${W - pR}" y2="${y.toFixed(1)}" stroke="${gridCol}"/>
+<text x="${W - pR + 6}" y="${(y + 3).toFixed(1)}" font-size="9" fill="${axisCol}">${val.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</text>`;
+}).join('');
+
+const xTickStep = Math.max(1, Math.floor(candles.length / 4));
+let xTicksSvg = '';
+for (let i = 0; i < candles.length; i += xTickStep) {
+const cx = pL + i * step + step / 2;
+xTicksSvg += `<line x1="${cx.toFixed(1)}" y1="${pT}" x2="${cx.toFixed(1)}" y2="${pT + cH}" stroke="${gridCol}"/>
+<text x="${cx.toFixed(1)}" y="${H - 10}" text-anchor="middle" font-size="8.5" font-weight="700" fill="${axisCol}">${String(candles[i].t || '').slice(5)}</text>`;
+}
+
+const rangeBtnCls = (cnt) => (cnt === 'ALL' ? vc >= total : vc === Math.min(total, cnt))
+? 'background:#eff6ff;color:#1d4ed8;'
+: `background:${toolBg};color:${toolTxt};`;
 
 offPane.innerHTML = `
-<div class="flex flex-wrap items-center justify-between gap-2 mb-2 text-xs">
+<div class="flex flex-wrap items-center justify-between gap-1.5 pb-2 mb-2" style="border-bottom:1px solid ${sepCol};">
+<div class="flex flex-wrap items-center gap-1 text-[10px] font-extrabold">
+<button type="button" onclick="tvSetRange(15)" style="${rangeBtnCls(15)}" class="px-2 py-1 rounded">15G</button>
+<button type="button" onclick="tvSetRange(30)" style="${rangeBtnCls(30)}" class="px-2 py-1 rounded">1A</button>
+<button type="button" onclick="tvSetRange(60)" style="${rangeBtnCls(60)}" class="px-2 py-1 rounded">3A</button>
+<button type="button" onclick="tvSetRange('ALL')" style="${rangeBtnCls('ALL')}" class="px-2 py-1 rounded">Tümü</button>
+<span class="mx-1 opacity-30">|</span>
+<button type="button" onclick="tvSetChartType('candle')" style="${tvHybridState.chartType!=='line' ? 'background:#eff6ff;color:#1d4ed8;' : `background:${toolBg};color:${toolTxt};`}" class="px-2 py-1 rounded">🕯️ Mum</button>
+<button type="button" onclick="tvSetChartType('line')" style="${tvHybridState.chartType==='line' ? 'background:#eff6ff;color:#1d4ed8;' : `background:${toolBg};color:${toolTxt};`}" class="px-2 py-1 rounded">📈 Çizgi</button>
+<button type="button" onclick="tvToggleInd()" style="${tvHybridState.showInd ? 'background:#eff6ff;color:#1d4ed8;' : `background:${toolBg};color:${toolTxt};`}" class="px-2 py-1 rounded">📊 EMA + RSI</button>
+</div>
+<div class="flex items-center gap-1 text-[10px] font-extrabold">
+<button type="button" onclick="tvPan(6)" style="background:${toolBg};color:${toolTxt};" class="px-2 py-1 rounded">◀ Eski</button>
+<button type="button" onclick="tvPan(-6)" style="background:${toolBg};color:${toolTxt};" class="px-2 py-1 rounded">Yeni ▶</button>
+<button type="button" onclick="tvZoom(-6)" style="background:${toolBg};color:${toolTxt};" class="px-2 py-1 rounded">🔍+</button>
+<button type="button" onclick="tvZoom(6)" style="background:${toolBg};color:${toolTxt};" class="px-2 py-1 rounded">🔍−</button>
+<button type="button" onclick="tvResetView()" style="background:${toolBg};color:${toolTxt};" class="px-2 py-1 rounded">↺</button>
+</div>
+</div>
+<div class="flex flex-wrap items-center justify-between gap-2 mb-1">
 <div class="flex flex-wrap items-center gap-2">
-<span class="font-black text-amber-400">${tvHybridState.symbol}</span>
-<span class="font-black text-white">${lastC.c.toLocaleString('tr-TR', { maximumFractionDigits: 2 })}</span>
-<span class="font-extrabold ${chgPct >= 0 ? 'text-emerald-400' : 'text-rose-400'}">(${chgPct >= 0 ? '+' : ''}%${chgPct.toFixed(2)})</span>
-<span id="tv-ohlc-readout" class="text-[10px] text-slate-400 ml-1">👆 Dokun veya sürükle</span>
+<span class="text-xs font-black">${symDescMap[tvHybridState.symbol] || tvHybridState.symbol}</span>
+<span class="px-2 py-0.5 rounded-full text-[9px] font-extrabold" style="background:#dcfce7;color:#166534;">● ${total} Gün Kayıtlı</span>
 </div>
-<div class="flex flex-wrap items-center gap-1">
-<button type="button" onclick="tvPan(6)" title="Eski günlere kay" class="px-2 py-1 rounded bg-slate-800 hover:bg-slate-700 text-slate-200 text-[10px] font-bold">◀ Eski</button>
-<button type="button" onclick="tvPan(-6)" title="Yeni günlere kay" class="px-2 py-1 rounded bg-slate-800 hover:bg-slate-700 text-slate-200 text-[10px] font-bold">Yeni ▶</button>
-<button type="button" onclick="tvZoom(-6)" title="Yakınlaştır (Büyüt)" class="px-2 py-1 rounded bg-slate-800 hover:bg-slate-700 text-sky-300 text-[10px] font-bold">🔍+</button>
-<button type="button" onclick="tvZoom(6)" title="Uzaklaştır (Küçült)" class="px-2 py-1 rounded bg-slate-800 hover:bg-slate-700 text-sky-300 text-[10px] font-bold">🔍−</button>
-<button type="button" onclick="tvResetView()" title="Sıfırla" class="px-2 py-1 rounded bg-slate-800 hover:bg-slate-700 text-amber-300 text-[10px] font-bold">↺</button>
+<span class="text-[10px]" style="color:${axisCol};">${updStr}</span>
 </div>
+<div id="tv-ohlc-readout" class="text-[11px] font-bold mb-1.5" style="color:${axisCol};">
+A <b style="color:${lastCol};">${lastC.o}</b> &nbsp;Y <b style="color:${lastCol};">${lastC.h}</b> &nbsp;D <b style="color:${lastCol};">${lastC.l}</b> &nbsp;K <b style="color:${lastCol};">${lastC.c}</b> &nbsp;<span style="color:${lastCol};">${dayDiff >= 0 ? '+' : ''}${dayDiff.toFixed(2)} (${dayPct >= 0 ? '+' : ''}${dayPct.toFixed(2)}%)</span>
 </div>
-<svg id="tv-offline-svg" viewBox="0 0 ${W} ${H}" width="100%" height="${H}" style="touch-action:none;cursor:grab;" xmlns="http://www.w3.org/2000/svg">
-<line x1="${pL}" y1="${pT}" x2="${W - pR}" y2="${pT}" stroke="#1e293b"/>
-<line x1="${pL}" y1="${pT + cH / 2}" x2="${W - pR}" y2="${pT + cH / 2}" stroke="#1e293b"/>
-<line x1="${pL}" y1="${pT + cH}" x2="${W - pR}" y2="${pT + cH}" stroke="#334155"/>
-<text x="${W - pR + 4}" y="${pT + 4}" font-size="9" fill="#94a3b8">${vMax.toFixed(1)}</text>
-<text x="${W - pR + 4}" y="${pT + cH / 2 + 4}" font-size="9" fill="#94a3b8">${((vMax + vMin) / 2).toFixed(1)}</text>
-<text x="${W - pR + 4}" y="${pT + cH}" font-size="9" fill="#94a3b8">${vMin.toFixed(1)}</text>
+<svg id="tv-offline-svg" viewBox="0 0 ${W} ${H}" width="100%" height="${H}" style="touch-action:none;cursor:crosshair;" xmlns="http://www.w3.org/2000/svg">
+${yTicks}
+${xTicksSvg}
+${momBarsSvg}
 ${candlesSvg}
-<polyline fill="none" stroke="#38bdf8" stroke-width="1.6" points="${polyOf(ema20)}"/>
-<polyline fill="none" stroke="#f59e0b" stroke-width="1.4" stroke-dasharray="4,3" points="${polyOf(ema50)}"/>
-<text x="${pL}" y="${H - 8}" font-size="8.5" fill="#94a3b8">${candles[0].t || ''}</text>
-<text x="${W - pR}" y="${H - 8}" text-anchor="end" font-size="8.5" fill="#94a3b8">${lastC.t || ''}</text>
+${lineSeriesSvg}
+${tvHybridState.showInd ? `<polyline fill="none" stroke="#2962ff" stroke-width="1.5" points="${polyOf(ema20)}"/><polyline fill="none" stroke="#f59e0b" stroke-width="1.3" stroke-dasharray="4,3" points="${polyOf(ema50)}"/>` : ''}
+<line x1="${pL}" y1="${lastY.toFixed(1)}" x2="${W - pR}" y2="${lastY.toFixed(1)}" stroke="${lastCol}" stroke-width="1" stroke-dasharray="3,3"/>
+<rect x="${W - pR + 2}" y="${(lastY - 9).toFixed(1)}" width="62" height="17" rx="3" fill="${lastCol}"/>
+<text x="${W - pR + 33}" y="${(lastY + 3).toFixed(1)}" text-anchor="middle" font-size="8.5" font-weight="800" fill="#ffffff">${lastC.c.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</text>
+<line id="tv-xhair-v" x1="0" y1="${pT}" x2="0" y2="${pT + cH}" stroke="#94a3b8" stroke-width="0.9" stroke-dasharray="3,3" style="display:none;"/>
+<line id="tv-xhair-h" x1="${pL}" y1="0" x2="${W - pR}" y2="0" stroke="#94a3b8" stroke-width="0.9" stroke-dasharray="3,3" style="display:none;"/>
+<rect id="tv-xhair-date" x="0" y="${H - 22}" width="56" height="15" rx="3" fill="#0f172a" style="display:none;"/>
+<text id="tv-xhair-date-txt" x="0" y="${H - 11}" text-anchor="middle" font-size="8" font-weight="800" fill="#ffffff" style="display:none;"></text>
+<line x1="${pL}" y1="${pT + cH}" x2="${W - pR}" y2="${pT + cH}" stroke="${sepCol}" stroke-width="1"/>
 </svg>
-<div class="flex flex-wrap justify-between gap-2 text-[10px] text-slate-400 mt-1 pt-2 border-t border-slate-800">
-<span>🟦 EMA 20: <b class="text-sky-400">${ema20[ema20.length - 1].toFixed(2)}</b> &nbsp;|&nbsp; 🟧 EMA 50: <b class="text-amber-400">${ema50[ema50.length - 1].toFixed(2)}</b></span>
-<span>🟪 RSI(14): <b class="text-purple-400">${rsiVal.toFixed(1)}</b> • Gösterilen: ${candles.length}/${total} Mum • ${updStr}</span>
+<div class="flex flex-wrap justify-between gap-2 text-[10px] mt-1 pt-1.5" style="border-top:1px solid ${sepCol};color:${axisCol};">
+<span>🟦 EMA 20: <b style="color:#2962ff;">${ema20[ema20.length - 1].toFixed(2)}</b> &nbsp;|&nbsp; 🟧 EMA 50: <b style="color:#d97706;">${ema50[ema50.length - 1].toFixed(2)}</b></span>
+<span>🟪 RSI(14): <b style="color:#7c3aed;">${rsiVal.toFixed(1)}</b> • Parmağını sürükleyerek kaydır / dokunarak fiyat oku</span>
 </div>`;
-tvAttachChartInteractions(document.getElementById('tv-offline-svg'), candles, pL, step);
+tvAttachChartInteractions(document.getElementById('tv-offline-svg'), candles, pL, step, yOf, cH, pT, pB, H, isLight);
 }
 }
 function importTvCsvToCache(e) {
