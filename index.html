@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>FinPro (V.11.12) - Ultimate Master Sync</title>
+<title>FinPro (V.11.14) - Ultimate Master Sync</title>
 <link rel="manifest" href="./manifest.json">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -27,7 +27,7 @@
 <h1 class="font-bold text-2xl text-white tracking-wide truncate flex items-center">
 <span class="material-icons mr-2 text-blue-500">account_balance_wallet</span>Fin<span class="text-blue-500">Pro</span>
 </h1>
-<p class="text-[10px] text-blue-400 mt-0.5 uppercase tracking-widest font-bold flex items-center">V.11.12 <span class="text-slate-400 font-normal ml-1">Master</span></p>
+<p class="text-[10px] text-blue-400 mt-0.5 uppercase tracking-widest font-bold flex items-center">V.11.14 <span class="text-slate-400 font-normal ml-1">Master</span></p>
 </div>
 <button onclick="toggleSidebar()" class="text-slate-400 hover:text-white p-1 rounded hover:bg-slate-700"><span class="material-icons">menu</span></button>
 </div>
@@ -2073,7 +2073,7 @@ if (Object.keys(mainData).length > 0) zipFiles.push({ name: 'finpro-ana-veri.jso
 if (gsPayload) zipFiles.push({ name: 'finpro-altin-gumus.json', content: JSON.stringify(gsPayload, null, 2) });
 if (bavulPayload) zipFiles.push({ name: 'finpro-bavul.json', content: JSON.stringify(bavulPayload, null, 2) });
 if (vaultPayload) zipFiles.push({ name: 'finpro-evrak-kasasi.json', content: JSON.stringify(vaultPayload, null, 2) });
-zipFiles.push({ name: 'yedek-bilgi.txt', content: `FinPro V.11.12 Yedek Paketi\nTarih: ${new Date().toISOString()}\nModuller: ${[...selected].join(', ')}\n` });
+zipFiles.push({ name: 'yedek-bilgi.txt', content: `FinPro V.11.14 Yedek Paketi\nTarih: ${new Date().toISOString()}\nModuller: ${[...selected].join(', ')}\n` });
 const blob = buildFinProZip(zipFiles);
 const fileName = `finpro-yedek-${todayStr}.zip`;
 closeBackupExportModal();
@@ -2183,7 +2183,7 @@ return;
 }
 try {
 const wb = new ExcelJS.Workbook();
-wb.creator = 'FinPro V.11.12 Master';
+wb.creator = 'FinPro V.11.14 Master';
 wb.created = new Date();
 const headerFont = { bold: true, color: { argb: 'FFFFFFFF' } };
 const usdFmt = '"$"#,##0.00';
@@ -2193,7 +2193,7 @@ const wsDash = wb.addWorksheet('Dashboard');
 wsDash.columns = [{ width: 4 }, { width: 34 }, { width: 24 }, { width: 26 }];
 wsDash.mergeCells('B2:D2');
 const titleCell = wsDash.getCell('B2');
-titleCell.value = 'FINPRO V.11.12 - MASTER FİNANSAL RAPOR';
+titleCell.value = 'FINPRO V.11.14 - MASTER FİNANSAL RAPOR';
 titleCell.font = { size: 15, bold: true, color: { argb: 'FFFFFFFF' } };
 titleCell.fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: 'FF0F172A' } };
 titleCell.alignment = { vertical: 'middle', horizontal: 'center' };
@@ -2440,7 +2440,7 @@ const fileName = `FinPro_V11.5_Master_Export_${dateToStr(new Date())}.xlsx`;
 if (navigator.canShare) {
 const file = new File([blob], fileName, { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' });
 if (navigator.canShare({ files: [file] })) {
-try { await navigator.share({ files: [file], title: 'FinPro V.11.12 Gelişmiş Excel Raporu' }); setTimeout(restoreBtn, 400); return; } catch (e) {}
+try { await navigator.share({ files: [file], title: 'FinPro V.11.14 Gelişmiş Excel Raporu' }); setTimeout(restoreBtn, 400); return; } catch (e) {}
 }
 }
 const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = fileName;
@@ -9888,7 +9888,7 @@ renderVaultDocs();
 async function exportVaultBackup() {
 try {
 const docs = await getAllVaultDocs();
-const payload = { version: 'V.11.12', exportedAt: new Date().toISOString(), userProfile, docs };
+const payload = { version: 'V.11.14', exportedAt: new Date().toISOString(), userProfile, docs };
 const blob = new Blob([JSON.stringify(payload)], { type: 'application/json' });
 const url = URL.createObjectURL(blob);
 const a = document.createElement('a');
@@ -9927,13 +9927,13 @@ const routeCount = Array.isArray(knownRoutes) ? knownRoutes.length : 0;
 const portCount = Array.isArray(knownPorts) ? knownPorts.length : 0;
 const favCount = Array.isArray(favTemplates) ? favTemplates.length : 0;
 const todayFmt = fmtTrDateShort(dateToStr(new Date()));
-openFinProPdfModal('FinPro V.11.12 - Kullanım Kılavuzu', `
+openFinProPdfModal('FinPro V.11.14 - Kullanım Kılavuzu', `
 <div class="hero">
 <div>
 <div style="font-size:17px;font-weight:800;">FinPro • Otomatik Kullanım Kılavuzu</div>
 <div style="font-size:10px;color:#bae6fd;margin-top:3px;">Aktif Kurulum: ${catCount} Kategori • ${routeCount} Cruise • ${portCount} Liman • ${favCount} Favori Şablon • Tarih: ${todayFmt}</div>
 </div>
-<div style="background:rgba(16,185,129,0.22);border:1px solid rgba(110,231,183,0.55);padding:4px 10px;border-radius:99px;font-size:10px;font-weight:800;">V.11.12</div>
+<div style="background:rgba(16,185,129,0.22);border:1px solid rgba(110,231,183,0.55);padding:4px 10px;border-radius:99px;font-size:10px;font-weight:800;">V.11.14</div>
 </div>
 <div class="sec">
 <div class="sec-hdr"><span class="sec-title">1. Dashboard &amp; Hızlı Kontrol Merkezi</span><span class="sec-tag">Ana Ekran</span></div>
@@ -10330,70 +10330,130 @@ function openCruiseRouteTimelineModal(routeCode) {
 const m = document.getElementById('cruise-route-timeline-modal');
 const titleEl = document.getElementById('crt-title');
 const subEl = document.getElementById('crt-sub');
+const kpiEl = document.getElementById('crt-kpi-strip');
 const bodyEl = document.getElementById('crt-body');
 if (!m || !bodyEl) return;
 const meta = (typeof routeMeta !== 'undefined' && routeMeta[routeCode]) ? routeMeta[routeCode] : null;
 if (!meta || !meta.start || !meta.end) { alert('Bu sefer için rota tarih bilgisi bulunamadı.'); return; }
 const days = Math.max(1, Math.round((parseYMD(meta.end) - parseYMD(meta.start)) / 86400000) + 1);
 const todayStr = dateToStr(new Date());
-if (titleEl) titleEl.innerText = `🚢 Sefer Rotası: ${routeCode} (${days} Gün)`;
-if (subEl) subEl.innerText = `${fmtTrDateShort(meta.start)} – ${fmtTrDateShort(meta.end)} • Detaylı kalemler için gün/liman satırına dokun`;
 const dayMap = {};
+let totInc = 0, totExp = 0;
 (records || []).filter(r => !r.isTransfer && !isTransferCategory(r) && r.date).forEach(r => {
 const ds = String(r.date).substring(0, 10);
 if (ds < meta.start || ds > meta.end) return;
 const eff = r.route || getCruiseForDate(ds);
 if (eff && eff !== routeCode) return;
+const cl = String(r.categoryName || '').toLowerCase();
+if (r.type === 'INCOME' && (cl.includes('payroll') || cl.includes('maaş'))) return;
 const v = Number(r.value) || 0;
-if (!dayMap[ds]) dayMap[ds] = { inc: 0, exp: 0, cnt: 0 };
-if (r.type === 'INCOME') dayMap[ds].inc += v;
-else if (r.type === 'OUTGOING') dayMap[ds].exp += v;
+if (!dayMap[ds]) dayMap[ds] = { inc: 0, exp: 0, cnt: 0, cats: new Set() };
+if (r.type === 'INCOME') { dayMap[ds].inc += v; totInc += v; }
+else if (r.type === 'OUTGOING') { dayMap[ds].exp += v; totExp += v; }
 dayMap[ds].cnt++;
+if (r.categoryName) dayMap[ds].cats.add(r.categoryName);
 });
-const rowsHtml = [];
+
+const dayItems = [];
+let zeroDays = 0, passedDays = 0;
 const cur = parseYMD(meta.start);
 for (let i = 0; i < days; i++) {
 const ds = dateToStr(cur);
 const dp = (typeof getRouteDayInfo === 'function' ? getRouteDayInfo(routeCode, ds) : null) || { type: 'port', port: '' };
 const isSea = String(dp.type || '').toLowerCase() === 'sea';
-const locLabel = isSea ? '🌊 Sea Day (Açık Deniz)' : `⚓ ${dp.port || 'Port Günü'}`;
-const typeBadge = isSea
-? '<span class="px-2 py-0.5 rounded-full text-[9px] font-extrabold" style="background:#dbeafe;color:#1e40af;">SEA DAY</span>'
-: '<span class="px-2 py-0.5 rounded-full text-[9px] font-extrabold" style="background:#ffedd5;color:#9a3412;">PORT</span>';
-const isToday = ds === todayStr;
-const todayBadge = isToday ? '<span class="px-1.5 py-0.5 rounded text-[9px] font-black ml-1" style="background:#0284c7;color:#fff;">BUGÜN</span>' : '';
-const st = dayMap[ds] || { inc: 0, exp: 0, cnt: 0 };
-const net = st.inc - st.exp;
-const isFuture = ds > todayStr && st.cnt === 0;
-const safeLoc = String(isSea ? 'Sea Day' : (dp.port || 'Port Günü')).replace(/'/g, "\\'");
-const safeRc = String(routeCode).replace(/'/g, "\\'");
-rowsHtml.push(`<div onclick="openPortDayDetailModal('${safeRc}', '${ds}', '${safeLoc}', ${isSea ? 'true' : 'false'})" class="p-3 rounded-xl bg-white border ${isToday ? 'border-sky-500 ring-2 ring-sky-200' : 'border-slate-200'} hover:border-sky-400 hover:bg-sky-50/40 cursor-pointer transition grid grid-cols-1 sm:grid-cols-12 items-center gap-2">
-<div class="sm:col-span-5 min-w-0">
-<div class="text-xs font-extrabold text-slate-800 flex flex-wrap items-center gap-1">${i + 1}. Gün (${fmtTrDateShort(ds)}) ${typeBadge}${todayBadge}</div>
-<div class="text-[11px] font-bold text-slate-600 truncate mt-0.5">${locLabel}</div>
-</div>
-<div class="sm:col-span-6 grid grid-cols-3 gap-2 text-xs">
-<div><span class="text-[9px] text-slate-400 font-bold block">GİRİŞ</span><span class="font-extrabold ${st.inc > 0 ? 'text-emerald-600' : 'text-slate-400'}">${st.inc > 0 ? '+$' + st.inc.toFixed(2) : '$0.00'}</span></div>
-<div><span class="text-[9px] text-slate-400 font-bold block">ÇIKIŞ</span><span class="font-extrabold ${st.exp > 0 ? 'text-red-600' : 'text-slate-400'}">${st.exp > 0 ? '-$' + st.exp.toFixed(2) : '$0.00'}</span></div>
-<div><span class="text-[9px] text-slate-400 font-bold block">NET</span><span class="font-black ${isFuture ? 'text-slate-400' : (net >= 0 ? 'text-blue-600' : 'text-red-600')}">${isFuture ? 'Planlı' : ((net >= 0 ? '+$' : '-$') + Math.abs(net).toFixed(2))}</span></div>
-</div>
-<div class="sm:col-span-1 text-right text-[11px] font-extrabold text-sky-600 whitespace-nowrap">${st.cnt > 0 ? `${st.cnt} →` : 'Detay →'}</div>
-</div>`);
+const st = dayMap[ds] || { inc: 0, exp: 0, cnt: 0, cats: new Set() };
+const isPastOrToday = ds <= todayStr;
+if (isPastOrToday) passedDays++;
+if (ds < todayStr && st.exp === 0) zeroDays++;
+dayItems.push({ idx: i + 1, ds, dp, isSea, st, isToday: ds === todayStr, isFuture: ds > todayStr && st.cnt === 0 });
 cur.setDate(cur.getDate() + 1);
 }
-bodyEl.innerHTML = rowsHtml.join('');
+
+const pctDone = Math.min(100, Math.round((passedDays / days) * 100));
+if (titleEl) titleEl.innerHTML = `🚢 Sefer Rotası: ${routeCode} <span class="text-[11px] px-2 py-0.5 rounded-full ml-1" style="background:rgba(255,255,255,0.2);">${passedDays}/${days}. Gün • %${pctDone}</span>`;
+if (subEl) subEl.innerText = `${fmtTrDateShort(meta.start)} – ${fmtTrDateShort(meta.end)} • Gemi: ${meta.ship || '-'} • Detay için satıra dokun`;
+
+const totNet = totInc - totExp;
+if (kpiEl) {
+kpiEl.innerHTML = `<div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs">
+<div class="px-2.5 py-1.5 rounded-lg" style="background:rgba(255,255,255,0.08);"><div class="text-[9px] text-slate-300 font-bold uppercase">Sefer Girişi</div><div class="font-black text-emerald-400">+$${totInc.toFixed(2)}</div></div>
+<div class="px-2.5 py-1.5 rounded-lg" style="background:rgba(255,255,255,0.08);"><div class="text-[9px] text-slate-300 font-bold uppercase">Sefer Çıkışı</div><div class="font-black text-rose-400">-$${totExp.toFixed(2)}</div></div>
+<div class="px-2.5 py-1.5 rounded-lg" style="background:rgba(255,255,255,0.08);"><div class="text-[9px] text-slate-300 font-bold uppercase">Sefer Net</div><div class="font-black ${totNet >= 0 ? 'text-sky-300' : 'text-amber-300'}">${totNet >= 0 ? '+$' : '-$'}${Math.abs(totNet).toFixed(2)}</div></div>
+<div class="px-2.5 py-1.5 rounded-lg" style="background:rgba(255,255,255,0.08);"><div class="text-[9px] text-slate-300 font-bold uppercase">Harcamasız Gün</div><div class="font-black text-emerald-300">${zeroDays} ★ Gün</div></div>
+</div>`;
+}
+
+const stepperHtml = `<div class="bg-white p-2.5 rounded-xl border border-slate-200 shadow-sm">
+<div class="text-[9px] font-extrabold text-slate-400 uppercase mb-1.5">Sefer Rota Haritası (${days} Günlük Akış)</div>
+<div class="grid gap-1.5" style="grid-template-columns:repeat(${Math.min(7, days)},minmax(0,1fr));">
+${dayItems.map(it => {
+const locShort = it.isSea ? 'Sea Day' : ((it.dp.port || 'Port').split(' ')[0]);
+const bgStyle = it.isToday ? 'background:#eff6ff;border:2px solid #0284c7;' : (it.ds < todayStr ? 'background:#f0fdf4;border:1px solid #86efac;' : 'background:#f8fafc;border:1px solid #e2e8f0;');
+const subTxt = it.isToday ? 'BUGÜN' : (it.isFuture ? 'Planlı' : (it.st.exp === 0 ? '★ $0' : `-$${it.st.exp.toFixed(0)}`));
+return `<div class="p-1.5 rounded-lg text-center" style="${bgStyle}">
+<div class="text-xs">${it.isToday ? '📍' : (it.isSea ? '🌊' : '⚓')}</div>
+<div class="text-[10px] font-extrabold text-slate-800 truncate">${locShort}</div>
+<div class="text-[9px] font-bold ${it.isToday ? 'text-sky-700' : 'text-slate-500'}">${fmtTrDateShort(it.ds)} • ${subTxt}</div>
+</div>`;
+}).join('')}
+</div>
+</div>`;
+
+const safeRc = String(routeCode).replace(/'/g, "\'");
+const rowsHtml = dayItems.map(it => {
+const locLabel = it.isSea ? '🌊 Sea Day (Açık Deniz)' : `⚓ ${it.dp.port || 'Port Günü'}`;
+const catsSummary = it.st.cats && it.st.cats.size > 0 ? ` • ${[...it.st.cats].slice(0, 2).join(', ')}` : '';
+const typeBadge = it.isSea
+? '<span class="px-1.5 py-0.5 rounded-full text-[9px] font-extrabold" style="background:#dbeafe;color:#1e40af;">SEA DAY</span>'
+: '<span class="px-1.5 py-0.5 rounded-full text-[9px] font-extrabold" style="background:#ffedd5;color:#9a3412;">PORT</span>';
+const todayBadge = it.isToday ? '<span class="px-1.5 py-0.5 rounded text-[9px] font-black" style="background:#0284c7;color:#fff;">BUGÜN</span>' : '';
+const starBadge = (!it.isToday && !it.isFuture && it.st.exp === 0) ? '<span class="px-1.5 py-0.5 rounded-full text-[9px] font-extrabold" style="background:#dcfce7;color:#166534;">★ Harcamasız</span>' : '';
+const net = it.st.inc - it.st.exp;
+const safeLoc = String(it.isSea ? 'Sea Day' : (it.dp.port || 'Port Günü')).replace(/'/g, "\'");
+const circleStyle = it.isToday ? 'background:#0284c7;color:#fff;' : (!it.isFuture ? 'background:#dcfce7;color:#166534;' : 'background:#e2e8f0;color:#475569;');
+
+return `<div onclick="openPortDayDetailModal('${safeRc}', '${it.ds}', '${safeLoc}', ${it.isSea ? 'true' : 'false'})" class="p-2.5 rounded-xl bg-white border ${it.isToday ? 'border-sky-500 ring-2 ring-sky-200' : 'border-slate-200'} hover:border-sky-400 cursor-pointer transition flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+<div class="flex items-center gap-2.5 min-w-0">
+<div class="w-7 h-7 rounded-full flex items-center justify-center text-xs font-black shrink-0" style="${circleStyle}">${it.idx}</div>
+<div class="min-w-0">
+<div class="text-xs font-extrabold text-slate-800 flex flex-wrap items-center gap-1">${fmtTrDateShort(it.ds)} ${typeBadge}${todayBadge}${starBadge}</div>
+<div class="text-[11px] font-semibold text-slate-600 truncate">${locLabel}${catsSummary}</div>
+</div>
+</div>
+<div class="flex items-center justify-between sm:justify-end gap-2 shrink-0">
+<div class="grid grid-cols-3 gap-1.5 text-right text-[11px]">
+<div class="px-2 py-1 rounded bg-slate-50 border border-slate-100"><span class="text-[8px] text-slate-400 font-bold block">GİRİŞ</span><span class="font-extrabold ${it.st.inc > 0 ? 'text-emerald-600' : 'text-slate-400'}">${it.st.inc > 0 ? '+$' + it.st.inc.toFixed(0) : '$0'}</span></div>
+<div class="px-2 py-1 rounded bg-slate-50 border border-slate-100"><span class="text-[8px] text-slate-400 font-bold block">ÇIKIŞ</span><span class="font-extrabold ${it.st.exp > 0 ? 'text-red-600' : 'text-slate-400'}">${it.st.exp > 0 ? '-$' + it.st.exp.toFixed(2) : '$0'}</span></div>
+<div class="px-2 py-1 rounded bg-slate-50 border border-slate-100"><span class="text-[8px] text-slate-400 font-bold block">NET</span><span class="font-black ${it.isFuture ? 'text-slate-400' : (net >= 0 ? 'text-blue-600' : 'text-red-600')}">${it.isFuture ? 'Planlı' : ((net >= 0 ? '+$' : '-$') + Math.abs(net).toFixed(2))}</span></div>
+</div>
+<span class="px-2.5 py-1.5 rounded-lg text-[10px] font-extrabold whitespace-nowrap" style="background:${it.isToday ? '#0284c7' : '#e0f2fe'};color:${it.isToday ? '#fff' : '#0369a1'};">${it.st.cnt > 0 ? `${it.st.cnt} İşlem →` : 'Detay →'}</span>
+</div>
+</div>`;
+}).join('');
+
+bodyEl.innerHTML = stepperHtml + rowsHtml;
 m.classList.remove('hidden');
 m.classList.add('flex');
 }
+
 function openPortDayDetailModal(routeCode, dateStr, locName, isSea) {
 const m = document.getElementById('port-day-detail-modal');
 const titleEl = document.getElementById('pdd-title');
 const subEl = document.getElementById('pdd-sub');
+const kpiHdrEl = document.getElementById('pdd-hdr-kpis');
 const bodyEl = document.getElementById('pdd-body');
 const addBtn = document.getElementById('pdd-add-btn');
 if (!m || !bodyEl) return;
-if (titleEl) titleEl.innerText = `${isSea ? '🌊' : '⚓'} ${locName} • ${fmtTrDateShort(dateStr)}`;
-if (subEl) subEl.innerText = `Sefer: ${routeCode} • ${isSea ? 'Açık Deniz Günü' : 'Liman Günü'} (${dateStr})`;
+
+const dayRecs = (records || []).filter(r => {
+if (r.isTransfer || isTransferCategory(r) || !r.date) return false;
+if (String(r.date).substring(0, 10) !== dateStr) return false;
+const eff = r.route || getCruiseForDate(dateStr);
+return !eff || eff === routeCode;
+});
+
+if (titleEl) titleEl.innerHTML = `${isSea ? '🌊' : '⚓'} ${locName} • ${fmtTrDateShort(dateStr)} <span class="text-[10px] px-2 py-0.5 rounded-full ml-1" style="background:rgba(255,255,255,0.2);">${isSea ? 'SEA DAY' : 'PORT DAY'}</span>`;
+if (subEl) subEl.innerText = `Sefer: ${routeCode} • ${dayRecs.length} İşlem Kaydı`;
 if (addBtn) {
 addBtn.onclick = () => {
 closePortDayDetailModal();
@@ -10403,44 +10463,62 @@ const dInp = document.getElementById('entry-date');
 if (dInp) dInp.value = dateStr;
 };
 }
-const dayRecs = (records || []).filter(r => {
-if (r.isTransfer || isTransferCategory(r) || !r.date) return false;
-if (String(r.date).substring(0, 10) !== dateStr) return false;
-const eff = r.route || getCruiseForDate(dateStr);
-return !eff || eff === routeCode;
-});
+
 let inc = 0, exp = 0;
+const accNet = { WALLET: 0, BANK: 0, FOLIO: 0 };
 dayRecs.forEach(r => {
 const v = Number(r.value) || 0;
-if (r.type === 'INCOME') inc += v;
-else if (r.type === 'OUTGOING') exp += v;
+const acc = r.account || 'WALLET';
+if (r.type === 'INCOME') { inc += v; accNet[acc] = (accNet[acc] || 0) + v; }
+else if (r.type === 'OUTGOING') { exp += v; accNet[acc] = (accNet[acc] || 0) - v; }
 });
 const net = inc - exp;
+const fmtSigned = (v) => `${v >= 0 ? '+$' : '-$'}${Math.abs(v).toFixed(2)}`;
+
+if (kpiHdrEl) {
+kpiHdrEl.innerHTML = `
+<div class="grid grid-cols-3 gap-2 text-xs mb-2">
+<div class="px-3 py-2 rounded-xl" style="background:rgba(255,255,255,0.12);border:1px solid rgba(255,255,255,0.2);"><div class="text-[9px] text-slate-300 font-bold uppercase">Gün Girişi</div><div class="text-sm sm:text-base font-black text-emerald-300">+$${inc.toFixed(2)}</div></div>
+<div class="px-3 py-2 rounded-xl" style="background:rgba(255,255,255,0.12);border:1px solid rgba(255,255,255,0.2);"><div class="text-[9px] text-slate-300 font-bold uppercase">Gün Çıkışı</div><div class="text-sm sm:text-base font-black text-rose-300">-$${exp.toFixed(2)}</div></div>
+<div class="px-3 py-2 rounded-xl" style="background:rgba(255,255,255,0.12);border:1px solid rgba(255,255,255,0.2);"><div class="text-[9px] text-slate-300 font-bold uppercase">Gün Net</div><div class="text-sm sm:text-base font-black ${net >= 0 ? 'text-sky-300' : 'text-amber-300'}">${fmtSigned(net)}</div></div>
+</div>
+<div class="flex flex-wrap gap-1.5 text-[10px] font-bold">
+<span class="px-2.5 py-1 rounded-full" style="background:rgba(15,23,42,0.45);border:1px solid rgba(255,255,255,0.18);">💵 Cüzdan: ${fmtSigned(accNet.WALLET || 0)}</span>
+<span class="px-2.5 py-1 rounded-full" style="background:rgba(15,23,42,0.45);border:1px solid rgba(255,255,255,0.18);">💳 Banka: ${fmtSigned(accNet.BANK || 0)}</span>
+<span class="px-2.5 py-1 rounded-full" style="background:rgba(15,23,42,0.45);border:1px solid rgba(255,255,255,0.18);">🚢 Folio: ${fmtSigned(accNet.FOLIO || 0)}</span>
+</div>`;
+}
+
+const catIcon = (cn, isInc) => {
+const l = String(cn || '').toLowerCase();
+if (isInc) return l.includes('tip') || l.includes('bahşiş') ? '💵' : '💼';
+if (l.includes('internet')) return '📶';
+if (l.includes('water') || l.includes('su')) return '💧';
+if (l.includes('bar')) return '🍺';
+if (l.includes('market')) return '🛒';
+if (l.includes('amazon') || l.includes('shopping') || l.includes('alışveriş')) return '📦';
+return '💳';
+};
 const accLabel = (a) => a === 'BANK' ? 'Banka' : (a === 'FOLIO' ? 'Folio' : 'Cüzdan');
-const rowsHtml = dayRecs.length ? `<div class="bg-white rounded-xl border border-slate-200 overflow-hidden"><table class="w-full text-left border-collapse text-xs">
-<thead><tr class="bg-slate-50 border-b text-[10px] text-slate-500 uppercase"><th class="p-2.5">Tür</th><th class="p-2.5">Kategori &amp; Detay</th><th class="p-2.5">Hesap</th><th class="p-2.5 text-right">Tutar</th></tr></thead>
-<tbody>
-${dayRecs.map(r => {
+
+const cardsHtml = dayRecs.length ? `<div class="text-[10px] font-extrabold text-slate-400 uppercase tracking-wider mb-1">Gün İçi İşlem Kalemleri (${dayRecs.length} Kayıt)</div>` + dayRecs.map(r => {
 const isInc = r.type === 'INCOME';
 const v = Number(r.value) || 0;
-const detail = [r.subCategory, r.note || r.desc, (r.quantity && r.quantity > 1) ? `${r.quantity} adet` : ''].filter(Boolean).join(' • ');
-return `<tr class="border-b last:border-b-0">
-<td class="p-2.5 font-extrabold ${isInc ? 'text-emerald-600' : 'text-red-600'} whitespace-nowrap">${isInc ? '▲ GELİR' : '▼ GİDER'}</td>
-<td class="p-2.5"><div class="font-bold text-slate-800">${r.categoryName || 'Diğer'}</div>${detail ? `<div class="text-[10px] text-slate-500">${detail}</div>` : ''}</td>
-<td class="p-2.5 text-[11px] font-semibold text-slate-600">${accLabel(r.account)}</td>
-<td class="p-2.5 text-right font-black ${isInc ? 'text-emerald-600' : 'text-red-600'} whitespace-nowrap">${isInc ? '+$' : '-$'}${v.toFixed(2)}</td>
-</tr>`;
-}).join('')}
-</tbody>
-</table></div>` : `<div class="p-6 text-center text-xs text-slate-400 italic bg-white rounded-xl border border-slate-200">Bu günde henüz gelir veya harcama kaydı bulunmuyor.</div>`;
-bodyEl.innerHTML = `
-<div class="grid grid-cols-3 gap-2.5">
-<div class="p-2.5 rounded-xl bg-white border border-slate-200 text-center"><div class="text-[9px] font-bold text-slate-400 uppercase">Toplam Giriş</div><div class="text-sm sm:text-base font-black text-emerald-600">+$${inc.toFixed(2)}</div></div>
-<div class="p-2.5 rounded-xl bg-white border border-slate-200 text-center"><div class="text-[9px] font-bold text-slate-400 uppercase">Toplam Çıkış</div><div class="text-sm sm:text-base font-black text-red-600">-$${exp.toFixed(2)}</div></div>
-<div class="p-2.5 rounded-xl bg-white border border-slate-200 text-center"><div class="text-[9px] font-bold text-slate-400 uppercase">Gün Net</div><div class="text-sm sm:text-base font-black ${net >= 0 ? 'text-blue-600' : 'text-red-600'}">${net >= 0 ? '+$' : '-$'}${Math.abs(net).toFixed(2)}</div></div>
+const detail = [r.subCategory, r.note || r.desc, (r.quantity && r.quantity > 1) ? `${r.quantity} Adet` : ''].filter(Boolean).join(' • ');
+const icon = catIcon(r.categoryName, isInc);
+return `<div class="p-3 rounded-xl border border-slate-200 flex items-center justify-between gap-3 shadow-sm" style="background:${isInc ? '#f0fdf4' : '#ffffff'};border-left:4px solid ${isInc ? '#10b981' : '#ef4444'};">
+<div class="flex items-center gap-3 min-w-0">
+<div class="w-9 h-9 rounded-xl flex items-center justify-center text-base shrink-0" style="background:${isInc ? '#dcfce7' : '#fee2e2'};">${icon}</div>
+<div class="min-w-0">
+<div class="text-xs font-extrabold text-slate-800 flex flex-wrap items-center gap-1.5">${r.categoryName || 'Diğer'} <span class="px-1.5 py-0.5 rounded text-[9px] font-bold bg-slate-100 border border-slate-200 text-slate-600">${accLabel(r.account)}</span></div>
+${detail ? `<div class="text-[11px] text-slate-500 truncate mt-0.5">${detail}</div>` : ''}
 </div>
-${rowsHtml}
-`;
+</div>
+<div class="text-sm font-black whitespace-nowrap ${isInc ? 'text-emerald-600' : 'text-red-600'}">${isInc ? '+$' : '-$'}${v.toFixed(2)}</div>
+</div>`;
+}).join('') : `<div class="p-8 text-center text-xs text-slate-400 italic bg-white rounded-xl border border-slate-200">Bu günde henüz gelir veya harcama kaydı bulunmuyor.</div>`;
+
+bodyEl.innerHTML = cardsHtml;
 m.classList.remove('hidden');
 m.classList.add('flex');
 }
@@ -11348,30 +11426,35 @@ window.addEventListener('offline', () => { if (document.getElementById('view-gol
 </div>
 </div>
 <div id="cruise-route-timeline-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-5" style="background:rgba(15,23,42,0.72);backdrop-filter:blur(4px);" onclick="if(event.target===this) closeCruiseRouteTimelineModal()">
-<div class="bg-white w-full max-w-2xl rounded-2xl shadow-2xl overflow-hidden flex flex-col" style="max-height:90vh;border:1px solid #cbd5e1;">
-<div class="px-5 py-3.5 flex items-center justify-between text-white shrink-0" style="background:linear-gradient(135deg,#0f172a 0%,#0284c7 100%);">
+<div class="bg-white w-full max-w-4xl rounded-2xl shadow-2xl overflow-hidden flex flex-col" style="max-height:92vh;border:1px solid #cbd5e1;">
+<div class="px-5 py-3.5 flex items-center justify-between text-white shrink-0" style="background:linear-gradient(135deg,#0f172a 0%,#0369a1 55%,#0f766e 100%);">
 <div class="min-w-0">
 <h2 id="crt-title" class="text-sm sm:text-base font-extrabold truncate">🚢 Sefer Rotası &amp; Günlük Akış</h2>
 <p id="crt-sub" class="text-[11px] text-sky-100 mt-0.5">Detaylı gelir ve harcama kalemleri için bir güne dokun</p>
 </div>
 <button type="button" onclick="closeCruiseRouteTimelineModal()" class="w-8 h-8 rounded-lg flex items-center justify-center font-bold text-sm hover:bg-white/20 transition shrink-0" style="background:rgba(255,255,255,0.16);">✕</button>
 </div>
-<div id="crt-body" class="p-4 overflow-y-auto space-y-2 bg-slate-50"></div>
+<div id="crt-kpi-strip" class="px-4 py-2.5 bg-slate-900 text-white border-b border-slate-700 shrink-0"></div>
+<div id="crt-body" class="p-3 sm:p-4 overflow-y-auto space-y-2.5 bg-slate-50"></div>
 </div>
 </div>
 <div id="port-day-detail-modal" class="fixed inset-0 hidden items-center justify-center p-3 sm:p-5" style="z-index:65;background:rgba(15,23,42,0.78);backdrop-filter:blur(4px);" onclick="if(event.target===this) closePortDayDetailModal()">
-<div class="bg-white w-full max-w-xl rounded-2xl shadow-2xl overflow-hidden flex flex-col" style="max-height:88vh;border:1px solid #7dd3fc;">
-<div class="px-5 py-3.5 flex items-center justify-between text-white shrink-0" style="background:linear-gradient(135deg,#0369a1 0%,#0f766e 100%);">
+<div class="bg-white w-full max-w-2xl rounded-2xl shadow-2xl overflow-hidden flex flex-col" style="max-height:90vh;border:1px solid #0284c7;">
+<div class="px-4 sm:px-5 py-3.5 text-white shrink-0 space-y-2.5" style="background:linear-gradient(135deg,#0f172a 0%,#0369a1 55%,#0f766e 100%);">
+<div class="flex flex-wrap items-center justify-between gap-2">
 <div class="min-w-0">
 <h2 id="pdd-title" class="text-sm sm:text-base font-extrabold truncate">⚓ Gün İşlem Detayı</h2>
 <p id="pdd-sub" class="text-[11px] text-sky-100 mt-0.5"></p>
 </div>
-<div class="flex items-center gap-2 shrink-0">
-<button type="button" id="pdd-add-btn" style="background:rgba(255,255,255,0.2);color:#fff;" class="px-2.5 py-1.5 rounded-lg text-[11px] font-extrabold hover:bg-white/30 transition">+ İşlem Ekle</button>
+<div class="flex items-center gap-1.5 shrink-0">
+<button type="button" onclick="closePortDayDetailModal()" style="background:rgba(255,255,255,0.18);color:#fff;" class="px-2.5 py-1.5 rounded-lg text-[11px] font-extrabold hover:bg-white/30 transition">← Rotaya Dön</button>
+<button type="button" id="pdd-add-btn" style="background:#10b981;color:#fff;" class="px-2.5 py-1.5 rounded-lg text-[11px] font-extrabold hover:opacity-90 transition">+ Bu Güne İşlem Ekle</button>
 <button type="button" onclick="closePortDayDetailModal()" class="w-8 h-8 rounded-lg flex items-center justify-center font-bold text-sm hover:bg-white/20 transition" style="background:rgba(255,255,255,0.16);">✕</button>
 </div>
 </div>
-<div id="pdd-body" class="p-4 overflow-y-auto space-y-3 bg-slate-50"></div>
+<div id="pdd-hdr-kpis"></div>
+</div>
+<div id="pdd-body" class="p-4 overflow-y-auto space-y-2.5 bg-slate-50"></div>
 </div>
 </div>
 </body>
