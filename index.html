@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>FinPro (V.11.31) - Ultimate Master Sync</title>
+<title>FinPro (V.11.33) - Ultimate Master Sync</title>
 <link rel="manifest" href="./manifest.json">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -28,7 +28,7 @@
 <h1 class="font-bold text-2xl text-white tracking-wide truncate flex items-center">
 <span class="material-icons mr-2 text-blue-500">account_balance_wallet</span>Fin<span class="text-blue-500">Pro</span>
 </h1>
-<p class="text-[10px] text-blue-400 mt-0.5 uppercase tracking-widest font-bold flex items-center">V.11.31 <span class="text-slate-400 font-normal ml-1">Master</span></p>
+<p class="text-[10px] text-blue-400 mt-0.5 uppercase tracking-widest font-bold flex items-center">V.11.33 <span class="text-slate-400 font-normal ml-1">Master</span></p>
 </div>
 <button onclick="toggleSidebar()" class="text-slate-400 hover:text-white p-1 rounded hover:bg-slate-700"><span class="material-icons">menu</span></button>
 </div>
@@ -231,7 +231,7 @@
 <div class="card border-t-4 border-indigo-500 mt-4">
 <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
 <div>
-<h3 class="font-bold text-slate-800 text-sm flex items-center gap-1.5"><span class="material-icons text-indigo-600 text-base">palette</span> Dashboard Şafak Takvimi Teması (13 Tasarım • 272px)</h3>
+<h3 class="font-bold text-slate-800 text-sm flex items-center gap-1.5"><span class="material-icons text-indigo-600 text-base">palette</span> Dashboard Şafak Takvimi Teması (23 Tasarım • 272px)</h3>
 <p class="text-[11px] text-slate-500">Sıkıldıkça buradan tek tıkla Dashboard takviminin görünümünü değiştirebilirsin.</p>
 </div>
 <span id="vm-cal-theme-status" class="text-[11px] font-extrabold px-2.5 py-1 rounded-full bg-indigo-50 text-indigo-700 border border-indigo-200">Aktif: 10 • Buzlu Cam Pastel</span>
@@ -2086,7 +2086,7 @@ if (Object.keys(mainData).length > 0) zipFiles.push({ name: 'finpro-ana-veri.jso
 if (gsPayload) zipFiles.push({ name: 'finpro-altin-gumus.json', content: JSON.stringify(gsPayload, null, 2) });
 if (bavulPayload) zipFiles.push({ name: 'finpro-bavul.json', content: JSON.stringify(bavulPayload, null, 2) });
 if (vaultPayload) zipFiles.push({ name: 'finpro-evrak-kasasi.json', content: JSON.stringify(vaultPayload, null, 2) });
-zipFiles.push({ name: 'yedek-bilgi.txt', content: `FinPro V.11.31 Yedek Paketi\nTarih: ${new Date().toISOString()}\nModuller: ${[...selected].join(', ')}\n` });
+zipFiles.push({ name: 'yedek-bilgi.txt', content: `FinPro V.11.33 Yedek Paketi\nTarih: ${new Date().toISOString()}\nModuller: ${[...selected].join(', ')}\n` });
 const blob = buildFinProZip(zipFiles);
 const fileName = `finpro-yedek-${todayStr}.zip`;
 closeBackupExportModal();
@@ -2196,7 +2196,7 @@ return;
 }
 try {
 const wb = new ExcelJS.Workbook();
-wb.creator = 'FinPro V.11.31 Master';
+wb.creator = 'FinPro V.11.33 Master';
 wb.created = new Date();
 const headerFont = { bold: true, color: { argb: 'FFFFFFFF' } };
 const usdFmt = '"$"#,##0.00';
@@ -2206,7 +2206,7 @@ const wsDash = wb.addWorksheet('Dashboard');
 wsDash.columns = [{ width: 4 }, { width: 34 }, { width: 24 }, { width: 26 }];
 wsDash.mergeCells('B2:D2');
 const titleCell = wsDash.getCell('B2');
-titleCell.value = 'FINPRO V.11.31 - MASTER FİNANSAL RAPOR';
+titleCell.value = 'FINPRO V.11.33 - MASTER FİNANSAL RAPOR';
 titleCell.font = { size: 15, bold: true, color: { argb: 'FFFFFFFF' } };
 titleCell.fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: 'FF0F172A' } };
 titleCell.alignment = { vertical: 'middle', horizontal: 'center' };
@@ -2453,7 +2453,7 @@ const fileName = `FinPro_V11.5_Master_Export_${dateToStr(new Date())}.xlsx`;
 if (navigator.canShare) {
 const file = new File([blob], fileName, { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' });
 if (navigator.canShare({ files: [file] })) {
-try { await navigator.share({ files: [file], title: 'FinPro V.11.31 Gelişmiş Excel Raporu' }); setTimeout(restoreBtn, 400); return; } catch (e) {}
+try { await navigator.share({ files: [file], title: 'FinPro V.11.33 Gelişmiş Excel Raporu' }); setTimeout(restoreBtn, 400); return; } catch (e) {}
 }
 }
 const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = fileName;
@@ -5032,6 +5032,117 @@ ${prevArrowHTML}
 </div>
 </div>`;
 });
+if (['14','15','16','17','18','19','20','21','22','23'].includes(tId)) {
+const getDayMeta = (d) => {
+const cDt = new Date(year, month, d); cDt.setHours(0,0,0,0);
+const ds = dateToStr(cDt);
+const isTd = cDt.getTime() === today.getTime();
+const remD = (contractStart && contractEnd && cDt >= contractStart && cDt <= contractEnd) ? Math.round((contractEnd - cDt) / 86400000) : null;
+const crs = Object.keys(routeMeta).filter(n => routeMeta[n].start && routeMeta[n].end && ds >= routeMeta[n].start && ds <= routeMeta[n].end);
+const col = crs.length ? (routeMeta[crs[0]].color || '#64748b') : '#94a3b8';
+const spent = daySpendMap[ds] || 0;
+const isZero = !!noSpendInfo.noSpendDays[ds];
+return { d, ds, cDt, isTd, remD, crs, col, spent, isZero };
+};
+const allDays = Array.from({ length: daysInMonth }, (_, i) => getDayMeta(i + 1));
+
+if (tId === '14') {
+// Vertical Agenda List
+html = `<div style="max-height:225px;overflow-y:auto;display:flex;flex-direction:column;gap:3px;">${allDays.map(x => {
+const wdN = ['Paz','Pzt','Sal','Çar','Per','Cum','Cmt'][x.cDt.getDay()];
+const bg = x.isTd ? 'background:#fff1f2;border:1.5px solid #be123c;' : 'background:#f8fafc;border:1px solid #e2e8f0;';
+const badge = x.spent > 0 ? `$${x.spent.toFixed(0)}` : (x.isZero ? '★ $0' : (x.remD !== null ? `${x.remD}g` : '—'));
+return `<div onclick="openDayEventModal('${x.ds}')" style="display:flex;justify-content:space-between;align-items:center;padding:4px 7px;border-radius:7px;cursor:pointer;${bg}"><div style="display:flex;align-items:center;gap:6px;min-width:0;"><span style="width:3.5px;height:16px;border-radius:99px;background:${x.col};shrink:0;"></span><span style="font-size:9.5px;font-weight:800;color:#0f172a;">${x.d} ${wdN}${x.isTd?' • BUGÜN':''}</span><span style="font-size:8px;color:#64748b;truncate;">${x.crs[0]||''}</span></div><b style="font-size:9px;color:${x.isZero?'#059669':'#334155'};">${badge}</b></div>`;
+}).join('')}</div>`;
+} else if (tId === '15') {
+// Watch Dial + Circular Dot Matrix
+const totC = (contractStart && contractEnd) ? Math.max(1, Math.round((contractEnd - contractStart)/86400000)+1) : 180;
+const remC = (contractEnd && today <= contractEnd) ? Math.max(0, Math.round((contractEnd - today)/86400000)) : 0;
+const pctDone = Math.min(100, Math.max(0, Math.round(((totC - remC)/totC)*100)));
+const dashOff = Math.round(113 * (1 - pctDone/100));
+const dialHdr = `<div style="grid-column:span 7;display:flex;align-items:center;gap:10px;background:#0f172a;color:#fff;padding:7px 9px;border-radius:10px;margin-bottom:4px;"><svg width="42" height="42" viewBox="0 0 42 42"><circle cx="21" cy="21" r="18" fill="none" stroke="#334155" stroke-width="4"/><circle cx="21" cy="21" r="18" fill="none" stroke="#ef4444" stroke-width="4" stroke-dasharray="113" stroke-dashoffset="${dashOff}" stroke-linecap="round" transform="rotate(-90 21 21)"/><text x="21" y="24" text-anchor="middle" font-size="9.5" font-weight="900" fill="#fff">${remC}g</text></svg><div><div style="font-size:10px;font-weight:900;">Kontrat %${pctDone}</div><div style="font-size:8px;color:#94a3b8;">★ Seri: ${noSpendInfo.currentStreak||0}g</div></div></div>`;
+let cells = dialHdr;
+for (let i=0;i<startOffset;i++) cells += '<div></div>';
+cells += allDays.map(x => `<div onclick="openDayEventModal('${x.ds}')" style="width:26px;height:26px;margin:auto;border-radius:99px;display:flex;align-items:center;justify-content:center;font-size:8.5px;font-weight:800;cursor:pointer;${x.isTd?'background:#ef4444;color:#fff;':'border:1.5px solid '+x.col+';color:#334155;background:#fff;'}">${x.d}</div>`).join('');
+html = cells;
+} else if (tId === '16') {
+// Metro Transit Line
+const mS = `${ymPrefix}-01`, mE = `${ymPrefix}-${String(daysInMonth).padStart(2,'0')}`;
+const crsList = Object.keys(routeMeta).filter(n => routeMeta[n].start && routeMeta[n].end && routeMeta[n].start <= mE && routeMeta[n].end >= mS).sort((a,b)=>routeMeta[a].start.localeCompare(routeMeta[b].start));
+if (crsList.length === 0) {
+html = '<div class="text-center text-[10px] text-slate-400 py-6">Bu ayda kayıtlı Cruise durağı yok.</div>';
+} else {
+html = `<div style="max-height:225px;overflow-y:auto;">${crsList.map(n => {
+const m = routeMeta[n]; const col = m.color || '#0284c7';
+const act = dateToStr(today) >= m.start && dateToStr(today) <= m.end;
+return `<div onclick="openDayEventModal('${m.start}')" style="display:flex;gap:7px;align-items:flex-start;margin-bottom:5px;cursor:pointer;"><div style="display:flex;flex-direction:column;align-items:center;padding-top:3px;"><span style="width:10px;height:10px;border-radius:99px;background:${col};border:2px solid #fff;box-shadow:0 0 0 1.5px ${col};"></span><span style="width:1.5px;height:16px;background:#cbd5e1;"></span></div><div style="flex:1;padding:4px 7px;border-radius:7px;background:${act?'#eff6ff':'#f8fafc'};border:1px solid ${act?'#3b82f6':'#e2e8f0'};"><div style="display:flex;justify-content:space-between;font-size:8.5px;font-weight:900;"><span>${n}</span><span style="color:${col};">${m.start.slice(8)}–${m.end.slice(8)}</span></div></div></div>`;
+}).join('')}</div>`;
+}
+} else if (tId === '17') {
+// Hero Today Poster + Current Week 7-day strip
+const tdMeta = allDays.find(x => x.isTd) || allDays[Math.min(allDays.length-1, today.getDate()-1)];
+const remC = (contractEnd && today <= contractEnd) ? Math.max(0, Math.round((contractEnd - today)/86400000)) : 0;
+const wStart = Math.max(1, (tdMeta.d) - ((tdMeta.cDt.getDay()+6)%7));
+const wEnd = Math.min(daysInMonth, wStart + 6);
+const stripDays = allDays.filter(x => x.d >= wStart && x.d <= wEnd);
+html = `<div onclick="openDayEventModal('${dateToStr(today)}')" style="background:linear-gradient(135deg,#0f172a,#be123c);color:#fff;border-radius:11px;padding:10px;text-align:center;margin-bottom:6px;cursor:pointer;"><div style="font-size:8px;opacity:0.8;letter-spacing:1px;">BUGÜN</div><div style="font-size:20px;font-weight:900;line-height:1.1;">${today.getDate()} ${monthNames[String(month+1).padStart(2,'0')]||''}</div><div style="font-size:9.5px;font-weight:800;color:#fde047;margin-top:2px;">ŞAFAK: ${remC} GÜN</div></div>
+<div style="display:flex;gap:3px;">${stripDays.map(x => `<div onclick="openDayEventModal('${x.ds}')" style="flex:1;text-align:center;padding:5px 1px;border-radius:7px;cursor:pointer;${x.isTd?'background:#be123c;color:#fff;':'background:#f8fafc;border:1px solid #e2e8f0;'}"><div style="font-size:9.5px;font-weight:900;">${x.d}</div><div style="font-size:7px;font-weight:700;">${x.remD!==null?x.remD+'g':''}</div></div>`).join('')}</div>`;
+} else if (tId === '18') {
+// 5-Week Kanban Blocks
+const wks = [];
+for (let s=1; s<=daysInMonth; s+=7) wks.push(allDays.filter(x => x.d >= s && x.d < s+7));
+html = `<div style="max-height:225px;overflow-y:auto;display:flex;flex-direction:column;gap:4px;">${wks.map((wk, idx) => {
+const col = wk[0]?.col || '#4f46e5';
+return `<div style="background:#fff;border:1px solid #cbd5e1;border-left:4px solid ${col};border-radius:8px;padding:5px 6px;"><div style="font-size:8px;font-weight:800;color:#475569;margin-bottom:3px;">${idx+1}. Hafta (${wk[0].d}–${wk[wk.length-1].d})</div><div style="display:flex;gap:2.5px;flex-wrap:wrap;">${wk.map(x => `<span onclick="openDayEventModal('${x.ds}')" style="padding:2px 5px;border-radius:4px;font-size:8px;font-weight:800;cursor:pointer;${x.isTd?'background:#dc2626;color:#fff;':'background:#f8fafc;border:1px solid #cbd5e1;'}">${x.d}${x.isZero?'★':''}</span>`).join('')}</div></div>`;
+}).join('')}</div>`;
+} else if (tId === '19') {
+// Progress Thermometer Bar + Mini Grid
+const totC = (contractStart && contractEnd) ? Math.max(1, Math.round((contractEnd - contractStart)/86400000)+1) : 180;
+const remC = (contractEnd && today <= contractEnd) ? Math.max(0, Math.round((contractEnd - today)/86400000)) : 0;
+const pctDone = Math.min(100, Math.max(0, Math.round(((totC - remC)/totC)*100)));
+let cells = `<div style="grid-column:span 7;background:#fff7ed;border:1px solid #fed7aa;border-radius:8px;padding:5px 7px;margin-bottom:3px;"><div style="display:flex;justify-content:space-between;font-size:8px;font-weight:900;color:#9a3412;margin-bottom:3px;"><span>🌡️ Kontrat İlerlemesi</span><span>%${pctDone} (${remC}g kaldı)</span></div><div style="height:6px;background:#e2e8f0;border-radius:99px;overflow:hidden;"><div style="height:100%;width:${pctDone}%;background:linear-gradient(90deg,#f97316,#ef4444);border-radius:99px;"></div></div></div>`;
+for (let i=0;i<startOffset;i++) cells += '<div></div>';
+cells += allDays.map(x => `<div onclick="openDayEventModal('${x.ds}')" style="padding:3px 1px;text-align:center;border-radius:5px;font-size:8.5px;font-weight:800;cursor:pointer;${x.isTd?'background:#dc2626;color:#fff;':'background:#fff;border-bottom:2px solid '+x.col+';'}">${x.d}</div>`).join('');
+html = cells;
+} else if (tId === '20') {
+// Tear-off Desk Almanac
+const remC = (contractEnd && today <= contractEnd) ? Math.max(0, Math.round((contractEnd - today)/86400000)) : 0;
+let cells = `<div onclick="openDayEventModal('${dateToStr(today)}')" style="grid-column:span 7;text-align:center;padding:6px;border-bottom:1.5px dashed #d6d3d1;margin-bottom:3px;cursor:pointer;"><div style="font-size:24px;font-weight:900;line-height:1;">${String(today.getDate()).padStart(2,'0')}</div><div style="font-size:8px;font-weight:800;color:#dc2626;">ŞAFAK: ${remC} GÜN KALDI</div></div>`;
+for (let i=0;i<startOffset;i++) cells += '<div></div>';
+cells += allDays.map(x => `<div onclick="openDayEventModal('${x.ds}')" style="padding:2.5px 0;text-align:center;font-size:8.5px;border-bottom:1px solid #e7e5e4;cursor:pointer;${x.isTd?'background:#0f172a;color:#fff;font-weight:900;':''}">${x.d}</div>`).join('');
+html = cells;
+} else if (tId === '21') {
+// 5+2 Weekend Split
+const rows = [];
+let curW = Array(startOffset).fill(null);
+allDays.forEach(x => { curW.push(x); if (curW.length === 7) { rows.push(curW); curW = []; } });
+if (curW.length) { while (curW.length < 7) curW.push(null); rows.push(curW); }
+html = `<div style="display:grid;grid-template-columns:2.4fr 1fr;gap:4px;font-size:7px;font-weight:800;color:#64748b;text-align:center;margin-bottom:3px;"><div>HAFTA İÇİ</div><div style="color:#b45309;">HAFTA SONU</div></div>` + rows.map(wk => {
+const wdH = wk.slice(0,5).map(x => x ? `<div onclick="openDayEventModal('${x.ds}')" style="padding:3.5px 1px;text-align:center;border-radius:4px;font-size:8px;font-weight:800;cursor:pointer;${x.isTd?'background:#be123c;color:#fff;':'background:#fff;border:1px solid #e2e8f0;'}">${x.d}</div>` : '<div></div>').join('');
+const weH = wk.slice(5).map(x => x ? `<div onclick="openDayEventModal('${x.ds}')" style="padding:3.5px 1px;text-align:center;border-radius:4px;font-size:8px;font-weight:900;cursor:pointer;${x.isTd?'background:#be123c;color:#fff;':'background:#fef3c7;border:1px solid #f59e0b;color:#92400e;'}">${x.d}</div>` : '<div></div>').join('');
+return `<div style="display:grid;grid-template-columns:2.4fr 1fr;gap:4px;margin-bottom:3px;"><div style="display:grid;grid-template-columns:repeat(5,1fr);gap:2px;">${wdH}</div><div style="display:grid;grid-template-columns:repeat(2,1fr);gap:2px;">${weH}</div></div>`;
+}).join('');
+} else if (tId === '22') {
+// Spiral Desk Flip Card
+let cells = `<div style="grid-column:span 7;display:flex;justify-content:space-around;margin-bottom:4px;">${'<span style="width:6px;height:10px;border:2px solid #475569;border-radius:99px;background:#fff;"></span>'.repeat(7)}</div>`;
+for (let i=0;i<startOffset;i++) cells += '<div></div>';
+cells += allDays.map(x => `<div onclick="openDayEventModal('${x.ds}')" style="padding:3.5px 1px;text-align:center;font-size:8.5px;font-weight:800;border-radius:4px;cursor:pointer;${x.isTd?'background:#dc2626;color:#fff;':'background:#fff;border:1px solid #e2e8f0;border-top:2px solid '+x.col+';'}">${x.d}</div>`).join('');
+html = cells;
+} else if (tId === '23') {
+// Spend Sparkline + 2-Row Timeline Strip
+const maxSp = Math.max(10, ...allDays.map(x => x.spent));
+const spBars = allDays.map((x, i) => {
+const h = x.spent > 0 ? Math.max(3, Math.round((x.spent / maxSp)*26)) : 2;
+const col = x.spent === 0 ? '#10b981' : (x.spent >= 25 ? '#ef4444' : '#0284c7');
+return `<rect x="${i*8}" y="${28-h}" width="5" height="${h}" rx="1.5" fill="${col}"/>`;
+}).join('');
+const r1 = allDays.slice(0, 16).map(x => `<div onclick="openDayEventModal('${x.ds}')" style="text-align:center;padding:3px 0;font-size:7.5px;font-weight:800;border-radius:4px;cursor:pointer;${x.isTd?'background:#be123c;color:#fff;':'background:#f8fafc;border-bottom:2px solid '+x.col+';'}">${x.d}</div>`).join('');
+const r2 = allDays.slice(16).map(x => `<div onclick="openDayEventModal('${x.ds}')" style="text-align:center;padding:3px 0;font-size:7.5px;font-weight:800;border-radius:4px;cursor:pointer;${x.isTd?'background:#be123c;color:#fff;':'background:#f8fafc;border-bottom:2px solid '+x.col+';'}">${x.d}</div>`).join('');
+html = `<div style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:8px;padding:4px;margin-bottom:5px;"><svg viewBox="0 0 ${allDays.length*8} 30" width="100%" height="32">${spBars}</svg></div>
+<div style="display:grid;grid-template-columns:repeat(16,1fr);gap:2px;margin-bottom:2px;">${r1}</div>
+<div style="display:grid;grid-template-columns:repeat(${Math.max(1, allDays.length-16)},1fr);gap:2px;">${r2}</div>`;
+}
+}
 grid.innerHTML = html;
 const extraTiles = document.getElementById('dash-cal-extra-tiles');
 if (extraTiles) {
@@ -5094,19 +5205,29 @@ return map;
 }
 const DB_CAL_THEME = 'finAppV99_CalTheme';
 const CAL_THEMES = [
-{ id: '1', name: 'Modern Şerit', sub: 'Üst renk çizgili açık', swatch: '#ffffff', accent: '#ef4444', dark: false },
-{ id: '2', name: 'Koyu Denizcilik', sub: 'Lacivert cam kokpit', swatch: '#0f172a', accent: '#dc2626', dark: true },
-{ id: '3', name: 'Çerçeveli Kokpit', sub: 'Renkli halka kenarlı', swatch: '#f8fafc', accent: '#0284c7', dark: false },
-{ id: '4', name: 'Apple Minimal', sub: 'Çizgisiz & dairesel', swatch: '#ffffff', accent: '#ef4444', dark: false },
-{ id: '5', name: 'Seyir Defteri', sub: 'Fildişi & Teal pirinç', swatch: '#fcfbf7', accent: '#0f766e', dark: false },
-{ id: '6', name: 'Isı Haritası', sub: 'Harcama yoğunluğu', swatch: '#ecfdf5', accent: '#10b981', dark: false },
-{ id: '7', name: 'Bento Grid', sub: 'Mini KPI karolu', swatch: '#f1f5f9', accent: '#2563eb', dark: false },
-{ id: '8', name: 'OLED Gece Pro', sub: 'Tam siyah neon', swatch: '#020617', accent: '#38bdf8', dark: true },
-{ id: '9', name: 'Sefer Şeridi', sub: 'İndigo kompakt', swatch: '#eef2ff', accent: '#4f46e5', dark: false },
-{ id: '10', name: 'Buzlu Cam Pastel', sub: 'Gökyüzü-lavanta cam', swatch: '#e0f2fe', accent: '#be123c', dark: false },
-{ id: '11', name: 'Finansal Radar', sub: 'Gün içi $ harcamalı', swatch: '#f0fdf4', accent: '#059669', dark: false },
-{ id: '12', name: 'İsviçre Tipografi', sub: 'Keskin editoryal', swatch: '#ffffff', accent: '#0f172a', dark: false },
-{ id: '13', name: 'Geri Sayım Kartı', sub: '4 renkli özet karo', swatch: '#fff1f2', accent: '#be123c', dark: false }
+{ id: '1', name: 'Modern Şerit', sub: 'Üst renk çizgili açık', swatch: '#ffffff', accent: '#ef4444' },
+{ id: '2', name: 'Koyu Denizcilik', sub: 'Lacivert cam kokpit', swatch: '#0f172a', accent: '#dc2626' },
+{ id: '3', name: 'Çerçeveli Kokpit', sub: 'Renkli halka kenarlı', swatch: '#f8fafc', accent: '#0284c7' },
+{ id: '4', name: 'Apple Minimal', sub: 'Çizgisiz & dairesel', swatch: '#ffffff', accent: '#ef4444' },
+{ id: '5', name: 'Seyir Defteri', sub: 'Fildişi & Teal pirinç', swatch: '#fcfbf7', accent: '#0f766e' },
+{ id: '6', name: 'Isı Haritası', sub: 'Harcama yoğunluğu', swatch: '#ecfdf5', accent: '#10b981' },
+{ id: '7', name: 'Bento Grid', sub: 'Mini KPI karolu', swatch: '#f1f5f9', accent: '#2563eb' },
+{ id: '8', name: 'OLED Gece Pro', sub: 'Tam siyah neon', swatch: '#020617', accent: '#38bdf8' },
+{ id: '9', name: 'Sefer Şeridi', sub: 'İndigo kompakt', swatch: '#eef2ff', accent: '#4f46e5' },
+{ id: '10', name: 'Buzlu Cam Pastel', sub: 'Gökyüzü-lavanta cam', swatch: '#e0f2fe', accent: '#be123c' },
+{ id: '11', name: 'Finansal Radar', sub: 'Gün içi $ harcamalı', swatch: '#f0fdf4', accent: '#059669' },
+{ id: '12', name: 'İsviçre Tipografi', sub: 'Keskin editoryal', swatch: '#ffffff', accent: '#0f172a' },
+{ id: '13', name: 'Geri Sayım Kartı', sub: 'Renkli özet karolu', swatch: '#fff1f2', accent: '#be123c' },
+{ id: '14', name: 'Dikey Ajanda', sub: 'Satır satır liste', swatch: '#f8fafc', accent: '#be123c' },
+{ id: '15', name: 'Saat Kadranı', sub: 'Dairesel halka + nokta', swatch: '#0f172a', accent: '#ef4444' },
+{ id: '16', name: 'Metro İstasyon', sub: 'Cruise durak hattı', swatch: '#eff6ff', accent: '#0284c7' },
+{ id: '17', name: 'Bugün Posteri', sub: 'Dev kart + 7g şerit', swatch: '#be123c', accent: '#fde047' },
+{ id: '18', name: 'Haftalık Kanban', sub: '5 haftalık bloklar', swatch: '#f1f5f9', accent: '#4f46e5' },
+{ id: '19', name: 'Şafak Termometre', sub: 'İlerleme kuleli', swatch: '#fff7ed', accent: '#f97316' },
+{ id: '20', name: 'Koparmalı Almanak', sub: 'Klasik masa takvimi', swatch: '#fefcf5', accent: '#dc2626' },
+{ id: '21', name: 'Hafta İçi / Sonu', sub: '5+2 altın hafta sonu', swatch: '#fffbeb', accent: '#d97706' },
+{ id: '22', name: 'Spiralli Defter', sub: 'Katmanlı masa defteri', swatch: '#ffffff', accent: '#475569' },
+{ id: '23', name: 'Sparkline Çizelge', sub: 'Grafik + 2 satır şerit', swatch: '#f8fafc', accent: '#059669' }
 ];
 
 function getCalThemeId() {
@@ -5128,12 +5249,12 @@ if (status) status.innerText = `Aktif: ${curObj.id} • ${curObj.name}`;
 if (!grid) return;
 grid.innerHTML = CAL_THEMES.map(t => {
 const act = t.id === curId;
-return `<button type="button" onclick="setCalTheme('${t.id}')" class="text-left p-2.5 rounded-xl border transition flex flex-col gap-1" style="background:${act ? '#eef2ff' : '#fff'};border-color:${act ? '#4f46e5' : '#cbd5e1'};box-shadow:${act ? '0 0 0 2px rgba(79,70,229,0.2)' : 'none'};">
+return `<button type="button" onclick="setCalTheme('${t.id}')" class="text-left p-2 rounded-xl border transition flex flex-col gap-1" style="background:${act ? '#eef2ff' : '#fff'};border-color:${act ? '#4f46e5' : '#cbd5e1'};box-shadow:${act ? '0 0 0 2px rgba(79,70,229,0.2)' : 'none'};">
 <div class="flex items-center justify-between w-full">
 <span class="text-[10px] font-black text-slate-800">${t.id}. ${t.name}</span>
-<span class="w-4 h-4 rounded-full border border-slate-300 shrink-0" style="background:linear-gradient(135deg,${t.swatch} 50%,${t.accent} 50%);"></span>
+<span class="w-3.5 h-3.5 rounded-full border border-slate-300 shrink-0" style="background:linear-gradient(135deg,${t.swatch} 50%,${t.accent} 50%);"></span>
 </div>
-<span class="text-[9px] text-slate-500">${t.sub}</span>
+<span class="text-[8.5px] text-slate-500">${t.sub}</span>
 </button>`;
 }).join('');
 }
@@ -5145,9 +5266,10 @@ const titleTxt = document.getElementById('dash-cal-title-txt');
 const calTitle = document.getElementById('dash-cal-title');
 const legBar = document.getElementById('dash-cal-legend-bar');
 const todayBox = document.getElementById('dash-cal-today-box');
+const wdRow = document.getElementById('dash-cal-weekdays');
+const gridEl = document.getElementById('dash-calendar-grid');
 if (!card || !hdr) return;
 
-// Defaults
 let cardStyle = 'background:#fff;border:1px solid #cbd5e1;border-top:4px solid #ef4444;border-radius:14px;';
 let hdrStyle = 'background:#f8fafc;border-bottom:1px solid #e2e8f0;';
 let dark = false;
@@ -5193,15 +5315,33 @@ hdrStyle = 'background:#fff;border-bottom:2px solid #0f172a;';
 boxBg = 'background:#fff;border-top:2px solid #0f172a;border-radius:0px;';
 } else if (tId === '13') {
 cardStyle = 'background:#fff;border:1px solid #cbd5e1;border-top:4px solid #be123c;border-radius:14px;';
+} else if (tId === '20') {
+cardStyle = 'background:#fefcf5;border:2px solid #292524;border-radius:8px;';
+hdrStyle = 'background:#dc2626;color:#fff;';
+dark = false;
+} else if (tId === '22') {
+cardStyle = 'background:#fff;border:1.5px solid #94a3b8;border-radius:12px;box-shadow:0 4px 0 #cbd5e1,0 8px 0 #e2e8f0;';
+} else if (tId === '18') {
+cardStyle = 'background:#f1f5f9;border:1px solid #cbd5e1;border-radius:14px;';
 }
 
 card.setAttribute('style', cardStyle);
 hdr.setAttribute('style', hdrStyle);
-const hdrTextCol = (tId === '5' || dark) ? '#ffffff' : '#1e293b';
+const hdrTextCol = (tId === '5' || tId === '20' || dark) ? '#ffffff' : '#1e293b';
 if (titleTxt) titleTxt.style.color = (tId === '8') ? '#38bdf8' : hdrTextCol;
 if (calTitle) calTitle.style.color = hdrTextCol;
 if (legBar) legBar.setAttribute('style', `gap:4px 8px;margin-top:6px;padding:4px 6px;${boxBg}`);
 if (todayBox) todayBox.setAttribute('style', `margin-top:6px;padding:6px;${boxBg}`);
+
+const hideWd = ['14','16','17','18','21','23'].includes(tId);
+if (wdRow) wdRow.style.display = hideWd ? 'none' : 'grid';
+if (gridEl) {
+if (['14','16','17','18','21','23'].includes(tId)) {
+gridEl.className = 'block';
+} else {
+gridEl.className = 'grid grid-cols-7 gap-0.5';
+}
+}
 }
 
 function renderDashCalendar() {
@@ -10790,12 +10930,12 @@ if (!shipContacts || shipContacts.length === 0) {
 listEl.innerHTML = '<div class="sm:col-span-2 text-center py-3 text-[11px] text-slate-400 italic border border-slate-200 rounded-lg bg-slate-50">Henüz gemi içi numara eklenmedi. Kontrat bitiminde otomatik sıfırlanır.</div>';
 return;
 }
-listEl.innerHTML = shipContacts.map(c => `<div class="flex items-center justify-between gap-2 px-2.5 py-1.5 rounded-lg border border-slate-200 bg-slate-50">
-<div class="min-w-0">
-<div class="text-xs font-extrabold text-slate-800 truncate">${c.name}</div>
-<div class="text-[11px] font-bold text-indigo-700">📞 ${c.ext}</div>
+listEl.innerHTML = shipContacts.map(c => `<div class="flex items-center justify-between gap-2 px-2.5 py-1 rounded-lg border border-slate-200 bg-slate-50">
+<span class="text-[11px] font-bold text-slate-800 truncate">${c.name}</span>
+<div class="flex items-center gap-1.5 shrink-0">
+<span class="text-[11px] font-black text-indigo-700">📞 ${c.ext}</span>
+<button type="button" onclick="deleteShipContact('${c.id}')" class="text-[11px] font-bold text-red-500 hover:bg-red-50 px-1 rounded">✕</button>
 </div>
-<button type="button" onclick="deleteShipContact('${c.id}')" class="text-xs font-bold text-red-500 hover:bg-red-50 px-1.5 py-0.5 rounded">✕</button>
 </div>`).join('');
 }
 
@@ -10812,7 +10952,7 @@ userProfile.photoDataUrl = comp.dataUrl;
 try { localStorage.setItem(DB_USER_PROFILE, JSON.stringify(userProfile)); } catch(err) {}
 renderCrewIdCard();
 const st = document.getElementById('pv-profile-status');
-if (st) { st.innerText = '✓ Profil fotoğrafı güncellendi.'; st.classList.remove('hidden'); }
+if (st) { st.innerText = '✓ Profil fotoğrafı güncellendi.'; st.classList.remove('hidden'); setTimeout(() => st.classList.add('hidden'), 2500); }
 } catch (err) {
 alert('Fotoğraf yüklenemedi: ' + (err.message || err));
 }
@@ -10826,6 +10966,35 @@ try { localStorage.setItem(DB_USER_PROFILE, JSON.stringify(userProfile)); } catc
 renderCrewIdCard();
 }
 
+function toggleProfileEditMode(show) {
+const card = document.getElementById('pv-crew-id-card');
+const panel = document.getElementById('pv-profile-edit-panel');
+if (!card || !panel) return;
+if (show) {
+card.classList.add('hidden');
+panel.classList.remove('hidden');
+} else {
+panel.classList.add('hidden');
+card.classList.remove('hidden');
+}
+}
+
+function toggleVaultUploadDrawer() {
+const dr = document.getElementById('pv-upload-drawer');
+if (!dr) return;
+dr.classList.toggle('hidden');
+}
+
+async function copyProfilePassportNo() {
+const pNo = (userProfile.passportNo || '').trim();
+if (!pNo) { toggleProfileEditMode(true); return; }
+try {
+await navigator.clipboard.writeText(pNo);
+const st = document.getElementById('pv-profile-status');
+if (st) { st.innerText = `📋 Pasaport No kopyalandı: ${pvMaskMode ? '••••••' : pNo}`; st.classList.remove('hidden'); setTimeout(() => st.classList.add('hidden'), 2200); }
+} catch(e) { prompt('Pasaport No:', pNo); }
+}
+
 function renderCrewIdCard() {
 const el = document.getElementById('pv-crew-id-card');
 if (!el) return;
@@ -10835,35 +11004,37 @@ const fullName = (fn || ln) ? `${fn} ${ln}`.trim() : 'Denizci Profili';
 const initials = ((fn[0] || '') + (ln[0] || '')).toUpperCase() || 'FP';
 const role = (userProfile.role || '').trim() || 'Gemi & Görev Belirtilmedi';
 const crewId = (userProfile.crewId || '').trim() || '—';
+const passNo = (userProfile.passportNo || '').trim() || '—';
 const blood = (userProfile.bloodType || '').trim() || '—';
 const bDate = (userProfile.birthDate || '').trim();
 const bTr = bDate ? (typeof fmtTrDateShort === 'function' ? fmtTrDateShort(bDate) : bDate) : '—';
 const emerg = (userProfile.emergencyContact || '').trim() || '—';
 const maskVal = (v) => (pvMaskMode && v !== '—') ? '••••••' : v;
 const avatarHtml = userProfile.photoDataUrl
-? `<img src="${userProfile.photoDataUrl}" alt="Profil" class="w-14 h-14 rounded-full object-cover shrink-0" style="border:2px solid rgba(255,255,255,0.45);">`
-: `<div class="w-14 h-14 rounded-full flex items-center justify-center text-base font-black shrink-0" style="background:linear-gradient(135deg,#0284c7,#10b981);border:2px solid rgba(255,255,255,0.3);">${initials}</div>`;
-el.innerHTML = `<div class="flex items-center justify-between gap-2">
+? `<img src="${userProfile.photoDataUrl}" alt="Profil" class="w-12 h-12 rounded-full object-cover shrink-0" style="border:2px solid rgba(255,255,255,0.45);">`
+: `<div class="w-12 h-12 rounded-full flex items-center justify-center text-sm font-black shrink-0" style="background:linear-gradient(135deg,#0284c7,#10b981);border:2px solid rgba(255,255,255,0.3);">${initials}</div>`;
+el.innerHTML = `<div class="flex items-start justify-between gap-2">
 <div class="flex items-center gap-3 min-w-0">
 ${avatarHtml}
 <div class="min-w-0">
 <div class="text-sm font-black truncate">${fullName}</div>
 <div class="text-[11px] font-bold text-sky-300 truncate">${role}</div>
 <div class="flex items-center gap-1.5 mt-1">
-<label class="px-2 py-0.5 rounded text-[9.5px] font-bold cursor-pointer hover:opacity-90" style="background:rgba(255,255,255,0.16);color:#e0f2fe;">📷 ${userProfile.photoDataUrl ? 'Değiştir' : 'Foto Ekle'}<input type="file" accept="image/*" onchange="handleProfilePhotoUpload(event)" class="hidden"></label>
-${userProfile.photoDataUrl ? `<button type="button" onclick="removeProfilePhoto()" class="px-1.5 py-0.5 rounded text-[9.5px] font-bold" style="background:rgba(239,68,68,0.28);color:#fecaca;">Sil</button>` : ''}
+<label class="px-2 py-0.5 rounded text-[9px] font-bold cursor-pointer hover:opacity-90" style="background:rgba(255,255,255,0.16);color:#e0f2fe;">📷 ${userProfile.photoDataUrl ? 'Değiştir' : 'Foto'}<input type="file" accept="image/*" onchange="handleProfilePhotoUpload(event)" class="hidden"></label>
+${userProfile.photoDataUrl ? `<button type="button" onclick="removeProfilePhoto()" class="px-1.5 py-0.5 rounded text-[9px] font-bold" style="background:rgba(239,68,68,0.28);color:#fecaca;">Sil</button>` : ''}
 </div>
 </div>
 </div>
+<button type="button" onclick="toggleProfileEditMode(true)" class="px-2.5 py-1 rounded-lg text-[10px] font-extrabold shrink-0 hover:opacity-90 transition" style="background:rgba(255,255,255,0.16);border:1px solid rgba(255,255,255,0.25);color:#fff;">✏️ Düzenle</button>
 </div>
 <div class="grid grid-cols-2 gap-2 mt-3 pt-2.5 text-[10px]" style="border-top:1px solid rgba(255,255,255,0.14);">
-<div><span class="block text-[8.5px] uppercase text-slate-400">Crew ID / Sicil</span><b>${maskVal(crewId)}</b></div>
-<div><span class="block text-[8.5px] uppercase text-slate-400">Kan Grubu</span><b>${blood}</b></div>
-<div><span class="block text-[8.5px] uppercase text-slate-400">Doğum Tarihi</span><b>${bTr}</b></div>
-<div><span class="block text-[8.5px] uppercase text-slate-400">Acil Durum</span><b class="truncate block">${maskVal(emerg)}</b></div>
+<div><span class="block text-[8px] uppercase text-slate-400">Crew ID / Sicil</span><b>${maskVal(crewId)}</b></div>
+<div><span class="block text-[8px] uppercase text-slate-400">Pasaport No</span><b class="inline-flex items-center gap-1">${maskVal(passNo)}${passNo !== '—' ? ` <button type="button" onclick="copyProfilePassportNo()" title="Pasaport No Kopyala" class="text-[9px] opacity-80 hover:opacity-100">📋</button>` : ''}</b></div>
+<div><span class="block text-[8px] uppercase text-slate-400">Doğum Tarihi</span><b>${bTr}</b></div>
+<div><span class="block text-[8px] uppercase text-slate-400">Kan Grubu</span><b>${blood}</b></div>
+<div class="col-span-2"><span class="block text-[8px] uppercase text-slate-400">Acil Durum</span><b class="truncate block">${maskVal(emerg)}</b></div>
 </div>`;
 }
-
 function updateVaultSecurityButtons() {
 const mb = document.getElementById('pv-mask-btn');
 const pb = document.getElementById('pv-pin-btn');
@@ -10998,6 +11169,8 @@ document.getElementById('pv-birth-date').value = userProfile.birthDate || '';
 document.getElementById('pv-role').value = userProfile.role || '';
 if (document.getElementById('pv-blood-type')) document.getElementById('pv-blood-type').value = userProfile.bloodType || '';
 if (document.getElementById('pv-crew-id')) document.getElementById('pv-crew-id').value = userProfile.crewId || '';
+if (document.getElementById('pv-passport-no')) document.getElementById('pv-passport-no').value = userProfile.passportNo || '';
+toggleProfileEditMode(false);
 if (document.getElementById('pv-emergency')) document.getElementById('pv-emergency').value = userProfile.emergencyContact || '';
 const st = document.getElementById('pv-profile-status');
 if (st) st.classList.add('hidden');
@@ -11026,6 +11199,7 @@ birthDate: (document.getElementById('pv-birth-date')?.value || '').trim(),
 role: (document.getElementById('pv-role')?.value || '').trim(),
 bloodType: (document.getElementById('pv-blood-type')?.value || '').trim(),
 crewId: (document.getElementById('pv-crew-id')?.value || '').trim(),
+passportNo: (document.getElementById('pv-passport-no')?.value || '').trim().toUpperCase(),
 emergencyContact: (document.getElementById('pv-emergency')?.value || '').trim()
 };
 try { localStorage.setItem(DB_USER_PROFILE, JSON.stringify(userProfile)); } catch(e) {}
@@ -11043,6 +11217,7 @@ celebrationSettings.birthdayDay = '';
 try { localStorage.setItem(DB_CELEBRATION, JSON.stringify(celebrationSettings)); } catch(e) {}
 }
 renderCrewIdCard();
+toggleProfileEditMode(false);
 try { renderDashCalendar(); } catch(e) {}
 try { renderLargeCalendar(); } catch(e) {}
 try { renderDashboardTodayEventsBanner(); } catch(e) {}
@@ -11279,7 +11454,7 @@ renderVaultDocs();
 async function exportVaultBackup() {
 try {
 const docs = await getAllVaultDocs();
-const payload = { version: 'V.11.31', exportedAt: new Date().toISOString(), userProfile, docs };
+const payload = { version: 'V.11.33', exportedAt: new Date().toISOString(), userProfile, docs };
 const blob = new Blob([JSON.stringify(payload)], { type: 'application/json' });
 const url = URL.createObjectURL(blob);
 const a = document.createElement('a');
@@ -11318,13 +11493,13 @@ const routeCount = Array.isArray(knownRoutes) ? knownRoutes.length : 0;
 const portCount = Array.isArray(knownPorts) ? knownPorts.length : 0;
 const favCount = Array.isArray(favTemplates) ? favTemplates.length : 0;
 const todayFmt = fmtTrDateShort(dateToStr(new Date()));
-openFinProPdfModal('FinPro V.11.31 - Kullanım Kılavuzu', `
+openFinProPdfModal('FinPro V.11.33 - Kullanım Kılavuzu', `
 <div class="hero">
 <div>
 <div style="font-size:17px;font-weight:800;">FinPro • Otomatik Kullanım Kılavuzu</div>
 <div style="font-size:10px;color:#bae6fd;margin-top:3px;">Aktif Kurulum: ${catCount} Kategori • ${routeCount} Cruise • ${portCount} Liman • ${favCount} Favori Şablon • Tarih: ${todayFmt}</div>
 </div>
-<div style="background:rgba(16,185,129,0.22);border:1px solid rgba(110,231,183,0.55);padding:4px 10px;border-radius:99px;font-size:10px;font-weight:800;">V.11.31</div>
+<div style="background:rgba(16,185,129,0.22);border:1px solid rgba(110,231,183,0.55);padding:4px 10px;border-radius:99px;font-size:10px;font-weight:800;">V.11.33</div>
 </div>
 <div class="sec">
 <div class="sec-hdr"><span class="sec-title">1. Dashboard &amp; Hızlı Kontrol Merkezi</span><span class="sec-tag">Ana Ekran</span></div>
@@ -12680,7 +12855,7 @@ e.target.value = '';
 window.addEventListener('online', () => { if (document.getElementById('view-goldsilver')?.classList.contains('active')) renderTvHybridChart(); });
 window.addEventListener('offline', () => { if (document.getElementById('view-goldsilver')?.classList.contains('active')) { tvHybridState.mode = 'offline'; renderTvHybridChart(); } });
 
-        // ==================== V.11.31: 5 SAYFALIK DETAYLI KONTRAT KAPANIŞ RAPORU (PDF) ====================
+        // ==================== V.11.33: 5 SAYFALIK DETAYLI KONTRAT KAPANIŞ RAPORU (PDF) ====================
         
         function calcContractFatigueStats(shipArg, startArg, endArg, focusYm) {
             const shipName = (shipArg || (typeof safakData !== 'undefined' && safakData.name) || (document.getElementById('global-ship')?.value) || 'TÜM GEMİLER').trim();
@@ -13292,16 +13467,17 @@ return `<tr style="background:#fffbeb;"><td><b>🪙 Altın (${gsSt.gold.grams.to
 <button type="button" onclick="closeProfileVaultModal()" class="w-8 h-8 rounded-lg flex items-center justify-center font-bold text-sm hover:bg-white/20 transition" style="background:rgba(255,255,255,0.14);">✕</button>
 </div>
 </div>
-<div class="p-4 sm:p-5 overflow-y-auto grid grid-cols-1 lg:grid-cols-12 gap-5 bg-slate-50">
+<div class="p-4 sm:p-5 overflow-y-auto grid grid-cols-1 lg:grid-cols-12 gap-4 bg-slate-50">
+<!-- LEFT COLUMN: Kişi Kartı / Düzenle + Gemi İçi Telefon Rehberi -->
 <div class="lg:col-span-4 flex flex-col gap-3">
 <div id="pv-crew-id-card" class="rounded-xl p-4 text-white shadow-md" style="background:linear-gradient(145deg,#0f172a 0%,#1e293b 100%);border:1px solid #334155;"></div>
-<div class="bg-white border border-slate-200 rounded-xl p-4 flex flex-col justify-between gap-3">
-<div>
-<div class="flex items-center justify-between mb-2.5">
+
+<div id="pv-profile-edit-panel" class="hidden bg-white border border-sky-300 rounded-xl p-4 flex flex-col gap-3 shadow-sm">
+<div class="flex items-center justify-between">
 <h3 class="text-xs font-black text-slate-700 uppercase tracking-wider flex items-center gap-1.5">
-<span class="material-icons text-sm text-sky-600">person</span> Profil &amp; Acil Durum
+<span class="material-icons text-sm text-sky-600">edit</span> Kişisel Bilgileri Düzenle
 </h3>
-<span class="text-[10px] font-bold text-sky-600">Yerel Cihaz</span>
+<button type="button" onclick="toggleProfileEditMode(false)" class="text-[11px] font-bold text-slate-500 hover:text-slate-800">✕ Kapat</button>
 </div>
 <div class="space-y-2">
 <div class="grid grid-cols-2 gap-2">
@@ -13331,43 +13507,69 @@ return `<tr style="background:#fffbeb;"><td><b>🪙 Altın (${gsSt.gold.grams.to
 </div>
 <div>
 <label class="text-[9.5px] font-bold text-slate-500 uppercase block mb-0.5">Crew ID / Sicil</label>
-<input type="text" id="pv-crew-id" placeholder="Örn: CB-48291" class="w-full border border-slate-300 rounded-lg px-2.5 py-1.5 text-xs font-bold text-slate-700 bg-slate-50">
+<input type="text" id="pv-crew-id" placeholder="Örn: 470940" class="w-full border border-slate-300 rounded-lg px-2.5 py-1.5 text-xs font-bold text-slate-700 bg-slate-50">
 </div>
+</div>
+<div class="grid grid-cols-2 gap-2">
+<div>
+<label class="text-[9.5px] font-bold text-slate-500 uppercase block mb-0.5">Pasaport No</label>
+<input type="text" id="pv-passport-no" placeholder="Örn: U24891032" class="w-full border border-slate-300 rounded-lg px-2.5 py-1.5 text-xs font-bold text-slate-700 bg-slate-50 uppercase">
 </div>
 <div>
-<label class="text-[9.5px] font-bold text-slate-500 uppercase block mb-0.5">Acil Durum Kişisi &amp; Telefon</label>
-<input type="text" id="pv-emergency" placeholder="Örn: Aile • +90 532 ..." class="w-full border border-slate-300 rounded-lg px-2.5 py-1.5 text-xs font-bold text-slate-700 bg-slate-50">
-</div>
-</div>
-<div id="pv-profile-status" class="hidden mt-2 text-[11px] font-bold px-2.5 py-1.5 rounded-lg" style="background:#ecfdf5;color:#065f46;border:1px solid #a7f3d0;"></div>
-</div>
-<div class="space-y-2 pt-2 border-t border-slate-100">
-<button type="button" onclick="saveUserProfile()" style="background:#0284c7;color:#ffffff;" class="w-full py-2 rounded-xl text-xs font-extrabold shadow hover:opacity-90 transition">✓ Profili &amp; Kimliği Kaydet</button>
-<div class="grid grid-cols-2 gap-2">
-<button type="button" onclick="exportVaultBackup()" class="py-1.5 px-2 rounded-lg text-[11px] font-bold border border-slate-300 bg-white text-slate-700 hover:bg-slate-100 transition flex items-center justify-center gap-1">
-<span class="material-icons text-xs">download</span> Kasa Yedeği
-</button>
-<label class="py-1.5 px-2 rounded-lg text-[11px] font-bold border border-slate-300 bg-white text-slate-700 hover:bg-slate-100 transition flex items-center justify-center gap-1 cursor-pointer">
-<span class="material-icons text-xs">upload</span> Yedek Yükle
-<input type="file" accept=".json" onchange="importVaultBackup(event)" class="hidden">
-</label>
+<label class="text-[9.5px] font-bold text-slate-500 uppercase block mb-0.5">Acil Durum Tel</label>
+<input type="text" id="pv-emergency" placeholder="Aile • +90 532..." class="w-full border border-slate-300 rounded-lg px-2.5 py-1.5 text-xs font-bold text-slate-700 bg-slate-50">
 </div>
 </div>
 </div>
+<div class="grid grid-cols-2 gap-2 pt-1">
+<button type="button" onclick="toggleProfileEditMode(false)" class="py-2 rounded-xl text-xs font-bold border border-slate-300 bg-white text-slate-700">İptal</button>
+<button type="button" onclick="saveUserProfile()" style="background:#0284c7;color:#ffffff;" class="py-2 rounded-xl text-xs font-extrabold shadow hover:opacity-90 transition">✓ Kaydet</button>
 </div>
-<div class="lg:col-span-8 bg-white border border-slate-200 rounded-xl p-4 flex flex-col gap-3">
+</div>
+
+<div id="pv-profile-status" class="hidden text-[11px] font-bold px-2.5 py-1.5 rounded-lg" style="background:#ecfdf5;color:#065f46;border:1px solid #a7f3d0;"></div>
+
+<!-- Gemi İçi Telefon Rehberi (Sol Sütun Altı) -->
+<div class="bg-white border border-slate-200 rounded-xl p-3.5 flex flex-col gap-2">
+<div class="flex items-center justify-between gap-2">
+<h4 class="text-xs font-black text-slate-700 uppercase tracking-wider flex items-center gap-1">
+<span class="material-icons text-sm text-indigo-600">call</span> Gemi Rehberi
+</h4>
+<span class="text-[9px] font-bold px-2 py-0.5 rounded-full" style="background:#fef3c7;color:#92400e;">🔄 Oto-Sıfırla</span>
+</div>
+<div class="grid grid-cols-12 gap-1.5">
+<input type="text" id="pv-sc-name" list="pv-sc-presets" placeholder="Birim / Kişi" class="col-span-6 border border-slate-300 rounded-lg px-2 py-1 text-[11px] font-bold bg-slate-50">
+<datalist id="pv-sc-presets">
+<option value="Köprüüstü (Bridge)">
+<option value="Revir / Medical">
+<option value="Crew Office">
+<option value="Güvenlik">
+<option value="Supervisor">
+<option value="Galley / Mutfak">
+</datalist>
+<input type="text" id="pv-sc-ext" placeholder="Dahili" onkeydown="if(event.key==='Enter') addShipContact()" class="col-span-4 border border-slate-300 rounded-lg px-2 py-1 text-[11px] font-bold bg-slate-50">
+<button type="button" onclick="addShipContact()" style="background:#4f46e5;color:#fff;" class="col-span-2 py-1 rounded-lg text-[11px] font-extrabold shadow">+</button>
+</div>
+<div id="pv-ship-contacts-list" class="space-y-1.5 max-h-40 overflow-y-auto"></div>
+</div>
+</div>
+
+<!-- RIGHT COLUMN: Evrak Kasası -->
+<div class="lg:col-span-8 bg-white border border-slate-200 rounded-xl p-4 flex flex-col justify-between gap-3">
+<div class="flex flex-col gap-3">
 <div class="flex flex-wrap items-center justify-between gap-2">
 <h3 class="text-xs font-black text-slate-700 uppercase tracking-wider flex items-center gap-1.5">
 <span class="material-icons text-sm" style="color:#0f766e;">folder_special</span> Kişisel Evrak Kasası
 </h3>
-<div class="flex items-center gap-2 flex-wrap">
-<button type="button" id="pv-pdf-pack-btn" onclick="exportSelectedDocsPdf()" class="px-2.5 py-1 rounded-lg text-[11px] font-extrabold text-white shadow hover:opacity-90 transition" style="background:#1d4ed8;">📄 Seçilenleri PDF Yap (0)</button>
-<span id="pv-vault-stats" class="text-[11px] font-bold px-2.5 py-0.5 rounded-full" style="background:#f0fdf4;color:#166534;border:1px solid #bbf7d0;">0 Evrak • 0 KB</span>
+<div class="flex items-center gap-1.5 flex-wrap">
+<button type="button" onclick="toggleVaultUploadDrawer()" style="background:#0f766e;color:#fff;" class="px-2.5 py-1 rounded-lg text-[11px] font-extrabold shadow hover:opacity-90 transition">+ Evrak Ekle</button>
+<button type="button" id="pv-pdf-pack-btn" onclick="exportSelectedDocsPdf()" class="px-2.5 py-1 rounded-lg text-[11px] font-extrabold text-white shadow hover:opacity-90 transition" style="background:#1d4ed8;">📄 PDF Yap (0)</button>
+<span id="pv-vault-stats" class="text-[10.5px] font-bold px-2 py-0.5 rounded-full" style="background:#f0fdf4;color:#166534;border:1px solid #bbf7d0;">0 Evrak</span>
 </div>
 </div>
 <div id="pv-health-radar" class="grid grid-cols-3 gap-2"></div>
 <div id="pv-cat-tabs" class="flex flex-wrap gap-1.5"></div>
-<div class="p-3 rounded-xl grid grid-cols-1 sm:grid-cols-12 gap-2 items-end" style="background:#f8fafc;border:1.5px dashed #38bdf8;">
+<div id="pv-upload-drawer" class="hidden p-3 rounded-xl grid grid-cols-1 sm:grid-cols-12 gap-2 items-end" style="background:#f8fafc;border:1.5px dashed #38bdf8;">
 <div class="sm:col-span-4">
 <label class="text-[10px] font-bold text-slate-500 uppercase block mb-1">Evrak Adı / Türü</label>
 <input type="text" id="pv-doc-name" list="pv-doc-presets" placeholder="Pasaport, Seaman Book, Vize" class="w-full border border-slate-300 rounded-lg px-2.5 py-1.5 text-xs font-bold bg-white">
@@ -13381,7 +13583,7 @@ return `<tr style="background:#fffbeb;"><td><b>🪙 Altın (${gsSt.gold.grams.to
 </datalist>
 </div>
 <div class="sm:col-span-3">
-<label class="text-[10px] font-bold text-slate-500 uppercase block mb-1">Belge No (Opsiyonel)</label>
+<label class="text-[10px] font-bold text-slate-500 uppercase block mb-1">Belge No</label>
 <input type="text" id="pv-doc-no" placeholder="Örn: U24891032" class="w-full border border-slate-300 rounded-lg px-2.5 py-1.5 text-xs font-bold bg-white">
 </div>
 <div class="sm:col-span-3">
@@ -13390,41 +13592,22 @@ return `<tr style="background:#fffbeb;"><td><b>🪙 Altın (${gsSt.gold.grams.to
 </div>
 <div class="sm:col-span-2">
 <label style="background:#0f766e;color:#ffffff;" class="w-full py-1.5 px-2.5 rounded-lg text-xs font-extrabold shadow hover:opacity-90 transition flex items-center justify-center gap-1 cursor-pointer whitespace-nowrap">
-<span class="material-icons text-sm">add_a_photo</span> Ekle
+<span class="material-icons text-sm">add_a_photo</span> Seç
 <input type="file" id="pv-doc-file" accept="image/*" onchange="handleVaultFileUpload(event)" class="hidden">
 </label>
 </div>
 </div>
 <div id="pv-upload-msg" class="hidden text-[11px] font-bold px-3 py-1.5 rounded-lg" style="background:#fef3c7;color:#92400e;"></div>
 <div id="pv-docs-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
-<div class="mt-2 pt-3 border-t border-slate-200">
-<div class="flex flex-wrap items-center justify-between gap-2 mb-2">
-<h4 class="text-xs font-black text-slate-700 uppercase tracking-wider flex items-center gap-1.5">
-<span class="material-icons text-sm text-indigo-600">call</span> Gemi İçi Telefon Rehberi
-</h4>
-<span class="text-[10px] font-bold px-2 py-0.5 rounded-full" style="background:#fef3c7;color:#92400e;">🔄 Kontrat bitince sıfırlanır</span>
 </div>
-<div class="grid grid-cols-1 sm:grid-cols-12 gap-2 mb-2.5">
-<div class="sm:col-span-6">
-<input type="text" id="pv-sc-name" list="pv-sc-presets" placeholder="Birim / Kişi (Örn: Köprüüstü, Revir)" class="w-full border border-slate-300 rounded-lg px-2.5 py-1.5 text-xs font-bold bg-slate-50">
-<datalist id="pv-sc-presets">
-<option value="Köprüüstü (Bridge)">
-<option value="Revir / Medical Center">
-<option value="Crew Office / HR">
-<option value="Güvenlik (Security)">
-<option value="Yönetici / Supervisor">
-<option value="Galley / Mutfak">
-<option value="Teknik / Engine Control">
-</datalist>
-</div>
-<div class="sm:col-span-4">
-<input type="text" id="pv-sc-ext" placeholder="Dahili / Tel (Örn: 911)" onkeydown="if(event.key==='Enter') addShipContact()" class="w-full border border-slate-300 rounded-lg px-2.5 py-1.5 text-xs font-bold bg-slate-50">
-</div>
-<div class="sm:col-span-2">
-<button type="button" onclick="addShipContact()" style="background:#4f46e5;color:#fff;" class="w-full py-1.5 px-2.5 rounded-lg text-xs font-extrabold shadow hover:opacity-90 transition">+ Ekle</button>
-</div>
-</div>
-<div id="pv-ship-contacts-list" class="grid grid-cols-1 sm:grid-cols-2 gap-2 max-h-40 overflow-y-auto"></div>
+<div class="flex flex-wrap items-center justify-end gap-2 pt-2 border-t border-slate-100">
+<button type="button" onclick="exportVaultBackup()" class="py-1.5 px-3 rounded-lg text-[11px] font-bold border border-slate-300 bg-white text-slate-700 hover:bg-slate-100 transition flex items-center gap-1">
+<span class="material-icons text-xs">download</span> Kasa Yedeği Al
+</button>
+<label class="py-1.5 px-3 rounded-lg text-[11px] font-bold border border-slate-300 bg-white text-slate-700 hover:bg-slate-100 transition flex items-center gap-1 cursor-pointer">
+<span class="material-icons text-xs">upload</span> Yedek Yükle
+<input type="file" accept=".json" onchange="importVaultBackup(event)" class="hidden">
+</label>
 </div>
 </div>
 </div>
