@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>FinPro (V.11.22) - Ultimate Master Sync</title>
+<title>FinPro (V.11.28) - Ultimate Master Sync</title>
 <link rel="manifest" href="./manifest.json">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -27,7 +27,7 @@
 <h1 class="font-bold text-2xl text-white tracking-wide truncate flex items-center">
 <span class="material-icons mr-2 text-blue-500">account_balance_wallet</span>Fin<span class="text-blue-500">Pro</span>
 </h1>
-<p class="text-[10px] text-blue-400 mt-0.5 uppercase tracking-widest font-bold flex items-center">V.11.22 <span class="text-slate-400 font-normal ml-1">Master</span></p>
+<p class="text-[10px] text-blue-400 mt-0.5 uppercase tracking-widest font-bold flex items-center">V.11.28 <span class="text-slate-400 font-normal ml-1">Master</span></p>
 </div>
 <button onclick="toggleSidebar()" class="text-slate-400 hover:text-white p-1 rounded hover:bg-slate-700"><span class="material-icons">menu</span></button>
 </div>
@@ -2074,7 +2074,7 @@ if (Object.keys(mainData).length > 0) zipFiles.push({ name: 'finpro-ana-veri.jso
 if (gsPayload) zipFiles.push({ name: 'finpro-altin-gumus.json', content: JSON.stringify(gsPayload, null, 2) });
 if (bavulPayload) zipFiles.push({ name: 'finpro-bavul.json', content: JSON.stringify(bavulPayload, null, 2) });
 if (vaultPayload) zipFiles.push({ name: 'finpro-evrak-kasasi.json', content: JSON.stringify(vaultPayload, null, 2) });
-zipFiles.push({ name: 'yedek-bilgi.txt', content: `FinPro V.11.22 Yedek Paketi\nTarih: ${new Date().toISOString()}\nModuller: ${[...selected].join(', ')}\n` });
+zipFiles.push({ name: 'yedek-bilgi.txt', content: `FinPro V.11.28 Yedek Paketi\nTarih: ${new Date().toISOString()}\nModuller: ${[...selected].join(', ')}\n` });
 const blob = buildFinProZip(zipFiles);
 const fileName = `finpro-yedek-${todayStr}.zip`;
 closeBackupExportModal();
@@ -2184,7 +2184,7 @@ return;
 }
 try {
 const wb = new ExcelJS.Workbook();
-wb.creator = 'FinPro V.11.22 Master';
+wb.creator = 'FinPro V.11.28 Master';
 wb.created = new Date();
 const headerFont = { bold: true, color: { argb: 'FFFFFFFF' } };
 const usdFmt = '"$"#,##0.00';
@@ -2194,7 +2194,7 @@ const wsDash = wb.addWorksheet('Dashboard');
 wsDash.columns = [{ width: 4 }, { width: 34 }, { width: 24 }, { width: 26 }];
 wsDash.mergeCells('B2:D2');
 const titleCell = wsDash.getCell('B2');
-titleCell.value = 'FINPRO V.11.22 - MASTER FİNANSAL RAPOR';
+titleCell.value = 'FINPRO V.11.28 - MASTER FİNANSAL RAPOR';
 titleCell.font = { size: 15, bold: true, color: { argb: 'FFFFFFFF' } };
 titleCell.fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: 'FF0F172A' } };
 titleCell.alignment = { vertical: 'middle', horizontal: 'center' };
@@ -2441,7 +2441,7 @@ const fileName = `FinPro_V11.5_Master_Export_${dateToStr(new Date())}.xlsx`;
 if (navigator.canShare) {
 const file = new File([blob], fileName, { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' });
 if (navigator.canShare({ files: [file] })) {
-try { await navigator.share({ files: [file], title: 'FinPro V.11.22 Gelişmiş Excel Raporu' }); setTimeout(restoreBtn, 400); return; } catch (e) {}
+try { await navigator.share({ files: [file], title: 'FinPro V.11.28 Gelişmiş Excel Raporu' }); setTimeout(restoreBtn, 400); return; } catch (e) {}
 }
 }
 const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = fileName;
@@ -2460,7 +2460,7 @@ function deleteCR(id) { if(confirm('Emin misiniz?')) { customReports = customRep
 function renderCustomReports() { const tbody = document.getElementById('cr-tbody'); tbody.innerHTML = ''; if(customReports.length === 0) { tbody.innerHTML = '<tr><td colspan="6" class="p-4 text-center italic text-slate-400">Henüz isteğe bağlı rapor oluşturmadınız.</td></tr>'; return; } const baseRecords = getFilteredRecords(records); const _crRows = []; customReports.forEach(cr => { let filtered = baseRecords; if(cr.acc !== 'ALL') filtered = filtered.filter(r => r.account === cr.acc); if(cr.type !== 'ALL') filtered = filtered.filter(r => r.type === cr.type); if(cr.cat !== 'ALL') filtered = filtered.filter(r => String(r.categoryId) === String(cr.cat)); let totalVal = 0; filtered.forEach(r => { if(cr.type === 'ALL') { if(r.type === 'INCOME') totalVal += r.value; else totalVal -= r.value; } else { totalVal += r.value; } }); let filterText = `[H: ${cr.acc}] [T: ${cr.type}] [K: ${cr.cat==='ALL'?'Tümü':(categories.find(c=>c.id==cr.cat)?.name||cr.cat)}]`; let valColor = totalVal >= 0 ? (cr.type==='OUTGOING'?'text-red-500':'text-emerald-600') : 'text-red-600'; _crRows.push(`<tr class="border-b hover:bg-slate-50"><td class="p-3 font-bold text-rose-700">${cr.name}</td><td class="p-3 text-[10px] uppercase font-bold">${cr.acc}</td><td class="p-3 text-[10px] uppercase font-bold">${cr.type}</td><td class="p-3 text-xs font-semibold text-slate-600">${filterText}</td><td class="p-3 text-lg font-black ${valColor}">$${Math.abs(totalVal).toFixed(2)}</td><td class="p-3 space-x-1"><button onclick="editCR(${cr.id})" class="text-yellow-600 p-1 hover:bg-yellow-100 rounded"><span class="material-icons text-sm">edit</span></button><button onclick="deleteCR(${cr.id})" class="text-red-500 p-1 hover:bg-red-100 rounded"><span class="material-icons text-sm">delete</span></button></td></tr>`); }); tbody.innerHTML = _crRows.join(''); }
 function clearAllTimeData() { const isCleared = localStorage.getItem('finAppV79_LegacyCleared') === 'true'; if (isCleared) { if (confirm("Eski verileri tabloya geri yüklemek ister misiniz?")) { localStorage.setItem('finAppV79_LegacyCleared', 'false'); refreshAllViews(); } return; } let pass = prompt("Sıfırlamak için şifreyi girin:"); if (pass === "0000") { localStorage.setItem('finAppV79_LegacyCleared', 'true'); alert("Sıfırlandı!"); refreshAllViews(); } else if (pass !== null) { alert("Hatalı şifre!"); } }
 function confirmNewContract() { const name = document.getElementById('nc-name').value.trim().toUpperCase(); const start = document.getElementById('nc-start').value; const end = document.getElementById('nc-end').value; if(!name || !start || !end) return alert('Lütfen Gemi Adı ve Tarihleri doldurun.'); safakData = { isActive: true, name, start, end }; walletNotes = {100:0, 50:0, 20:0, 10:0, 5:0, 2:0, 1:0}; document.getElementById('global-ship').value = name; document.getElementById('global-year').value = start.substring(0,4); document.getElementById('sf-name').value = name; document.getElementById('sf-start').value = start; document.getElementById('sf-end').value = end; document.getElementById('contract-modal').classList.add('hidden'); saveData(); refreshAllViews(); }
-function endActiveContract() { if(confirm('Mevcut kontratı sonlandırmak istediğinize emin misiniz?')) { const closed = safakData.name ? { name: safakData.name, start: safakData.start, end: safakData.end } : null; if(safakData.name) pastContracts.push({ id: Date.now(), name: safakData.name, start: safakData.start, end: safakData.end }); safakData = { isActive: false, name: '', start: '', end: '' }; document.getElementById('global-ship').value = 'ALL'; const eCruise = document.getElementById('entry-cruise'); if(eCruise) eCruise.value = ''; const trCruise = document.getElementById('tr-cruise'); if(trCruise) trCruise.value = ''; saveData(); refreshAllViews(); if(closed && typeof openContractEndPdfReport === 'function') { setTimeout(() => openContractEndPdfReport(closed.name, closed.start, closed.end), 150); } } }
+function endActiveContract() { if(confirm('Mevcut kontratı sonlandırmak istediğinize emin misiniz?')) { const closed = safakData.name ? { name: safakData.name, start: safakData.start, end: safakData.end } : null; if(safakData.name) pastContracts.push({ id: Date.now(), name: safakData.name, start: safakData.start, end: safakData.end }); safakData = { isActive: false, name: '', start: '', end: '' }; if(typeof resetShipContactsOnContractEnd === 'function') resetShipContactsOnContractEnd(); document.getElementById('global-ship').value = 'ALL'; const eCruise = document.getElementById('entry-cruise'); if(eCruise) eCruise.value = ''; const trCruise = document.getElementById('tr-cruise'); if(trCruise) trCruise.value = ''; saveData(); refreshAllViews(); if(closed && typeof openContractEndPdfReport === 'function') { setTimeout(() => openContractEndPdfReport(closed.name, closed.start, closed.end), 150); } } }
 function deletePastContract(id) { const pc = pastContracts.find(c => c.id === id); if(!pc) return; if(confirm(`Emin misiniz? Tüm geçmiş silinecek!`)) { records = records.filter(r => r.cruise !== pc.name); shoppingRecords = shoppingRecords.filter(s => s.ship !== pc.name); extTransfers = extTransfers.filter(e => e.ship !== pc.name); pastContracts = pastContracts.filter(c => c.id !== id); saveData(); refreshAllViews(); } }
 function editPastContract(id) { const pc = pastContracts.find(c => c.id === id); if(!pc) return; const newName = prompt(`Yeni kontrat/gemi adını girin:`, pc.name); if(newName && newName.trim() !== '' && newName.trim().toUpperCase() !== pc.name.toUpperCase()) { const upperNew = newName.trim().toUpperCase(); records.forEach(r => { if(r.cruise === pc.name) r.cruise = upperNew; }); shoppingRecords.forEach(s => { if(s.ship === pc.name) s.ship = upperNew; }); extTransfers.forEach(e => { if(e.ship === pc.name) e.ship = upperNew; }); pc.name = upperNew; saveData(); refreshAllViews(); } }
 function renderPastContracts() { const tbody = document.getElementById('past-contracts-tbody'); tbody.innerHTML = ''; if(pastContracts.length === 0) { tbody.innerHTML = `<tr><td colspan="5" class="p-4 text-center text-slate-400 italic">Geçmiş kontrat yok.</td></tr>`; return; } const _pcRows = []; pastContracts.forEach(pc => { const recCount = records.filter(r => r.cruise === pc.name).length; const shopCount = shoppingRecords.filter(s => s.ship === pc.name).length; const extCount = extTransfers.filter(e => e.ship === pc.name).length; _pcRows.push(`<tr><td class="font-black text-slate-700 p-3">${pc.name}</td><td class="font-bold text-slate-500 p-3">${pc.start || '-'}</td><td class="font-bold text-slate-500 p-3">${pc.end || '-'}</td><td class="font-bold text-indigo-600 p-3">${recCount} İşlem / ${extCount} Transfer / ${shopCount} Sipariş</td><td class="p-3 text-center space-x-2"><button type="button" onclick="openContractEndPdfReport('${String(pc.name).replace(/'/g, "\\'")}', '${pc.start || ''}', '${pc.end || ''}')" class="px-2 py-1 rounded text-[10px] font-extrabold mr-1" style="background:#991b1b;color:#fff;">📄 Final PDF</button><button onclick="editPastContract(${pc.id})" class="text-yellow-600 border border-yellow-200 px-2 py-1 rounded text-[10px] font-bold">İsmi Değiştir</button><button onclick="deletePastContract(${pc.id})" class="text-red-600 border border-red-200 px-2 py-1 rounded text-[10px] font-bold">Verileri Sil</button></td></tr>`); }); tbody.innerHTML = _pcRows.join(''); }
@@ -9450,11 +9450,108 @@ dailySeries
 };
 }
 
+
+function calcCruiseAdvancedInsights(routeCode, d) {
+const meta = (typeof routeMeta !== 'undefined' && routeMeta[routeCode]) ? routeMeta[routeCode] : {};
+const start = d.start || meta.start || '';
+const end = d.end || meta.end || '';
+const cRecs = (records || []).filter(r => {
+if (isTransferCategory(r) || r.isTransfer) return false;
+const cl = String(r.categoryName || '').toLowerCase();
+if (r.type === 'INCOME' && (cl.includes('payroll') || cl.includes('maaş'))) return false;
+const eff = r.route || (r.date ? getCruiseForDate(String(r.date).substring(0, 10)) : null);
+if (eff === routeCode) return true;
+if (!r.route && start && end && r.date) {
+const ds = String(r.date).substring(0, 10);
+return ds >= start && ds <= end;
+}
+return false;
+});
+
+// 1. Tip Self-Sufficiency & Highlights (Max single tx, Top freq category)
+let tipSum = 0, maxTx = null;
+const freqCat = {};
+const dayPortMap = {};
+(d.dailyList || []).forEach(x => {
+dayPortMap[x.date] = (x.dayType === 'sea') ? 'Sea Day (Açık Deniz)' : (x.port || 'Liman');
+});
+const portStats = {};
+(d.dailyList || []).forEach(x => {
+const pName = dayPortMap[x.date] || 'Liman';
+if (!portStats[pName]) portStats[pName] = { name: pName, days: 0, spend: 0, cats: {} };
+portStats[pName].days++;
+});
+
+cRecs.forEach(r => {
+const v = Number(r.value) || 0;
+const cn = r.categoryName || 'Diğer';
+const cl = cn.toLowerCase();
+const ds = String(r.date || '').substring(0, 10);
+if (r.type === 'INCOME') {
+if (cl.includes('tip') || cl.includes('bahşiş') || d.income > 0) {
+if (cl.includes('tip') || cl.includes('bahşiş')) tipSum += v;
+}
+} else if (r.type === 'OUTGOING') {
+if (!maxTx || v > maxTx.val) {
+maxTx = { val: v, label: String(r.subCategory || r.note || cn).trim() || cn, date: ds };
+}
+if (!freqCat[cn]) freqCat[cn] = { name: cn, cnt: 0, sum: 0 };
+freqCat[cn].cnt++; freqCat[cn].sum += v;
+
+const pName = dayPortMap[ds] || 'Diğer';
+if (!portStats[pName]) portStats[pName] = { name: pName, days: 0, spend: 0, cats: {} };
+portStats[pName].spend += v;
+portStats[pName].cats[cn] = (portStats[pName].cats[cn] || 0) + v;
+}
+});
+if (tipSum === 0 && d.income > 0) tipSum = d.income; // Non-payroll cruise income is tips/gratuity
+const tipSelfPct = d.expense > 0 ? Math.round((tipSum / d.expense) * 1000) / 10 : (tipSum > 0 ? 100 : 0);
+const topFreq = Object.values(freqCat).sort((a, b) => b.cnt - a.cnt || b.sum - a.sum)[0] || null;
+const portRows = Object.values(portStats).sort((a, b) => b.spend - a.spend).map(p => {
+const topC = Object.entries(p.cats).sort((a, b) => b[1] - a[1])[0];
+return { ...p, topCat: topC ? topC[0] : '—' };
+});
+
+// 2. Cruise Benchmark vs Other Cruises
+const allRoutes = (typeof knownRoutes !== 'undefined' ? knownRoutes : []).filter(r => routeMeta[r]?.start && routeMeta[r]?.end);
+const allStats = allRoutes.map(r => {
+const cd = getCruiseReportData(r);
+return { routeCode: r, dailyAvg: cd.dailyAvg, expense: cd.expense, net: cd.net };
+});
+const others = allStats.filter(x => x.routeCode !== routeCode);
+const avgOtherDaily = others.length > 0 ? others.reduce((s, x) => s + x.dailyAvg, 0) / others.length : d.dailyAvg;
+const benchDiffPct = avgOtherDaily > 0 ? ((d.dailyAvg - avgOtherDaily) / avgOtherDaily) * 100 : 0;
+const sortedByEff = [...allStats].sort((a, b) => a.dailyAvg - b.dailyAvg);
+const rank = Math.max(1, sortedByEff.findIndex(x => x.routeCode === routeCode) + 1);
+
+// 3. Cruise Discipline Score (0-100)
+const savRate = d.income > 0 ? Math.max(0, (d.net / d.income) * 100) : (d.expense === 0 ? 100 : 0);
+const s1 = d.income > 0 ? Math.min(35, (savRate / 70) * 35) : (d.expense === 0 ? 25 : 0);
+const seaPts = d.seaAvg <= 5 ? 15 : Math.max(0, 15 - (d.seaAvg - 5) * 1.5);
+const portPts = d.portAvg <= 25 ? 15 : Math.max(0, 15 - (d.portAvg - 25) * 0.5);
+const s2 = seaPts + portPts;
+const s3 = Math.min(20, (d.zeroSpendDays / Math.max(1, d.days * 0.45)) * 20);
+const s4 = (d.recCount > 0 ? 7 : 0) + Math.min(8, (tipSelfPct / 100) * 8);
+const score = Math.max(0, Math.min(100, Math.round(s1 + s2 + s3 + s4)));
+let grade = 'D', color = '#dc2626', bg = '#fef2e2';
+if (score >= 90) { grade = 'A+'; color = '#059669'; bg = '#ecfdf5'; }
+else if (score >= 80) { grade = 'A'; color = '#0d9488'; bg = '#f0fdfa'; }
+else if (score >= 70) { grade = 'B'; color = '#2563eb'; bg = '#eff6ff'; }
+else if (score >= 55) { grade = 'C'; color = '#d97706'; bg = '#fffbeb'; }
+
+return {
+score, grade, color, bg,
+tipSum, tipSelfPct, maxTx, topFreq, portRows,
+otherCount: others.length, avgOtherDaily, benchDiffPct, rank, totalCruises: allStats.length
+};
+}
+
 function openCruisePdfReport(routeCode, markSeen) {
 if (!routeCode) { alert('Lütfen geçerli bir Cruise seçin.'); return; }
 if (markSeen) { markReportSeen('cruise:' + routeCode); renderDashboardReportReadyBanner(); }
 const d = getCruiseReportData(routeCode);
 const savRate = d.income > 0 ? Math.max(0, Math.round((d.net / d.income) * 1000) / 10) : 0;
+const cAdv = calcCruiseAdvancedInsights(routeCode, d);
 const W = 720, H = 175, padL = 42, padR = 14, padT = 20, padB = 34;
 const cW = W - padL - padR, cH = H - padT - padB;
 const maxS = Math.max(10, ...d.dailyList.map(x => x.spend), d.dailyAvg * 1.2);
@@ -9571,6 +9668,32 @@ return `<div class="card">
 </table>
 </div>`;
 })()}
+<div class="grid2">
+<div class="card" style="margin-bottom:0;">
+<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+<div style="font-size:11.5px;font-weight:800;color:#0f172a;">6. Liman Maliyet Karnesi (Port-by-Port)</div>
+<span style="font-size:9.5px;font-weight:700;color:#64748b;">${cAdv.portRows.length} Konum</span>
+</div>
+<table>
+<thead><tr><th>LİMAN / DENİZ</th><th style="text-align:center;">GÜN</th><th style="text-align:left;">ANA KALEM</th><th style="text-align:right;">HARCAMA</th></tr></thead>
+<tbody>
+${cAdv.portRows.slice(0, 6).map(p => `<tr><td><b>${p.name}</b></td><td style="text-align:center;">${p.days}</td><td style="font-size:9.5px;color:#64748b;">${p.topCat}</td><td style="text-align:right;font-weight:800;color:${p.spend > 0 ? '#dc2626' : '#059669'};">$${p.spend.toFixed(2)}</td></tr>`).join('')}
+</tbody>
+</table>
+</div>
+<div class="card" style="margin-bottom:0;">
+<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+<div style="font-size:11.5px;font-weight:800;color:#0f172a;">7. Sefer Benchmark, En'ler &amp; Öz-Yeterlilik</div>
+<span style="font-size:9.5px;font-weight:800;color:${cAdv.color};">Skor: ${cAdv.score}/100 (${cAdv.grade})</span>
+</div>
+<div style="font-size:10px;color:#334155;line-height:1.55;">
+<div>🏆 <b>Sefer Sıralaması:</b> ${cAdv.totalCruises} sefer içinde en tasarruflu <b>#${cAdv.rank}</b> (${cAdv.otherCount > 0 ? `Diğer sefer ort. $${cAdv.avgOtherDaily.toFixed(2)}/gün • <b>${cAdv.benchDiffPct <= 0 ? '%'+Math.abs(cAdv.benchDiffPct).toFixed(1)+' daha tasarruflu' : '+%'+cAdv.benchDiffPct.toFixed(1)+' daha yüksek'}</b>` : 'İlk sefer'})</div>
+<div>💸 <b>En Pahalı İşlem:</b> ${cAdv.maxTx ? `<b>$${cAdv.maxTx.val.toFixed(2)}</b> (${cAdv.maxTx.label} • ${fmtTrDateShort(cAdv.maxTx.date)})` : 'Harcama yok'}</div>
+<div>🔁 <b>En Sık Kalem:</b> ${cAdv.topFreq ? `<b>${cAdv.topFreq.name}</b> (${cAdv.topFreq.cnt} kez • $${cAdv.topFreq.sum.toFixed(2)})` : '—'}</div>
+<div>🪙 <b>Bahşiş Öz-Yeterliliği:</b> Bahşişler ($${cAdv.tipSum.toFixed(0)}) sefer giderlerinin <b>%${cAdv.tipSelfPct}</b>'ini karşıladı.</div>
+</div>
+</div>
+</div>
 <div style="background:#ecfdf5;border:1px solid #6ee7b7;border-radius:10px;padding:10px 14px;font-size:11px;color:#065f46;">
 <b>Sefer Değerlendirmesi:</b> ${routeCode} seferinde <b>${d.zeroSpendDays} harcamasız gün (★)</b> ile toplam gelirin <b>%${savRate}</b>'i net tasarrufa dönüştü.
 </div>
@@ -9789,6 +9912,135 @@ m.classList.remove('hidden');
 m.classList.add('flex');
 }
 
+
+function calcMonthlyAdvancedInsights(ym, income, expense, net, extSum, gsMonthP, prevNet) {
+const [yy, mm] = ym.split('-').map(Number);
+const daysInMonth = new Date(yy, mm, 0).getDate();
+const ymStart = `${ym}-01`;
+const ymEnd = `${ym}-${String(daysInMonth).padStart(2, '0')}`;
+const mRecs = (records || []).filter(r => String(r.date || '').startsWith(ym) && !isTransferCategory(r) && !r.isTransfer);
+
+// 1. Weekly Pace (1-4. Hafta)
+const weeks = [
+{ label: '1. Hf (1-7)', exp: 0, inc: 0 },
+{ label: '2. Hf (8-14)', exp: 0, inc: 0 },
+{ label: '3. Hf (15-21)', exp: 0, inc: 0 },
+{ label: `4. Hf (22-${daysInMonth})`, exp: 0, inc: 0 }
+];
+// 2. Latte Factor (< $10 OUTGOING)
+let microCnt = 0, microSum = 0;
+const microCats = {};
+mRecs.forEach(r => {
+const v = Number(r.value) || 0;
+const ds = String(r.date || '').substring(0, 10);
+const dNum = parseInt(ds.slice(8, 10), 10) || 1;
+const wIdx = dNum <= 7 ? 0 : (dNum <= 14 ? 1 : (dNum <= 21 ? 2 : 3));
+if (r.type === 'INCOME') weeks[wIdx].inc += v;
+else if (r.type === 'OUTGOING') {
+weeks[wIdx].exp += v;
+if (v > 0 && v < 10) {
+microCnt++; microSum += v;
+const cn = r.categoryName || 'Diğer';
+microCats[cn] = (microCats[cn] || 0) + v;
+}
+}
+});
+const topMicroCat = Object.entries(microCats).sort((a, b) => b[1] - a[1])[0] || null;
+const microPct = expense > 0 ? (microSum / expense) * 100 : 0;
+const peakWeek = weeks.reduce((a, b) => b.exp > a.exp ? b : a, weeks[0]);
+
+const wW = 340, wH = 104, pL = 16, pR = 16, pT = 16, pB = 22;
+const wcW = wW - pL - pR, wcH = wH - pT - pB;
+const wMax = Math.max(20, ...weeks.map(w => w.exp)) * 1.22;
+const wStep = wcW / 4, wBw = 34;
+const wBars = weeks.map((w, i) => {
+const x = pL + i * wStep + (wStep - wBw) / 2;
+const h = Math.max(2, (w.exp / wMax) * wcH);
+const y = pT + wcH - h;
+const isPeak = w.label === peakWeek.label && w.exp > 0;
+return `<rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${wBw}" height="${h.toFixed(1)}" rx="4" fill="${isPeak ? '#ef4444' : '#0284c7'}"/>
+<text x="${(x + wBw / 2).toFixed(1)}" y="${(y - 3).toFixed(1)}" text-anchor="middle" font-size="8.5" font-weight="800" fill="${isPeak ? '#dc2626' : '#0369a1'}">$${w.exp.toFixed(0)}</text>
+<text x="${(x + wBw / 2).toFixed(1)}" y="${wH - 6}" text-anchor="middle" font-size="8" font-weight="700" fill="#475569">${w.label}</text>`;
+}).join('');
+const weekSvg = `<svg viewBox="0 0 ${wW} ${wH}" width="100%" height="${wH}" xmlns="http://www.w3.org/2000/svg"><line x1="${pL}" y1="${pT + wcH}" x2="${wW - pR}" y2="${pT + wcH}" stroke="#cbd5e1" stroke-width="1"/>${wBars}</svg>`;
+
+// 3. Cashflow Waterfall
+const gsBuyUsd = gsMonthP.usdEnd > 0 ? (gsMonthP.periodBuyTry / gsMonthP.usdEnd) : 0;
+const cashReserve = income - expense - extSum - gsBuyUsd;
+const wfItems = [
+{ lbl: 'Gelir', val: income, col: '#10b981' },
+{ lbl: 'Gider', val: expense, col: '#ef4444' },
+{ lbl: 'DİNA', val: extSum, col: '#6366f1' },
+{ lbl: 'Altın/Gümüş', val: gsBuyUsd, col: '#f59e0b' },
+{ lbl: 'Net Rezerv', val: Math.max(0, cashReserve), col: '#0284c7' }
+];
+const wfBase = Math.max(1, income, expense + extSum + gsBuyUsd);
+const wfBars = wfItems.map(it => {
+const pct = Math.min(100, Math.round((Math.abs(it.val) / wfBase) * 100));
+return `<div style="margin-bottom:4px;">
+<div style="display:flex;justify-content:space-between;font-size:9px;font-weight:700;color:#334155;"><span>${it.lbl}</span><span>$${it.val.toFixed(0)} (%${pct})</span></div>
+<div style="height:5px;background:#e2e8f0;border-radius:99px;overflow:hidden;"><div style="height:100%;width:${pct}%;background:${it.col};border-radius:99px;"></div></div>
+</div>`;
+}).join('');
+
+// 4. Net Worth Snapshot (Start of Month vs End of Month)
+let startCash = 0, endCash = 0;
+(records || []).forEach(r => {
+if (r.isTransfer || isTransferCategory(r)) return;
+const ds = String(r.date || '').substring(0, 10);
+if (!ds) return;
+const v = (r.type === 'INCOME' ? 1 : (r.type === 'OUTGOING' ? -1 : 0)) * (Number(r.value) || 0);
+if (ds < ymStart) startCash += v;
+if (ds <= ymEnd) endCash += v;
+});
+(typeof extTransfers !== 'undefined' ? extTransfers : []).forEach(e => {
+const ds = String(e.date || '').substring(0, 10);
+const tot = Number(e.total) || 0;
+if (ds && ds < ymStart) startCash -= tot;
+if (ds && ds <= ymEnd) endCash -= tot;
+});
+const startMetalUsd = gsMonthP.usdEnd > 0 ? (gsMonthP.startValTry / gsMonthP.usdEnd) : 0;
+const endMetalUsd = gsMonthP.endValUsd || 0;
+const startTotalUsd = startCash + startMetalUsd;
+const endTotalUsd = endCash + endMetalUsd;
+const nwDeltaUsd = endTotalUsd - startTotalUsd;
+const nwDeltaPct = Math.abs(startTotalUsd) > 10 ? (nwDeltaUsd / Math.abs(startTotalUsd)) * 100 : 0;
+
+// 5. Goal Jar Speed & ETA
+const goal = (typeof budgetPro !== 'undefined' && budgetPro?.goal) ? budgetPro.goal : { name: 'Bilgisayar', target: 1500, buffer: 1000, saved: 0 };
+const target = Number(goal.target) || 1500;
+const saved = Number(goal.saved) || 0;
+const remaining = Math.max(0, target - saved);
+let etaLabel = 'Hedef Tamamlandı 🎉';
+let speedNote = `Biriken: $${saved.toFixed(0)} / $${target.toFixed(0)}`;
+if (remaining > 0) {
+if (net > 20) {
+const daysNeeded = Math.ceil((remaining / net) * daysInMonth);
+const etaDt = new Date(yy, mm - 1, daysInMonth);
+etaDt.setDate(etaDt.getDate() + daysNeeded);
+etaLabel = `${fmtTrDateShort(dateToStr(etaDt))} (~${daysNeeded} gün)`;
+if (prevNet > 20) {
+const prevDays = Math.ceil((remaining / prevNet) * 30);
+const diffD = prevDays - daysNeeded;
+speedNote = diffD > 0 ? `Geçen aya göre ${diffD} gün öne çekildi!` : (diffD < 0 ? `Geçen aya göre ${Math.abs(diffD)} gün yavaşladı` : 'Geçen ayla aynı tempo');
+} else {
+speedNote = `Aylık +$${net.toFixed(0)} tasarruf hızıyla`;
+}
+} else {
+etaLabel = 'Pozitif birikim bekleniyor';
+speedNote = `Kalan tutar: $${remaining.toFixed(0)}`;
+}
+}
+
+return {
+weekSvg, peakWeek,
+microCnt, microSum, microPct, topMicroCat,
+wfBars, cashReserve,
+startTotalUsd, endTotalUsd, nwDeltaUsd, nwDeltaPct,
+goalName: goal.name || 'Bilgisayar', target, saved, remaining, etaLabel, speedNote
+};
+}
+
 function openMonthlyPdfReport(ym, markSeen) {
 if (!ym) { alert('Lütfen geçerli bir ay seçin.'); return; }
 if (markSeen) { markReportSeen('month:' + ym); renderDashboardReportReadyBanner(); }
@@ -9988,6 +10240,7 @@ ${gBars}
 }
 
 const gsMonthP = calcGoldSilverPeriodReport(ymStart, ymEnd);
+const advM = calcMonthlyAdvancedInsights(ym, income, expense, net, typeof extTransfers !== "undefined" ? extTransfers.filter(e => String(e.date || "").startsWith(ym)).reduce((s, e) => s + (Number(e.total) || 0), 0) : 0, gsMonthP, pNet);
 const gs = (typeof gsState !== 'undefined' && gsState) ? gsState : { prices: { gold: { gram: 0 }, silver: { gram: 0 }, usdTry: 34 }, portfolio: { gold: [], silver: [] }, priceHistory: { labels: [], gold: [], silver: [] } };
 const goldPrice = Number(gs.prices?.gold?.gram || 0);
 const silverPrice = Number(gs.prices?.silver?.gram || 0);
@@ -10180,6 +10433,33 @@ ${catHtml}
 </table>
 </div>
 </div>
+<div class="grid2" style="margin-top:10px;">
+<div class="card" style="margin-bottom:0;">
+<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;"><span style="font-size:11px;font-weight:800;">9B. Haftalık İvme (1.–4. Hafta)</span><span style="font-size:9px;font-weight:700;color:#dc2626;">Zirve: ${advM.peakWeek.label}</span></div>
+${advM.weekSvg}
+</div>
+<div class="card" style="margin-bottom:0;">
+<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;"><span style="font-size:11px;font-weight:800;">9C. Nakit Akışı Şelalesi (Waterfall)</span><span style="font-size:9px;font-weight:700;color:#0284c7;">Rezerv: ${advM.cashReserve >= 0 ? '+$' : '-$'}${Math.abs(advM.cashReserve).toFixed(0)}</span></div>
+${advM.wfBars}
+</div>
+</div>
+<div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:10px;">
+<div class="card" style="margin-bottom:0;padding:9px 11px;">
+<div style="font-size:10px;font-weight:800;color:#b45309;margin-bottom:3px;">☕ Küçük Kaçaklar (&lt;$10)</div>
+<div style="font-size:14px;font-weight:900;color:#0f172a;">${advM.microCnt} İşlem • $${advM.microSum.toFixed(2)}</div>
+<div style="font-size:8.5px;color:#64748b;margin-top:2px;">Giderin %${advM.microPct.toFixed(1)}'i${advM.topMicroCat ? ` • En sık: ${advM.topMicroCat[0]}` : ''}</div>
+</div>
+<div class="card" style="margin-bottom:0;padding:9px 11px;">
+<div style="font-size:10px;font-weight:800;color:#059669;margin-bottom:3px;">📈 Net Varlık Büyümesi</div>
+<div style="font-size:14px;font-weight:900;color:${advM.nwDeltaUsd >= 0 ? '#059669' : '#dc2626'};">${advM.nwDeltaUsd >= 0 ? '+$' : '-$'}${Math.abs(advM.nwDeltaUsd).toFixed(0)} (${advM.nwDeltaPct >= 0 ? '+' : ''}%${advM.nwDeltaPct.toFixed(1)})</div>
+<div style="font-size:8.5px;color:#64748b;margin-top:2px;">$${advM.startTotalUsd.toFixed(0)} → $${advM.endTotalUsd.toFixed(0)} (Nakit+Metal)</div>
+</div>
+<div class="card" style="margin-bottom:0;padding:9px 11px;">
+<div style="font-size:10px;font-weight:800;color:#2563eb;margin-bottom:3px;">💻 ${advM.goalName} Hedef ETA</div>
+<div style="font-size:12.5px;font-weight:900;color:#0f172a;">${advM.etaLabel}</div>
+<div style="font-size:8.5px;color:#64748b;margin-top:2px;">${advM.speedNote}</div>
+</div>
+</div>
 ${(() => {
 const ftM = calcContractFatigueStats(ship, '', '', ym);
 if (!ftM.hasData || !ftM.focusMonth) return '';
@@ -10291,31 +10571,248 @@ img.src = ev.target.result;
 reader.readAsDataURL(file);
 });
 }
-function openProfileVaultModal() {
+const DB_SHIP_CONTACTS = 'finAppV99_ShipContacts';
+let shipContacts = (() => { try { return JSON.parse(localStorage.getItem(DB_SHIP_CONTACTS) || '[]') || []; } catch(e) { return []; } })();
+
+function saveShipContacts() {
+try { localStorage.setItem(DB_SHIP_CONTACTS, JSON.stringify(shipContacts)); } catch(e) {}
+}
+
+function addShipContact() {
+const nameEl = document.getElementById('pv-sc-name');
+const extEl = document.getElementById('pv-sc-ext');
+const name = (nameEl?.value || '').trim();
+const ext = (extEl?.value || '').trim();
+if (!name || !ext) { alert('Lütfen birim/kişi adı ve dahili numara girin.'); return; }
+shipContacts.push({ id: 'sc_' + Date.now(), name, ext });
+saveShipContacts();
+if (nameEl) nameEl.value = '';
+if (extEl) extEl.value = '';
+renderShipContacts();
+}
+
+function deleteShipContact(id) {
+shipContacts = shipContacts.filter(c => c.id !== id);
+saveShipContacts();
+renderShipContacts();
+}
+
+function resetShipContactsOnContractEnd() {
+shipContacts = [];
+try { localStorage.removeItem(DB_SHIP_CONTACTS); } catch(e) {}
+renderShipContacts();
+}
+
+function renderShipContacts() {
+const listEl = document.getElementById('pv-ship-contacts-list');
+if (!listEl) return;
+if (!shipContacts || shipContacts.length === 0) {
+listEl.innerHTML = '<div class="sm:col-span-2 text-center py-3 text-[11px] text-slate-400 italic border border-slate-200 rounded-lg bg-slate-50">Henüz gemi içi numara eklenmedi. Kontrat bitiminde otomatik sıfırlanır.</div>';
+return;
+}
+listEl.innerHTML = shipContacts.map(c => `<div class="flex items-center justify-between gap-2 px-2.5 py-1.5 rounded-lg border border-slate-200 bg-slate-50">
+<div class="min-w-0">
+<div class="text-xs font-extrabold text-slate-800 truncate">${c.name}</div>
+<div class="text-[11px] font-bold text-indigo-700">📞 ${c.ext}</div>
+</div>
+<button type="button" onclick="deleteShipContact('${c.id}')" class="text-xs font-bold text-red-500 hover:bg-red-50 px-1.5 py-0.5 rounded">✕</button>
+</div>`).join('');
+}
+
+let pvMaskMode = false;
+let pvVaultFilter = 'ALL';
+let pvSelectedDocs = new Set();
+
+function renderCrewIdCard() {
+const el = document.getElementById('pv-crew-id-card');
+if (!el) return;
+const fn = (userProfile.firstName || '').trim();
+const ln = (userProfile.lastName || '').trim();
+const fullName = (fn || ln) ? `${fn} ${ln}`.trim() : 'Denizci Profili';
+const initials = ((fn[0] || '') + (ln[0] || '')).toUpperCase() || 'FP';
+const role = (userProfile.role || '').trim() || 'Gemi & Görev Belirtilmedi';
+const crewId = (userProfile.crewId || '').trim() || '—';
+const blood = (userProfile.bloodType || '').trim() || '—';
+const bDate = (userProfile.birthDate || '').trim();
+const bTr = bDate ? (typeof fmtTrDateShort === 'function' ? fmtTrDateShort(bDate) : bDate) : '—';
+const emerg = (userProfile.emergencyContact || '').trim() || '—';
+const maskVal = (v) => (pvMaskMode && v !== '—') ? '••••••' : v;
+el.innerHTML = `<div class="flex items-center gap-3">
+<div class="w-11 h-11 rounded-full flex items-center justify-center text-sm font-black shrink-0" style="background:linear-gradient(135deg,#0284c7,#10b981);border:2px solid rgba(255,255,255,0.3);">${initials}</div>
+<div class="min-w-0">
+<div class="text-sm font-black truncate">${fullName}</div>
+<div class="text-[11px] font-bold text-sky-300 truncate">${role}</div>
+</div>
+</div>
+<div class="grid grid-cols-2 gap-2 mt-3 pt-2.5 text-[10px]" style="border-top:1px solid rgba(255,255,255,0.14);">
+<div><span class="block text-[8.5px] uppercase text-slate-400">Crew ID / Sicil</span><b>${maskVal(crewId)}</b></div>
+<div><span class="block text-[8.5px] uppercase text-slate-400">Kan Grubu</span><b>${blood}</b></div>
+<div><span class="block text-[8.5px] uppercase text-slate-400">Doğum Tarihi</span><b>${bTr}</b></div>
+<div><span class="block text-[8.5px] uppercase text-slate-400">Acil Durum</span><b class="truncate block">${maskVal(emerg)}</b></div>
+</div>`;
+}
+
+function updateVaultSecurityButtons() {
+const mb = document.getElementById('pv-mask-btn');
+const pb = document.getElementById('pv-pin-btn');
+if (mb) mb.innerText = pvMaskMode ? '🙈 Göster' : '👁️ Gizle';
+if (pb) pb.innerText = userProfile.vaultPin ? '🔒 PIN Aktif' : '🔓 PIN Yok';
+}
+
+function toggleVaultMask() {
+pvMaskMode = !pvMaskMode;
+updateVaultSecurityButtons();
+renderCrewIdCard();
+renderVaultDocs();
+renderShipContacts();
+}
+
+function configureVaultPin() {
+if (userProfile.vaultPin) {
+const cur = prompt('Mevcut 4 haneli PIN kodunu gir (kaldırmak veya değiştirmek için):');
+if (cur === null) return;
+if (cur !== userProfile.vaultPin) { alert('Hatalı PIN!'); return; }
+if (confirm('Kasa PIN kilidi kaldırılsın mı? (İptal = Yeni PIN belirle)')) {
+userProfile.vaultPin = '';
+} else {
+const np = prompt('Yeni 4 haneli PIN gir:');
+if (np && /^\d{4}$/.test(np.trim())) {
+userProfile.vaultPin = np.trim();
+const rec = prompt('Şifremi Unuttum kurtarma kelimesi (opsiyonel, örn: ilk gemi / şehir):', userProfile.vaultRecovery || '');
+if (rec !== null) userProfile.vaultRecovery = rec.trim();
+} else { alert('PIN tam 4 rakam olmalıdır.'); return; }
+}
+} else {
+const np = prompt('Evrak Kasası için 4 haneli PIN belirle (örn: 1234):');
+if (np === null) return;
+if (!/^\d{4}$/.test(np.trim())) { alert('PIN tam 4 rakam olmalıdır.'); return; }
+userProfile.vaultPin = np.trim();
+const rec = prompt('Şifremi Unuttum kurtarma kelimesi belirle (opsiyonel, unutursan bununla sıfırlarsın):', userProfile.vaultRecovery || '');
+if (rec !== null) userProfile.vaultRecovery = rec.trim();
+}
+try { localStorage.setItem(DB_USER_PROFILE, JSON.stringify(userProfile)); } catch(e) {}
+updateVaultSecurityButtons();
+}
+
+function closeVaultPinModal() {
+const m = document.getElementById('vault-pin-modal');
+if (!m) return;
+m.classList.add('hidden');
+m.classList.remove('flex');
+}
+
+function backToVaultPinUnlock() {
+document.getElementById('vpin-unlock-view')?.classList.remove('hidden');
+document.getElementById('vpin-forgot-view')?.classList.add('hidden');
+document.getElementById('vpin-err')?.classList.add('hidden');
+}
+
+function submitVaultPinUnlock() {
+const val = (document.getElementById('vpin-input')?.value || '').trim();
+const errEl = document.getElementById('vpin-err');
+if (val === userProfile.vaultPin) {
+closeVaultPinModal();
+openProfileVaultModal(true);
+} else if (errEl) {
+errEl.innerText = 'Hatalı PIN kodu. Unuttuysan aşağıdan "Şifremi Unuttum"a dokun.';
+errEl.classList.remove('hidden');
+}
+}
+
+function showVaultForgotPin() {
+document.getElementById('vpin-unlock-view')?.classList.add('hidden');
+document.getElementById('vpin-forgot-view')?.classList.remove('hidden');
+document.getElementById('vpin-forgot-err')?.classList.add('hidden');
+const desc = document.getElementById('vpin-forgot-desc');
+const ans = document.getElementById('vpin-forgot-answer');
+if (ans) ans.value = '';
+if (document.getElementById('vpin-new-pin')) document.getElementById('vpin-new-pin').value = '';
+if (userProfile.vaultRecovery) {
+if (desc) desc.innerHTML = 'Kayıtlı <b>Kurtarma Kelimesi</b>ni girerek PIN\'i sıfırlayabilirsin:';
+if (ans) { ans.type = 'text'; ans.placeholder = 'Kurtarma kelimesi'; }
+} else if (userProfile.birthDate) {
+if (desc) desc.innerHTML = 'Doğrulama için kayıtlı <b>Doğum Tarihi</b>ni seç:';
+if (ans) { ans.type = 'date'; ans.placeholder = ''; }
+} else {
+if (desc) desc.innerHTML = 'Kayıtlı kurtarma bilgisi yok. Sıfırlamak için kutuya <b>SIFIRLA</b> yaz:';
+if (ans) { ans.type = 'text'; ans.placeholder = 'SIFIRLA yazın'; }
+}
+}
+
+function submitVaultForgotReset() {
+const ansVal = (document.getElementById('vpin-forgot-answer')?.value || '').trim();
+const newPin = (document.getElementById('vpin-new-pin')?.value || '').trim();
+const errEl = document.getElementById('vpin-forgot-err');
+let ok = false;
+if (userProfile.vaultRecovery) {
+ok = ansVal.toLowerCase() === userProfile.vaultRecovery.toLowerCase();
+} else if (userProfile.birthDate) {
+ok = ansVal === userProfile.birthDate;
+} else {
+ok = ansVal.toUpperCase() === 'SIFIRLA';
+}
+if (!ok) {
+if (errEl) { errEl.innerText = 'Doğrulama bilgisi eşleşmedi!'; errEl.classList.remove('hidden'); }
+return;
+}
+if (newPin && !/^\d{4}$/.test(newPin)) {
+if (errEl) { errEl.innerText = 'Yeni PIN tam 4 rakam olmalı (veya boş bırak).'; errEl.classList.remove('hidden'); }
+return;
+}
+userProfile.vaultPin = newPin || '';
+try { localStorage.setItem(DB_USER_PROFILE, JSON.stringify(userProfile)); } catch(e) {}
+closeVaultPinModal();
+openProfileVaultModal(true);
+}
+
+function openProfileVaultModal(bypassPin) {
+if (!bypassPin && userProfile && userProfile.vaultPin) {
+const pm = document.getElementById('vault-pin-modal');
+if (pm) {
+backToVaultPinUnlock();
+const inp = document.getElementById('vpin-input');
+if (inp) inp.value = '';
+pm.classList.remove('hidden');
+pm.classList.add('flex');
+setTimeout(() => inp?.focus(), 60);
+return;
+}
+}
 const m = document.getElementById('profile-vault-modal');
 if (!m) return;
 document.getElementById('pv-first-name').value = userProfile.firstName || '';
 document.getElementById('pv-last-name').value = userProfile.lastName || '';
 document.getElementById('pv-birth-date').value = userProfile.birthDate || '';
 document.getElementById('pv-role').value = userProfile.role || '';
+if (document.getElementById('pv-blood-type')) document.getElementById('pv-blood-type').value = userProfile.bloodType || '';
+if (document.getElementById('pv-crew-id')) document.getElementById('pv-crew-id').value = userProfile.crewId || '';
+if (document.getElementById('pv-emergency')) document.getElementById('pv-emergency').value = userProfile.emergencyContact || '';
 const st = document.getElementById('pv-profile-status');
 if (st) st.classList.add('hidden');
+updateVaultSecurityButtons();
+renderCrewIdCard();
 m.classList.remove('hidden');
 m.classList.add('flex');
 renderVaultDocs();
 }
+
 function closeProfileVaultModal() {
 const m = document.getElementById('profile-vault-modal');
 if (!m) return;
 m.classList.add('hidden');
 m.classList.remove('flex');
 }
+
 function saveUserProfile() {
 userProfile = {
+...userProfile,
 firstName: (document.getElementById('pv-first-name')?.value || '').trim(),
 lastName: (document.getElementById('pv-last-name')?.value || '').trim(),
 birthDate: (document.getElementById('pv-birth-date')?.value || '').trim(),
-role: (document.getElementById('pv-role')?.value || '').trim()
+role: (document.getElementById('pv-role')?.value || '').trim(),
+bloodType: (document.getElementById('pv-blood-type')?.value || '').trim(),
+crewId: (document.getElementById('pv-crew-id')?.value || '').trim(),
+emergencyContact: (document.getElementById('pv-emergency')?.value || '').trim()
 };
 try { localStorage.setItem(DB_USER_PROFILE, JSON.stringify(userProfile)); } catch(e) {}
 if (typeof celebrationSettings !== 'undefined' && celebrationSettings) {
@@ -10331,23 +10828,27 @@ celebrationSettings.birthdayDay = '';
 }
 try { localStorage.setItem(DB_CELEBRATION, JSON.stringify(celebrationSettings)); } catch(e) {}
 }
+renderCrewIdCard();
 try { renderDashCalendar(); } catch(e) {}
 try { renderLargeCalendar(); } catch(e) {}
 try { renderDashboardTodayEventsBanner(); } catch(e) {}
 try { checkAndRenderCelebration(); } catch(e) {}
 const st = document.getElementById('pv-profile-status');
 if (st) {
-st.innerText = '✓ Profil bilgileri yerel cihaza kaydedildi.';
+st.innerText = '✓ Profil & Kimlik bilgileri yerel cihaza kaydedildi.';
 st.classList.remove('hidden');
 }
 }
+
 async function handleVaultFileUpload(e) {
 const file = e.target.files && e.target.files[0];
 if (!file) return;
 const msgEl = document.getElementById('pv-upload-msg');
 const nameInput = document.getElementById('pv-doc-name');
+const noInput = document.getElementById('pv-doc-no');
 const expInput = document.getElementById('pv-doc-expiry');
 const docName = (nameInput?.value || '').trim() || file.name.replace(/\.[^.]+$/, '') || 'Kişisel Evrak';
+const docNumber = (noInput?.value || '').trim();
 const expiryDate = (expInput?.value || '').trim();
 if (msgEl) { msgEl.innerText = '⚡ Fotoğraf yüksek çözünürlüklü WebP formatına sıkıştırılıyor...'; msgEl.classList.remove('hidden'); }
 try {
@@ -10355,6 +10856,7 @@ const comp = await compressImageForVault(file, 1600, 0.82);
 const doc = {
 id: 'doc_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
 name: docName,
+docNumber,
 expiryDate,
 dataUrl: comp.dataUrl,
 format: comp.format,
@@ -10365,6 +10867,7 @@ createdAt: Date.now()
 };
 await putVaultDoc(doc);
 if (nameInput) nameInput.value = '';
+if (noInput) noInput.value = '';
 if (expInput) expInput.value = '';
 e.target.value = '';
 if (msgEl) msgEl.classList.add('hidden');
@@ -10373,48 +10876,158 @@ renderVaultDocs();
 if (msgEl) { msgEl.innerText = 'Hata: ' + (err.message || 'Evrak eklenemedi.'); }
 }
 }
+
+function classifyVaultDoc(doc) {
+const n = String(doc.name || '').toLowerCase();
+if (n.includes('pasaport') || n.includes('passport') || n.includes('vize') || n.includes('visa') || n.includes('seaman') || n.includes('cüzdan')) return 'ID';
+if (n.includes('stcw') || n.includes('sertifika') || n.includes('cert') || n.includes('kontrat') || n.includes('sözleşme')) return 'CERT';
+if (n.includes('sağlık') || n.includes('pem') || n.includes('eng1') || n.includes('aşı') || n.includes('yellow')) return 'MED';
+return 'OTHER';
+}
+
+function setVaultFilter(f) {
+pvVaultFilter = f;
+renderVaultDocs();
+}
+
+function toggleVaultDocSelect(id) {
+if (pvSelectedDocs.has(id)) pvSelectedDocs.delete(id);
+else pvSelectedDocs.add(id);
+renderVaultDocs();
+}
+
+async function copyVaultDocNo(id) {
+const docs = await getAllVaultDocs();
+const d = docs.find(x => x.id === id);
+if (!d || !d.docNumber) { alert('Bu evrakta kayıtlı Belge No bulunmuyor.'); return; }
+try {
+await navigator.clipboard.writeText(d.docNumber);
+const msgEl = document.getElementById('pv-upload-msg');
+if (msgEl) {
+msgEl.innerText = `📋 "${d.name}" Belge No panoya kopyalandı: ${pvMaskMode ? '••••••' : d.docNumber}`;
+msgEl.classList.remove('hidden');
+setTimeout(() => msgEl.classList.add('hidden'), 2500);
+}
+} catch(e) {
+prompt('Kopyalamak için Ctrl+C / Kopyala:', d.docNumber);
+}
+}
+
+async function exportSelectedDocsPdf() {
+const docs = await getAllVaultDocs();
+const sel = pvSelectedDocs.size > 0 ? docs.filter(d => pvSelectedDocs.has(d.id)) : docs;
+if (sel.length === 0) { alert('PDF oluşturmak için en az 1 evrak ekleyin.'); return; }
+const fn = `${userProfile.firstName || ''} ${userProfile.lastName || ''}`.trim() || 'Denizci';
+const cards = sel.map(d => `<div class="card" style="page-break-inside:avoid;">
+<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;border-bottom:1px solid #e2e8f0;padding-bottom:4px;">
+<b style="font-size:12px;">${d.name}</b>
+<span style="font-size:10px;color:#475569;">${d.docNumber ? 'No: <b>'+d.docNumber+'</b> • ' : ''}${d.expiryDate ? 'SKT: <b>'+fmtTrDateShort(d.expiryDate)+'</b>' : ''}</span>
+</div>
+<div style="text-align:center;"><img src="${d.dataUrl}" style="max-width:100%;max-height:360px;object-fit:contain;border-radius:8px;border:1px solid #cbd5e1;"></div>
+</div>`).join('');
+openFinProPdfModal(`Evrak Paketi (${sel.length} Belge) - ${fn}`, `
+<div class="hdr">
+<div><div style="font-size:15px;font-weight:800;">FinPro • Kişisel Evrak Paketi</div><div style="font-size:10.5px;opacity:0.85;">${fn}${userProfile.crewId ? ' • Crew ID: '+userProfile.crewId : ''}${userProfile.role ? ' • '+userProfile.role : ''}</div></div>
+<div style="font-size:10px;font-weight:800;">${sel.length} Belge</div>
+</div>
+${cards}
+`);
+}
+
 async function renderVaultDocs() {
 const grid = document.getElementById('pv-docs-grid');
 const statsEl = document.getElementById('pv-vault-stats');
+const radarEl = document.getElementById('pv-health-radar');
+const tabsEl = document.getElementById('pv-cat-tabs');
+const pdfBtn = document.getElementById('pv-pdf-pack-btn');
 if (!grid) return;
 try {
 const docs = await getAllVaultDocs();
 const totalKb = Math.round(docs.reduce((s, d) => s + (d.sizeBytes || 0), 0) / 1024);
 syncVaultExpiryMeta(docs);
 if (statsEl) statsEl.innerText = `${docs.length} Evrak • ${totalKb >= 1024 ? (totalKb / 1024).toFixed(1) + ' MB' : totalKb + ' KB'}`;
-if (docs.length === 0) {
-grid.innerHTML = '<div class="sm:col-span-2 text-center py-8 text-xs text-slate-400 italic border border-slate-200 rounded-xl bg-slate-50">Henüz evrak eklenmedi. Yukarıdan Pasaport, Seaman Book, Vize veya Sertifika fotoğrafı ekleyebilirsiniz.</div>';
+if (pdfBtn) pdfBtn.innerText = pvSelectedDocs.size > 0 ? `📄 Seçilenleri PDF Yap (${pvSelectedDocs.size})` : `📄 Tümünü PDF Yap (${docs.length})`;
+
+const today = new Date(); today.setHours(0, 0, 0, 0);
+let validCnt = 0, soonCnt = 0, critCnt = 0;
+docs.forEach(d => {
+if (!d.expiryDate) { validCnt++; return; }
+const diff = Math.round((parseYMD(d.expiryDate) - today) / 86400000);
+if (diff <= 30) critCnt++;
+else if (diff <= 90) soonCnt++;
+else validCnt++;
+});
+
+if (radarEl) {
+radarEl.innerHTML = `<div class="rounded-lg px-2.5 py-1.5 flex justify-between items-center text-[11px] font-extrabold" style="background:#dcfce7;color:#15803d;border:1px solid #86efac;"><span>✅ Geçerli</span><span>${validCnt}</span></div>
+<div class="rounded-lg px-2.5 py-1.5 flex justify-between items-center text-[11px] font-extrabold" style="background:#fef3c7;color:#b45309;border:1px solid #fcd34d;"><span>⚠️ Yaklaşan (&lt;90g)</span><span>${soonCnt}</span></div>
+<div class="rounded-lg px-2.5 py-1.5 flex justify-between items-center text-[11px] font-extrabold" style="background:#fee2e2;color:#b91c1c;border:1px solid #fca5a5;"><span>🚨 Kritik (&lt;30g)</span><span>${critCnt}</span></div>`;
+}
+
+if (tabsEl) {
+const tabDefs = [
+{ k: 'ALL', l: `Tümü (${docs.length})` },
+{ k: 'ID', l: '🛂 Pasaport & Vize' },
+{ k: 'CERT', l: '⚓ Sertifikalar' },
+{ k: 'MED', l: '🏥 Sağlık' },
+{ k: 'EXP', l: `⏰ SKT Yaklaşan (${soonCnt + critCnt})` }
+];
+tabsEl.innerHTML = tabDefs.map(t => `<button type="button" onclick="setVaultFilter('${t.k}')" class="px-2.5 py-1 rounded-full text-[10.5px] font-extrabold border transition" style="${pvVaultFilter===t.k ? 'background:#0f172a;color:#fff;border-color:#0f172a;' : 'background:#fff;color:#475569;border-color:#cbd5e1;'}">${t.l}</button>`).join('');
+}
+
+const filtered = docs.filter(d => {
+if (pvVaultFilter === 'ALL') return true;
+if (pvVaultFilter === 'EXP') {
+if (!d.expiryDate) return false;
+const diff = Math.round((parseYMD(d.expiryDate) - today) / 86400000);
+return diff <= 90;
+}
+return classifyVaultDoc(d) === pvVaultFilter;
+});
+
+if (filtered.length === 0) {
+grid.innerHTML = '<div class="sm:col-span-2 text-center py-8 text-xs text-slate-400 italic border border-slate-200 rounded-xl bg-slate-50">Bu filtrede evrak bulunamadı. Yukarıdan yeni evrak ekleyebilir veya filtreyi değiştirebilirsiniz.</div>';
 return;
 }
-const today = new Date(); today.setHours(0, 0, 0, 0);
-grid.innerHTML = docs.map(d => {
+
+grid.innerHTML = filtered.map(d => {
 const kb = Math.max(1, Math.round((d.sizeBytes || 0) / 1024));
-let sktHtml = '<span class="inline-block text-[10px] font-bold px-2 py-0.5 rounded-full bg-slate-100 text-slate-500">SKT belirtilmedi</span>';
+let sktHtml = '<span class="inline-block text-[9.5px] font-bold px-2 py-0.5 rounded-full bg-slate-100 text-slate-500">SKT belirtilmedi</span>';
 if (d.expiryDate) {
 const diff = Math.round((parseYMD(d.expiryDate) - today) / 86400000);
 const p = d.expiryDate.split('-');
 const trDate = p.length === 3 ? `${p[2]}.${p[1]}.${p[0]}` : d.expiryDate;
-if (diff < 0) sktHtml = `<span class="inline-block text-[10px] font-extrabold px-2 py-0.5 rounded-full" style="background:#fee2e2;color:#b91c1c;">⚠ Süresi Doldu (${trDate})</span>`;
-else if (diff <= 60) sktHtml = `<span class="inline-block text-[10px] font-extrabold px-2 py-0.5 rounded-full" style="background:#fef3c7;color:#92400e;">⚠ SKT: ${trDate} (${diff} gün)</span>`;
-else sktHtml = `<span class="inline-block text-[10px] font-extrabold px-2 py-0.5 rounded-full" style="background:#dcfce7;color:#166534;">SKT: ${trDate} (${diff} gün)</span>`;
+if (diff < 0) sktHtml = `<span class="inline-block text-[9.5px] font-extrabold px-2 py-0.5 rounded-full" style="background:#fee2e2;color:#b91c1c;">⚠ Doldu (${trDate})</span>`;
+else if (diff <= 30) sktHtml = `<span class="inline-block text-[9.5px] font-extrabold px-2 py-0.5 rounded-full" style="background:#fee2e2;color:#b91c1c;">🚨 ${diff} gün (${trDate})</span>`;
+else if (diff <= 90) sktHtml = `<span class="inline-block text-[9.5px] font-extrabold px-2 py-0.5 rounded-full" style="background:#fef3c7;color:#92400e;">⚠ ${diff} gün (${trDate})</span>`;
+else sktHtml = `<span class="inline-block text-[9.5px] font-extrabold px-2 py-0.5 rounded-full" style="background:#dcfce7;color:#166534;">✅ ${diff} gün (${trDate})</span>`;
 }
 const safeTitle = String(d.name || 'Evrak').replace(/"/g, '&quot;');
-return `<div class="border border-slate-200 rounded-xl p-2.5 bg-white flex gap-3 items-center shadow-sm">
-<img src="${d.dataUrl}" alt="${safeTitle}" onclick="openDocLightbox('${d.id}')" class="w-16 h-20 object-cover rounded-lg border border-slate-200 cursor-pointer shrink-0 bg-slate-100">
+const noText = d.docNumber ? (pvMaskMode ? '••••••' : d.docNumber) : '—';
+const isSel = pvSelectedDocs.has(d.id);
+return `<div class="border rounded-xl p-2.5 bg-white flex flex-col gap-2 shadow-sm" style="border-color:${isSel ? '#2563eb' : '#cbd5e1'};">
+<div class="flex gap-2.5 items-center">
+<img src="${d.dataUrl}" alt="${safeTitle}" onclick="openDocLightbox('${d.id}')" class="w-14 h-18 object-cover rounded-lg border border-slate-200 cursor-pointer shrink-0 bg-slate-100" style="height:68px;">
 <div class="min-w-0 flex-1">
 <div class="text-xs font-extrabold text-slate-800 truncate">${d.name}</div>
-<div class="text-[10px] font-bold text-slate-500 mt-0.5">${kb} KB • ${d.format || 'WEBP'} (${d.width || ''}×${d.height || ''})</div>
-<div class="mt-1 mb-2">${sktHtml}</div>
-<div class="flex flex-wrap gap-1.5">
-<button type="button" onclick="openDocLightbox('${d.id}')" class="px-2 py-1 rounded text-[10px] font-bold" style="background:#e0f2fe;color:#0369a1;">🔍 Büyüt</button>
-<button type="button" onclick="downloadVaultDoc('${d.id}')" class="px-2 py-1 rounded text-[10px] font-bold bg-slate-100 text-slate-700 hover:bg-slate-200">⬇ İndir</button>
-<button type="button" onclick="removeVaultDoc('${d.id}')" class="px-2 py-1 rounded text-[10px] font-bold" style="background:#fef2f2;color:#b91c1c;">Sil</button>
+<div class="text-[10px] font-bold text-slate-500 mt-0.5">No: <span class="text-slate-700">${noText}</span> • ${kb} KB</div>
+<div class="mt-1">${sktHtml}</div>
+</div>
+</div>
+<div class="flex items-center justify-between gap-1 pt-1.5 border-t border-slate-100 text-[10px]">
+<div class="flex items-center gap-1">
+${d.docNumber ? `<button type="button" onclick="copyVaultDocNo('${d.id}')" class="px-2 py-0.5 rounded font-bold bg-slate-100 text-slate-700 hover:bg-slate-200">📋 Kopyala</button>` : ''}
+<button type="button" onclick="openDocLightbox('${d.id}')" class="px-2 py-0.5 rounded font-bold bg-slate-100 text-slate-700 hover:bg-slate-200">🔍 Önizle</button>
+</div>
+<div class="flex items-center gap-1">
+<button type="button" onclick="toggleVaultDocSelect('${d.id}')" class="px-2 py-0.5 rounded font-extrabold" style="${isSel ? 'background:#dbeafe;color:#1d4ed8;' : 'background:#f1f5f9;color:#475569;'}">${isSel ? '☑️ Seçili' : '☐ PDF'}</button>
+<button type="button" onclick="removeVaultDoc('${d.id}')" class="px-1.5 py-0.5 rounded font-bold text-red-600 hover:bg-red-50">Sil</button>
 </div>
 </div>
 </div>`;
 }).join('');
 } catch (err) {
-grid.innerHTML = '<div class="sm:col-span-2 text-xs text-red-500 p-3">Evrak kasası okunamadı.</div>';
+grid.innerHTML = `<div class="sm:col-span-2 text-xs text-red-600 p-3">Evraklar yüklenemedi: ${err.message || err}</div>`;
 }
 }
 async function openDocLightbox(id) {
@@ -10452,7 +11065,7 @@ renderVaultDocs();
 async function exportVaultBackup() {
 try {
 const docs = await getAllVaultDocs();
-const payload = { version: 'V.11.22', exportedAt: new Date().toISOString(), userProfile, docs };
+const payload = { version: 'V.11.28', exportedAt: new Date().toISOString(), userProfile, docs };
 const blob = new Blob([JSON.stringify(payload)], { type: 'application/json' });
 const url = URL.createObjectURL(blob);
 const a = document.createElement('a');
@@ -10491,13 +11104,13 @@ const routeCount = Array.isArray(knownRoutes) ? knownRoutes.length : 0;
 const portCount = Array.isArray(knownPorts) ? knownPorts.length : 0;
 const favCount = Array.isArray(favTemplates) ? favTemplates.length : 0;
 const todayFmt = fmtTrDateShort(dateToStr(new Date()));
-openFinProPdfModal('FinPro V.11.22 - Kullanım Kılavuzu', `
+openFinProPdfModal('FinPro V.11.28 - Kullanım Kılavuzu', `
 <div class="hero">
 <div>
 <div style="font-size:17px;font-weight:800;">FinPro • Otomatik Kullanım Kılavuzu</div>
 <div style="font-size:10px;color:#bae6fd;margin-top:3px;">Aktif Kurulum: ${catCount} Kategori • ${routeCount} Cruise • ${portCount} Liman • ${favCount} Favori Şablon • Tarih: ${todayFmt}</div>
 </div>
-<div style="background:rgba(16,185,129,0.22);border:1px solid rgba(110,231,183,0.55);padding:4px 10px;border-radius:99px;font-size:10px;font-weight:800;">V.11.22</div>
+<div style="background:rgba(16,185,129,0.22);border:1px solid rgba(110,231,183,0.55);padding:4px 10px;border-radius:99px;font-size:10px;font-weight:800;">V.11.28</div>
 </div>
 <div class="sec">
 <div class="sec-hdr"><span class="sec-title">1. Dashboard &amp; Hızlı Kontrol Merkezi</span><span class="sec-tag">Ana Ekran</span></div>
@@ -11853,7 +12466,7 @@ e.target.value = '';
 window.addEventListener('online', () => { if (document.getElementById('view-goldsilver')?.classList.contains('active')) renderTvHybridChart(); });
 window.addEventListener('offline', () => { if (document.getElementById('view-goldsilver')?.classList.contains('active')) { tvHybridState.mode = 'offline'; renderTvHybridChart(); } });
 
-        // ==================== V.11.22: 5 SAYFALIK DETAYLI KONTRAT KAPANIŞ RAPORU (PDF) ====================
+        // ==================== V.11.28: 5 SAYFALIK DETAYLI KONTRAT KAPANIŞ RAPORU (PDF) ====================
         
         function calcContractFatigueStats(shipArg, startArg, endArg, focusYm) {
             const shipName = (shipArg || (typeof safakData !== 'undefined' && safakData.name) || (document.getElementById('global-ship')?.value) || 'TÜM GEMİLER').trim();
@@ -11963,6 +12576,139 @@ window.addEventListener('offline', () => { if (document.getElementById('view-gol
                 hasData: true, shipName, months, earlyExpAvg, lateExpAvg, earlyComfAvg, lateComfAvg,
                 earlyZeroAvg, lateZeroAvg, expDeltaPct, comfortDeltaPct,
                 level, color, bg, chartSvg, summaryText, focusMonth: focusObj
+            };
+        }
+
+
+        function calcContractEndExtraStats(shipName, startStr, endStr, totInc, totExp, net, totalDays, liqEnd, dinaTotal, dinaFee, monthMap, nonTrRecs, cGs) {
+            // 1. Contract League Table (current + pastContracts)
+            const league = [];
+            const curSav = totInc > 0 ? (net / totInc) * 100 : 0;
+            const curDailyNet = totalDays > 0 ? net / totalDays : 0;
+            let curTip = 0;
+            nonTrRecs.forEach(r => {
+                if (r.type === 'INCOME') {
+                    const cl = String(r.categoryName || '').toLowerCase();
+                    if (cl.includes('tip') || cl.includes('bahşiş')) curTip += (Number(r.value) || 0);
+                }
+            });
+            const curTipSelf = totExp > 0 ? (curTip / totExp) * 100 : (curTip > 0 ? 100 : 0);
+            league.push({ name: shipName + ' (Seçili)', days: totalDays, net, dailyNet: curDailyNet, savRate: curSav, tipSelf: curTipSelf, isCurrent: true });
+
+            (typeof pastContracts !== 'undefined' && Array.isArray(pastContracts) ? pastContracts : []).forEach(pc => {
+                if (!pc || !pc.name) return;
+                if (String(pc.name).toUpperCase() === shipName.toUpperCase() && pc.start === startStr && pc.end === endStr) return;
+                const pRecs = (records || []).filter(r => {
+                    if (r.isTransfer || isTransferCategory(r)) return false;
+                    if (String(r.cruise || '').toUpperCase() === String(pc.name).toUpperCase()) return true;
+                    if (pc.start && pc.end && r.date) {
+                        const ds = String(r.date).substring(0, 10);
+                        return ds >= pc.start && ds <= pc.end;
+                    }
+                    return false;
+                });
+                let pInc = 0, pExp = 0, pTip = 0;
+                pRecs.forEach(r => {
+                    const v = Number(r.value) || 0;
+                    if (r.type === 'INCOME') {
+                        pInc += v;
+                        const cl = String(r.categoryName || '').toLowerCase();
+                        if (cl.includes('tip') || cl.includes('bahşiş')) pTip += v;
+                    } else if (r.type === 'OUTGOING') pExp += v;
+                });
+                const pNet = pInc - pExp;
+                let pDays = 1;
+                if (pc.start && pc.end) pDays = Math.max(1, Math.round((parseYMD(pc.end) - parseYMD(pc.start)) / 86400000) + 1);
+                league.push({
+                    name: `${pc.name} (${String(pc.start || '').slice(0, 4) || '-'})`,
+                    days: pDays, net: pNet, dailyNet: pNet / pDays,
+                    savRate: pInc > 0 ? (pNet / pInc) * 100 : 0,
+                    tipSelf: pExp > 0 ? (pTip / pExp) * 100 : 0,
+                    isCurrent: false
+                });
+            });
+
+            // 2. Hall of Fame Records
+            const mEntries = Object.entries(monthMap || {}).map(([ym, obj]) => ({ ym, net: (obj.inc || 0) - (obj.exp || 0), inc: obj.inc || 0, exp: obj.exp || 0 }));
+            const bestMonth = mEntries.length ? mEntries.reduce((a, b) => b.net > a.net ? b : a, mEntries[0]) : null;
+            const tipByDay = {}, expByDay = {};
+            let maxExpTx = null;
+            nonTrRecs.forEach(r => {
+                const v = Number(r.value) || 0;
+                const ds = String(r.date || '').substring(0, 10);
+                if (r.type === 'INCOME') {
+                    const cl = String(r.categoryName || '').toLowerCase();
+                    if (cl.includes('tip') || cl.includes('bahşiş')) tipByDay[ds] = (tipByDay[ds] || 0) + v;
+                } else if (r.type === 'OUTGOING') {
+                    if (ds) expByDay[ds] = (expByDay[ds] || 0) + v;
+                    if (!maxExpTx || v > maxExpTx.val) maxExpTx = { val: v, label: String(r.subCategory || r.note || r.categoryName || 'Gider').trim(), date: ds };
+                }
+            });
+            const maxTipDay = Object.entries(tipByDay).sort((a, b) => b[1] - a[1])[0] || null;
+            let maxZeroStreak = 0, curStreak = 0;
+            if (startStr && endStr) {
+                const sDt = parseYMD(startStr), eDt = parseYMD(endStr);
+                if (!isNaN(sDt) && !isNaN(eDt)) {
+                    const dSpan = Math.min(365, Math.round((eDt - sDt) / 86400000) + 1);
+                    for (let i = 0; i < dSpan; i++) {
+                        const dt = new Date(sDt.getTime() + i * 86400000);
+                        const ds = dateToStr(dt);
+                        if (!(expByDay[ds] > 0)) { curStreak++; if (curStreak > maxZeroStreak) maxZeroStreak = curStreak; }
+                        else curStreak = 0;
+                    }
+                }
+            }
+            const cCruises = (typeof knownRoutes !== 'undefined' ? knownRoutes : []).filter(r => {
+                const m = routeMeta[r];
+                if (!m || !m.start || !m.end) return false;
+                if (startStr && endStr) return m.start <= endStr && m.end >= startStr;
+                return true;
+            }).map(r => getCruiseReportData(r));
+            const bestCruise = cCruises.length ? cCruises.reduce((a, b) => b.net > a.net ? b : a, cCruises[0]) : null;
+
+            // 3. Vacation / Leave Budget (75 days)
+            const liquidPower = Math.max(0, liqEnd + dinaTotal);
+            const vacDays = 75;
+            const vacBudgetTotal = Math.round(liquidPower * 0.38);
+            const vacDailyLimit = Math.round(vacBudgetTotal / vacDays);
+            const nextContractBuffer = Math.max(0, liquidPower - vacBudgetTotal);
+
+            // 4. Shopping & Bavul / Doc Expiry Checklist
+            const shopList = (typeof shoppingRecords !== 'undefined' ? shoppingRecords : []).filter(s => {
+                if (shipName && shipName !== 'ALL' && shipName !== 'TÜM GEMİLER' && s.ship && String(s.ship).toUpperCase() === shipName.toUpperCase()) return true;
+                if (startStr && endStr && s.date) {
+                    const ds = String(s.date).substring(0, 10);
+                    return ds >= startStr && ds <= endStr;
+                }
+                return !startStr;
+            });
+            const shopGroups = {};
+            let shopTotal = 0;
+            shopList.forEach(s => {
+                const p = Number(s.price || s.amount || s.total) || 0;
+                shopTotal += p;
+                const grp = String(s.forWhom || s.recipient || s.category || 'Kişisel / Genel').trim();
+                if (!shopGroups[grp]) shopGroups[grp] = { name: grp, cnt: 0, sum: 0 };
+                shopGroups[grp].cnt++; shopGroups[grp].sum += p;
+            });
+            const bavulSum = (typeof getBavulCalendarSummary === 'function') ? getBavulCalendarSummary() : { totalKg: 0, sktByDate: {} };
+            const todayDs = dateToStr(new Date());
+            const sktRows = [];
+            Object.entries(bavulSum.sktByDate || {}).forEach(([ds, items]) => {
+                (items || []).forEach(it => {
+                    const remD = Math.round((parseYMD(ds) - parseYMD(todayDs)) / 86400000);
+                    sktRows.push({ name: it.name || 'Evrak/Ürün', date: ds, remD });
+                });
+            });
+            sktRows.sort((a, b) => a.remD - b.remD);
+
+            const dinaEffPct = dinaTotal > 0 ? ((dinaTotal - dinaFee) / dinaTotal) * 100 : 100;
+
+            return {
+                league, bestMonth, bestCruise, maxZeroStreak, maxTipDay, maxExpTx,
+                liquidPower, vacDays, vacBudgetTotal, vacDailyLimit, nextContractBuffer,
+                shopCount: shopList.length, shopTotal, shopTopGroups: Object.values(shopGroups).sort((a, b) => b.sum - a.sum).slice(0, 4),
+                totalKg: bavulSum.totalKg || 0, sktRows: sktRows.slice(0, 4), dinaEffPct, cGs
             };
         }
 
@@ -12088,6 +12834,8 @@ function openContractEndPdfReport(shipArg, startArg, endArg) {
             const topExpCats = Object.entries(expCats).sort((a, b) => b[1] - a[1]).slice(0, 5);
             const monthCount = Math.max(1, yms.length);
             const tipMinusExp = tipSum - totExp;
+            const cGsObj = (typeof calcGoldSilverPeriodReport === "function") ? calcGoldSilverPeriodReport(startStr, endStr) : { periodNetTry: 0, periodNetUsd: 0, periodRealizedTry: 0, periodBuyTry: 0, periodSellTry: 0, unrealizedTry: 0, goldPct: 0, silverPct: 0 };
+            const cExtra = calcContractEndExtraStats(shipName, startStr, endStr, totInc, totExp, net, totalDays, liqEnd, dinaTotal, dinaFee, monthMap, nonTrRecs, cGsObj);
 
             const bodyHtml = `
                 <div class="hdr" style="background:linear-gradient(135deg,#0f172a 0%,#991b1b 55%,#b45309 100%);">
@@ -12121,7 +12869,27 @@ function openContractEndPdfReport(shipArg, startArg, endArg) {
                 </div>
 
                 <div class="page-break"></div>
-                <!-- BÖLÜM 2: GELİR, GİDER & DİNA -->
+                
+                <div class="card">
+                    <div style="font-size:11.5px;font-weight:800;margin-bottom:6px;">1B. Geçmiş Kontratlarla Kıyaslama (Kontrat Lig Tablosu)</div>
+                    <table>
+                        <thead><tr><th>GEMİ / KONTRAT</th><th style="text-align:center;">SÜRE</th><th style="text-align:right;">TOPLAM NET</th><th style="text-align:right;">GÜNLÜK NET</th><th style="text-align:right;">TASARRUF %</th><th style="text-align:right;">BAHŞİŞ ÖZ-YET.</th></tr></thead>
+                        <tbody>
+                            ${cExtra.league.map(l => `<tr style="${l.isCurrent ? 'background:#f0fdf4;font-weight:800;' : ''}"><td>${l.isCurrent ? '🚢 ' : ''}${l.name}</td><td style="text-align:center;">${l.days}g</td><td style="text-align:right;color:${l.net>=0?'#059669':'#dc2626'};">${l.net>=0?'+$':'-$'}${Math.abs(l.net).toFixed(0)}</td><td style="text-align:right;">+$${l.dailyNet.toFixed(2)}/g</td><td style="text-align:right;">%${l.savRate.toFixed(1)}</td><td style="text-align:right;">%${l.tipSelf.toFixed(0)}</td></tr>`).join('')}
+                        </tbody>
+                    </table>
+                </div>
+                <div class="card">
+                    <div style="font-size:11.5px;font-weight:800;margin-bottom:6px;">1C. Kontrat Rekorları Vitrini (Hall of Fame)</div>
+                    <div style="display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;">
+                        <div style="background:#fffbeb;border:1px solid #fde68a;border-radius:8px;padding:6px;text-align:center;"><div style="font-size:8px;font-weight:800;color:#92400e;">🏆 EN KÂRLI AY</div><div style="font-size:10.5px;font-weight:900;">${cExtra.bestMonth ? fmtTrMonthFull(cExtra.bestMonth.ym).split(' ')[0] : '-'}</div><div style="font-size:8px;color:#64748b;">${cExtra.bestMonth ? '+$'+cExtra.bestMonth.net.toFixed(0) : '-'}</div></div>
+                        <div style="background:#fffbeb;border:1px solid #fde68a;border-radius:8px;padding:6px;text-align:center;"><div style="font-size:8px;font-weight:800;color:#92400e;">🚢 EN İYİ SEFER</div><div style="font-size:10px;font-weight:900;">${cExtra.bestCruise ? cExtra.bestCruise.routeCode.slice(0,10) : '-'}</div><div style="font-size:8px;color:#64748b;">${cExtra.bestCruise ? '+$'+cExtra.bestCruise.net.toFixed(0) : '-'}</div></div>
+                        <div style="background:#ecfdf5;border:1px solid #a7f3d0;border-radius:8px;padding:6px;text-align:center;"><div style="font-size:8px;font-weight:800;color:#065f46;">★ SERİ REKORU</div><div style="font-size:10.5px;font-weight:900;">${cExtra.maxZeroStreak} Gün</div><div style="font-size:8px;color:#64748b;">Üst üste $0</div></div>
+                        <div style="background:#eff6ff;border:1px solid #bfdbfe;border-radius:8px;padding:6px;text-align:center;"><div style="font-size:8px;font-weight:800;color:#1e40af;">💵 ZİRVE BAHŞİŞ</div><div style="font-size:10.5px;font-weight:900;">${cExtra.maxTipDay ? '$'+cExtra.maxTipDay[1].toFixed(0) : '-'}</div><div style="font-size:8px;color:#64748b;">${cExtra.maxTipDay ? fmtTrDateShort(cExtra.maxTipDay[0]) : '-'}</div></div>
+                        <div style="background:#fef2f2;border:1px solid #fecaca;border-radius:8px;padding:6px;text-align:center;"><div style="font-size:8px;font-weight:800;color:#991b1b;">💸 EN BÜYÜK GİDER</div><div style="font-size:10.5px;font-weight:900;color:#dc2626;">${cExtra.maxExpTx ? '$'+cExtra.maxExpTx.val.toFixed(0) : '-'}</div><div style="font-size:8px;color:#64748b;">${cExtra.maxExpTx ? cExtra.maxExpTx.label.slice(0,14) : '-'}</div></div>
+                    </div>
+                </div>
+<!-- BÖLÜM 2: GELİR, GİDER & DİNA -->
                 <div class="grid2">
                     <div class="card" style="margin-bottom:0;">
                         <div style="font-size:11.5px;font-weight:800;margin-bottom:6px;">2. Gelir Kaynakları Kırılımı</div>
@@ -12204,7 +12972,36 @@ return `<tr style="background:#fffbeb;"><td><b>🪙 Altın (${gsSt.gold.grams.to
                     </table>
                 </div>
 
-                <div class="page-break"></div>
+                
+                <div class="card" style="border-left:4px solid #0284c7;">
+                    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+                        <span style="font-size:11.5px;font-weight:800;">7. Eve Dönüş İzin / Tatil Bütçesi &amp; Güvenli Harcama Limiti (75 Gün)</span>
+                        <span style="font-size:9.5px;font-weight:800;color:#0369a1;">DİNA Verimi: %${cExtra.dinaEffPct.toFixed(1)}</span>
+                    </div>
+                    <div class="grid3" style="margin-bottom:0;">
+                        <div class="kpi"><div style="font-size:8.5px;font-weight:700;color:#64748b;">TOPLAM LİKİT GÜÇ</div><div style="font-size:15px;font-weight:900;">$${cExtra.liquidPower.toFixed(0)}</div><div style="font-size:8.5px;color:#64748b;">Nakit + DİNA</div></div>
+                        <div class="kpi" style="background:#eff6ff;"><div style="font-size:8.5px;font-weight:700;color:#1d4ed8;">GÜVENLİ TATİL LİMİTİ</div><div style="font-size:15px;font-weight:900;color:#1d4ed8;">$${cExtra.vacDailyLimit}/gün</div><div style="font-size:8.5px;color:#1e40af;">75 günde max $${cExtra.vacBudgetTotal}</div></div>
+                        <div class="kpi" style="background:#ecfdf5;"><div style="font-size:8.5px;font-weight:700;color:#047857;">YENİ KONTRATA TAMPON</div><div style="font-size:15px;font-weight:900;color:#059669;">+$${cExtra.nextContractBuffer.toFixed(0)}</div><div style="font-size:8.5px;color:#065f46;">%62 sermaye korunur</div></div>
+                    </div>
+                </div>
+                <div class="grid2">
+                    <div class="card" style="margin-bottom:0;">
+                        <div style="font-size:11px;font-weight:800;margin-bottom:5px;">8A. Alışveriş &amp; Bavul (${cExtra.shopCount} Sipariş • $${cExtra.shopTotal.toFixed(0)})</div>
+                        <table>
+                            <thead><tr><th>GRUP / ALICI</th><th style="text-align:center;">ADET</th><th style="text-align:right;">TUTAR</th></tr></thead>
+                            <tbody>${cExtra.shopTopGroups.length ? cExtra.shopTopGroups.map(g => `<tr><td><b>${g.name}</b></td><td style="text-align:center;">${g.cnt}</td><td style="text-align:right;font-weight:800;">$${g.sum.toFixed(2)}</td></tr>`).join('') : '<tr><td colspan="3" style="color:#94a3b8;">Sipariş kaydı yok</td></tr>'}</tbody>
+                        </table>
+                        <div style="font-size:8.5px;color:#475569;margin-top:4px;">🧳 Kayıtlı Bavul Ağırlığı: <b>${cExtra.totalKg.toFixed(1)} kg</b></div>
+                    </div>
+                    <div class="card" style="margin-bottom:0;">
+                        <div style="font-size:11px;font-weight:800;margin-bottom:5px;">8B. Evrak Kasası &amp; SKT Checklist</div>
+                        <table>
+                            <thead><tr><th>BELGE / ÜRÜN</th><th style="text-align:center;">SKT</th><th style="text-align:right;">DURUM</th></tr></thead>
+                            <tbody>${cExtra.sktRows.length ? cExtra.sktRows.map(s => `<tr><td><b>${s.name}</b></td><td style="text-align:center;">${fmtTrDateShort(s.date)}</td><td style="text-align:right;font-weight:800;color:${s.remD<=30?'#dc2626':(s.remD<=90?'#d97706':'#059669')};">${s.remD<=0?'Süresi Doldu':s.remD+' Gün'}</td></tr>`).join('') : '<tr><td colspan="3" style="color:#94a3b8;">Yaklaşan SKT kaydı yok</td></tr>'}</tbody>
+                        </table>
+                    </div>
+                </div>
+<div class="page-break"></div>
                 <!-- BÖLÜM 5: TAM 1 SAYFA KONTRAT SONU TAVSİYELERİ -->
                 <div class="hdr" style="background:linear-gradient(135deg,#065f46 0%,#0f766e 100%);margin-bottom:10px;">
                     <div><div style="font-size:14px;font-weight:800;">Bölüm 5 • Kontrat Sonu Stratejik Tavsiyeler &amp; Gelecek Kontrat Yol Haritası</div></div>
@@ -12238,56 +13035,108 @@ return `<tr style="background:#fffbeb;"><td><b>🪙 Altın (${gsSt.gold.grams.to
     </script>
 <div id="celebration-overlay" style="position:fixed;inset:0;pointer-events:none;z-index:9990;overflow:hidden;" class="hidden"></div>
 <button type="button" id="celebration-stop-btn" onclick="dismissCelebrationToday()" style="position:fixed;bottom:16px;right:16px;z-index:9995;" class="hidden px-3 py-1.5 rounded-full bg-slate-900 text-white text-xs font-bold shadow-lg border border-white/20">✕ Efekti Durdur</button>
+<div id="vault-pin-modal" class="fixed inset-0 hidden items-center justify-center p-4" style="z-index:60;background:rgba(15,23,42,0.78);backdrop-filter:blur(4px);" onclick="if(event.target===this) closeVaultPinModal()">
+<div class="bg-white w-full max-w-sm rounded-2xl shadow-2xl overflow-hidden border border-slate-200">
+<div class="px-5 py-3.5 text-white flex items-center justify-between" style="background:linear-gradient(135deg,#0f172a 0%,#0369a1 100%);">
+<h3 id="vpin-title" class="text-sm font-extrabold flex items-center gap-1.5">🔒 Evrak Kasası PIN Kilidi</h3>
+<button type="button" onclick="closeVaultPinModal()" class="w-7 h-7 rounded-lg flex items-center justify-center text-xs font-bold hover:bg-white/20" style="background:rgba(255,255,255,0.15);">✕</button>
+</div>
+<div id="vpin-unlock-view" class="p-5 space-y-3">
+<p class="text-xs text-slate-600 font-semibold">Evrak Kasası'nı açmak için 4 haneli PIN kodunu gir:</p>
+<input type="password" id="vpin-input" inputmode="numeric" maxlength="4" placeholder="••••" onkeydown="if(event.key==='Enter') submitVaultPinUnlock()" class="w-full text-center tracking-widest text-xl font-black border border-slate-300 rounded-xl py-2.5 bg-slate-50">
+<div id="vpin-err" class="hidden text-[11px] font-bold text-red-600 bg-red-50 border border-red-200 rounded-lg px-3 py-1.5"></div>
+<button type="button" onclick="submitVaultPinUnlock()" style="background:#0284c7;color:#fff;" class="w-full py-2.5 rounded-xl text-xs font-extrabold shadow hover:opacity-90 transition">🔓 Kilidi Aç</button>
+<div class="text-center pt-1">
+<button type="button" onclick="showVaultForgotPin()" class="text-[11px] font-bold text-indigo-600 hover:underline">❓ Şifremi Unuttum</button>
+</div>
+</div>
+<div id="vpin-forgot-view" class="hidden p-5 space-y-3">
+<p id="vpin-forgot-desc" class="text-xs text-slate-600 font-semibold"></p>
+<input type="text" id="vpin-forgot-answer" placeholder="Doğrulama bilgisi" class="w-full border border-slate-300 rounded-xl px-3 py-2 text-xs font-bold bg-slate-50">
+<input type="password" id="vpin-new-pin" inputmode="numeric" maxlength="4" placeholder="Yeni 4 Haneli PIN (veya boş bırak = kilidi kaldır)" class="w-full border border-slate-300 rounded-xl px-3 py-2 text-xs font-bold bg-slate-50">
+<div id="vpin-forgot-err" class="hidden text-[11px] font-bold text-red-600 bg-red-50 border border-red-200 rounded-lg px-3 py-1.5"></div>
+<div class="grid grid-cols-2 gap-2">
+<button type="button" onclick="backToVaultPinUnlock()" class="py-2 rounded-xl text-xs font-bold border border-slate-300 text-slate-700 bg-white">← Geri</button>
+<button type="button" onclick="submitVaultForgotReset()" style="background:#059669;color:#fff;" class="py-2 rounded-xl text-xs font-extrabold shadow">✓ Sıfırla &amp; Aç</button>
+</div>
+</div>
+</div>
+</div>
 <div id="profile-vault-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-5" style="background:rgba(15,23,42,0.72);backdrop-filter:blur(4px);" onclick="if(event.target===this) closeProfileVaultModal()">
 <div class="bg-white w-full max-w-5xl rounded-2xl shadow-2xl overflow-hidden flex flex-col" style="max-height:92vh;border:1px solid #cbd5e1;">
-<div class="px-5 py-4 flex items-center justify-between text-white shrink-0" style="background:linear-gradient(135deg,#0f172a 0%,#0369a1 100%);">
+<div class="px-5 py-3.5 flex items-center justify-between text-white shrink-0" style="background:linear-gradient(135deg,#0f172a 0%,#0c4a6e 100%);">
 <div>
 <h2 class="text-base sm:text-lg font-extrabold flex items-center gap-2">
 <span class="material-icons text-sky-300">badge</span> Kullanıcı Profili &amp; Kişisel Evrak Kasası
 </h2>
-<p class="text-[11px] text-sky-200 mt-0.5">Kimlik bilgileri ve yüksek çözünürlüklü sıkıştırılmış evrak arşivi (Çevrimdışı IndexedDB)</p>
+<p class="text-[11px] text-sky-200 mt-0.5">Dijital Denizci Kimliği • Çevrimdışı IndexedDB • 1600px WebP Arşivi</p>
 </div>
+<div class="flex items-center gap-2">
+<button type="button" id="pv-mask-btn" onclick="toggleVaultMask()" class="px-2.5 py-1.5 rounded-lg text-[11px] font-bold hover:bg-white/20 transition" style="background:rgba(255,255,255,0.14);">👁️ Gizle</button>
+<button type="button" id="pv-pin-btn" onclick="configureVaultPin()" class="px-2.5 py-1.5 rounded-lg text-[11px] font-bold hover:bg-white/20 transition" style="background:rgba(255,255,255,0.14);">🔓 PIN Yok</button>
 <button type="button" onclick="closeProfileVaultModal()" class="w-8 h-8 rounded-lg flex items-center justify-center font-bold text-sm hover:bg-white/20 transition" style="background:rgba(255,255,255,0.14);">✕</button>
 </div>
+</div>
 <div class="p-4 sm:p-5 overflow-y-auto grid grid-cols-1 lg:grid-cols-12 gap-5 bg-slate-50">
-<div class="lg:col-span-4 bg-white border border-slate-200 rounded-xl p-4 flex flex-col justify-between gap-3">
+<div class="lg:col-span-4 flex flex-col gap-3">
+<div id="pv-crew-id-card" class="rounded-xl p-4 text-white shadow-md" style="background:linear-gradient(145deg,#0f172a 0%,#1e293b 100%);border:1px solid #334155;"></div>
+<div class="bg-white border border-slate-200 rounded-xl p-4 flex flex-col justify-between gap-3">
 <div>
-<div class="flex items-center justify-between mb-3">
+<div class="flex items-center justify-between mb-2.5">
 <h3 class="text-xs font-black text-slate-700 uppercase tracking-wider flex items-center gap-1.5">
-<span class="material-icons text-sm text-sky-600">person</span> Kullanıcı Bilgileri
+<span class="material-icons text-sm text-sky-600">person</span> Profil &amp; Acil Durum
 </h3>
-<span class="text-[10px] font-bold text-sky-600">Yerel Depolama</span>
+<span class="text-[10px] font-bold text-sky-600">Yerel Cihaz</span>
 </div>
-<div class="space-y-2.5">
+<div class="space-y-2">
+<div class="grid grid-cols-2 gap-2">
 <div>
-<label class="text-[10px] font-bold text-slate-500 uppercase block mb-1">Adı</label>
-<input type="text" id="pv-first-name" placeholder="Adınız" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-xs font-bold text-slate-700 bg-slate-50">
-</div>
-<div>
-<label class="text-[10px] font-bold text-slate-500 uppercase block mb-1">Soyadı</label>
-<input type="text" id="pv-last-name" placeholder="Soyadınız" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-xs font-bold text-slate-700 bg-slate-50">
+<label class="text-[9.5px] font-bold text-slate-500 uppercase block mb-0.5">Adı</label>
+<input type="text" id="pv-first-name" placeholder="Adınız" class="w-full border border-slate-300 rounded-lg px-2.5 py-1.5 text-xs font-bold text-slate-700 bg-slate-50">
 </div>
 <div>
-<label class="text-[10px] font-bold text-slate-500 uppercase block mb-1">Doğum Tarihi</label>
-<input type="date" id="pv-birth-date" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-xs font-bold text-slate-700 bg-slate-50">
+<label class="text-[9.5px] font-bold text-slate-500 uppercase block mb-0.5">Soyadı</label>
+<input type="text" id="pv-last-name" placeholder="Soyadınız" class="w-full border border-slate-300 rounded-lg px-2.5 py-1.5 text-xs font-bold text-slate-700 bg-slate-50">
+</div>
+</div>
+<div class="grid grid-cols-2 gap-2">
+<div>
+<label class="text-[9.5px] font-bold text-slate-500 uppercase block mb-0.5">Doğum Tarihi</label>
+<input type="date" id="pv-birth-date" class="w-full border border-slate-300 rounded-lg px-2.5 py-1.5 text-xs font-bold text-slate-700 bg-slate-50">
 </div>
 <div>
-<label class="text-[10px] font-bold text-slate-500 uppercase block mb-1">Gemi / Görev (Opsiyonel)</label>
-<input type="text" id="pv-role" placeholder="Örn: BREEZE • Görev" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-xs font-bold text-slate-700 bg-slate-50">
+<label class="text-[9.5px] font-bold text-slate-500 uppercase block mb-0.5">Kan Grubu</label>
+<input type="text" id="pv-blood-type" placeholder="Örn: A Rh(+)" class="w-full border border-slate-300 rounded-lg px-2.5 py-1.5 text-xs font-bold text-slate-700 bg-slate-50">
 </div>
 </div>
-<div id="pv-profile-status" class="hidden mt-2.5 text-[11px] font-bold px-2.5 py-1.5 rounded-lg" style="background:#ecfdf5;color:#065f46;border:1px solid #a7f3d0;"></div>
+<div class="grid grid-cols-2 gap-2">
+<div>
+<label class="text-[9.5px] font-bold text-slate-500 uppercase block mb-0.5">Gemi / Görev</label>
+<input type="text" id="pv-role" placeholder="BREEZE • Crew" class="w-full border border-slate-300 rounded-lg px-2.5 py-1.5 text-xs font-bold text-slate-700 bg-slate-50">
+</div>
+<div>
+<label class="text-[9.5px] font-bold text-slate-500 uppercase block mb-0.5">Crew ID / Sicil</label>
+<input type="text" id="pv-crew-id" placeholder="Örn: CB-48291" class="w-full border border-slate-300 rounded-lg px-2.5 py-1.5 text-xs font-bold text-slate-700 bg-slate-50">
+</div>
+</div>
+<div>
+<label class="text-[9.5px] font-bold text-slate-500 uppercase block mb-0.5">Acil Durum Kişisi &amp; Telefon</label>
+<input type="text" id="pv-emergency" placeholder="Örn: Aile • +90 532 ..." class="w-full border border-slate-300 rounded-lg px-2.5 py-1.5 text-xs font-bold text-slate-700 bg-slate-50">
+</div>
+</div>
+<div id="pv-profile-status" class="hidden mt-2 text-[11px] font-bold px-2.5 py-1.5 rounded-lg" style="background:#ecfdf5;color:#065f46;border:1px solid #a7f3d0;"></div>
 </div>
 <div class="space-y-2 pt-2 border-t border-slate-100">
-<button type="button" onclick="saveUserProfile()" style="background:#0284c7;color:#ffffff;" class="w-full py-2.5 rounded-xl text-xs font-extrabold shadow hover:opacity-90 transition">✓ Profil Bilgilerini Kaydet</button>
+<button type="button" onclick="saveUserProfile()" style="background:#0284c7;color:#ffffff;" class="w-full py-2 rounded-xl text-xs font-extrabold shadow hover:opacity-90 transition">✓ Profili &amp; Kimliği Kaydet</button>
 <div class="grid grid-cols-2 gap-2">
-<button type="button" onclick="exportVaultBackup()" class="py-2 px-2 rounded-lg text-[11px] font-bold border border-slate-300 bg-white text-slate-700 hover:bg-slate-100 transition flex items-center justify-center gap-1">
-<span class="material-icons text-xs">download</span> Evrak Yedeği Al
+<button type="button" onclick="exportVaultBackup()" class="py-1.5 px-2 rounded-lg text-[11px] font-bold border border-slate-300 bg-white text-slate-700 hover:bg-slate-100 transition flex items-center justify-center gap-1">
+<span class="material-icons text-xs">download</span> Kasa Yedeği
 </button>
-<label class="py-2 px-2 rounded-lg text-[11px] font-bold border border-slate-300 bg-white text-slate-700 hover:bg-slate-100 transition flex items-center justify-center gap-1 cursor-pointer">
+<label class="py-1.5 px-2 rounded-lg text-[11px] font-bold border border-slate-300 bg-white text-slate-700 hover:bg-slate-100 transition flex items-center justify-center gap-1 cursor-pointer">
 <span class="material-icons text-xs">upload</span> Yedek Yükle
 <input type="file" accept=".json" onchange="importVaultBackup(event)" class="hidden">
 </label>
+</div>
 </div>
 </div>
 </div>
@@ -12296,15 +13145,17 @@ return `<tr style="background:#fffbeb;"><td><b>🪙 Altın (${gsSt.gold.grams.to
 <h3 class="text-xs font-black text-slate-700 uppercase tracking-wider flex items-center gap-1.5">
 <span class="material-icons text-sm" style="color:#0f766e;">folder_special</span> Kişisel Evrak Kasası
 </h3>
+<div class="flex items-center gap-2 flex-wrap">
+<button type="button" id="pv-pdf-pack-btn" onclick="exportSelectedDocsPdf()" class="px-2.5 py-1 rounded-lg text-[11px] font-extrabold text-white shadow hover:opacity-90 transition" style="background:#1d4ed8;">📄 Seçilenleri PDF Yap (0)</button>
 <span id="pv-vault-stats" class="text-[11px] font-bold px-2.5 py-0.5 rounded-full" style="background:#f0fdf4;color:#166534;border:1px solid #bbf7d0;">0 Evrak • 0 KB</span>
 </div>
-<div class="text-[11px] px-3 py-2 rounded-lg flex flex-wrap items-center justify-between gap-2" style="background:#eff6ff;border:1px solid #bfdbfe;color:#1e3a8a;">
-<span><b>⚡ Akıllı Sıkıştırma:</b> Fotoğraflar tarayıcıda <b>1600px • WebP (%82)</b> formatına küçültülür, <b>IndexedDB</b>'de saklanır (sistemi yormaz).</span>
 </div>
-<div class="p-3 rounded-xl grid grid-cols-1 sm:grid-cols-12 gap-2.5 items-end" style="background:#f8fafc;border:1.5px dashed #38bdf8;">
-<div class="sm:col-span-5">
+<div id="pv-health-radar" class="grid grid-cols-3 gap-2"></div>
+<div id="pv-cat-tabs" class="flex flex-wrap gap-1.5"></div>
+<div class="p-3 rounded-xl grid grid-cols-1 sm:grid-cols-12 gap-2 items-end" style="background:#f8fafc;border:1.5px dashed #38bdf8;">
+<div class="sm:col-span-4">
 <label class="text-[10px] font-bold text-slate-500 uppercase block mb-1">Evrak Adı / Türü</label>
-<input type="text" id="pv-doc-name" list="pv-doc-presets" placeholder="Örn: Pasaport, Seaman Book, C1/D Vize" class="w-full border border-slate-300 rounded-lg px-2.5 py-2 text-xs font-bold bg-white">
+<input type="text" id="pv-doc-name" list="pv-doc-presets" placeholder="Pasaport, Seaman Book, Vize" class="w-full border border-slate-300 rounded-lg px-2.5 py-1.5 text-xs font-bold bg-white">
 <datalist id="pv-doc-presets">
 <option value="Pasaport (Ana Sayfa)">
 <option value="Gemi Adamı Cüzdanı (Seaman Book)">
@@ -12314,19 +13165,52 @@ return `<tr style="background:#fffbeb;"><td><b>🪙 Altın (${gsSt.gold.grams.to
 <option value="Sözleşme / Kontrat Belgesi">
 </datalist>
 </div>
-<div class="sm:col-span-4">
-<label class="text-[10px] font-bold text-slate-500 uppercase block mb-1">Geçerlilik Tarihi (SKT - Opsiyonel)</label>
-<input type="date" id="pv-doc-expiry" class="w-full border border-slate-300 rounded-lg px-2.5 py-2 text-xs font-bold bg-white">
+<div class="sm:col-span-3">
+<label class="text-[10px] font-bold text-slate-500 uppercase block mb-1">Belge No (Opsiyonel)</label>
+<input type="text" id="pv-doc-no" placeholder="Örn: U24891032" class="w-full border border-slate-300 rounded-lg px-2.5 py-1.5 text-xs font-bold bg-white">
 </div>
 <div class="sm:col-span-3">
-<label style="background:#0f766e;color:#ffffff;" class="w-full py-2 px-3 rounded-lg text-xs font-extrabold shadow hover:opacity-90 transition flex items-center justify-center gap-1 cursor-pointer whitespace-nowrap">
-<span class="material-icons text-sm">add_a_photo</span> Fotoğraf Ekle
+<label class="text-[10px] font-bold text-slate-500 uppercase block mb-1">SKT (Opsiyonel)</label>
+<input type="date" id="pv-doc-expiry" class="w-full border border-slate-300 rounded-lg px-2.5 py-1.5 text-xs font-bold bg-white">
+</div>
+<div class="sm:col-span-2">
+<label style="background:#0f766e;color:#ffffff;" class="w-full py-1.5 px-2.5 rounded-lg text-xs font-extrabold shadow hover:opacity-90 transition flex items-center justify-center gap-1 cursor-pointer whitespace-nowrap">
+<span class="material-icons text-sm">add_a_photo</span> Ekle
 <input type="file" id="pv-doc-file" accept="image/*" onchange="handleVaultFileUpload(event)" class="hidden">
 </label>
 </div>
 </div>
 <div id="pv-upload-msg" class="hidden text-[11px] font-bold px-3 py-1.5 rounded-lg" style="background:#fef3c7;color:#92400e;"></div>
 <div id="pv-docs-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+<div class="mt-2 pt-3 border-t border-slate-200">
+<div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+<h4 class="text-xs font-black text-slate-700 uppercase tracking-wider flex items-center gap-1.5">
+<span class="material-icons text-sm text-indigo-600">call</span> Gemi İçi Telefon Rehberi
+</h4>
+<span class="text-[10px] font-bold px-2 py-0.5 rounded-full" style="background:#fef3c7;color:#92400e;">🔄 Kontrat bitince sıfırlanır</span>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-12 gap-2 mb-2.5">
+<div class="sm:col-span-6">
+<input type="text" id="pv-sc-name" list="pv-sc-presets" placeholder="Birim / Kişi (Örn: Köprüüstü, Revir)" class="w-full border border-slate-300 rounded-lg px-2.5 py-1.5 text-xs font-bold bg-slate-50">
+<datalist id="pv-sc-presets">
+<option value="Köprüüstü (Bridge)">
+<option value="Revir / Medical Center">
+<option value="Crew Office / HR">
+<option value="Güvenlik (Security)">
+<option value="Yönetici / Supervisor">
+<option value="Galley / Mutfak">
+<option value="Teknik / Engine Control">
+</datalist>
+</div>
+<div class="sm:col-span-4">
+<input type="text" id="pv-sc-ext" placeholder="Dahili / Tel (Örn: 911)" class="w-full border border-slate-300 rounded-lg px-2.5 py-1.5 text-xs font-bold bg-slate-50">
+</div>
+<div class="sm:col-span-2">
+<button type="button" onclick="addShipContact()" style="background:#4f46e5;color:#fff;" class="w-full py-1.5 px-2.5 rounded-lg text-xs font-extrabold shadow hover:opacity-90 transition">+ Ekle</button>
+</div>
+</div>
+<div id="pv-ship-contacts-list" class="grid grid-cols-1 sm:grid-cols-2 gap-2 max-h-40 overflow-y-auto"></div>
+</div>
 </div>
 </div>
 </div>
