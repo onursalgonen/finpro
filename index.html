@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="theme-color" content="#0f172a">
-<title>FinPro (V.11.60) - Platin</title>
+<title>FinPro (V.11.61) - Platin</title>
 <link rel="manifest" href="./manifest.json">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -108,6 +108,11 @@ body.finpro-nav-bottom #sidebar-nav > * {
   margin-top: 0 !important;
   margin-bottom: 0 !important;
 }
+body.finpro-nav-top #sidebar-nav .finpro-nav-wrap,
+body.finpro-nav-bottom #sidebar-nav .finpro-nav-wrap {
+  width: auto !important;
+  flex-shrink: 0;
+}
 body.finpro-nav-top #sidebar-nav .btn-sidebar,
 body.finpro-nav-bottom #sidebar-nav .btn-sidebar {
   width: auto !important;
@@ -145,7 +150,7 @@ body.finpro-nav-bottom #sidebar-nav .finpro-nav-acc-box {
 <h1 class="font-bold text-2xl text-white tracking-wide truncate flex items-center">
 <span class="material-icons mr-2 text-blue-500">account_balance_wallet</span>Fin<span class="text-blue-500">Pro</span>
 </h1>
-<p class="text-[10px] text-blue-400 mt-0.5 uppercase tracking-widest font-bold flex items-center">V.11.60 <span class="font-extrabold ml-1" style="color:#fde047;">(Platin • Pt)</span></p>
+<p class="text-[10px] text-blue-400 mt-0.5 uppercase tracking-widest font-bold flex items-center">V.11.61 <span class="font-extrabold ml-1" style="color:#fde047;">(Platin • Pt)</span></p>
 </div>
 <button onclick="toggleSidebar()" class="text-slate-400 hover:text-white p-1 rounded hover:bg-slate-700"><span class="material-icons">menu</span></button>
 </div>
@@ -2281,7 +2286,7 @@ if (Object.keys(mainData).length > 0) zipFiles.push({ name: 'finpro-ana-veri.jso
 if (gsPayload) zipFiles.push({ name: 'finpro-altin-gumus.json', content: JSON.stringify(gsPayload, null, 2) });
 if (bavulPayload) zipFiles.push({ name: 'finpro-bavul.json', content: JSON.stringify(bavulPayload, null, 2) });
 if (vaultPayload) zipFiles.push({ name: 'finpro-evrak-kasasi.json', content: JSON.stringify(vaultPayload, null, 2) });
-zipFiles.push({ name: 'yedek-bilgi.txt', content: `FinPro V.11.60 Yedek Paketi\nTarih: ${new Date().toISOString()}\nModuller: ${[...selected].join(', ')}\n` });
+zipFiles.push({ name: 'yedek-bilgi.txt', content: `FinPro V.11.61 Yedek Paketi\nTarih: ${new Date().toISOString()}\nModuller: ${[...selected].join(', ')}\n` });
 const blob = buildFinProZip(zipFiles);
 const fileName = `finpro-yedek-${todayStr}.zip`;
 closeBackupExportModal();
@@ -2392,7 +2397,7 @@ return;
 }
 try {
 const wb = new ExcelJS.Workbook();
-wb.creator = 'FinPro V.11.60 Master';
+wb.creator = 'FinPro V.11.61 Master';
 wb.created = new Date();
 const headerFont = { bold: true, color: { argb: 'FFFFFFFF' } };
 const usdFmt = '"$"#,##0.00';
@@ -2402,7 +2407,7 @@ const wsDash = wb.addWorksheet('Dashboard');
 wsDash.columns = [{ width: 4 }, { width: 34 }, { width: 24 }, { width: 26 }];
 wsDash.mergeCells('B2:D2');
 const titleCell = wsDash.getCell('B2');
-titleCell.value = 'FINPRO V.11.60 - MASTER FİNANSAL RAPOR';
+titleCell.value = 'FINPRO V.11.61 - MASTER FİNANSAL RAPOR';
 titleCell.font = { size: 15, bold: true, color: { argb: 'FFFFFFFF' } };
 titleCell.fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: 'FF0F172A' } };
 titleCell.alignment = { vertical: 'middle', horizontal: 'center' };
@@ -2649,7 +2654,7 @@ const fileName = `FinPro_V11.5_Master_Export_${dateToStr(new Date())}.xlsx`;
 if (navigator.canShare) {
 const file = new File([blob], fileName, { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' });
 if (navigator.canShare({ files: [file] })) {
-try { await navigator.share({ files: [file], title: 'FinPro V.11.60 Gelişmiş Excel Raporu' }); setTimeout(restoreBtn, 400); return; } catch (e) {}
+try { await navigator.share({ files: [file], title: 'FinPro V.11.61 Gelişmiş Excel Raporu' }); setTimeout(restoreBtn, 400); return; } catch (e) {}
 }
 }
 const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = fileName;
@@ -2872,6 +2877,11 @@ try { renderRSITerminal(); } catch(e){}
 try { renderBudgetLimits(); } catch(e){}
 try { renderCelebrationSettingsUI(); } catch(e){}
 try { hideCelebrationOverlay(); } catch(e){}
+try { renderCalendarThemePicker(); } catch(e){}
+try { renderAccThemePicker(); } catch(e){}
+try { renderIndThemePicker(); } catch(e){}
+try { renderNavStylePicker(); } catch(e){}
+try { renderNavPosPicker(); } catch(e){}
 } else if(tab === 'luggage') {
 try { if(window.renderBavulAll) window.renderBavulAll(); } catch(e){}
 }
@@ -6545,7 +6555,8 @@ fly.innerHTML = `<div style="font-size:9px;font-weight:900;color:#38bdf8;text-tr
 `<div style="max-height:60vh;overflow-y:auto;">${renderNavSubItemsHtml(key, cfg, false)}</div>`;
 fly.classList.remove('hidden');
 if (arrowEl && arrowEl.getBoundingClientRect) {
-const r = arrowEl.closest('button.btn-sidebar') ? arrowEl.closest('button.btn-sidebar').getBoundingClientRect() : arrowEl.getBoundingClientRect();
+const rowEl = arrowEl.closest('.finpro-nav-wrap') || arrowEl.closest('button.btn-sidebar') || arrowEl;
+const r = rowEl.getBoundingClientRect();
 const pos = typeof getNavPos === 'function' ? getNavPos() : 'left';
 let leftPos = Math.min(window.innerWidth - 248, r.right + 8);
 let topPos = Math.max(12, Math.min(window.innerHeight - 280, r.top));
@@ -6565,29 +6576,54 @@ fly.style.top = topPos + 'px';
 
 function applyNavStyleUI(force) {
 const styleId = getNavStyleId();
-const navBtns = Array.from(document.querySelectorAll('#sidebar-nav > button[id^="nav-"]'));
+const navEl = document.getElementById('sidebar-nav');
+if (!navEl) return;
+
+// Unwrap any previously wrapped nav rows cleanly before rebuilding
+document.querySelectorAll('.finpro-nav-arrow').forEach(el => el.remove());
+document.querySelectorAll('.finpro-nav-acc-box').forEach(el => el.remove());
+document.querySelectorAll('.finpro-nav-wrap').forEach(wrap => {
+  const innerBtn = wrap.querySelector('button[id^="nav-"]');
+  if (innerBtn && wrap.parentNode) {
+    innerBtn.classList.add('w-full');
+    innerBtn.style.flex = '';
+    wrap.parentNode.insertBefore(innerBtn, wrap);
+  }
+  wrap.remove();
+});
+
+const navBtns = Array.from(navEl.querySelectorAll('button[id^="nav-"]'));
 const sig = styleId + ':' + navBtns.map(b => {
   const k = b.id.replace(/^nav-/, '');
   const v = document.getElementById('view-' + k);
   return k + (v ? v.querySelectorAll('.card').length : 0);
 }).join(',');
-if (!force && typeof _lastNavStyleSig !== 'undefined' && _lastNavStyleSig === sig) return;
+if (!force && typeof _lastNavStyleSig !== 'undefined' && _lastNavStyleSig === sig && styleId === '0') return;
 if (typeof _lastNavStyleSig !== 'undefined') _lastNavStyleSig = sig;
-document.querySelectorAll('.finpro-nav-arrow').forEach(el => el.remove());
-document.querySelectorAll('.finpro-nav-acc-box').forEach(el => el.remove());
 if (styleId === '0') return;
 
 navBtns.forEach(btn => {
 const key = btn.id.replace(/^nav-/, '');
 const cfg = getDynamicNavSubmenu(key);
 if (!cfg || !cfg.items.length) return;
-const arrow = document.createElement('span');
-arrow.className = 'finpro-nav-arrow nav-text ml-auto px-1.5 py-0.5 rounded text-[11px] font-black transition';
-arrow.style.cssText = 'background:rgba(255,255,255,0.12);color:#38bdf8;line-height:1;';
+
+// Wrap button + sibling › button in a flex row so Safari/iPadOS never swallows the tap!
+const wrap = document.createElement('div');
+wrap.className = 'finpro-nav-wrap flex items-center gap-1 w-full';
+btn.parentNode.insertBefore(wrap, btn);
+btn.classList.remove('w-full');
+btn.style.flex = '1 1 0%';
+btn.style.minWidth = '0';
+wrap.appendChild(btn);
+
+const arrow = document.createElement('button');
+arrow.type = 'button';
+arrow.className = 'finpro-nav-arrow nav-text shrink-0 w-7 h-8 rounded-lg flex items-center justify-center text-sm font-black transition hover:bg-slate-700';
+arrow.style.cssText = 'background:rgba(56,189,248,0.14);color:#38bdf8;border:1px solid rgba(56,189,248,0.28);';
 arrow.innerText = '›';
 arrow.title = 'Bölümlere hızlı atla';
 arrow.onclick = function(e) { toggleNavSubmenu(key, this, e); };
-btn.appendChild(arrow);
+wrap.appendChild(arrow);
 
 if (styleId === '2') {
 const acc = document.createElement('div');
@@ -6595,8 +6631,21 @@ acc.id = 'nav-acc-' + key;
 acc.className = 'finpro-nav-acc-box hidden nav-text ml-4 pl-2 my-1 space-y-1';
 acc.style.borderLeft = '2px solid #38bdf8';
 acc.innerHTML = renderNavSubItemsHtml(key, cfg, true);
-btn.insertAdjacentElement('afterend', acc);
+wrap.insertAdjacentElement('afterend', acc);
 }
+});
+}
+
+
+if (typeof document !== 'undefined' && document.addEventListener) {
+document.addEventListener('DOMContentLoaded', function() {
+  try { renderCalendarThemePicker(); } catch(e){}
+  try { renderAccThemePicker(); } catch(e){}
+  try { renderIndThemePicker(); } catch(e){}
+  try { renderNavStylePicker(); } catch(e){}
+  try { renderNavPosPicker(); } catch(e){}
+  try { applyNavPosUI(); } catch(e){}
+  try { applyNavStyleUI(true); } catch(e){}
 });
 }
 
@@ -8698,9 +8747,19 @@ const m = String(v || '').match(/V\.(\d+)/i);
 const maj = m ? parseInt(m[1], 10) : 11;
 return FINPRO_MAJOR_ELEMENTS[maj] || FINPRO_MAJOR_ELEMENTS[11];
 }
-const FINPRO_CURRENT_VER = 'V.11.60';
+const FINPRO_CURRENT_VER = 'V.11.61';
 const DB_LAST_SEEN_VER = 'finApp_LastSeenVersion';
 const FINPRO_CHANGELOG = [
+{
+ver: 'V.11.61',
+title: 'Yana Açılan Menü & Tema Seçenekleri Onarımı',
+newFeatures: [],
+design: [],
+fixes: [
+'<b>Yana Açılan › Butonu Düzeltildi:</b> iPad/Safari\'de ana menü butonu içinde kalan › oku bağımsız yan buton haline getirildi; artık sekme değiştirmeden doğrudan alt menüyü yana açar.',
+'<b>Tema &amp; Görünüm Merkezi Onarımı:</b> Veri Merkezi sekmesine geçildiğinde tüm tema seçeneklerinin (26 Takvim, 12 Hesap, 51 İndikatör, 3 Navigasyon + 4 Konum) eksiksiz yüklenmesi sağlandı.'
+]
+},
 {
 ver: 'V.11.60',
 title: 'Otomatik Kontrat Kapanışı (3 Güvenli Mod)',
@@ -9072,9 +9131,9 @@ if (toast) toast.classList.remove('hidden');
 <div class="px-5 py-4 text-white flex items-center justify-between shrink-0" style="background:linear-gradient(135deg,#0f172a 0%,#0369a1 55%,#0f766e 100%);">
 <div>
 <div class="text-[10px] font-extrabold uppercase tracking-wider text-sky-200">Güncelleme Tamamlandı</div>
-<h3 id="wn-modal-title" class="text-base font-black mt-0.5">🚀 FinPro V.11.60 (Platin) Yayında!</h3>
+<h3 id="wn-modal-title" class="text-base font-black mt-0.5">🚀 FinPro V.11.61 (Platin) Yayında!</h3>
 </div>
-<span id="wn-modal-ver" class="px-2.5 py-1 rounded-full text-[11px] font-black" style="background:rgba(255,255,255,0.18);">V.11.60</span>
+<span id="wn-modal-ver" class="px-2.5 py-1 rounded-full text-[11px] font-black" style="background:rgba(255,255,255,0.18);">V.11.61</span>
 </div>
 <div id="wn-modal-body" class="p-4 sm:p-5 overflow-y-auto space-y-3"></div>
 <div class="px-5 py-3 bg-slate-50 border-t border-slate-200 flex items-center justify-between shrink-0">
@@ -14375,7 +14434,7 @@ renderVaultDocs();
 async function exportVaultBackup() {
 try {
 const docs = await getAllVaultDocs();
-const payload = { version: 'V.11.60', exportedAt: new Date().toISOString(), userProfile, docs };
+const payload = { version: 'V.11.61', exportedAt: new Date().toISOString(), userProfile, docs };
 const blob = new Blob([JSON.stringify(payload)], { type: 'application/json' });
 const url = URL.createObjectURL(blob);
 const a = document.createElement('a');
@@ -14414,13 +14473,13 @@ const routeCount = Array.isArray(knownRoutes) ? knownRoutes.length : 0;
 const portCount = Array.isArray(knownPorts) ? knownPorts.length : 0;
 const favCount = Array.isArray(favTemplates) ? favTemplates.length : 0;
 const todayFmt = fmtTrDateShort(dateToStr(new Date()));
-openFinProPdfModal('FinPro V.11.60 - Kullanım Kılavuzu', `
+openFinProPdfModal('FinPro V.11.61 - Kullanım Kılavuzu', `
 <div class="hero">
 <div>
 <div style="font-size:17px;font-weight:800;">FinPro • Otomatik Kullanım Kılavuzu</div>
 <div style="font-size:10px;color:#bae6fd;margin-top:3px;">Aktif Kurulum: ${catCount} Kategori • ${routeCount} Cruise • ${portCount} Liman • ${favCount} Favori Şablon • Tarih: ${todayFmt}</div>
 </div>
-<div style="background:rgba(16,185,129,0.22);border:1px solid rgba(110,231,183,0.55);padding:4px 10px;border-radius:99px;font-size:10px;font-weight:800;">V.11.60</div>
+<div style="background:rgba(16,185,129,0.22);border:1px solid rgba(110,231,183,0.55);padding:4px 10px;border-radius:99px;font-size:10px;font-weight:800;">V.11.61</div>
 </div>
 <div class="sec">
 <div class="sec-hdr"><span class="sec-title">1. Dashboard &amp; Hızlı Kontrol Merkezi</span><span class="sec-tag">Ana Ekran</span></div>
@@ -15776,7 +15835,7 @@ e.target.value = '';
 window.addEventListener('online', () => { if (document.getElementById('view-goldsilver')?.classList.contains('active')) renderTvHybridChart(); });
 window.addEventListener('offline', () => { if (document.getElementById('view-goldsilver')?.classList.contains('active')) { tvHybridState.mode = 'offline'; renderTvHybridChart(); } });
 
-        // ==================== V.11.60: 5 SAYFALIK DETAYLI KONTRAT KAPANIŞ RAPORU (PDF) ====================
+        // ==================== V.11.61: 5 SAYFALIK DETAYLI KONTRAT KAPANIŞ RAPORU (PDF) ====================
         
         function calcContractFatigueStats(shipArg, startArg, endArg, focusYm) {
             const shipName = (shipArg || (typeof safakData !== 'undefined' && safakData.name) || (document.getElementById('global-ship')?.value) || 'TÜM GEMİLER').trim();
