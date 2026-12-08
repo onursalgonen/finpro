@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="theme-color" content="#0f172a">
-<title>FinPro (V.11.61) - Platin</title>
+<title>FinPro (V.11.62) - Platin</title>
 <link rel="manifest" href="./manifest.json">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -150,7 +150,7 @@ body.finpro-nav-bottom #sidebar-nav .finpro-nav-acc-box {
 <h1 class="font-bold text-2xl text-white tracking-wide truncate flex items-center">
 <span class="material-icons mr-2 text-blue-500">account_balance_wallet</span>Fin<span class="text-blue-500">Pro</span>
 </h1>
-<p class="text-[10px] text-blue-400 mt-0.5 uppercase tracking-widest font-bold flex items-center">V.11.61 <span class="font-extrabold ml-1" style="color:#fde047;">(Platin • Pt)</span></p>
+<p class="text-[10px] text-blue-400 mt-0.5 uppercase tracking-widest font-bold flex items-center">V.11.62 <span class="font-extrabold ml-1" style="color:#fde047;">(Platin • Pt)</span></p>
 </div>
 <button onclick="toggleSidebar()" class="text-slate-400 hover:text-white p-1 rounded hover:bg-slate-700"><span class="material-icons">menu</span></button>
 </div>
@@ -2286,7 +2286,7 @@ if (Object.keys(mainData).length > 0) zipFiles.push({ name: 'finpro-ana-veri.jso
 if (gsPayload) zipFiles.push({ name: 'finpro-altin-gumus.json', content: JSON.stringify(gsPayload, null, 2) });
 if (bavulPayload) zipFiles.push({ name: 'finpro-bavul.json', content: JSON.stringify(bavulPayload, null, 2) });
 if (vaultPayload) zipFiles.push({ name: 'finpro-evrak-kasasi.json', content: JSON.stringify(vaultPayload, null, 2) });
-zipFiles.push({ name: 'yedek-bilgi.txt', content: `FinPro V.11.61 Yedek Paketi\nTarih: ${new Date().toISOString()}\nModuller: ${[...selected].join(', ')}\n` });
+zipFiles.push({ name: 'yedek-bilgi.txt', content: `FinPro V.11.62 Yedek Paketi\nTarih: ${new Date().toISOString()}\nModuller: ${[...selected].join(', ')}\n` });
 const blob = buildFinProZip(zipFiles);
 const fileName = `finpro-yedek-${todayStr}.zip`;
 closeBackupExportModal();
@@ -2397,7 +2397,7 @@ return;
 }
 try {
 const wb = new ExcelJS.Workbook();
-wb.creator = 'FinPro V.11.61 Master';
+wb.creator = 'FinPro V.11.62 Master';
 wb.created = new Date();
 const headerFont = { bold: true, color: { argb: 'FFFFFFFF' } };
 const usdFmt = '"$"#,##0.00';
@@ -2407,7 +2407,7 @@ const wsDash = wb.addWorksheet('Dashboard');
 wsDash.columns = [{ width: 4 }, { width: 34 }, { width: 24 }, { width: 26 }];
 wsDash.mergeCells('B2:D2');
 const titleCell = wsDash.getCell('B2');
-titleCell.value = 'FINPRO V.11.61 - MASTER FİNANSAL RAPOR';
+titleCell.value = 'FINPRO V.11.62 - MASTER FİNANSAL RAPOR';
 titleCell.font = { size: 15, bold: true, color: { argb: 'FFFFFFFF' } };
 titleCell.fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: 'FF0F172A' } };
 titleCell.alignment = { vertical: 'middle', horizontal: 'center' };
@@ -2654,7 +2654,7 @@ const fileName = `FinPro_V11.5_Master_Export_${dateToStr(new Date())}.xlsx`;
 if (navigator.canShare) {
 const file = new File([blob], fileName, { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' });
 if (navigator.canShare({ files: [file] })) {
-try { await navigator.share({ files: [file], title: 'FinPro V.11.61 Gelişmiş Excel Raporu' }); setTimeout(restoreBtn, 400); return; } catch (e) {}
+try { await navigator.share({ files: [file], title: 'FinPro V.11.62 Gelişmiş Excel Raporu' }); setTimeout(restoreBtn, 400); return; } catch (e) {}
 }
 }
 const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = fileName;
@@ -6466,7 +6466,9 @@ const seen = new Set();
 if (viewEl && viewEl.querySelectorAll) {
 const cards = Array.from(viewEl.querySelectorAll('.card'));
 cards.forEach((card, idx) => {
-if (card.closest('.hidden') || card.closest('.fixed') || card.closest('[id*="modal"]') || card.closest('#dash-acc-cards-grid') || card.closest('#dash-cal-card')) return;
+let anc = card, insideHidden = false;
+while (anc && anc !== viewEl) { if (anc.classList && anc.classList.contains('hidden')) { insideHidden = true; break; } anc = anc.parentElement; }
+if (insideHidden || card.closest('.fixed') || card.closest('[id*="modal"]') || card.closest('#dash-acc-cards-grid') || card.closest('#dash-cal-card')) return;
 if (card.classList && card.classList.contains('hidden')) return;
 const h = card.querySelector('h2, h3, h4');
 if (!h) return;
@@ -8747,11 +8749,11 @@ const m = String(v || '').match(/V\.(\d+)/i);
 const maj = m ? parseInt(m[1], 10) : 11;
 return FINPRO_MAJOR_ELEMENTS[maj] || FINPRO_MAJOR_ELEMENTS[11];
 }
-const FINPRO_CURRENT_VER = 'V.11.61';
+const FINPRO_CURRENT_VER = 'V.11.62';
 const DB_LAST_SEEN_VER = 'finApp_LastSeenVersion';
 const FINPRO_CHANGELOG = [
 {
-ver: 'V.11.61',
+ver: 'V.11.62',
 title: 'Yana Açılan Menü & Tema Seçenekleri Onarımı',
 newFeatures: [],
 design: [],
@@ -9131,9 +9133,9 @@ if (toast) toast.classList.remove('hidden');
 <div class="px-5 py-4 text-white flex items-center justify-between shrink-0" style="background:linear-gradient(135deg,#0f172a 0%,#0369a1 55%,#0f766e 100%);">
 <div>
 <div class="text-[10px] font-extrabold uppercase tracking-wider text-sky-200">Güncelleme Tamamlandı</div>
-<h3 id="wn-modal-title" class="text-base font-black mt-0.5">🚀 FinPro V.11.61 (Platin) Yayında!</h3>
+<h3 id="wn-modal-title" class="text-base font-black mt-0.5">🚀 FinPro V.11.62 (Platin) Yayında!</h3>
 </div>
-<span id="wn-modal-ver" class="px-2.5 py-1 rounded-full text-[11px] font-black" style="background:rgba(255,255,255,0.18);">V.11.61</span>
+<span id="wn-modal-ver" class="px-2.5 py-1 rounded-full text-[11px] font-black" style="background:rgba(255,255,255,0.18);">V.11.62</span>
 </div>
 <div id="wn-modal-body" class="p-4 sm:p-5 overflow-y-auto space-y-3"></div>
 <div class="px-5 py-3 bg-slate-50 border-t border-slate-200 flex items-center justify-between shrink-0">
@@ -11482,21 +11484,7 @@ document.getElementById('btn-bavul-do-print').addEventListener('click', () => {
 const bodyHtml = document.getElementById('bavul-report-body').innerHTML;
 const w = window.open('', '_blank');
 if (!w) { window.print(); return; }
-w.document.write(`<!DOCTYPE html><html lang="tr"><head><meta charset="UTF-8"><title>Envanter & Kayıp Bagaj Raporu</title><style>body{font-family:sans-serif;padding:24px;color:#0f172a}table{width:100%;border-collapse:collapse;margin-bottom:16px}th,td{border:1px solid #cbd5e1;padding:6px 8px;font-size:12px}th{background:#f1f5f9}</style></head><body><h2>Bavul Organizatörü • Envanter & Kayıp Bagaj Raporu</h2>${bodyHtml}
-<div id="global-spotlight-modal" class="fixed inset-0 hidden items-start justify-center p-4 pt-12 sm:pt-20" style="z-index:75;background:rgba(15,23,42,0.72);backdrop-filter:blur(4px);" onclick="if(event.target===this) closeGlobalSpotlight()">
-<div class="bg-white w-full max-w-2xl rounded-2xl shadow-2xl overflow-hidden border border-slate-200 flex flex-col" style="max-height:80vh;">
-<div class="px-4 py-3 bg-slate-50 border-b border-slate-200 flex items-center gap-2.5">
-<span class="material-icons text-indigo-600 text-xl">search</span>
-<input type="text" id="gspot-input" oninput="renderGlobalSpotlightResults()" placeholder="İşlem, liman, ürün, tutar (>50) veya not ara..." class="flex-1 bg-transparent outline-none text-sm font-bold text-slate-800 placeholder-slate-400">
-<span id="gspot-count" class="text-[11px] font-extrabold text-slate-500 whitespace-nowrap"></span>
-<button type="button" onclick="closeGlobalSpotlight()" class="w-7 h-7 rounded-lg bg-slate-200 hover:bg-slate-300 text-slate-700 font-bold text-xs flex items-center justify-center">✕</button>
-</div>
-<div id="gspot-chips" class="px-4 py-2 border-b border-slate-100 flex flex-wrap gap-1.5 bg-white"></div>
-<div id="gspot-results" class="p-3 overflow-y-auto space-y-2 flex-1 bg-white"></div>
-</div>
-</div>
-<div id="finpro-nav-flyout" class="hidden" style="position:fixed;z-index:9999;width:236px;background:#1e293b;color:#f8fafc;border:1.5px solid #38bdf8;border-radius:12px;padding:10px;box-shadow:0 14px 32px rgba(15,23,42,0.42);"></div>
-</body></html>`);
+w.document.write(`<!DOCTYPE html><html lang="tr"><head><meta charset="UTF-8"><title>Envanter & Kayıp Bagaj Raporu</title><style>body{font-family:sans-serif;padding:24px;color:#0f172a}table{width:100%;border-collapse:collapse;margin-bottom:16px}th,td{border:1px solid #cbd5e1;padding:6px 8px;font-size:12px}th{background:#f1f5f9}</style></head><body><h2>Bavul Organizatörü • Envanter & Kayıp Bagaj Raporu</h2>${bodyHtml}</body></html>`);
 w.document.close();
 w.print();
 });
@@ -14434,7 +14422,7 @@ renderVaultDocs();
 async function exportVaultBackup() {
 try {
 const docs = await getAllVaultDocs();
-const payload = { version: 'V.11.61', exportedAt: new Date().toISOString(), userProfile, docs };
+const payload = { version: 'V.11.62', exportedAt: new Date().toISOString(), userProfile, docs };
 const blob = new Blob([JSON.stringify(payload)], { type: 'application/json' });
 const url = URL.createObjectURL(blob);
 const a = document.createElement('a');
@@ -14473,13 +14461,13 @@ const routeCount = Array.isArray(knownRoutes) ? knownRoutes.length : 0;
 const portCount = Array.isArray(knownPorts) ? knownPorts.length : 0;
 const favCount = Array.isArray(favTemplates) ? favTemplates.length : 0;
 const todayFmt = fmtTrDateShort(dateToStr(new Date()));
-openFinProPdfModal('FinPro V.11.61 - Kullanım Kılavuzu', `
+openFinProPdfModal('FinPro V.11.62 - Kullanım Kılavuzu', `
 <div class="hero">
 <div>
 <div style="font-size:17px;font-weight:800;">FinPro • Otomatik Kullanım Kılavuzu</div>
 <div style="font-size:10px;color:#bae6fd;margin-top:3px;">Aktif Kurulum: ${catCount} Kategori • ${routeCount} Cruise • ${portCount} Liman • ${favCount} Favori Şablon • Tarih: ${todayFmt}</div>
 </div>
-<div style="background:rgba(16,185,129,0.22);border:1px solid rgba(110,231,183,0.55);padding:4px 10px;border-radius:99px;font-size:10px;font-weight:800;">V.11.61</div>
+<div style="background:rgba(16,185,129,0.22);border:1px solid rgba(110,231,183,0.55);padding:4px 10px;border-radius:99px;font-size:10px;font-weight:800;">V.11.62</div>
 </div>
 <div class="sec">
 <div class="sec-hdr"><span class="sec-title">1. Dashboard &amp; Hızlı Kontrol Merkezi</span><span class="sec-tag">Ana Ekran</span></div>
@@ -15835,7 +15823,7 @@ e.target.value = '';
 window.addEventListener('online', () => { if (document.getElementById('view-goldsilver')?.classList.contains('active')) renderTvHybridChart(); });
 window.addEventListener('offline', () => { if (document.getElementById('view-goldsilver')?.classList.contains('active')) { tvHybridState.mode = 'offline'; renderTvHybridChart(); } });
 
-        // ==================== V.11.61: 5 SAYFALIK DETAYLI KONTRAT KAPANIŞ RAPORU (PDF) ====================
+        // ==================== V.11.62: 5 SAYFALIK DETAYLI KONTRAT KAPANIŞ RAPORU (PDF) ====================
         
         function calcContractFatigueStats(shipArg, startArg, endArg, focusYm) {
             const shipName = (shipArg || (typeof safakData !== 'undefined' && safakData.name) || (document.getElementById('global-ship')?.value) || 'TÜM GEMİLER').trim();
@@ -16818,5 +16806,19 @@ return `<tr style="background:#fffbeb;"><td><b>🪙 Altın (${gsSt.gold.grams.to
 <div id="pdd-body" class="p-4 overflow-y-auto space-y-2.5 bg-slate-50"></div>
 </div>
 </div>
+
+<div id="global-spotlight-modal" class="fixed inset-0 hidden items-start justify-center p-4 pt-12 sm:pt-20" style="z-index:75;background:rgba(15,23,42,0.72);backdrop-filter:blur(4px);" onclick="if(event.target===this) closeGlobalSpotlight()">
+<div class="bg-white w-full max-w-2xl rounded-2xl shadow-2xl overflow-hidden border border-slate-200 flex flex-col" style="max-height:80vh;">
+<div class="px-4 py-3 bg-slate-50 border-b border-slate-200 flex items-center gap-2.5">
+<span class="material-icons text-indigo-600 text-xl">search</span>
+<input type="text" id="gspot-input" oninput="renderGlobalSpotlightResults()" placeholder="İşlem, liman, ürün, tutar (>50) veya not ara..." class="flex-1 bg-transparent outline-none text-sm font-bold text-slate-800 placeholder-slate-400">
+<span id="gspot-count" class="text-[11px] font-extrabold text-slate-500 whitespace-nowrap"></span>
+<button type="button" onclick="closeGlobalSpotlight()" class="w-7 h-7 rounded-lg bg-slate-200 hover:bg-slate-300 text-slate-700 font-bold text-xs flex items-center justify-center">✕</button>
+</div>
+<div id="gspot-chips" class="px-4 py-2 border-b border-slate-100 flex flex-wrap gap-1.5 bg-white"></div>
+<div id="gspot-results" class="p-3 overflow-y-auto space-y-2 flex-1 bg-white"></div>
+</div>
+</div>
+<div id="finpro-nav-flyout" class="hidden" style="position:fixed;z-index:9999;width:236px;background:#1e293b;color:#f8fafc;border:1.5px solid #38bdf8;border-radius:12px;padding:10px;box-shadow:0 14px 32px rgba(15,23,42,0.42);"></div>
 </body>
 </html>
