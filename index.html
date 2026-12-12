@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="theme-color" content="#0f172a">
-<title>FinPro (V.11.78) - Platin</title>
+<title>FinPro (V.11.79) - Platin</title>
 <link rel="manifest" href="./manifest.json">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -154,6 +154,7 @@ body.finpro-nav-bottom #sidebar-nav .finpro-nav-acc-box {
   --fp-ind-num: 18px;
   --fp-btn-h: 38px;
   --fp-btn-svg: 18px;
+  --fp-btn-font: 12px;
 }
 #view-dashboard.active{display:flex;flex-direction:column;}
 #view-dashboard{font-size:var(--fp-body-size);}
@@ -176,10 +177,15 @@ body.finpro-nav-bottom #sidebar-nav .finpro-nav-acc-box {
 }
 #dash-fav-buttons button, #dash-custom-buttons .fp-custom-btn{
   min-height:var(--fp-btn-h);
+  font-size:var(--fp-btn-font);
 }
 #dash-fav-buttons svg, #dash-custom-buttons .fp-custom-btn svg{
   width:var(--fp-btn-svg);height:var(--fp-btn-svg);
 }
+#dash-custom-buttons .fp-custom-btn.fp-sz-xl{min-height:max(68px, var(--fp-btn-h));font-size:max(16px, var(--fp-btn-font));padding:12px 20px;}
+#dash-custom-buttons .fp-custom-btn.fp-sz-xl svg{width:max(24px, var(--fp-btn-svg));height:max(24px, var(--fp-btn-svg));}
+#dash-custom-buttons .fp-custom-btn.fp-sz-xxl{min-height:max(84px, var(--fp-btn-h));font-size:max(18px, var(--fp-btn-font));padding:14px 24px;}
+#dash-custom-buttons .fp-custom-btn.fp-sz-xxl svg{width:max(30px, var(--fp-btn-svg));height:max(30px, var(--fp-btn-svg));}
 @keyframes fpPulseWarn{0%,100%{box-shadow:0 0 0 0 rgba(239,68,68,0.42);}50%{box-shadow:0 0 0 7px rgba(239,68,68,0);}}
 .fp-smart-pulse{animation:fpPulseWarn 1.8s infinite;border-color:#ef4444 !important;}
 .fp-smart-ind-alert{border:2px solid #ef4444 !important;background:#fef2f2 !important;}
@@ -217,7 +223,7 @@ html[data-fp-has-accent="1"] #dash-cal-title-txt .material-icons{color:var(--fp-
 <h1 class="font-bold text-2xl text-white tracking-wide truncate flex items-center">
 <span class="material-icons mr-2 text-blue-500">account_balance_wallet</span>Fin<span class="text-blue-500">Pro</span>
 </h1>
-<p class="text-[10px] text-blue-400 mt-0.5 uppercase tracking-widest font-bold flex items-center">V.11.78 <span class="font-extrabold ml-1" style="color:#fde047;">(Platin • Pt)</span></p>
+<p class="text-[10px] text-blue-400 mt-0.5 uppercase tracking-widest font-bold flex items-center">V.11.79 <span class="font-extrabold ml-1" style="color:#fde047;">(Platin • Pt)</span></p>
 </div>
 <button onclick="toggleSidebar()" class="text-slate-400 hover:text-white p-1 rounded hover:bg-slate-700"><span class="material-icons">menu</span></button>
 </div>
@@ -669,9 +675,12 @@ html[data-fp-has-accent="1"] #dash-cal-title-txt .material-icons{color:var(--fp-
         <label class="block text-[10px] font-extrabold text-slate-600 uppercase mb-1">3. Boyut &amp; Görünüm</label>
         <div class="flex gap-1.5">
           <select id="td-btn-size" onchange="renderCustomBtnPreview()" class="w-1/2 border border-slate-300 rounded-lg px-2 py-1.5 text-xs font-bold bg-white">
-            <option value="sm">Küçük (32px)</option>
+            <option value="xs">Çok Küçük (28px)</option>
+            <option value="sm">Küçük (34px)</option>
             <option value="md" selected>Orta (42px)</option>
             <option value="lg">Büyük (54px)</option>
+            <option value="xl">Çok Büyük (68px)</option>
+            <option value="xxl">Dev Kart (84px)</option>
           </select>
           <select id="td-btn-mode" onchange="renderCustomBtnPreview()" class="w-1/2 border border-slate-300 rounded-lg px-2 py-1.5 text-xs font-bold bg-white">
             <option value="full" selected>İkon+Ad+Fiyat</option>
@@ -821,6 +830,7 @@ html[data-fp-has-accent="1"] #dash-cal-title-txt .material-icons{color:var(--fp-
 <span class="flex items-center"><span class="text-amber-500 font-black mr-0.5">★</span> Kilometre</span>
 <span class="flex items-center"><span class="text-emerald-500 font-black mr-0.5">★</span> Harcamasız</span>
 <span class="flex items-center"><span class="mr-0.5">🧳</span> Bavul SKT</span>
+<span class="flex items-center"><span class="mr-0.5">🧺</span> Laundry</span>
 </div>
 <div id="dash-cal-today-box" style="margin-top:6px;padding:6px;border-radius:10px;background:rgba(255,255,255,0.84);border:1px solid rgba(255,255,255,0.95);">
 <p class="text-[8px] font-black text-slate-500 uppercase tracking-wider mb-1.5 flex items-center justify-between">Bugün <span id="dash-today-date" class="text-slate-600 normal-case"></span></p>
@@ -2664,7 +2674,7 @@ if (Object.keys(mainData).length > 0) zipFiles.push({ name: 'finpro-ana-veri.jso
 if (gsPayload) zipFiles.push({ name: 'finpro-altin-gumus.json', content: JSON.stringify(gsPayload, null, 2) });
 if (bavulPayload) zipFiles.push({ name: 'finpro-bavul.json', content: JSON.stringify(bavulPayload, null, 2) });
 if (vaultPayload) zipFiles.push({ name: 'finpro-evrak-kasasi.json', content: JSON.stringify(vaultPayload, null, 2) });
-zipFiles.push({ name: 'yedek-bilgi.txt', content: `FinPro V.11.78 Yedek Paketi\nTarih: ${new Date().toISOString()}\nModuller: ${[...selected].join(', ')}\n` });
+zipFiles.push({ name: 'yedek-bilgi.txt', content: `FinPro V.11.79 Yedek Paketi\nTarih: ${new Date().toISOString()}\nModuller: ${[...selected].join(', ')}\n` });
 const blob = buildFinProZip(zipFiles);
 const fileName = `finpro-yedek-${todayStr}.zip`;
 closeBackupExportModal();
@@ -2775,7 +2785,7 @@ return;
 }
 try {
 const wb = new ExcelJS.Workbook();
-wb.creator = 'FinPro V.11.78 Master';
+wb.creator = 'FinPro V.11.79 Master';
 wb.created = new Date();
 const headerFont = { bold: true, color: { argb: 'FFFFFFFF' } };
 const usdFmt = '"$"#,##0.00';
@@ -2785,7 +2795,7 @@ const wsDash = wb.addWorksheet('Dashboard');
 wsDash.columns = [{ width: 4 }, { width: 34 }, { width: 24 }, { width: 26 }];
 wsDash.mergeCells('B2:D2');
 const titleCell = wsDash.getCell('B2');
-titleCell.value = 'FINPRO V.11.78 - MASTER FİNANSAL RAPOR';
+titleCell.value = 'FINPRO V.11.79 - MASTER FİNANSAL RAPOR';
 titleCell.font = { size: 15, bold: true, color: { argb: 'FFFFFFFF' } };
 titleCell.fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: 'FF0F172A' } };
 titleCell.alignment = { vertical: 'middle', horizontal: 'center' };
@@ -3032,7 +3042,7 @@ const fileName = `FinPro_V11.5_Master_Export_${dateToStr(new Date())}.xlsx`;
 if (navigator.canShare) {
 const file = new File([blob], fileName, { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' });
 if (navigator.canShare({ files: [file] })) {
-try { await navigator.share({ files: [file], title: 'FinPro V.11.78 Gelişmiş Excel Raporu' }); setTimeout(restoreBtn, 400); return; } catch (e) {}
+try { await navigator.share({ files: [file], title: 'FinPro V.11.79 Gelişmiş Excel Raporu' }); setTimeout(restoreBtn, 400); return; } catch (e) {}
 }
 }
 const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = fileName;
@@ -8178,6 +8188,7 @@ if(isNaN(contractStart) || isNaN(contractEnd)) { contractStart = null; contractE
 const milestones = getContractMilestones();
 const pcMap = getPersonalCountdownsMap();
 const bavulCal = getBavulCalendarSummary();
+const laundryCal = typeof getLaundryCalendarSummary === 'function' ? getLaundryCalendarSummary() : { dueByDate: {}, givenByDate: {}, activeRecords: [] };
 const noSpendInfo = getNoSpendStreakInfo();
 const today = new Date(); today.setHours(0,0,0,0);
 const tId = getCalThemeId();
@@ -8274,6 +8285,16 @@ const dayEvents = getEventsForDate(dateStr, cellDate);
 let dotsHtml = '';
 if(skts && skts.length && !msBadge) {
 msBadge = `<span class="absolute top-0 right-0.5 text-[7px] leading-none">🧳</span>`;
+}
+const lDue = laundryCal.dueByDate[dateStr] || [];
+const lGiven = laundryCal.givenByDate[dateStr] || [];
+if (lDue.length) {
+  titleParts.push('🧺 Laundry Teslim: ' + lDue.map(x => x.totalQty + ' parça').join(', '));
+  if (!isToday) cellClasses += ' ring-1 ring-cyan-500';
+  if (!msBadge) msBadge = `<span class="absolute top-0 right-0.5 text-[7px] leading-none">🧺</span>`;
+} else if (lGiven.length) {
+  titleParts.push('🧺 Laundry Verildi: ' + lGiven.map(x => x.totalQty + ' parça').join(', '));
+  if (!msBadge) msBadge = `<span class="absolute top-0 right-0.5 text-[7px] leading-none">🧺</span>`;
 }
 const vaultNotesToday = dayEvents.filter(e => e.isVaultNote);
 if(vaultNotesToday.length > 0 && !msBadge) {
@@ -8546,6 +8567,7 @@ if(isNaN(contractStart) || isNaN(contractEnd)) { contractStart = null; contractE
 const milestones = getContractMilestones();
 const pcMap = getPersonalCountdownsMap();
 const bavulCal = getBavulCalendarSummary();
+const laundryCal = typeof getLaundryCalendarSummary === 'function' ? getLaundryCalendarSummary() : { dueByDate: {}, givenByDate: {}, activeRecords: [] };
 const noSpendInfo = getNoSpendStreakInfo();
 const today = new Date(); today.setHours(0,0,0,0);
 const dailyFin = {};
@@ -8602,7 +8624,11 @@ const skts = bavulCal.sktByDate[dateStr] || [];
 const sktBadges = skts.slice(0, 1).map(s => `<div class="text-[8px] font-bold truncate px-1 py-0.5 rounded ${s.isVaultDoc ? 'bg-sky-100 text-sky-800' : 'bg-amber-100 text-amber-800'}">${s.isVaultDoc ? '🪪' : '🧳'} SKT: ${s.name}</div>`).join('');
 const pcs = pcMap[dateStr] || [];
 const pcBadges = pcs.slice(0, 1).map(p => { const st = PC_COLORS[p.color] || PC_COLORS.sky; return `<div class="flex items-center gap-1 text-[9px] font-bold truncate ${isToday ? 'text-white' : st.text}"><span class="w-1.5 h-1.5 rounded-full flex-shrink-0 ${st.dot}"></span><span class="truncate">📌 ${p.title}</span></div>`; }).join('');
-const evBadges = sktBadges + pcBadges + dayEvents.slice(0, 2).map(e => `<div class="flex items-center gap-1 text-[9px] font-semibold truncate ${isToday ? 'text-white/95' : 'text-slate-700'}"><span class="w-1.5 h-1.5 rounded-full flex-shrink-0 ${EVENT_DOT_COLORS[e.color] || 'bg-slate-400'}"></span><span class="truncate">${e.title}</span></div>`).join('') + (dayEvents.length > 2 ? `<div class="text-[8px] font-bold opacity-75">+${dayEvents.length - 2} etkinlik</div>` : '');
+const lDueLg = laundryCal.dueByDate[dateStr] || [];
+const lGivenLg = laundryCal.givenByDate[dateStr] || [];
+const laundryLgBadges = lDueLg.slice(0, 1).map(l => `<div class="text-[8px] font-bold truncate px-1 py-0.5 rounded bg-cyan-100 text-cyan-900">🧺 Teslim (${l.totalQty} Parça)</div>`).join('')
+  + (!lDueLg.length ? lGivenLg.slice(0, 1).map(l => `<div class="text-[8px] font-bold truncate px-1 py-0.5 rounded bg-slate-100 text-slate-700">🧺 Verildi (${l.totalQty} Parça)</div>`).join('') : '');
+const evBadges = sktBadges + laundryLgBadges + pcBadges + dayEvents.slice(0, 2).map(e => `<div class="flex items-center gap-1 text-[9px] font-semibold truncate ${isToday ? 'text-white/95' : 'text-slate-700'}"><span class="w-1.5 h-1.5 rounded-full flex-shrink-0 ${EVENT_DOT_COLORS[e.color] || 'bg-slate-400'}"></span><span class="truncate">${e.title}</span></div>`).join('') + (dayEvents.length > 2 ? `<div class="text-[8px] font-bold opacity-75">+${dayEvents.length - 2} etkinlik</div>` : '');
 let finHtml = '';
 if(fin) {
 finHtml = `<div class="flex items-center justify-between gap-1 text-[9px] font-black pt-1 border-t ${isToday ? 'border-white/20' : 'border-slate-200/70'}">
@@ -8722,6 +8748,26 @@ return `<div class="flex items-center justify-between p-2 rounded-lg border ${st
 </div>`;
 }).join('');
 }
+function getLaundryCalendarSummary() {
+  const dueByDate = {};
+  const givenByDate = {};
+  const activeRecords = [];
+  const list = (typeof laundryState !== 'undefined' && laundryState && Array.isArray(laundryState.records)) ? laundryState.records : [];
+  list.forEach(r => {
+    if (!r) return;
+    if (r.date) {
+      if (!givenByDate[r.date]) givenByDate[r.date] = [];
+      givenByDate[r.date].push(r);
+    }
+    if (!r.pickedUp && r.dueDate) {
+      if (!dueByDate[r.dueDate]) dueByDate[r.dueDate] = [];
+      dueByDate[r.dueDate].push(r);
+      activeRecords.push(r);
+    }
+  });
+  return { dueByDate, givenByDate, activeRecords };
+}
+
 function getBavulCalendarSummary() {
 let data = null;
 if (typeof window.getBavulCalendarData === 'function') {
@@ -8821,6 +8867,12 @@ if(diffMs >= 0 && diffMs <= 14) {
 contractInfo += `<div class="flex items-center justify-between text-[8px] leading-tight pb-1 mb-1 border-b"><span class="flex items-center font-bold text-amber-600"><span class="mr-1">${ms.icon}</span>${ms.label}</span><span class="font-black text-amber-600 flex-shrink-0 ml-1">${diffMs === 0 ? 'Bugün!' : diffMs + ' gün'}</span></div>`;
 }
 }
+const lCalUp = typeof getLaundryCalendarSummary === 'function' ? getLaundryCalendarSummary() : { activeRecords: [] };
+lCalUp.activeRecords.forEach(lr => {
+  const diffL = Math.round((parseYMD(lr.dueDate) - today) / 86400000);
+  const tagL = diffL < 0 ? 'Gecikti!' : (diffL === 0 ? 'Bugün!' : diffL + ' gün');
+  contractInfo += `<div onclick="switchTab('laundry', document.getElementById('nav-laundry'))" class="flex items-center justify-between text-[8px] leading-tight pb-1 mb-1 border-b cursor-pointer hover:bg-cyan-50 rounded px-0.5"><span class="flex items-center font-bold text-cyan-800 truncate"><span class="mr-1">🧺</span>Laundry Teslim (${lr.totalQty} Parça)</span><span class="font-black ${diffL<=0?'text-rose-600':'text-cyan-700'} flex-shrink-0 ml-1">${tagL}</span></div>`;
+});
 const bCal = getBavulCalendarSummary();
 if(bCal.totalItems > 0) {
 contractInfo += `<div onclick="switchTab('luggage', document.getElementById('nav-luggage'))" class="flex items-center justify-between text-[8px] leading-tight pb-1 mb-1 border-b cursor-pointer hover:bg-sky-50 rounded px-0.5"><span class="flex items-center font-bold text-sky-700"><span class="mr-1">🧳</span>Bavul Hazırlık (${bCal.totalKg.toFixed(1)} kg)</span><span class="font-black text-sky-600 flex-shrink-0 ml-1">${bCal.packedItems}/${bCal.totalItems} (%${bCal.pct})</span></div>`;
@@ -8881,8 +8933,13 @@ const sktBanner = sktsHere.map(s => s.isVaultDoc
 ? `<div class="flex items-center justify-between gap-2 bg-sky-50 border border-sky-300 text-sky-800 rounded-lg px-3 py-2 text-xs font-bold mb-2"><span>🪪 Evrak SKT: ${s.name}</span><button onclick="document.getElementById('event-modal').classList.add('hidden'); openProfileVaultModal()" class="underline text-[11px] flex-shrink-0">Evrak Kasası</button></div>`
 : `<div class="flex items-center justify-between gap-2 bg-amber-50 border border-amber-300 text-amber-800 rounded-lg px-3 py-2 text-xs font-bold mb-2"><span>🧳 Bavul SKT: ${s.name} (${s.suitcaseName} • ${s.packetCode || ''})</span><button onclick="document.getElementById('event-modal').classList.add('hidden'); switchTab('luggage', document.getElementById('nav-luggage'))" class="underline text-[11px] flex-shrink-0">Bavula Git</button></div>`).join('');
 const bavulQuickBar = bCalM.totalItems > 0 ? `<div class="flex items-center justify-between bg-slate-100 border border-slate-200 text-slate-700 rounded-lg px-3 py-2 text-xs font-semibold mb-2"><span>🧳 Bavul: ${bCalM.packedItems}/${bCalM.totalItems} hazır (%${bCalM.pct}) • ${bCalM.totalKg.toFixed(1)} kg</span><button onclick="document.getElementById('event-modal').classList.add('hidden'); switchTab('luggage', document.getElementById('nav-luggage'))" class="text-sky-700 font-bold underline">Aç</button></div>` : '';
+const lCalM = typeof getLaundryCalendarSummary === 'function' ? getLaundryCalendarSummary() : { dueByDate: {}, givenByDate: {} };
+const lDueHere = lCalM.dueByDate[eventModalDate] || [];
+const lGivenHere = lCalM.givenByDate[eventModalDate] || [];
+const laundryBanner = lDueHere.map(l => `<div class="flex items-center justify-between gap-2 bg-cyan-50 border border-cyan-300 text-cyan-900 rounded-lg px-3 py-2 text-xs font-bold mb-2"><span>🧺 Laundry Teslim Günü (${l.totalQty} Parça)</span><button onclick="document.getElementById('event-modal').classList.add('hidden'); switchTab('laundry', document.getElementById('nav-laundry'))" class="underline text-[11px] flex-shrink-0">Laundry Aç</button></div>`).join('')
+  + lGivenHere.map(l => `<div class="flex items-center justify-between gap-2 bg-slate-100 border border-slate-300 text-slate-800 rounded-lg px-3 py-2 text-xs font-bold mb-2"><span>🧺 Laundry Verildi (${l.totalQty} Parça${l.pickedUp?' • Alındı':''})</span><button onclick="document.getElementById('event-modal').classList.add('hidden'); switchTab('laundry', document.getElementById('nav-laundry'))" class="underline text-[11px] flex-shrink-0">Laundry Aç</button></div>`).join('');
 const dayEvents = getEventsForDate(eventModalDate, cellDate);
-if(dayEvents.length === 0) { list.innerHTML = msBanner + pcBanner + sktBanner + bavulQuickBar + '<p class="text-xs text-slate-400 italic">Bu günde henüz etkinlik yok.</p>'; return; }
+if(dayEvents.length === 0) { list.innerHTML = msBanner + pcBanner + laundryBanner + sktBanner + bavulQuickBar + '<p class="text-xs text-slate-400 italic">Bu günde henüz etkinlik yok.</p>'; return; }
 list.innerHTML = msBanner + pcBanner + sktBanner + bavulQuickBar + dayEvents.map(e => {
 const recLabel = e.recurring ? ` <span class="text-[9px] text-slate-400 font-bold uppercase ml-1">(her ${getEventIntervalDays(e)} günde${e.repeatUntil ? ', ' + e.repeatUntil + "'e kadar" : ', süresiz'})</span>` : '';
 if (e.isVaultNote) {
@@ -9917,11 +9974,11 @@ const m = String(v || '').match(/V\.(\d+)/i);
 const maj = m ? parseInt(m[1], 10) : 11;
 return FINPRO_MAJOR_ELEMENTS[maj] || FINPRO_MAJOR_ELEMENTS[11];
 }
-const FINPRO_CURRENT_VER = 'V.11.78';
+const FINPRO_CURRENT_VER = 'V.11.79';
 const DB_LAST_SEEN_VER = 'finApp_LastSeenVersion';
 const FINPRO_CHANGELOG = [
 {
-ver: 'V.11.78',
+ver: 'V.11.79',
 title: 'Yana Açılan Menü & Tema Seçenekleri Onarımı',
 newFeatures: [],
 design: [],
@@ -10301,9 +10358,9 @@ if (toast) toast.classList.remove('hidden');
 <div class="px-5 py-4 text-white flex items-center justify-between shrink-0" style="background:linear-gradient(135deg,#0f172a 0%,#0369a1 55%,#0f766e 100%);">
 <div>
 <div class="text-[10px] font-extrabold uppercase tracking-wider text-sky-200">Güncelleme Tamamlandı</div>
-<h3 id="wn-modal-title" class="text-base font-black mt-0.5">🚀 FinPro V.11.78 (Platin) Yayında!</h3>
+<h3 id="wn-modal-title" class="text-base font-black mt-0.5">🚀 FinPro V.11.79 (Platin) Yayında!</h3>
 </div>
-<span id="wn-modal-ver" class="px-2.5 py-1 rounded-full text-[11px] font-black" style="background:rgba(255,255,255,0.18);">V.11.78</span>
+<span id="wn-modal-ver" class="px-2.5 py-1 rounded-full text-[11px] font-black" style="background:rgba(255,255,255,0.18);">V.11.79</span>
 </div>
 <div id="wn-modal-body" class="p-4 sm:p-5 overflow-y-auto space-y-3"></div>
 <div class="px-5 py-3 bg-slate-50 border-t border-slate-200 flex items-center justify-between shrink-0">
@@ -15728,7 +15785,7 @@ renderVaultDocs();
 async function exportVaultBackup() {
 try {
 const docs = await getAllVaultDocs();
-const payload = { version: 'V.11.78', exportedAt: new Date().toISOString(), userProfile, docs };
+const payload = { version: 'V.11.79', exportedAt: new Date().toISOString(), userProfile, docs };
 const blob = new Blob([JSON.stringify(payload)], { type: 'application/json' });
 const url = URL.createObjectURL(blob);
 const a = document.createElement('a');
@@ -15767,13 +15824,13 @@ const routeCount = Array.isArray(knownRoutes) ? knownRoutes.length : 0;
 const portCount = Array.isArray(knownPorts) ? knownPorts.length : 0;
 const favCount = Array.isArray(favTemplates) ? favTemplates.length : 0;
 const todayFmt = fmtTrDateShort(dateToStr(new Date()));
-openFinProPdfModal('FinPro V.11.78 - Kullanım Kılavuzu', `
+openFinProPdfModal('FinPro V.11.79 - Kullanım Kılavuzu', `
 <div class="hero">
 <div>
 <div style="font-size:17px;font-weight:800;">FinPro • Otomatik Kullanım Kılavuzu</div>
 <div style="font-size:10px;color:#bae6fd;margin-top:3px;">Aktif Kurulum: ${catCount} Kategori • ${routeCount} Cruise • ${portCount} Liman • ${favCount} Favori Şablon • Tarih: ${todayFmt}</div>
 </div>
-<div style="background:rgba(16,185,129,0.22);border:1px solid rgba(110,231,183,0.55);padding:4px 10px;border-radius:99px;font-size:10px;font-weight:800;">V.11.78</div>
+<div style="background:rgba(16,185,129,0.22);border:1px solid rgba(110,231,183,0.55);padding:4px 10px;border-radius:99px;font-size:10px;font-weight:800;">V.11.79</div>
 </div>
 <div class="sec">
 <div class="sec-hdr"><span class="sec-title">1. Dashboard &amp; Hızlı Kontrol Merkezi</span><span class="sec-tag">Ana Ekran</span></div>
@@ -17129,7 +17186,7 @@ e.target.value = '';
 window.addEventListener('online', () => { if (document.getElementById('view-goldsilver')?.classList.contains('active')) renderTvHybridChart(); });
 window.addEventListener('offline', () => { if (document.getElementById('view-goldsilver')?.classList.contains('active')) { tvHybridState.mode = 'offline'; renderTvHybridChart(); } });
 
-        // ==================== V.11.78: 5 SAYFALIK DETAYLI KONTRAT KAPANIŞ RAPORU (PDF) ====================
+        // ==================== V.11.79: 5 SAYFALIK DETAYLI KONTRAT KAPANIŞ RAPORU (PDF) ====================
         
         function calcContractFatigueStats(shipArg, startArg, endArg, focusYm) {
             const shipName = (shipArg || (typeof safakData !== 'undefined' && safakData.name) || (document.getElementById('global-ship')?.value) || 'TÜM GEMİLER').trim();
@@ -18750,6 +18807,7 @@ function confirmLaundryForm() {
   renderLaundryView();
   renderDashboardLaundryAlert();
   updateLaundryMenuBadge();
+  try { if (typeof renderDashCalendar === 'function') renderDashCalendar(); } catch (e) {}
 }
 
 function updateLaundryMenuBadge() {
@@ -18978,7 +19036,8 @@ function getDefaultThemeDesignerState() {
       indCols: 3,
       indNum: 18,
       btnH: 38,
-      btnSvg: 18
+      btnSvg: 18,
+      btnFont: 12
     },
     smartRules: {
       laundryDuePulse: true,
@@ -19027,6 +19086,7 @@ function applyThemeDesigner() {
   r.setProperty('--fp-ind-num', (v.indNum || 18) + 'px');
   r.setProperty('--fp-btn-h', (v.btnH || 38) + 'px');
   r.setProperty('--fp-btn-svg', (v.btnSvg || 18) + 'px');
+  r.setProperty('--fp-btn-font', (v.btnFont || 12) + 'px');
 
   const order = themeDesignerState.sectionOrder || getDefaultThemeDesignerState().sectionOrder;
   const hidden = new Set(themeDesignerState.hiddenSections || []);
@@ -19120,9 +19180,9 @@ function applySmartRulesToDashboard() {
 function applyThemePreset(name) {
   themeDesignerState.preset = name;
   if (name === 'compact') {
-    themeDesignerState.vars = { bodySize: 13, cardPad: 11, cardRad: 10, alertScale: 92, calCellH: 30, calMarker: 8, indCols: 3, indNum: 15, btnH: 32, btnSvg: 15 };
+    themeDesignerState.vars = { bodySize: 13, cardPad: 11, cardRad: 10, alertScale: 92, calCellH: 30, calMarker: 8, indCols: 3, indNum: 15, btnH: 32, btnSvg: 15, btnFont: 11 };
   } else if (name === 'ipad') {
-    themeDesignerState.vars = { bodySize: 15, cardPad: 20, cardRad: 16, alertScale: 108, calCellH: 46, calMarker: 11, indCols: 3, indNum: 21, btnH: 46, btnSvg: 21 };
+    themeDesignerState.vars = { bodySize: 15, cardPad: 20, cardRad: 16, alertScale: 108, calCellH: 46, calMarker: 11, indCols: 3, indNum: 21, btnH: 46, btnSvg: 21, btnFont: 14 };
   } else {
     themeDesignerState.vars = getDefaultThemeDesignerState().vars;
   }
@@ -19191,8 +19251,9 @@ function renderThemeDesignerPanel() {
       { k: 'calMarker', label: 'Takvim İkon/Sayı Boyutu', min: 7, max: 13, step: 1, unit: 'px' },
       { k: 'indCols', label: 'İndikatör Kolon Sayısı', min: 1, max: 4, step: 1, unit: ' Kolon' },
       { k: 'indNum', label: 'İndikatör Rakam Boyutu', min: 14, max: 26, step: 1, unit: 'px' },
-      { k: 'btnH', label: 'Dashboard Buton Yüksekliği', min: 30, max: 58, step: 2, unit: 'px' },
-      { k: 'btnSvg', label: 'Buton SVG Boyutu', min: 14, max: 28, step: 1, unit: 'px' }
+      { k: 'btnH', label: 'Dashboard Buton Yüksekliği', min: 28, max: 96, step: 2, unit: 'px' },
+      { k: 'btnSvg', label: 'Buton SVG Boyutu', min: 14, max: 44, step: 1, unit: 'px' },
+      { k: 'btnFont', label: 'Buton Yazı Boyutu', min: 10, max: 22, step: 1, unit: 'px' }
     ];
     slidersBox.innerHTML = defs.map(d => {
       const val = v[d.k] ?? 14;
@@ -19336,6 +19397,7 @@ function renderDraftActionsList() {
           <option value="INCOME" ${a.txType==='INCOME'?'selected':''}>Gelir</option>
         </select>
         <input type="text" value="${esc(a.category || '')}" oninput="_tdDraftActions[${idx}].category=this.value" placeholder="Kategori" class="w-28 border border-slate-300 rounded px-1.5 py-0.5 text-[11px] font-bold">
+        <input type="text" value="${esc(a.subCategory || '')}" oninput="_tdDraftActions[${idx}].subCategory=this.value" placeholder="Alt Grup (ör. Şişe Su)" class="w-28 border border-slate-300 rounded px-1.5 py-0.5 text-[11px] font-bold">
         <input type="number" step="0.01" value="${Number(a.price)||0}" oninput="_tdDraftActions[${idx}].price=parseFloat(this.value)||0" placeholder="$" class="w-16 border border-slate-300 rounded px-1.5 py-0.5 text-[11px] font-bold">
         <label class="text-[10px] font-bold flex items-center gap-1"><input type="checkbox" ${a.askQty?'checked':''} onchange="_tdDraftActions[${idx}].askQty=this.checked">Adet Sor</label>
       </div>`;
@@ -19388,14 +19450,24 @@ function getThemeColorsForCustomBtn(theme, hex) {
 
 function buildCustomBtnHtml(btn, isPreview) {
   const c = getThemeColorsForCustomBtn(btn.theme, btn.hex || '#0284c7');
-  const pad = btn.size === 'lg' ? 'px-4 py-2.5 text-sm' : (btn.size === 'sm' ? 'px-2.5 py-1 text-[11px]' : 'px-3.5 py-1.5 text-xs');
-  const rad = btn.size === 'lg' ? 'rounded-2xl' : 'rounded-full';
-  const svgHtml = getSvgHtmlByKey(btn.svgKey);
+  const sizeMap = {
+    xs: { pad: 'px-2 py-0.5 text-[10px]', rad: 'rounded-full', cls: 'fp-sz-xs', svgSz: 14, minH: '28px' },
+    sm: { pad: 'px-2.5 py-1 text-[11px]', rad: 'rounded-full', cls: 'fp-sz-sm', svgSz: 16, minH: '34px' },
+    md: { pad: 'px-3.5 py-1.5 text-xs', rad: 'rounded-full', cls: 'fp-sz-md', svgSz: 18, minH: '42px' },
+    lg: { pad: 'px-4 py-2.5 text-sm', rad: 'rounded-2xl', cls: 'fp-sz-lg', svgSz: 20, minH: '54px' },
+    xl: { pad: 'px-5 py-3.5 text-base', rad: 'rounded-2xl', cls: 'fp-sz-xl', svgSz: 24, minH: '68px' },
+    xxl: { pad: 'px-6 py-4 text-lg', rad: 'rounded-2xl', cls: 'fp-sz-xxl', svgSz: 30, minH: '84px' }
+  };
+  const sm = sizeMap[btn.size] || sizeMap.md;
+  const pad = sm.pad;
+  const rad = sm.rad;
+  const rawSvg = getSvgHtmlByKey(btn.svgKey);
+  const svgHtml = rawSvg.replace(/width="\d+"/, `width="${sm.svgSz}"`).replace(/height="\d+"/, `height="${sm.svgSz}"`);
   const esc = s => typeof escapeHtml === 'function' ? escapeHtml(String(s || '')) : String(s || '');
   const labelPart = btn.mode === 'icon' ? '' : `<span class="font-extrabold whitespace-nowrap">${esc(btn.label || 'Buton')}</span>`;
   const subPart = (btn.mode === 'full' && btn.sub) ? `<span class="text-[10px] font-black opacity-85 whitespace-nowrap">• ${esc(btn.sub)}</span>` : '';
   const onclickAttr = isPreview ? '' : `onclick="executeCustomDashButton('${btn.id}')"`;
-  return `<button type="button" ${onclickAttr} style="background:${c.bg};border:1.5px solid ${c.border};color:${c.text};" class="fp-custom-btn ${pad} ${rad} font-bold shadow-sm hover:opacity-90 transition inline-flex items-center gap-2">${svgHtml}${labelPart}${subPart}</button>`;
+  return `<button type="button" ${onclickAttr} style="background:${c.bg};border:1.5px solid ${c.border};color:${c.text};min-height:${sm.minH};" class="fp-custom-btn ${sm.cls} ${pad} ${rad} font-bold shadow-sm hover:opacity-90 transition inline-flex items-center gap-2">${svgHtml}${labelPart}${subPart}</button>`;
 }
 
 function getDraftCustomBtnObj() {
@@ -19558,7 +19630,7 @@ function executeCustomDashButton(id) {
 function exportThemePackageJson() {
   const pkg = {
     app: 'FinPro',
-    version: 'V.11.78',
+    version: 'V.11.79',
     themeDesignerState,
     svgCustomLibrary
   };
