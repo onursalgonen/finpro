@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="theme-color" content="#0f172a">
-<title>FinPro (V.11.80) - Platin</title>
+<title>FinPro (V.11.81) - Platin</title>
 <link rel="manifest" href="./manifest.json">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -223,7 +223,7 @@ html[data-fp-has-accent="1"] #dash-cal-title-txt .material-icons{color:var(--fp-
 <h1 class="font-bold text-2xl text-white tracking-wide truncate flex items-center">
 <span class="material-icons mr-2 text-blue-500">account_balance_wallet</span>Fin<span class="text-blue-500">Pro</span>
 </h1>
-<p class="text-[10px] text-blue-400 mt-0.5 uppercase tracking-widest font-bold flex items-center">V.11.80 <span class="font-extrabold ml-1" style="color:#fde047;">(Platin • Pt)</span></p>
+<p class="text-[10px] text-blue-400 mt-0.5 uppercase tracking-widest font-bold flex items-center">V.11.81 <span class="font-extrabold ml-1" style="color:#fde047;">(Platin • Pt)</span></p>
 </div>
 <button onclick="toggleSidebar()" class="text-slate-400 hover:text-white p-1 rounded hover:bg-slate-700"><span class="material-icons">menu</span></button>
 </div>
@@ -2674,7 +2674,7 @@ if (Object.keys(mainData).length > 0) zipFiles.push({ name: 'finpro-ana-veri.jso
 if (gsPayload) zipFiles.push({ name: 'finpro-altin-gumus.json', content: JSON.stringify(gsPayload, null, 2) });
 if (bavulPayload) zipFiles.push({ name: 'finpro-bavul.json', content: JSON.stringify(bavulPayload, null, 2) });
 if (vaultPayload) zipFiles.push({ name: 'finpro-evrak-kasasi.json', content: JSON.stringify(vaultPayload, null, 2) });
-zipFiles.push({ name: 'yedek-bilgi.txt', content: `FinPro V.11.80 Yedek Paketi\nTarih: ${new Date().toISOString()}\nModuller: ${[...selected].join(', ')}\n` });
+zipFiles.push({ name: 'yedek-bilgi.txt', content: `FinPro V.11.81 Yedek Paketi\nTarih: ${new Date().toISOString()}\nModuller: ${[...selected].join(', ')}\n` });
 const blob = buildFinProZip(zipFiles);
 const fileName = `finpro-yedek-${todayStr}.zip`;
 closeBackupExportModal();
@@ -2785,7 +2785,7 @@ return;
 }
 try {
 const wb = new ExcelJS.Workbook();
-wb.creator = 'FinPro V.11.80 Master';
+wb.creator = 'FinPro V.11.81 Master';
 wb.created = new Date();
 const headerFont = { bold: true, color: { argb: 'FFFFFFFF' } };
 const usdFmt = '"$"#,##0.00';
@@ -2795,7 +2795,7 @@ const wsDash = wb.addWorksheet('Dashboard');
 wsDash.columns = [{ width: 4 }, { width: 34 }, { width: 24 }, { width: 26 }];
 wsDash.mergeCells('B2:D2');
 const titleCell = wsDash.getCell('B2');
-titleCell.value = 'FINPRO V.11.80 - MASTER FİNANSAL RAPOR';
+titleCell.value = 'FINPRO V.11.81 - MASTER FİNANSAL RAPOR';
 titleCell.font = { size: 15, bold: true, color: { argb: 'FFFFFFFF' } };
 titleCell.fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: 'FF0F172A' } };
 titleCell.alignment = { vertical: 'middle', horizontal: 'center' };
@@ -3042,7 +3042,7 @@ const fileName = `FinPro_V11.5_Master_Export_${dateToStr(new Date())}.xlsx`;
 if (navigator.canShare) {
 const file = new File([blob], fileName, { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' });
 if (navigator.canShare({ files: [file] })) {
-try { await navigator.share({ files: [file], title: 'FinPro V.11.80 Gelişmiş Excel Raporu' }); setTimeout(restoreBtn, 400); return; } catch (e) {}
+try { await navigator.share({ files: [file], title: 'FinPro V.11.81 Gelişmiş Excel Raporu' }); setTimeout(restoreBtn, 400); return; } catch (e) {}
 }
 }
 const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = fileName;
@@ -9996,11 +9996,11 @@ const m = String(v || '').match(/V\.(\d+)/i);
 const maj = m ? parseInt(m[1], 10) : 11;
 return FINPRO_MAJOR_ELEMENTS[maj] || FINPRO_MAJOR_ELEMENTS[11];
 }
-const FINPRO_CURRENT_VER = 'V.11.80';
+const FINPRO_CURRENT_VER = 'V.11.81';
 const DB_LAST_SEEN_VER = 'finApp_LastSeenVersion';
 const FINPRO_CHANGELOG = [
 {
-ver: 'V.11.80',
+ver: 'V.11.81',
 title: 'Yana Açılan Menü & Tema Seçenekleri Onarımı',
 newFeatures: [],
 design: [],
@@ -10380,9 +10380,9 @@ if (toast) toast.classList.remove('hidden');
 <div class="px-5 py-4 text-white flex items-center justify-between shrink-0" style="background:linear-gradient(135deg,#0f172a 0%,#0369a1 55%,#0f766e 100%);">
 <div>
 <div class="text-[10px] font-extrabold uppercase tracking-wider text-sky-200">Güncelleme Tamamlandı</div>
-<h3 id="wn-modal-title" class="text-base font-black mt-0.5">🚀 FinPro V.11.80 (Platin) Yayında!</h3>
+<h3 id="wn-modal-title" class="text-base font-black mt-0.5">🚀 FinPro V.11.81 (Platin) Yayında!</h3>
 </div>
-<span id="wn-modal-ver" class="px-2.5 py-1 rounded-full text-[11px] font-black" style="background:rgba(255,255,255,0.18);">V.11.80</span>
+<span id="wn-modal-ver" class="px-2.5 py-1 rounded-full text-[11px] font-black" style="background:rgba(255,255,255,0.18);">V.11.81</span>
 </div>
 <div id="wn-modal-body" class="p-4 sm:p-5 overflow-y-auto space-y-3"></div>
 <div class="px-5 py-3 bg-slate-50 border-t border-slate-200 flex items-center justify-between shrink-0">
@@ -15807,7 +15807,7 @@ renderVaultDocs();
 async function exportVaultBackup() {
 try {
 const docs = await getAllVaultDocs();
-const payload = { version: 'V.11.80', exportedAt: new Date().toISOString(), userProfile, docs };
+const payload = { version: 'V.11.81', exportedAt: new Date().toISOString(), userProfile, docs };
 const blob = new Blob([JSON.stringify(payload)], { type: 'application/json' });
 const url = URL.createObjectURL(blob);
 const a = document.createElement('a');
@@ -15846,13 +15846,13 @@ const routeCount = Array.isArray(knownRoutes) ? knownRoutes.length : 0;
 const portCount = Array.isArray(knownPorts) ? knownPorts.length : 0;
 const favCount = Array.isArray(favTemplates) ? favTemplates.length : 0;
 const todayFmt = fmtTrDateShort(dateToStr(new Date()));
-openFinProPdfModal('FinPro V.11.80 - Kullanım Kılavuzu', `
+openFinProPdfModal('FinPro V.11.81 - Kullanım Kılavuzu', `
 <div class="hero">
 <div>
 <div style="font-size:17px;font-weight:800;">FinPro • Otomatik Kullanım Kılavuzu</div>
 <div style="font-size:10px;color:#bae6fd;margin-top:3px;">Aktif Kurulum: ${catCount} Kategori • ${routeCount} Cruise • ${portCount} Liman • ${favCount} Favori Şablon • Tarih: ${todayFmt}</div>
 </div>
-<div style="background:rgba(16,185,129,0.22);border:1px solid rgba(110,231,183,0.55);padding:4px 10px;border-radius:99px;font-size:10px;font-weight:800;">V.11.80</div>
+<div style="background:rgba(16,185,129,0.22);border:1px solid rgba(110,231,183,0.55);padding:4px 10px;border-radius:99px;font-size:10px;font-weight:800;">V.11.81</div>
 </div>
 <div class="sec">
 <div class="sec-hdr"><span class="sec-title">1. Dashboard &amp; Hızlı Kontrol Merkezi</span><span class="sec-tag">Ana Ekran</span></div>
@@ -17208,7 +17208,7 @@ e.target.value = '';
 window.addEventListener('online', () => { if (document.getElementById('view-goldsilver')?.classList.contains('active')) renderTvHybridChart(); });
 window.addEventListener('offline', () => { if (document.getElementById('view-goldsilver')?.classList.contains('active')) { tvHybridState.mode = 'offline'; renderTvHybridChart(); } });
 
-        // ==================== V.11.80: 5 SAYFALIK DETAYLI KONTRAT KAPANIŞ RAPORU (PDF) ====================
+        // ==================== V.11.81: 5 SAYFALIK DETAYLI KONTRAT KAPANIŞ RAPORU (PDF) ====================
         
         function calcContractFatigueStats(shipArg, startArg, endArg, focusYm) {
             const shipName = (shipArg || (typeof safakData !== 'undefined' && safakData.name) || (document.getElementById('global-ship')?.value) || 'TÜM GEMİLER').trim();
@@ -18832,6 +18832,58 @@ function confirmLaundryForm() {
   try { if (typeof renderDashCalendar === 'function') renderDashCalendar(); } catch (e) {}
 }
 
+function toggleLaundryPickedUp(id) {
+  if (!laundryState || !Array.isArray(laundryState.records)) return;
+  const idx = laundryState.records.findIndex(r => String(r.id) === String(id));
+  if (idx < 0) return;
+  const prevSnap = JSON.stringify(laundryState.records);
+  const rec = laundryState.records[idx];
+  rec.pickedUp = !rec.pickedUp;
+  const todayStr = typeof dateToStr === 'function' ? dateToStr(new Date()) : new Date().toISOString().substring(0, 10);
+  rec.pickedUpAt = rec.pickedUp ? todayStr : null;
+  saveLaundryState();
+  renderLaundryView();
+  renderDashboardLaundryAlert();
+  updateLaundryMenuBadge();
+  try { if (typeof renderDashCalendar === 'function') renderDashCalendar(); } catch (e) {}
+  try { if (typeof renderEventModalList === 'function' && !document.getElementById('event-modal')?.classList.contains('hidden')) renderEventModalList(); } catch (e) {}
+  if (typeof showFinProUndoToast === 'function') {
+    showFinProUndoToast(rec.pickedUp ? `Laundry teslim alındı (${rec.totalQty || 0} parça)` : 'Laundry aktife geri alındı', () => {
+      laundryState.records = JSON.parse(prevSnap);
+      saveLaundryState();
+      renderLaundryView();
+      renderDashboardLaundryAlert();
+      updateLaundryMenuBadge();
+      try { if (typeof renderDashCalendar === 'function') renderDashCalendar(); } catch (e) {}
+    });
+  }
+}
+
+function deleteLaundryRecord(id) {
+  if (!laundryState || !Array.isArray(laundryState.records)) return;
+  const idx = laundryState.records.findIndex(r => String(r.id) === String(id));
+  if (idx < 0) return;
+  const prevSnap = JSON.stringify(laundryState.records);
+  const removed = laundryState.records[idx];
+  laundryState.records.splice(idx, 1);
+  saveLaundryState();
+  renderLaundryView();
+  renderDashboardLaundryAlert();
+  updateLaundryMenuBadge();
+  try { if (typeof renderDashCalendar === 'function') renderDashCalendar(); } catch (e) {}
+  try { if (typeof renderEventModalList === 'function' && !document.getElementById('event-modal')?.classList.contains('hidden')) renderEventModalList(); } catch (e) {}
+  if (typeof showFinProUndoToast === 'function') {
+    showFinProUndoToast(`Laundry kaydı silindi (${removed.totalQty || 0} parça)`, () => {
+      laundryState.records = JSON.parse(prevSnap);
+      saveLaundryState();
+      renderLaundryView();
+      renderDashboardLaundryAlert();
+      updateLaundryMenuBadge();
+      try { if (typeof renderDashCalendar === 'function') renderDashCalendar(); } catch (e) {}
+    });
+  }
+}
+
 function updateLaundryMenuBadge() {
   const b = document.getElementById('menuLaundryPendingCount');
   if (!b) return;
@@ -19652,7 +19704,7 @@ function executeCustomDashButton(id) {
 function exportThemePackageJson() {
   const pkg = {
     app: 'FinPro',
-    version: 'V.11.80',
+    version: 'V.11.81',
     themeDesignerState,
     svgCustomLibrary
   };
