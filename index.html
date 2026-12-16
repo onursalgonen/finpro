@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="theme-color" content="#0f172a">
-<title>FinPro (V.11.81) - Platin</title>
+<title>FinPro (V.11.82) - Platin</title>
 <link rel="manifest" href="./manifest.json">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -223,7 +223,7 @@ html[data-fp-has-accent="1"] #dash-cal-title-txt .material-icons{color:var(--fp-
 <h1 class="font-bold text-2xl text-white tracking-wide truncate flex items-center">
 <span class="material-icons mr-2 text-blue-500">account_balance_wallet</span>Fin<span class="text-blue-500">Pro</span>
 </h1>
-<p class="text-[10px] text-blue-400 mt-0.5 uppercase tracking-widest font-bold flex items-center">V.11.81 <span class="font-extrabold ml-1" style="color:#fde047;">(Platin • Pt)</span></p>
+<p class="text-[10px] text-blue-400 mt-0.5 uppercase tracking-widest font-bold flex items-center">V.11.82 <span class="font-extrabold ml-1" style="color:#fde047;">(Platin • Pt)</span></p>
 </div>
 <button onclick="toggleSidebar()" class="text-slate-400 hover:text-white p-1 rounded hover:bg-slate-700"><span class="material-icons">menu</span></button>
 </div>
@@ -831,6 +831,7 @@ html[data-fp-has-accent="1"] #dash-cal-title-txt .material-icons{color:var(--fp-
 <span class="flex items-center"><span class="text-emerald-500 font-black mr-0.5">★</span> Harcamasız</span>
 <span class="flex items-center"><span class="mr-0.5">🧳</span> Bavul SKT</span>
 <span class="flex items-center"><span class="mr-0.5">🧺</span> Laundry</span>
+<span class="flex items-center"><span class="mr-0.5">🏢</span> Safe Case</span>
 </div>
 <div id="dash-cal-today-box" style="margin-top:6px;padding:6px;border-radius:10px;background:rgba(255,255,255,0.84);border:1px solid rgba(255,255,255,0.95);">
 <p class="text-[8px] font-black text-slate-500 uppercase tracking-wider mb-1.5 flex items-center justify-between">Bugün <span id="dash-today-date" class="text-slate-600 normal-case"></span></p>
@@ -2674,7 +2675,7 @@ if (Object.keys(mainData).length > 0) zipFiles.push({ name: 'finpro-ana-veri.jso
 if (gsPayload) zipFiles.push({ name: 'finpro-altin-gumus.json', content: JSON.stringify(gsPayload, null, 2) });
 if (bavulPayload) zipFiles.push({ name: 'finpro-bavul.json', content: JSON.stringify(bavulPayload, null, 2) });
 if (vaultPayload) zipFiles.push({ name: 'finpro-evrak-kasasi.json', content: JSON.stringify(vaultPayload, null, 2) });
-zipFiles.push({ name: 'yedek-bilgi.txt', content: `FinPro V.11.81 Yedek Paketi\nTarih: ${new Date().toISOString()}\nModuller: ${[...selected].join(', ')}\n` });
+zipFiles.push({ name: 'yedek-bilgi.txt', content: `FinPro V.11.82 Yedek Paketi\nTarih: ${new Date().toISOString()}\nModuller: ${[...selected].join(', ')}\n` });
 const blob = buildFinProZip(zipFiles);
 const fileName = `finpro-yedek-${todayStr}.zip`;
 closeBackupExportModal();
@@ -2785,7 +2786,7 @@ return;
 }
 try {
 const wb = new ExcelJS.Workbook();
-wb.creator = 'FinPro V.11.81 Master';
+wb.creator = 'FinPro V.11.82 Master';
 wb.created = new Date();
 const headerFont = { bold: true, color: { argb: 'FFFFFFFF' } };
 const usdFmt = '"$"#,##0.00';
@@ -2795,7 +2796,7 @@ const wsDash = wb.addWorksheet('Dashboard');
 wsDash.columns = [{ width: 4 }, { width: 34 }, { width: 24 }, { width: 26 }];
 wsDash.mergeCells('B2:D2');
 const titleCell = wsDash.getCell('B2');
-titleCell.value = 'FINPRO V.11.81 - MASTER FİNANSAL RAPOR';
+titleCell.value = 'FINPRO V.11.82 - MASTER FİNANSAL RAPOR';
 titleCell.font = { size: 15, bold: true, color: { argb: 'FFFFFFFF' } };
 titleCell.fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: 'FF0F172A' } };
 titleCell.alignment = { vertical: 'middle', horizontal: 'center' };
@@ -3042,7 +3043,7 @@ const fileName = `FinPro_V11.5_Master_Export_${dateToStr(new Date())}.xlsx`;
 if (navigator.canShare) {
 const file = new File([blob], fileName, { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' });
 if (navigator.canShare({ files: [file] })) {
-try { await navigator.share({ files: [file], title: 'FinPro V.11.81 Gelişmiş Excel Raporu' }); setTimeout(restoreBtn, 400); return; } catch (e) {}
+try { await navigator.share({ files: [file], title: 'FinPro V.11.82 Gelişmiş Excel Raporu' }); setTimeout(restoreBtn, 400); return; } catch (e) {}
 }
 }
 const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = fileName;
@@ -8211,6 +8212,7 @@ const milestones = getContractMilestones();
 const pcMap = getPersonalCountdownsMap();
 const bavulCal = getBavulCalendarSummary();
 const laundryCal = typeof getLaundryCalendarSummary === 'function' ? getLaundryCalendarSummary() : { dueByDate: {}, givenByDate: {}, activeRecords: [] };
+const safeCaseCal = typeof getSafeCaseCalendarSummary === 'function' ? getSafeCaseCalendarSummary() : { byDate: {}, activeRecords: [] };
 const noSpendInfo = getNoSpendStreakInfo();
 const today = new Date(); today.setHours(0,0,0,0);
 const tId = getCalThemeId();
@@ -8317,6 +8319,12 @@ if (lDue.length) {
 } else if (lGiven.length) {
   titleParts.push('🧺 Laundry Verildi: ' + lGiven.map(x => x.totalQty + ' parça').join(', '));
   if (!msBadge) msBadge = `<span class="absolute top-0 right-0.5 text-[7px] leading-none">🧺</span>`;
+}
+const scCell = safeCaseCal.byDate[dateStr] || [];
+if (scCell.length) {
+  titleParts.push('🏢 Safe Case: ' + scCell.map(x => (x.desc || x.platform || 'Paket') + ' ($' + (Number(x.total) || 0).toFixed(2) + ')').join(', '));
+  if (!isToday) cellClasses += ' ring-1 ring-amber-500';
+  if (!msBadge) msBadge = `<span class="absolute top-0 right-0.5 text-[7px] leading-none">🏢</span>`;
 }
 const vaultNotesToday = dayEvents.filter(e => e.isVaultNote);
 if(vaultNotesToday.length > 0 && !msBadge) {
@@ -8590,6 +8598,7 @@ const milestones = getContractMilestones();
 const pcMap = getPersonalCountdownsMap();
 const bavulCal = getBavulCalendarSummary();
 const laundryCal = typeof getLaundryCalendarSummary === 'function' ? getLaundryCalendarSummary() : { dueByDate: {}, givenByDate: {}, activeRecords: [] };
+const safeCaseCal = typeof getSafeCaseCalendarSummary === 'function' ? getSafeCaseCalendarSummary() : { byDate: {}, activeRecords: [] };
 const noSpendInfo = getNoSpendStreakInfo();
 const today = new Date(); today.setHours(0,0,0,0);
 const dailyFin = {};
@@ -8650,7 +8659,9 @@ const lDueLg = laundryCal.dueByDate[dateStr] || [];
 const lGivenLg = laundryCal.givenByDate[dateStr] || [];
 const laundryLgBadges = lDueLg.slice(0, 1).map(l => `<div class="text-[8px] font-bold truncate px-1 py-0.5 rounded bg-cyan-100 text-cyan-900">🧺 Teslim (${l.totalQty} Parça)</div>`).join('')
   + (!lDueLg.length ? lGivenLg.slice(0, 1).map(l => `<div class="text-[8px] font-bold truncate px-1 py-0.5 rounded bg-slate-100 text-slate-700">🧺 Verildi (${l.totalQty} Parça)</div>`).join('') : '');
-const evBadges = sktBadges + laundryLgBadges + pcBadges + dayEvents.slice(0, 2).map(e => `<div class="flex items-center gap-1 text-[9px] font-semibold truncate ${isToday ? 'text-white/95' : 'text-slate-700'}"><span class="w-1.5 h-1.5 rounded-full flex-shrink-0 ${EVENT_DOT_COLORS[e.color] || 'bg-slate-400'}"></span><span class="truncate">${e.title}</span></div>`).join('') + (dayEvents.length > 2 ? `<div class="text-[8px] font-bold opacity-75">+${dayEvents.length - 2} etkinlik</div>` : '');
+const scLg = safeCaseCal.byDate[dateStr] || [];
+const safeCaseLgBadges = scLg.slice(0, 1).map(s => `<div class="text-[8px] font-bold truncate px-1 py-0.5 rounded bg-amber-100 text-amber-900">🏢 Safe Case (${scLg.length} Pkt)</div>`).join('');
+const evBadges = sktBadges + laundryLgBadges + safeCaseLgBadges + pcBadges + dayEvents.slice(0, 2).map(e => `<div class="flex items-center gap-1 text-[9px] font-semibold truncate ${isToday ? 'text-white/95' : 'text-slate-700'}"><span class="w-1.5 h-1.5 rounded-full flex-shrink-0 ${EVENT_DOT_COLORS[e.color] || 'bg-slate-400'}"></span><span class="truncate">${e.title}</span></div>`).join('') + (dayEvents.length > 2 ? `<div class="text-[8px] font-bold opacity-75">+${dayEvents.length - 2} etkinlik</div>` : '');
 let finHtml = '';
 if(fin) {
 finHtml = `<div class="flex items-center justify-between gap-1 text-[9px] font-black pt-1 border-t ${isToday ? 'border-white/20' : 'border-slate-200/70'}">
@@ -8895,6 +8906,13 @@ lCalUp.activeRecords.forEach(lr => {
   const tagL = diffL < 0 ? 'Gecikti!' : (diffL === 0 ? 'Bugün!' : diffL + ' gün');
   contractInfo += `<div onclick="switchTab('laundry', document.getElementById('nav-laundry'))" class="flex items-center justify-between text-[8px] leading-tight pb-1 mb-1 border-b cursor-pointer hover:bg-cyan-50 rounded px-0.5"><span class="flex items-center font-bold text-cyan-800 truncate"><span class="mr-1">🧺</span>Laundry Teslim (${lr.totalQty} Parça)</span><span class="font-black ${diffL<=0?'text-rose-600':'text-cyan-700'} flex-shrink-0 ml-1">${tagL}</span></div>`;
 });
+const scCalUp = typeof getSafeCaseCalendarSummary === 'function' ? getSafeCaseCalendarSummary() : { activeRecords: [] };
+scCalUp.activeRecords.forEach(sc => {
+  const diffSc = sc._scDate ? Math.max(0, Math.round((today - parseYMD(sc._scDate)) / 86400000)) : 0;
+  const tagSc = diffSc === 0 ? 'Bugün!' : diffSc + 'g';
+  const lblSc = sc.desc || sc.platform || 'Paket';
+  contractInfo += `<div onclick="openOnTheWayModal('SAFE CASE')" class="flex items-center justify-between text-[8px] leading-tight pb-1 mb-1 border-b cursor-pointer hover:bg-amber-50 rounded px-0.5"><span class="flex items-center font-bold text-amber-800 truncate"><span class="mr-1">🏢</span>Safe Case: ${lblSc}</span><span class="font-black text-amber-700 flex-shrink-0 ml-1">${tagSc}</span></div>`;
+});
 const bCal = getBavulCalendarSummary();
 if(bCal.totalItems > 0) {
 contractInfo += `<div onclick="switchTab('luggage', document.getElementById('nav-luggage'))" class="flex items-center justify-between text-[8px] leading-tight pb-1 mb-1 border-b cursor-pointer hover:bg-sky-50 rounded px-0.5"><span class="flex items-center font-bold text-sky-700"><span class="mr-1">🧳</span>Bavul Hazırlık (${bCal.totalKg.toFixed(1)} kg)</span><span class="font-black text-sky-600 flex-shrink-0 ml-1">${bCal.packedItems}/${bCal.totalItems} (%${bCal.pct})</span></div>`;
@@ -8960,9 +8978,12 @@ const lDueHere = lCalM.dueByDate[eventModalDate] || [];
 const lGivenHere = lCalM.givenByDate[eventModalDate] || [];
 const laundryBanner = lDueHere.map(l => `<div class="flex items-center justify-between gap-2 bg-cyan-50 border border-cyan-300 text-cyan-900 rounded-lg px-3 py-2 text-xs font-bold mb-2"><span>🧺 Laundry Teslim Günü (${l.totalQty} Parça)</span><button onclick="document.getElementById('event-modal').classList.add('hidden'); switchTab('laundry', document.getElementById('nav-laundry'))" class="underline text-[11px] flex-shrink-0">Laundry Aç</button></div>`).join('')
   + lGivenHere.map(l => `<div class="flex items-center justify-between gap-2 bg-slate-100 border border-slate-300 text-slate-800 rounded-lg px-3 py-2 text-xs font-bold mb-2"><span>🧺 Laundry Verildi (${l.totalQty} Parça${l.pickedUp?' • Alındı':''})</span><button onclick="document.getElementById('event-modal').classList.add('hidden'); switchTab('laundry', document.getElementById('nav-laundry'))" class="underline text-[11px] flex-shrink-0">Laundry Aç</button></div>`).join('');
+const scCalM = typeof getSafeCaseCalendarSummary === 'function' ? getSafeCaseCalendarSummary() : { byDate: {} };
+const scHere = scCalM.byDate[eventModalDate] || [];
+const safeCaseBanner = scHere.map(s => `<div class="flex items-center justify-between gap-2 bg-amber-50 border border-amber-300 text-amber-900 rounded-lg px-3 py-2 text-xs font-bold mb-2"><span>🏢 Safe Case (${s.platform || 'Online'} • $${(Number(s.total)||0).toFixed(2)}): ${typeof escapeHtml==='function'?escapeHtml(s.desc||'Paket'):(s.desc||'Paket')}</span><button onclick="document.getElementById('event-modal').classList.add('hidden'); openOnTheWayModal('SAFE CASE')" class="underline text-[11px] flex-shrink-0">Safe Case Aç</button></div>`).join('');
 const dayEvents = getEventsForDate(eventModalDate, cellDate);
-if(dayEvents.length === 0) { list.innerHTML = msBanner + pcBanner + laundryBanner + sktBanner + bavulQuickBar + '<p class="text-xs text-slate-400 italic">Bu günde henüz etkinlik yok.</p>'; return; }
-list.innerHTML = msBanner + pcBanner + sktBanner + bavulQuickBar + dayEvents.map(e => {
+if(dayEvents.length === 0) { list.innerHTML = msBanner + pcBanner + laundryBanner + safeCaseBanner + sktBanner + bavulQuickBar + '<p class="text-xs text-slate-400 italic">Bu günde henüz etkinlik yok.</p>'; return; }
+list.innerHTML = msBanner + pcBanner + laundryBanner + safeCaseBanner + sktBanner + bavulQuickBar + dayEvents.map(e => {
 const recLabel = e.recurring ? ` <span class="text-[9px] text-slate-400 font-bold uppercase ml-1">(her ${getEventIntervalDays(e)} günde${e.repeatUntil ? ', ' + e.repeatUntil + "'e kadar" : ', süresiz'})</span>` : '';
 if (e.isVaultNote) {
 const safeTxt = typeof escapeHtml === 'function' ? escapeHtml(e.rawText || e.title || '') : (e.rawText || e.title || '');
@@ -9996,11 +10017,11 @@ const m = String(v || '').match(/V\.(\d+)/i);
 const maj = m ? parseInt(m[1], 10) : 11;
 return FINPRO_MAJOR_ELEMENTS[maj] || FINPRO_MAJOR_ELEMENTS[11];
 }
-const FINPRO_CURRENT_VER = 'V.11.81';
+const FINPRO_CURRENT_VER = 'V.11.82';
 const DB_LAST_SEEN_VER = 'finApp_LastSeenVersion';
 const FINPRO_CHANGELOG = [
 {
-ver: 'V.11.81',
+ver: 'V.11.82',
 title: 'Yana Açılan Menü & Tema Seçenekleri Onarımı',
 newFeatures: [],
 design: [],
@@ -10380,9 +10401,9 @@ if (toast) toast.classList.remove('hidden');
 <div class="px-5 py-4 text-white flex items-center justify-between shrink-0" style="background:linear-gradient(135deg,#0f172a 0%,#0369a1 55%,#0f766e 100%);">
 <div>
 <div class="text-[10px] font-extrabold uppercase tracking-wider text-sky-200">Güncelleme Tamamlandı</div>
-<h3 id="wn-modal-title" class="text-base font-black mt-0.5">🚀 FinPro V.11.81 (Platin) Yayında!</h3>
+<h3 id="wn-modal-title" class="text-base font-black mt-0.5">🚀 FinPro V.11.82 (Platin) Yayında!</h3>
 </div>
-<span id="wn-modal-ver" class="px-2.5 py-1 rounded-full text-[11px] font-black" style="background:rgba(255,255,255,0.18);">V.11.81</span>
+<span id="wn-modal-ver" class="px-2.5 py-1 rounded-full text-[11px] font-black" style="background:rgba(255,255,255,0.18);">V.11.82</span>
 </div>
 <div id="wn-modal-body" class="p-4 sm:p-5 overflow-y-auto space-y-3"></div>
 <div class="px-5 py-3 bg-slate-50 border-t border-slate-200 flex items-center justify-between shrink-0">
@@ -13219,21 +13240,56 @@ ${btnsHtml || `<span class="text-[10.5px] text-slate-400 italic">Kategoriler &gt
 <button type="button" data-port="${safePort}" data-rt="${safeRt}" onclick="openPortCustomEntry(this.dataset.port, this.dataset.rt)" class="px-2.5 py-1 rounded-lg text-[11px] font-extrabold text-white shadow hover:opacity-90 shrink-0" style="background:#0284c7;">🛒 + Özel Liman</button>
 </div>`;
 }
+let _otwModalMode = 'ON THE WAY';
+
+function getSafeCaseCalendarSummary() {
+  const byDate = {};
+  const activeRecords = [];
+  const list = typeof shoppingRecords !== 'undefined' && Array.isArray(shoppingRecords) ? shoppingRecords : [];
+  list.forEach(s => {
+    if (!s || s.status !== 'SAFE CASE') return;
+    const scDate = String(s.safeCaseDate || s.date || '').substring(0, 10);
+    if (scDate) {
+      if (!byDate[scDate]) byDate[scDate] = [];
+      byDate[scDate].push(s);
+    }
+    activeRecords.push({ ...s, _scDate: scDate });
+  });
+  return { byDate, activeRecords };
+}
+
 function renderDashboardOnTheWayPackages() {
 const el = document.getElementById('dash-packages-ontheway-bar');
 if (!el) return;
-const list = (typeof shoppingRecords !== 'undefined' ? shoppingRecords : []).filter(s => s.status === 'ON THE WAY');
-if (list.length === 0) { el.classList.add('hidden'); return; }
-const tot = list.reduce((s, x) => s + (Number(x.total) || 0), 0);
-const plats = [...new Set(list.map(x => x.platform).filter(Boolean))].slice(0, 3).join(', ');
-el.classList.remove('hidden');
-el.innerHTML = `<div onclick="openOnTheWayModal()" class="rounded-xl p-3.5 flex flex-wrap items-center justify-between gap-2 shadow-sm cursor-pointer hover:shadow-md transition" style="background:linear-gradient(135deg,#eff6ff,#e0f2fe);border:1.5px solid #38bdf8;border-left:5px solid #0284c7;">
+const allShop = typeof shoppingRecords !== 'undefined' && Array.isArray(shoppingRecords) ? shoppingRecords : [];
+const otwList = allShop.filter(s => s.status === 'ON THE WAY');
+const scList = allShop.filter(s => s.status === 'SAFE CASE');
+if (otwList.length === 0 && scList.length === 0) { el.classList.add('hidden'); el.innerHTML = ''; return; }
+const cards = [];
+if (otwList.length > 0) {
+  const tot = otwList.reduce((s, x) => s + (Number(x.total) || 0), 0);
+  const plats = [...new Set(otwList.map(x => x.platform).filter(Boolean))].slice(0, 3).join(', ');
+  cards.push(`<div onclick="openOnTheWayModal('ON THE WAY')" class="rounded-xl p-3.5 flex flex-wrap items-center justify-between gap-2 shadow-sm cursor-pointer hover:shadow-md transition" style="background:linear-gradient(135deg,#eff6ff,#e0f2fe);border:1.5px solid #38bdf8;border-left:5px solid #0284c7;">
 <div>
-<div class="text-xs font-black text-sky-900">📦 ${list.length} Paket Yolda • Toplam $${tot.toFixed(2)}</div>
+<div class="text-xs font-black text-sky-900">📦 ${otwList.length} Paket Yolda • Toplam $${tot.toFixed(2)}</div>
 <div class="text-[11px] text-sky-700 mt-0.5">${plats ? plats + ' kargoların' : 'Siparişlerin'} teslimat bekliyor • Takip kodları için dokun.</div>
 </div>
 <span class="px-3 py-1.5 rounded-lg text-[11px] font-extrabold text-white shadow" style="background:#0284c7;">🔍 Takip Kodlarını Aç →</span>
-</div>`;
+</div>`);
+}
+if (scList.length > 0) {
+  const scTot = scList.reduce((s, x) => s + (Number(x.total) || 0), 0);
+  const scPlats = [...new Set(scList.map(x => x.platform).filter(Boolean))].slice(0, 3).join(', ');
+  cards.push(`<div onclick="openOnTheWayModal('SAFE CASE')" class="rounded-xl p-3.5 flex flex-wrap items-center justify-between gap-2 shadow-sm cursor-pointer hover:shadow-md transition" style="background:linear-gradient(135deg,#fffbeb,#fef3c7);border:1.5px solid #fbbf24;border-left:5px solid #d97706;">
+<div>
+<div class="text-xs font-black text-amber-950">🏢 ${scList.length} Paket Safe Case'de • Toplam $${scTot.toFixed(2)}</div>
+<div class="text-[11px] text-amber-800 mt-0.5">${scPlats ? scPlats + ' paketlerin' : 'Siparişlerin'} şirkette bekliyor • Detay ve teslim alma için dokun.</div>
+</div>
+<span class="px-3 py-1.5 rounded-lg text-[11px] font-extrabold text-white shadow" style="background:#d97706;">🏢 Safe Case'i Aç →</span>
+</div>`);
+}
+el.classList.remove('hidden');
+el.innerHTML = `<div class="flex flex-col gap-2">${cards.join('')}</div>`;
 }
 
 function closeOnTheWayModal() {
@@ -13251,31 +13307,45 @@ prompt('Kopyalamak için:', code);
 }
 }
 
-function markOtwPackageDelivered(id) {
-const s = (shoppingRecords || []).find(x => x.id === id);
+function markOtwPackageDelivered(id, mode) {
+const s = (shoppingRecords || []).find(x => String(x.id) === String(id));
 if (!s) return;
 s.status = 'DELIVERED';
 saveData();
 refreshAllViews();
-openOnTheWayModal();
+openOnTheWayModal(mode || _otwModalMode || 'ON THE WAY');
 }
 
-function openOnTheWayModal() {
+function openOnTheWayModal(mode) {
+if (mode === 'SAFE CASE' || mode === 'ON THE WAY') _otwModalMode = mode;
+const activeMode = _otwModalMode || 'ON THE WAY';
+const isSafeCase = activeMode === 'SAFE CASE';
 const m = document.getElementById('ontheway-packages-modal');
 const body = document.getElementById('otw-modal-body');
 const sub = document.getElementById('otw-modal-sub');
 if (!m || !body) return;
-const list = (typeof shoppingRecords !== 'undefined' ? shoppingRecords : []).filter(s => s.status === 'ON THE WAY');
+const titleEl = m.querySelector('h3');
+if (titleEl) titleEl.innerText = isSafeCase ? '🏢 Safe Case Paketleri (SAFE CASE)' : '📦 Yoldaki Paketler (ON THE WAY)';
+const list = (typeof shoppingRecords !== 'undefined' ? shoppingRecords : []).filter(s => s.status === activeMode);
 const tot = list.reduce((s, x) => s + (Number(x.total) || 0), 0);
-if (sub) sub.innerText = `${list.length} Aktif Kargo • Toplam $${tot.toFixed(2)}`;
+if (sub) sub.innerText = isSafeCase ? `${list.length} Paket Safe Case'de • Toplam $${tot.toFixed(2)}` : `${list.length} Aktif Kargo • Toplam $${tot.toFixed(2)}`;
 if (list.length === 0) {
-body.innerHTML = '<div class="text-center py-6 text-xs text-slate-400 italic">Şu an yolda olan (ON THE WAY) paket bulunmuyor.</div>';
+body.innerHTML = isSafeCase
+  ? `<div class="text-center py-6 text-xs text-slate-400 italic">Şu an Safe Case'de (SAFE CASE) bekleyen paket bulunmuyor.</div>`
+  : '<div class="text-center py-6 text-xs text-slate-400 italic">Şu an yolda olan (ON THE WAY) paket bulunmuyor.</div>';
 } else {
+const tdN = new Date(); tdN.setHours(0,0,0,0);
 body.innerHTML = list.map(s => {
 const platCol = s.platform === 'AMAZON' ? '#0f172a' : (s.platform === 'ALIEXPRESS' ? '#dc2626' : '#0284c7');
 const trk = (s.track || '').trim();
 const safeTrk = trk.replace(/"/g, '&quot;');
-return `<div class="bg-white border border-slate-200 rounded-xl p-3 shadow-sm" style="border-left:4px solid #f59e0b;">
+let scInfo = '';
+if (isSafeCase && s.safeCaseDate) {
+  const scN = new Date(s.safeCaseDate + 'T00:00:00');
+  const daysStr = !isNaN(scN) ? ' (' + Math.max(0, Math.round((tdN - scN) / 86400000)) + 'g)' : '';
+  scInfo = ` • 🏢 Safe Case: ${s.safeCaseDate}${daysStr}`;
+}
+return `<div class="bg-white border border-slate-200 rounded-xl p-3 shadow-sm" style="border-left:4px solid ${isSafeCase ? '#d97706' : '#f59e0b'};">
 <div class="flex items-center justify-between gap-2 mb-1">
 <div class="flex items-center gap-1.5 min-w-0">
 <span class="px-2 py-0.5 rounded-full text-[9px] font-black text-white shrink-0" style="background:${platCol};">${s.platform || 'ONLINE'}</span>
@@ -13283,12 +13353,12 @@ return `<div class="bg-white border border-slate-200 rounded-xl p-3 shadow-sm" s
 </div>
 <span class="text-xs font-black text-slate-900 shrink-0">$${(Number(s.total) || 0).toFixed(2)}</span>
 </div>
-<div class="text-[10px] text-slate-500 mb-2">Sipariş: ${s.date || '-'} • Gemi: ${s.ship || '-'}${s.recipient ? ' • 🎁 ' + s.recipient : ''}</div>
+<div class="text-[10px] text-slate-500 mb-2">Sipariş: ${s.date || '-'} • Gemi: ${s.ship || '-'}${scInfo}${s.recipient ? ' • 🎁 ' + s.recipient : ''}</div>
 <div class="flex flex-wrap items-center justify-between gap-2 bg-slate-50 border border-slate-200 rounded-lg px-2.5 py-1.5">
 <span class="text-[11px] font-mono font-bold text-slate-700">${trk ? 'Takip: ' + trk : 'Takip kodu girilmedi'}</span>
 <div class="flex items-center gap-1.5">
 ${trk ? `<button type="button" data-trk="${safeTrk}" onclick="copyOtwTrackCode(this.dataset.trk)" class="px-2 py-1 rounded text-[10px] font-bold bg-slate-200 text-slate-700 hover:bg-slate-300">📋 Kopyala</button>` : ''}
-<button type="button" onclick="markOtwPackageDelivered(${s.id})" class="px-2.5 py-1 rounded text-[10px] font-extrabold text-white" style="background:#059669;">✓ Teslim Aldım</button>
+<button type="button" onclick="markOtwPackageDelivered('${s.id}', '${activeMode}')" class="px-2.5 py-1 rounded text-[10px] font-extrabold text-white" style="background:#059669;">✓ Teslim Aldım</button>
 </div>
 </div>
 </div>`;
@@ -15807,7 +15877,7 @@ renderVaultDocs();
 async function exportVaultBackup() {
 try {
 const docs = await getAllVaultDocs();
-const payload = { version: 'V.11.81', exportedAt: new Date().toISOString(), userProfile, docs };
+const payload = { version: 'V.11.82', exportedAt: new Date().toISOString(), userProfile, docs };
 const blob = new Blob([JSON.stringify(payload)], { type: 'application/json' });
 const url = URL.createObjectURL(blob);
 const a = document.createElement('a');
@@ -15846,13 +15916,13 @@ const routeCount = Array.isArray(knownRoutes) ? knownRoutes.length : 0;
 const portCount = Array.isArray(knownPorts) ? knownPorts.length : 0;
 const favCount = Array.isArray(favTemplates) ? favTemplates.length : 0;
 const todayFmt = fmtTrDateShort(dateToStr(new Date()));
-openFinProPdfModal('FinPro V.11.81 - Kullanım Kılavuzu', `
+openFinProPdfModal('FinPro V.11.82 - Kullanım Kılavuzu', `
 <div class="hero">
 <div>
 <div style="font-size:17px;font-weight:800;">FinPro • Otomatik Kullanım Kılavuzu</div>
 <div style="font-size:10px;color:#bae6fd;margin-top:3px;">Aktif Kurulum: ${catCount} Kategori • ${routeCount} Cruise • ${portCount} Liman • ${favCount} Favori Şablon • Tarih: ${todayFmt}</div>
 </div>
-<div style="background:rgba(16,185,129,0.22);border:1px solid rgba(110,231,183,0.55);padding:4px 10px;border-radius:99px;font-size:10px;font-weight:800;">V.11.81</div>
+<div style="background:rgba(16,185,129,0.22);border:1px solid rgba(110,231,183,0.55);padding:4px 10px;border-radius:99px;font-size:10px;font-weight:800;">V.11.82</div>
 </div>
 <div class="sec">
 <div class="sec-hdr"><span class="sec-title">1. Dashboard &amp; Hızlı Kontrol Merkezi</span><span class="sec-tag">Ana Ekran</span></div>
@@ -17208,7 +17278,7 @@ e.target.value = '';
 window.addEventListener('online', () => { if (document.getElementById('view-goldsilver')?.classList.contains('active')) renderTvHybridChart(); });
 window.addEventListener('offline', () => { if (document.getElementById('view-goldsilver')?.classList.contains('active')) { tvHybridState.mode = 'offline'; renderTvHybridChart(); } });
 
-        // ==================== V.11.81: 5 SAYFALIK DETAYLI KONTRAT KAPANIŞ RAPORU (PDF) ====================
+        // ==================== V.11.82: 5 SAYFALIK DETAYLI KONTRAT KAPANIŞ RAPORU (PDF) ====================
         
         function calcContractFatigueStats(shipArg, startArg, endArg, focusYm) {
             const shipName = (shipArg || (typeof safakData !== 'undefined' && safakData.name) || (document.getElementById('global-ship')?.value) || 'TÜM GEMİLER').trim();
@@ -19704,7 +19774,7 @@ function executeCustomDashButton(id) {
 function exportThemePackageJson() {
   const pkg = {
     app: 'FinPro',
-    version: 'V.11.81',
+    version: 'V.11.82',
     themeDesignerState,
     svgCustomLibrary
   };

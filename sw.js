@@ -1,4 +1,4 @@
-const CACHE_NAME = 'finpro-sync-cache-v164';
+const CACHE_NAME = 'finpro-sync-cache-v165';
 
 const CORE_ASSETS = [
   './',
