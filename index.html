@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="theme-color" content="#0f172a">
-<title>FinPro (V.11.88) - Platin</title>
+<title>FinPro (V.11.90) - Platin</title>
 <link rel="manifest" href="./manifest.json">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -223,7 +223,7 @@ html[data-fp-has-accent="1"] #dash-cal-title-txt .material-icons{color:var(--fp-
 <h1 class="font-bold text-2xl text-white tracking-wide truncate flex items-center">
 <span class="material-icons mr-2 text-blue-500">account_balance_wallet</span>Fin<span class="text-blue-500">Pro</span>
 </h1>
-<p class="text-[10px] text-blue-400 mt-0.5 uppercase tracking-widest font-bold flex items-center">V.11.88 <span class="font-extrabold ml-1" style="color:#fde047;">(Platin • Pt)</span></p>
+<p class="text-[10px] text-blue-400 mt-0.5 uppercase tracking-widest font-bold flex items-center">V.11.90 <span class="font-extrabold ml-1" style="color:#fde047;">(Platin • Pt)</span></p>
 </div>
 <button onclick="toggleSidebar()" class="text-slate-400 hover:text-white p-1 rounded hover:bg-slate-700"><span class="material-icons">menu</span></button>
 </div>
@@ -2690,7 +2690,7 @@ if (Object.keys(mainData).length > 0) zipFiles.push({ name: 'finpro-ana-veri.jso
 if (gsPayload) zipFiles.push({ name: 'finpro-altin-gumus.json', content: JSON.stringify(gsPayload, null, 2) });
 if (bavulPayload) zipFiles.push({ name: 'finpro-bavul.json', content: JSON.stringify(bavulPayload, null, 2) });
 if (vaultPayload) zipFiles.push({ name: 'finpro-evrak-kasasi.json', content: JSON.stringify(vaultPayload, null, 2) });
-zipFiles.push({ name: 'yedek-bilgi.txt', content: `FinPro V.11.88 Yedek Paketi\nTarih: ${new Date().toISOString()}\nModuller: ${[...selected].join(', ')}\n` });
+zipFiles.push({ name: 'yedek-bilgi.txt', content: `FinPro V.11.90 Yedek Paketi\nTarih: ${new Date().toISOString()}\nModuller: ${[...selected].join(', ')}\n` });
 const blob = buildFinProZip(zipFiles);
 const fileName = `finpro-yedek-${todayStr}.zip`;
 closeBackupExportModal();
@@ -2801,7 +2801,7 @@ return;
 }
 try {
 const wb = new ExcelJS.Workbook();
-wb.creator = 'FinPro V.11.88 Master';
+wb.creator = 'FinPro V.11.90 Master';
 wb.created = new Date();
 const headerFont = { bold: true, color: { argb: 'FFFFFFFF' } };
 const usdFmt = '"$"#,##0.00';
@@ -2811,7 +2811,7 @@ const wsDash = wb.addWorksheet('Dashboard');
 wsDash.columns = [{ width: 4 }, { width: 34 }, { width: 24 }, { width: 26 }];
 wsDash.mergeCells('B2:D2');
 const titleCell = wsDash.getCell('B2');
-titleCell.value = 'FINPRO V.11.88 - MASTER FİNANSAL RAPOR';
+titleCell.value = 'FINPRO V.11.90 - MASTER FİNANSAL RAPOR';
 titleCell.font = { size: 15, bold: true, color: { argb: 'FFFFFFFF' } };
 titleCell.fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: 'FF0F172A' } };
 titleCell.alignment = { vertical: 'middle', horizontal: 'center' };
@@ -3058,7 +3058,7 @@ const fileName = `FinPro_V11.5_Master_Export_${dateToStr(new Date())}.xlsx`;
 if (navigator.canShare) {
 const file = new File([blob], fileName, { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' });
 if (navigator.canShare({ files: [file] })) {
-try { await navigator.share({ files: [file], title: 'FinPro V.11.88 Gelişmiş Excel Raporu' }); setTimeout(restoreBtn, 400); return; } catch (e) {}
+try { await navigator.share({ files: [file], title: 'FinPro V.11.90 Gelişmiş Excel Raporu' }); setTimeout(restoreBtn, 400); return; } catch (e) {}
 }
 }
 const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = fileName;
@@ -9002,7 +9002,20 @@ const shipRoutes = Object.values(routeMeta).filter(rm => rm && rm.end && (!shipF
 const doneCnt = shipRoutes.filter(rm => rm.end < todayStr).length;
 const remCnt = shipRoutes.filter(rm => rm.end >= todayStr).length;
 const cntHtml = shipRoutes.length ? `<div class="text-[10px] font-bold text-slate-500 mt-1.5 pt-1.5 border-t border-slate-200/80">✓ ${doneCnt} Cruise Tamamlandı • ⏳ ${remCnt} Kaldı</div>` : '';
-portEl.innerHTML = `<div class="px-5 py-2.5 rounded-xl border text-center shadow-sm ${isP ? 'bg-sky-50 border-sky-300' : 'bg-slate-50 border-slate-300'}"><div class="text-[9px] font-bold uppercase tracking-wider ${isP ? 'text-sky-700' : 'text-slate-500'}">Bugünkü Konum</div><div class="mt-1 inline-block px-3.5 py-1 rounded-full text-xs font-black text-white shadow-sm ${isP ? 'bg-sky-600' : 'bg-slate-700'}">${mainTxt}</div><div class="text-[10px] font-bold mt-1 ${isP ? 'text-slate-600' : 'text-sky-700'}">${nextTxt}</div>${cntHtml}</div>`;
+const pmToday = typeof getPortManningForDate === 'function' ? getPortManningForDate(todayStr) : null;
+const pmTmr = typeof getPortManningForDate === 'function' ? getPortManningForDate(tmrStr) : null;
+let pmBadgeHtml = '';
+if (pmToday) {
+  const pmCls = pmToday.isMine ? 'bg-teal-600 text-white border-teal-700' : 'bg-amber-100 text-amber-900 border-amber-300';
+  const pmTag = pmToday.isMine ? ' ★ Senin' : '';
+  const pmProj = pmToday.isProjected ? ' ↗' : '';
+  pmBadgeHtml = `<div onclick="event.stopPropagation();openPortManningModal()" title="Oto Port Manning ayarlarını aç" class="mt-1.5 inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-black border cursor-pointer hover:opacity-90 ${pmCls}">⚓ PM: ${pmToday.code}${pmTag}${pmProj}</div>`;
+} else if (pmTmr) {
+  pmBadgeHtml = `<div onclick="event.stopPropagation();openPortManningModal()" title="Oto Port Manning ayarlarını aç" class="mt-1.5 inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[9.5px] font-bold border bg-slate-100 text-slate-600 border-slate-300 cursor-pointer hover:bg-slate-200">⚓ Yarın PM: <b class="text-teal-700">${pmTmr.code}${pmTmr.isMine ? ' ★' : ''}</b></div>`;
+} else if (typeof portManningState !== 'undefined' && portManningState && portManningState.enabled) {
+  pmBadgeHtml = `<div onclick="event.stopPropagation();openPortManningModal()" title="Oto Port Manning ayarlarını aç" class="mt-1.5 inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[9.5px] font-bold border bg-slate-50 text-slate-400 border-slate-200 cursor-pointer">⚓ PM: Sea Day</div>`;
+}
+portEl.innerHTML = `<div class="px-5 py-2.5 rounded-xl border text-center shadow-sm ${isP ? 'bg-sky-50 border-sky-300' : 'bg-slate-50 border-slate-300'}"><div class="text-[9px] font-bold uppercase tracking-wider ${isP ? 'text-sky-700' : 'text-slate-500'}">Bugünkü Konum</div><div class="mt-1 inline-block px-3.5 py-1 rounded-full text-xs font-black text-white shadow-sm ${isP ? 'bg-sky-600' : 'bg-slate-700'}">${mainTxt}</div><div class="text-[10px] font-bold mt-1 ${isP ? 'text-slate-600' : 'text-sky-700'}">${nextTxt}</div>${pmBadgeHtml}${cntHtml}</div>`;
 }
 }
 setColor(m.color);
@@ -9015,6 +9028,12 @@ titleEl.innerHTML = '<span class="text-slate-500">Şu an bir cruise\'da değilsi
 subEl.innerHTML = `<div>Sıradaki: <b class="font-mono">${upcoming}</b> (${m.ship || '-'}) • ${fmt(m.start)} → ${fmt(m.end)} <button onclick="openRouteEdit('${upcoming}')" class="ml-1 text-slate-400 hover:text-fuchsia-600 align-middle" title="Cruise'ı düzenle"><span class="material-icons text-sm">edit</span></button></div><div><b style="color:${m.color}">${inDays} gün sonra</b> başlıyor</div>`;
 setColor(m.color);
 return;
+}
+const _pmTdFallback = typeof getPortManningForDate === 'function' ? getPortManningForDate(todayStr) : null;
+if (portEl && _pmTdFallback) {
+  portEl.onclick = () => openPortManningModal();
+  portEl.style.cursor = 'pointer';
+  portEl.innerHTML = `<div class="px-4 py-2 rounded-xl border text-center shadow-sm ${_pmTdFallback.isMine ? 'bg-teal-50 border-teal-300' : 'bg-amber-50 border-amber-300'}"><div class="text-[9px] font-bold uppercase tracking-wider text-slate-500">Bugünkü Port Manning</div><div class="mt-1 inline-block px-3 py-0.5 rounded-full text-xs font-black text-white ${_pmTdFallback.isMine ? 'bg-teal-600' : 'bg-amber-600'}">⚓ PM: ${_pmTdFallback.code}${_pmTdFallback.isMine ? ' ★' : ''}</div>${_pmTdFallback.port ? `<div class="text-[9.5px] font-bold text-slate-600 mt-0.5">${_pmTdFallback.port}</div>` : ''}</div>`;
 }
 titleEl.innerHTML = names.length ? '<span class="text-slate-500">Şu an bir cruise\'da değilsin</span>' : '<span class="text-slate-500">Henüz cruise eklenmedi</span>';
 subEl.innerHTML = names.length ? '<div>Tüm cruise\'lar sona erdi.</div>' : '<div>Sağdaki butondan ilk cruise\'ını oluştur.</div>';
@@ -10302,11 +10321,126 @@ const m = String(v || '').match(/V\.(\d+)/i);
 const maj = m ? parseInt(m[1], 10) : 11;
 return FINPRO_MAJOR_ELEMENTS[maj] || FINPRO_MAJOR_ELEMENTS[11];
 }
-const FINPRO_CURRENT_VER = 'V.11.88';
+const FINPRO_CURRENT_VER = 'V.11.90';
 const DB_LAST_SEEN_VER = 'finApp_LastSeenVersion';
 const FINPRO_CHANGELOG = [
 {
+ver: 'V.11.90',
+title: 'Yeni Ne Eklendi Sürüm Sıralaması & Değişiklik Günlüğü',
+newFeatures: [
+'<b>📋 Sürüm Numarasına Göre Listeleme:</b> <i>Yeni Ne Eklendi</i> penceresi artık tüm sürüm kayıtlarını sürüm numarasına göre (büyükten küçüğe) otomatik sıralar ve aktif sürüm başlığını dinamik olarak günceller.'
+],
+design: [],
+fixes: [
+'<b>Eksik Sürüm Notları Eklendi:</b> V.11.79 – V.11.90 arasındaki tüm özellik ve düzeltmeler değişiklik günlüğüne işlendi; eski V.11.61 kaydı doğru sürüm numarasına geri alındı.'
+]
+},
+{
+ver: 'V.11.89',
+title: 'Oto Port Manning JSON Uyumluluğu, Dashboard Rozeti & Desen Analizi',
+newFeatures: [
+'<b>🔁 Oto Cruise Mantığında Desen Analizi:</b> <i>Oto Port Manning</i> modalına <i>Son 2 Ay / Son 3 Ay / Tüm Geçmiş</i> desen analizi eklendi; tekrar eden harf döngüsünü algılayıp bitiş tarihine kadar devam ettirir.',
+'<b>⚓ Dashboard Cruise Kartı PM Rozeti:</b> Ana sayfadaki <i>Şu An Bulunduğum Cruise</i> kartında bugünkü veya yarınki Port Manning harfi doğrudan görünür.'
+],
+design: [],
+fixes: [
+'<b>JSON Uyumsuzluğu Giderildi:</b> <code>letters</code> dizisi, düz string <code>overrides</code> değerleri ve günlük <code>routeMeta/schedule</code> verileri tam uyumlu hale getirildi (ana Cruise <code>routeMeta</code> verisini ezmeden).'
+]
+},
+{
 ver: 'V.11.88',
+title: 'Port Manning Bağımsız JSON Yedek Al / Yükle',
+newFeatures: [
+'<b>💾 Bağımsız JSON Yedek:</b> <i>Oto Port Manning</i> penceresine <b>⬇ Yedek Al</b> ve <b>⬆ Yükle</b> butonları eklendi (iPad/mobil paylaşım ve geri alma desteğiyle).'
+],
+design: [],
+fixes: []
+},
+{
+ver: 'V.11.87',
+title: 'Oto Port Manning Sistemi',
+newFeatures: [
+'<b>⚓ Oto Port Manning Kurulumu:</b> Dashboard <i>Otomatik Cruise</i> butonunun yanına eklendi; harfi algılayıp belirlenen tarihe kadar mini takvim, büyük takvim, yaklaşan etkinlikler ve gün detay modalında gösterir.'
+],
+design: [],
+fixes: []
+},
+{
+ver: 'V.11.86',
+title: 'Şafak Tamamlanan Günlerde Ay ve Gün Formatı',
+newFeatures: [],
+design: [
+'<b>📅 Ay &amp; Gün Gösterimi:</b> Şafak ve Dashboard kontrat özetindeki tamamlanan gün sayısının yanına <code>(X Ay Y Gün)</code> formatı eklendi.'
+],
+fixes: []
+},
+{
+ver: 'V.11.85',
+title: 'Türkiye Kargo Takip Desteği',
+newFeatures: [
+'<b>🚚 Yerli Kargo Algılama:</b> <i>HepsiJET / Hepsiburada</i>, <i>PTT Kargo</i>, <i>Yurtiçi Kargo</i> ve <i>Aras Kargo</i> için otomatik rozet ve doğrudan takip bağlantısı eklendi.'
+],
+design: [],
+fixes: []
+},
+{
+ver: 'V.11.84',
+title: 'Uluslararası Kargo Durum & Takip Akışı',
+newFeatures: [
+'<b>📦 Otomatik Kargo Firma Algılama:</b> Amazon, UPS, OnTrac, USPS, FedEx, Cainiao/AliExpress, DHL ve 17TRACK için takip bağlantısı ve kopyalama butonları eklendi.'
+],
+design: [],
+fixes: []
+},
+{
+ver: 'V.11.83',
+title: 'Safe Case Fotoğraf Yükleme & Haftalık Veri Sağlığı Raporu',
+newFeatures: [
+'<b>📷 Safe Case Fotoğrafları:</b> Sıkıştırılmış fotoğraf yükleme (en fazla 6 adet), büyütmeli önizleme ve durum <i>DELIVERED</i> olduğunda otomatik temizleme eklendi.',
+'<b>🛡️ Haftalık Oto-Rapor:</b> Veri Sağlığı otomatik taraması aylıktan haftalığa (7 gün) alındı.'
+],
+design: [],
+fixes: []
+},
+{
+ver: 'V.11.82',
+title: 'Safe Case Takvim & Dashboard Entegrasyonu',
+newFeatures: [
+'<b>🏢 Safe Case Takibi:</b> <i>SAFE CASE</i> siparişleri Dashboard ve tüm takvim görünümlerine eklendi.'
+],
+design: [],
+fixes: []
+},
+{
+ver: 'V.11.81',
+title: 'Laundry Teslim Alma & Silme Düzeltmesi',
+newFeatures: [],
+design: [],
+fixes: [
+'<b>Laundry İşlemleri:</b> Eksik <code>toggleLaundryPickedUp</code> ve <code>deleteLaundryRecord</code> fonksiyonları geri alma (undo) bildirimiyle eklendi.'
+]
+},
+{
+ver: 'V.11.80',
+title: 'Online Alışveriş Bütçe Doğrulama İade Düzeltmesi',
+newFeatures: [],
+design: [],
+fixes: [
+'<b>İade Hesabı:</b> <i>Online Alışveriş</i> bütçe doğrulamasında iade gelir kayıtları düşülerek fark sıfırlandı.'
+]
+},
+{
+ver: 'V.11.79',
+title: 'Laundry Takvim Entegrasyonu & Buton Tasarımcısı Boyutları',
+newFeatures: [
+'<b>🧺 Laundry Takvimi:</b> Teslim ve alış tarihleri mini takvim, büyük takvim ve gün detay penceresine eklendi.',
+'<b>🎨 Buton Tasarımcısı:</b> Alt grup ve <code>xl/xxl</code> boyut seçenekleri eklendi.'
+],
+design: [],
+fixes: []
+},
+{
+ver: 'V.11.61',
 title: 'Yana Açılan Menü & Tema Seçenekleri Onarımı',
 newFeatures: [],
 design: [],
@@ -10585,18 +10719,43 @@ fixes: [
 ];
 
 let wnShowAll = false;
+function parseFinProVerNum(v) {
+const m = String(v || '').match(/V?\.?(\d+)\.(\d+)(?:\.(\d+))?/i);
+if (!m) return [0, 0, 0];
+return [parseInt(m[1], 10) || 0, parseInt(m[2], 10) || 0, parseInt(m[3], 10) || 0];
+}
+function compareFinProVerDesc(a, b) {
+const pa = parseFinProVerNum(a && a.ver);
+const pb = parseFinProVerNum(b && b.ver);
+for (let i = 0; i < 3; i++) {
+if (pb[i] !== pa[i]) return pb[i] - pa[i];
+}
+return 0;
+}
+function getSortedFinProChangelog() {
+return (Array.isArray(FINPRO_CHANGELOG) ? FINPRO_CHANGELOG.slice() : []).sort(compareFinProVerDesc);
+}
 function renderWhatsNewBody() {
 const body = document.getElementById('wn-modal-body');
 const hBtn = document.getElementById('wn-history-btn');
+const titleEl = document.getElementById('wn-modal-title');
+const verEl = document.getElementById('wn-modal-ver');
 if (!body) return;
-const list = wnShowAll ? FINPRO_CHANGELOG : [FINPRO_CHANGELOG[0]];
-if (hBtn) hBtn.innerText = wnShowAll ? '← Sadece Son Sürümü Göster' : '📜 Geçmiş Sürümleri Gör';
+const sorted = getSortedFinProChangelog();
+const activeItem = sorted.find(x => x.ver === FINPRO_CURRENT_VER) || sorted[0];
+if (activeItem) {
+const el = getFinProElementForVer(activeItem.ver);
+if (titleEl) titleEl.innerText = `🚀 FinPro ${activeItem.ver} (${el.name}) Yayında!`;
+if (verEl) verEl.innerText = activeItem.ver;
+}
+const list = wnShowAll ? sorted : (activeItem ? [activeItem] : []);
+if (hBtn) hBtn.innerText = wnShowAll ? '← Sadece Son Sürümü Göster' : `📜 Geçmiş Sürümleri Gör (${sorted.length})`;
 body.innerHTML = list.map((item, idx) => {
 const blocks = [];
 if (item.newFeatures?.length) blocks.push(`<div class="rounded-xl p-3" style="background:#ecfdf5;border:1px solid #a7f3d0;"><div class="text-[10px] font-black uppercase text-emerald-800 mb-1">✨ Yeni Özellikler</div><ul class="list-disc pl-4 text-xs text-slate-800 space-y-1">${item.newFeatures.map(x=>`<li>${x}</li>`).join('')}</ul></div>`);
 if (item.design?.length) blocks.push(`<div class="rounded-xl p-3" style="background:#eff6ff;border:1px solid #bfdbfe;"><div class="text-[10px] font-black uppercase text-blue-800 mb-1">🎨 Tasarım &amp; Arayüz</div><ul class="list-disc pl-4 text-xs text-slate-800 space-y-1">${item.design.map(x=>`<li>${x}</li>`).join('')}</ul></div>`);
 if (item.fixes?.length) blocks.push(`<div class="rounded-xl p-3" style="background:#fffbeb;border:1px solid #fde68a;"><div class="text-[10px] font-black uppercase text-amber-800 mb-1">🛠️ Düzeltmeler &amp; İyileştirmeler</div><ul class="list-disc pl-4 text-xs text-slate-800 space-y-1">${item.fixes.map(x=>`<li>${x}</li>`).join('')}</ul></div>`);
-return `${idx > 0 ? '<div class="pt-3 border-t border-slate-200"><div class="text-xs font-black text-slate-700 mb-2">📦 ' + item.ver + ' • ' + item.title + '</div>' : ''}${blocks.join('')}${idx > 0 ? '</div>' : ''}`;
+return `<div class="${idx > 0 ? 'pt-3 border-t border-slate-200' : ''}"><div class="text-xs font-black text-slate-700 mb-2">📦 ${item.ver} • ${item.title}</div><div class="space-y-2">${blocks.join('')}</div></div>`;
 }).join('');
 }
 
@@ -10704,6 +10863,17 @@ if (toast) toast.classList.remove('hidden');
 <input type="number" id="pm-interval-days" min="1" max="30" value="1" oninput="updatePortManningPreview()" class="w-full border border-slate-300 rounded-lg p-2 font-bold bg-slate-50">
 </div>
 </div>
+<div class="p-2.5 rounded-xl bg-indigo-50/70 border border-indigo-200 space-y-2">
+<div class="flex flex-wrap items-center justify-between gap-2">
+<span class="text-[10px] font-black text-indigo-900 uppercase">🔁 Desen Analizi (Oto Cruise Mantığı)</span>
+<div class="flex flex-wrap items-center gap-1">
+<button type="button" onclick="detectPortManningPattern(60)" class="px-2 py-1 rounded-lg bg-white hover:bg-indigo-100 border border-indigo-200 text-indigo-800 text-[10px] font-bold">Son 2 Ay</button>
+<button type="button" onclick="detectPortManningPattern(90)" class="px-2 py-1 rounded-lg bg-white hover:bg-indigo-100 border border-indigo-200 text-indigo-800 text-[10px] font-bold">Son 3 Ay</button>
+<button type="button" onclick="detectPortManningPattern(9999)" class="px-2 py-1 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-[10px] font-bold">Tüm Geçmiş</button>
+</div>
+</div>
+<div id="pm-pattern-result" class="hidden space-y-1.5 pt-1 border-t border-indigo-100"></div>
+</div>
 <div id="pm-detect-info" class="text-[11px] font-semibold text-teal-800 bg-teal-50/70 border border-teal-200 rounded-lg px-3 py-2 hidden"></div>
 <div id="pm-preview-box" class="p-2.5 rounded-xl bg-slate-50 border border-slate-200 text-[11px] text-slate-700"></div>
 <div class="flex flex-wrap items-center justify-between gap-2 p-2.5 rounded-xl bg-slate-100 border border-slate-200">
@@ -10762,9 +10932,9 @@ if (toast) toast.classList.remove('hidden');
 <div class="px-5 py-4 text-white flex items-center justify-between shrink-0" style="background:linear-gradient(135deg,#0f172a 0%,#0369a1 55%,#0f766e 100%);">
 <div>
 <div class="text-[10px] font-extrabold uppercase tracking-wider text-sky-200">Güncelleme Tamamlandı</div>
-<h3 id="wn-modal-title" class="text-base font-black mt-0.5">🚀 FinPro V.11.88 (Platin) Yayında!</h3>
+<h3 id="wn-modal-title" class="text-base font-black mt-0.5">🚀 FinPro V.11.90 (Platin) Yayında!</h3>
 </div>
-<span id="wn-modal-ver" class="px-2.5 py-1 rounded-full text-[11px] font-black" style="background:rgba(255,255,255,0.18);">V.11.88</span>
+<span id="wn-modal-ver" class="px-2.5 py-1 rounded-full text-[11px] font-black" style="background:rgba(255,255,255,0.18);">V.11.90</span>
 </div>
 <div id="wn-modal-body" class="p-4 sm:p-5 overflow-y-auto space-y-3"></div>
 <div class="px-5 py-3 bg-slate-50 border-t border-slate-200 flex items-center justify-between shrink-0">
@@ -13613,17 +13783,82 @@ function getDefaultPortManningState() {
     intervalDays: 1,
     startDate: '',
     endDate: '',
-    overrides: {}
+    overrides: {},
+    dayMeta: {}
+  };
+}
+function normalizePmOverrideEntry(ov) {
+  if (typeof ov === 'string') {
+    const code = ov.trim().toUpperCase();
+    return code ? { code, note: '' } : null;
+  }
+  if (ov && typeof ov === 'object' && ov.code != null) {
+    const code = String(ov.code).trim().toUpperCase();
+    return code ? { code, note: ov.note ? String(ov.note) : '' } : null;
+  }
+  return null;
+}
+function normalizePmCycleArray(raw) {
+  if (Array.isArray(raw)) {
+    return raw.map(x => String(x || '').trim().toUpperCase()).filter(Boolean);
+  }
+  if (typeof raw === 'string') {
+    return raw.split(',').map(x => x.trim().toUpperCase()).filter(Boolean);
+  }
+  return [];
+}
+function normalizePortManningState(raw, prevMyCode) {
+  const def = getDefaultPortManningState();
+  if (!raw || typeof raw !== 'object') return def;
+  const cycleRaw = normalizePmCycleArray(raw.cycle && raw.cycle.length ? raw.cycle : raw.letters);
+  const cycle = cycleRaw.length ? cycleRaw : def.cycle.slice();
+  const overrides = {};
+  if (raw.overrides && typeof raw.overrides === 'object') {
+    Object.keys(raw.overrides).forEach(k => {
+      const ds = String(k || '').substring(0, 10);
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(ds)) return;
+      const norm = normalizePmOverrideEntry(raw.overrides[k]);
+      if (norm) overrides[ds] = norm;
+    });
+  }
+  const dayMeta = {};
+  if (raw.dayMeta && typeof raw.dayMeta === 'object') {
+    Object.keys(raw.dayMeta).forEach(k => {
+      const ds = String(k || '').substring(0, 10);
+      const dm = raw.dayMeta[k];
+      if (/^\d{4}-\d{2}-\d{2}$/.test(ds) && dm && typeof dm === 'object') {
+        dayMeta[ds] = {
+          type: dm.type ? String(dm.type).toUpperCase() : '',
+          port: dm.port || null,
+          ipm: dm.ipm ? String(dm.ipm).toUpperCase() : null
+        };
+      }
+    });
+  }
+  const myCodeRaw = raw.myCode != null ? String(raw.myCode).trim().toUpperCase() : '';
+  const fallbackMy = prevMyCode ? String(prevMyCode).trim().toUpperCase() : '';
+  const myCode = myCodeRaw || (fallbackMy && cycle.includes(fallbackMy) ? fallbackMy : (cycle[0] || def.myCode));
+  return {
+    enabled: typeof raw.enabled === 'boolean' ? raw.enabled : true,
+    myCode,
+    cycle,
+    mode: raw.mode || def.mode,
+    intervalDays: Math.max(1, parseInt(raw.intervalDays, 10) || 1),
+    startDate: raw.startDate ? String(raw.startDate).substring(0, 10) : '',
+    endDate: raw.endDate ? String(raw.endDate).substring(0, 10) : '',
+    overrides,
+    dayMeta
   };
 }
 let portManningState = (() => {
   try {
     const saved = JSON.parse(localStorage.getItem(DB_PORT_MANNING) || 'null');
-    return saved && typeof saved === 'object' ? { ...getDefaultPortManningState(), ...saved } : getDefaultPortManningState();
+    return saved && typeof saved === 'object' ? normalizePortManningState(saved) : getDefaultPortManningState();
   } catch (e) {
     return getDefaultPortManningState();
   }
 })();
+let _lastDetectedPmPattern = null;
 function savePortManningState() {
   try { localStorage.setItem(DB_PORT_MANNING, JSON.stringify(portManningState)); } catch (e) {}
 }
@@ -13637,34 +13872,183 @@ function parsePortManningCodeFromText(title) {
   return null;
 }
 
-function detectPortManningStartLetter() {
-  const candidates = [];
-  if (portManningState && portManningState.overrides) {
-    Object.keys(portManningState.overrides).forEach(ds => {
-      const ov = portManningState.overrides[ds];
-      if (ov && ov.code && ov.code !== 'SKIP') candidates.push({ date: ds, code: String(ov.code).toUpperCase(), source: 'override' });
+function getPortManningHistoryEntries(cfgOverride) {
+  const cfg = cfgOverride || portManningState || {};
+  const byDate = {};
+  if (cfg.overrides && typeof cfg.overrides === 'object') {
+    Object.keys(cfg.overrides).forEach(ds => {
+      const ov = normalizePmOverrideEntry(cfg.overrides[ds]);
+      if (ov && ov.code && ov.code !== 'SKIP') {
+        byDate[ds] = { date: ds, code: ov.code, source: 'override' };
+      }
+    });
+  }
+  if (cfg.dayMeta && typeof cfg.dayMeta === 'object') {
+    Object.keys(cfg.dayMeta).forEach(ds => {
+      const dm = cfg.dayMeta[ds];
+      if (dm && dm.ipm && !byDate[ds]) {
+        byDate[ds] = { date: ds, code: String(dm.ipm).toUpperCase(), source: 'routeMeta' };
+      }
     });
   }
   if (typeof events !== 'undefined' && Array.isArray(events)) {
     events.forEach(ev => {
       if (!ev || !ev.date) return;
+      const ds = String(ev.date).substring(0, 10);
+      if (byDate[ds]) return;
       const code = parsePortManningCodeFromText(ev.title);
-      if (code) candidates.push({ date: String(ev.date).substring(0, 10), code, source: 'event', title: ev.title });
+      if (code && code !== 'PM') byDate[ds] = { date: ds, code, source: 'event', title: ev.title };
     });
   }
-  candidates.sort((a, b) => String(b.date).localeCompare(String(a.date)));
-  return candidates[0] || null;
+  return Object.values(byDate).sort((a, b) => String(a.date).localeCompare(String(b.date)));
 }
 
-function _isPortDayForPm(ds) {
+function detectPortManningStartLetter() {
+  const list = getPortManningHistoryEntries();
+  return list.length ? list[list.length - 1] : null;
+}
+
+function analyzePortManningPatternFromHistory(windowDays, cfgOverride) {
+  const all = getPortManningHistoryEntries(cfgOverride);
+  if (!all.length) return null;
+  const winN = parseInt(windowDays, 10) || 60;
+  let winList = all;
+  if (winN < 9000) {
+    const latestDt = new Date(all[all.length - 1].date + 'T00:00:00');
+    const cutoff = new Date(latestDt.getTime() - winN * 86400000);
+    const cutoffStr = cutoff.getFullYear() + '-' + String(cutoff.getMonth() + 1).padStart(2, '0') + '-' + String(cutoff.getDate()).padStart(2, '0');
+    const sub = all.filter(x => x.date >= cutoffStr);
+    if (sub.length >= 2) winList = sub;
+  }
+  const N = winList.length;
+  if (!N) return null;
+
+  const seq = winList.map(x => x.code);
+  const maxL = Math.min(16, Math.floor(N / 2));
+  let bestL = 0, bestScore = 0, bestRecentScore = 0;
+  for (let L = 1; L <= maxL; L++) {
+    let matches = 0, comps = 0;
+    for (let i = L; i < N; i++) {
+      comps++;
+      if (seq[i] === seq[i - L]) matches++;
+    }
+    const score = comps > 0 ? matches / comps : 0;
+    // Also score the most recent cycle transition (just like Auto Cruise aligns to latest period)
+    const rStart = Math.max(L, N - L * 2);
+    let rMatches = 0, rComps = 0;
+    for (let i = rStart; i < N; i++) {
+      rComps++;
+      if (seq[i] === seq[i - L]) rMatches++;
+    }
+    const recentScore = rComps > 0 ? rMatches / rComps : score;
+    const isStrong = (score >= 0.60) || (rComps >= Math.min(4, L) && recentScore >= 0.75);
+    if (isStrong) {
+      if (recentScore > bestRecentScore || (recentScore === bestRecentScore && score > bestScore) || (recentScore === bestRecentScore && score === bestScore && (bestL === 0 || L < bestL))) {
+        bestL = L;
+        bestScore = score;
+        bestRecentScore = recentScore;
+      }
+    }
+  }
+
+  let cycleRaw = [];
+  let isFullWindow = false;
+  if (bestL > 0) {
+    // seq.slice(N - bestL) already starts at the NEXT letter L steps before the end (no extra +1 shift)
+    cycleRaw = seq.slice(N - bestL);
+  } else {
+    isFullWindow = true;
+    const seen = [];
+    seq.forEach(c => { if (!seen.includes(c)) seen.push(c); });
+    const lastIdx = seen.indexOf(seq[N - 1]);
+    cycleRaw = lastIdx >= 0 ? seen.slice(lastIdx + 1).concat(seen.slice(0, lastIdx + 1)) : seen;
+    bestL = cycleRaw.length;
+    bestScore = 1;
+    bestRecentScore = 1;
+  }
+
+  return {
+    windowDays: winN,
+    analyzedCount: N,
+    cycleLen: cycleRaw.length,
+    confidencePct: Math.round(Math.max(bestScore, bestRecentScore) * 100),
+    overallPct: Math.round(bestScore * 100),
+    recentPct: Math.round(bestRecentScore * 100),
+    isFullWindow,
+    lastDate: all[all.length - 1].date,
+    lastCode: all[all.length - 1].code,
+    nextCode: cycleRaw[0] || all[all.length - 1].code,
+    cycle: cycleRaw
+  };
+}
+
+function detectPortManningPattern(windowDays) {
+  const draft = readPmModalDraft();
+  const res = analyzePortManningPatternFromHistory(windowDays, draft);
+  const box = document.getElementById('pm-pattern-result');
+  if (!box) return;
+  box.classList.remove('hidden');
+  if (!res) {
+    _lastDetectedPmPattern = null;
+    box.innerHTML = '<div class="text-[11px] font-bold text-amber-700">Geçmişte analiz edilecek Port Manning kaydı bulunamadı. Önce JSON yükleyin veya takvime kayıt ekleyin.</div>';
+    return;
+  }
+  _lastDetectedPmPattern = res;
+  const winLbl = windowDays >= 9000 ? 'Tüm Geçmiş' : (windowDays === 90 ? 'Son 3 Ay (90g)' : 'Son 2 Ay (60g)');
+  const modeLbl = res.isFullWindow
+    ? `${winLbl} Sırası (${res.cycleLen} Harf)`
+    : `${res.cycleLen} Günlük Tekrarlayan Döngü • %${res.confidencePct} Uyum`;
+  const chips = res.cycle.map((c, idx) => `<span class="px-1.5 py-0.5 rounded font-black text-[10px] ${c === draft.myCode ? 'bg-teal-600 text-white' : (idx === 0 ? 'bg-indigo-600 text-white' : 'bg-white border border-indigo-200 text-indigo-900')}">${c}</span>`).join('<span class="text-indigo-300 font-bold">→</span>');
+  box.innerHTML = `
+    <div class="flex flex-wrap items-center justify-between gap-2">
+      <div class="text-[10.5px] font-black text-emerald-700">✓ ${modeLbl}</div>
+      <span class="text-[9.5px] font-bold text-slate-500">${res.analyzedCount} port günü tarandı</span>
+    </div>
+    <div class="flex flex-wrap items-center gap-1">${chips}</div>
+    <div class="flex flex-wrap items-center justify-between gap-2 pt-1 border-t border-indigo-100">
+      <span class="text-[9.5px] text-slate-600">Son: <b>${res.lastDate} (${res.lastCode})</b> • Sıradaki: <b class="text-indigo-700">${res.nextCode}</b></span>
+      <button type="button" onclick="applyDetectedPortManningPattern()" class="px-2.5 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-[10px] font-black shadow-sm transition">✨ Döngüyü Uygula</button>
+    </div>
+  `;
+}
+
+function applyDetectedPortManningPattern() {
+  if (!_lastDetectedPmPattern || !_lastDetectedPmPattern.cycle.length) return;
+  const cycEl = document.getElementById('pm-cycle');
+  const enEl = document.getElementById('pm-enabled');
+  const endEl = document.getElementById('pm-end-date');
+  if (cycEl) cycEl.value = _lastDetectedPmPattern.cycle.join(',');
+  if (enEl) enEl.checked = true;
+  if (endEl && typeof safakData !== 'undefined' && safakData && safakData.end && (!endEl.value || endEl.value <= _lastDetectedPmPattern.lastDate)) {
+    endEl.value = safakData.end;
+  }
+  const info = document.getElementById('pm-detect-info');
+  if (info) {
+    info.classList.remove('hidden');
+    info.innerText = `✓ ${_lastDetectedPmPattern.cycleLen} adımlı döngü uygulandı. Son kayıt (${_lastDetectedPmPattern.lastDate}: ${_lastDetectedPmPattern.lastCode}) sonrası sıradaki harf "${_lastDetectedPmPattern.nextCode}" ile devam edecek.`;
+  }
+  updatePortManningPreview();
+}
+
+function _getPortDayMetaForPm(ds, cfg) {
   if (typeof getCruiseForDate === 'function' && typeof getRouteDayInfo === 'function') {
     const r = getCruiseForDate(ds);
     if (r) {
       const dp = getRouteDayInfo(r, ds);
-      if (dp && String(dp.type).toLowerCase() === 'port') return true;
+      if (dp && dp.type) {
+        return { isPort: String(dp.type).toLowerCase() === 'port', port: dp.port || null, source: 'cruise' };
+      }
     }
   }
-  return false;
+  const dayMeta = cfg && cfg.dayMeta && cfg.dayMeta[ds];
+  if (dayMeta && dayMeta.type) {
+    return { isPort: String(dayMeta.type).toUpperCase() === 'PORT', port: dayMeta.port || null, source: 'dayMeta' };
+  }
+  return { isPort: false, port: null, source: 'none' };
+}
+
+function _isPortDayForPm(ds, cfg) {
+  return _getPortDayMetaForPm(ds, cfg).isPort;
 }
 
 function _isCruiseStartForPm(ds) {
@@ -13675,51 +14059,49 @@ function _isCruiseStartForPm(ds) {
 }
 
 function getPortManningScheduleMap(cfgOverride) {
-  const cfg = cfgOverride || portManningState;
+  const cfg = normalizePortManningState(cfgOverride || portManningState);
   const map = {};
   if (!cfg || !cfg.enabled || !cfg.startDate || !cfg.endDate) return map;
   const sDt = new Date(cfg.startDate + 'T00:00:00');
   const eDt = new Date(cfg.endDate + 'T00:00:00');
   if (isNaN(sDt) || isNaN(eDt) || sDt > eDt) return map;
 
-  const cycle = (Array.isArray(cfg.cycle) && cfg.cycle.length ? cfg.cycle : [cfg.myCode || 'PM'])
-    .map(x => String(x || '').trim().toUpperCase())
-    .filter(Boolean);
-  if (!cycle.length) cycle.push('PM');
+  const cycle = cfg.cycle && cfg.cycle.length ? cfg.cycle : [cfg.myCode || 'PM'];
   const myCode = String(cfg.myCode || cycle[0]).trim().toUpperCase();
   const mode = cfg.mode || 'port_days';
   const intervalDays = Math.max(1, parseInt(cfg.intervalDays, 10) || 1);
-  const overrides = (cfg.overrides && typeof cfg.overrides === 'object') ? cfg.overrides : {};
+  const overrides = cfg.overrides || {};
 
+  // Auto-Cruise projection: if a projected day passes the last manual override, continue with detected cycle (if cycle hasn't been manually rotated)
   let stepIdx = 0;
   let dayIdx = 0;
   const cur = new Date(sDt.getTime());
   const maxDays = 1095;
   while (cur <= eDt && dayIdx < maxDays) {
     const ds = cur.getFullYear() + '-' + String(cur.getMonth() + 1).padStart(2, '0') + '-' + String(cur.getDate()).padStart(2, '0');
-    const ov = overrides[ds];
+    const ov = normalizePmOverrideEntry(overrides[ds]);
+    const pMeta = _getPortDayMetaForPm(ds, cfg);
     if (ov && ov.code === 'SKIP') {
       cur.setDate(cur.getDate() + 1);
       dayIdx++;
       continue;
     }
     if (ov && ov.code) {
-      const code = String(ov.code).toUpperCase();
-      map[ds] = { code, isMine: code === myCode, isOverride: true, note: ov.note || '' };
-      const ci = cycle.indexOf(code);
+      map[ds] = { code: ov.code, isMine: ov.code === myCode, isOverride: true, isProjected: false, note: ov.note || '', port: pMeta.port || null };
+      const ci = cycle.indexOf(ov.code);
       if (ci >= 0) stepIdx = (ci + 1) % cycle.length;
       cur.setDate(cur.getDate() + 1);
       dayIdx++;
       continue;
     }
     let matches = false;
-    if (mode === 'port_days') matches = _isPortDayForPm(ds);
+    if (mode === 'port_days') matches = pMeta.isPort;
     else if (mode === 'cruise_day') matches = _isCruiseStartForPm(ds);
     else matches = (dayIdx % intervalDays === 0);
 
     if (matches) {
       const code = cycle[stepIdx % cycle.length];
-      map[ds] = { code, isMine: code === myCode, isOverride: false, note: '' };
+      map[ds] = { code, isMine: code === myCode, isOverride: false, isProjected: true, note: '', port: pMeta.port || null };
       stepIdx++;
     }
     cur.setDate(cur.getDate() + 1);
@@ -13751,7 +14133,8 @@ function readPmModalDraft() {
     intervalDays: Math.max(1, parseInt(document.getElementById('pm-interval-days')?.value, 10) || 1),
     startDate: document.getElementById('pm-start-date')?.value || '',
     endDate: document.getElementById('pm-end-date')?.value || '',
-    overrides: portManningState.overrides || {}
+    overrides: portManningState.overrides || {},
+    dayMeta: portManningState.dayMeta || {}
   };
 }
 
@@ -13766,8 +14149,10 @@ function updatePortManningPreview() {
   const map = getPortManningScheduleMap({ ...draft, enabled: true });
   const keys = Object.keys(map).sort();
   const mine = keys.filter(k => map[k].isMine);
-  const sample = keys.slice(0, 6).map(k => `<span class="inline-block px-1.5 py-0.5 rounded text-[9.5px] font-bold mr-1 mb-1 ${map[k].isMine ? 'bg-teal-600 text-white' : 'bg-amber-100 text-amber-900'}">${k.slice(5)}: ${map[k].code}</span>`).join('');
-  box.innerHTML = `<div class="font-bold text-slate-800 mb-1">Önizleme: ${keys.length} Nöbet • <span class="text-teal-700">${mine.length} Senin Günün (${draft.myCode})</span></div>${sample ? '<div>' + sample + (keys.length > 6 ? '<span class="text-[9.5px] text-slate-400">...</span>' : '') + '</div>' : '<div class="text-slate-400 italic">Bu aralıkta seçili kurala uygun gün bulunamadı. (İpucu: Liman günleri tanımlı değilse "Her N Günde Bir" modunu deneyebilirsin.)</div>'}`;
+  const projCount = keys.filter(k => map[k].isProjected).length;
+  const ovCount = keys.length - projCount;
+  const sample = keys.slice(0, 8).map(k => `<span class="inline-block px-1.5 py-0.5 rounded text-[9.5px] font-bold mr-1 mb-1 ${map[k].isMine ? 'bg-teal-600 text-white' : (map[k].isProjected ? 'bg-indigo-100 text-indigo-900 border border-indigo-200' : 'bg-amber-100 text-amber-900')}">${k.slice(5)}: ${map[k].code}${map[k].isProjected ? '↗' : ''}</span>`).join('');
+  box.innerHTML = `<div class="font-bold text-slate-800 mb-1">Önizleme: ${keys.length} Nöbet (${ovCount} kayıtlı • ${projCount} tahmini) • <span class="text-teal-700">${mine.length} Senin Günün (${draft.myCode})</span></div>${sample ? '<div>' + sample + (keys.length > 8 ? '<span class="text-[9.5px] text-slate-400">...</span>' : '') + '</div>' : '<div class="text-slate-400 italic">Bu aralıkta seçili kurala uygun gün bulunamadı. (İpucu: Liman günleri tanımlı değilse "Her N Günde Bir" modunu deneyebilirsin.)</div>'}`;
 }
 
 function autoFillPortManningFromHistory() {
@@ -13786,8 +14171,8 @@ function autoFillPortManningFromHistory() {
     const rotated = [...cyc.slice(idx), ...cyc.slice(0, idx)];
     if (document.getElementById('pm-cycle')) document.getElementById('pm-cycle').value = rotated.join(',');
   }
-  if (stEl && det.date) stEl.value = det.date;
-  if (info) { info.classList.remove('hidden'); info.innerText = `✓ Otomatik algılandı: "${det.code}" (${det.date}) — döngü bu harften başlatıldı.`; }
+  if (stEl && det.date && !stEl.value) stEl.value = det.date;
+  if (info) { info.classList.remove('hidden'); info.innerText = `✓ Otomatik algılandı: Son kayıt "${det.code}" (${det.date}) — döngü bu harften hizalandı.`; }
   updatePortManningPreview();
 }
 
@@ -13805,6 +14190,8 @@ function openPortManningModal() {
   document.getElementById('pm-end-date').value = portManningState.endDate || defEnd;
   const info = document.getElementById('pm-detect-info');
   if (info) info.classList.add('hidden');
+  const pr = document.getElementById('pm-pattern-result');
+  if (pr) { pr.classList.add('hidden'); pr.innerHTML = ''; }
   onPmModeChange();
   m.classList.remove('hidden');
   m.classList.add('flex');
@@ -13815,16 +14202,22 @@ function closePortManningModal() {
   if (m) { m.classList.add('hidden'); m.classList.remove('flex'); }
 }
 
+function refreshPortManningViews() {
+  if (typeof renderDashCalendar === 'function') renderDashCalendar();
+  if (typeof renderUpcomingEventsList === 'function') renderUpcomingEventsList();
+  if (typeof renderCurrentCruiseCard === 'function') renderCurrentCruiseCard();
+  if (typeof renderEventModalList === 'function') renderEventModalList();
+}
+
 function savePortManningModal() {
   const draft = readPmModalDraft();
   if (draft.enabled && (!draft.startDate || !draft.endDate || draft.startDate > draft.endDate)) {
     return alert('Lütfen geçerli bir başlangıç ve bitiş tarihi seçin.');
   }
-  portManningState = { ...portManningState, ...draft };
+  portManningState = normalizePortManningState({ ...portManningState, ...draft }, portManningState.myCode);
   savePortManningState();
   closePortManningModal();
-  if (typeof renderDashCalendar === 'function') renderDashCalendar();
-  if (typeof renderUpcomingEventsList === 'function') renderUpcomingEventsList();
+  refreshPortManningViews();
   if (typeof showFinProUndoToast === 'function') {
     const cnt = Object.keys(getPortManningScheduleMap()).length;
     showFinProUndoToast(draft.enabled ? `⚓ Oto Port Manning aktif (${cnt} gün)` : 'Oto Port Manning kapatıldı', () => {});
@@ -13835,17 +14228,21 @@ function clearPortManningState() {
   portManningState = getDefaultPortManningState();
   savePortManningState();
   closePortManningModal();
-  if (typeof renderDashCalendar === 'function') renderDashCalendar();
-  if (typeof renderUpcomingEventsList === 'function') renderUpcomingEventsList();
+  refreshPortManningViews();
 }
 
 async function exportPortManningJson() {
   try {
+    const norm = normalizePortManningState(portManningState);
     const payload = {
-      type: 'finpro_port_manning',
-      version: typeof FINPRO_CURRENT_VER !== 'undefined' ? FINPRO_CURRENT_VER : 'V.11.88',
+      type: 'finpro-port-manning',
+      version: typeof FINPRO_CURRENT_VER !== 'undefined' ? FINPRO_CURRENT_VER : 'V.11.90',
       exportedAt: new Date().toISOString(),
-      portManningState: portManningState || getDefaultPortManningState()
+      portManningState: {
+        ...norm,
+        letters: norm.cycle.slice()
+      },
+      routeMeta: norm.dayMeta || {}
     };
     const jsonString = JSON.stringify(payload, null, 2);
     const fileName = 'finpro_port_manning_yedek.json';
@@ -13874,20 +14271,44 @@ async function exportPortManningJson() {
 
 function applyPortManningJsonObj(parsed) {
   if (!parsed || typeof parsed !== 'object') return false;
-  const src = (parsed.portManningState && typeof parsed.portManningState === 'object')
-    ? parsed.portManningState
-    : ((parsed.cycle || parsed.myCode || parsed.overrides || typeof parsed.enabled === 'boolean') ? parsed : null);
-  if (!src) return false;
-  const def = getDefaultPortManningState();
-  portManningState = {
-    ...def,
-    ...src,
-    cycle: Array.isArray(src.cycle) && src.cycle.length ? src.cycle.map(x => String(x || '').trim().toUpperCase()).filter(Boolean) : def.cycle,
-    overrides: (src.overrides && typeof src.overrides === 'object') ? { ...src.overrides } : {}
-  };
+  const hasNested = parsed.portManningState && typeof parsed.portManningState === 'object';
+  const hasRaw = Array.isArray(parsed.cycle) || Array.isArray(parsed.letters) || parsed.myCode || (parsed.overrides && typeof parsed.overrides === 'object') || typeof parsed.enabled === 'boolean' || Array.isArray(parsed.schedule);
+  if (!hasNested && !hasRaw) return false;
+
+  const src = hasNested ? { ...parsed.portManningState } : { ...parsed };
+  const mergedDayMeta = { ...(src.dayMeta && typeof src.dayMeta === 'object' ? src.dayMeta : {}) };
+  if (parsed.routeMeta && typeof parsed.routeMeta === 'object') {
+    Object.keys(parsed.routeMeta).forEach(k => {
+      const ds = String(k || '').substring(0, 10);
+      if (/^\d{4}-\d{2}-\d{2}$/.test(ds) && parsed.routeMeta[k] && typeof parsed.routeMeta[k] === 'object') {
+        mergedDayMeta[ds] = parsed.routeMeta[k];
+      }
+    });
+  }
+  const mergedOverrides = { ...(src.overrides && typeof src.overrides === 'object' ? src.overrides : {}) };
+  if (Array.isArray(parsed.schedule)) {
+    parsed.schedule.forEach(item => {
+      if (!item || !item.date) return;
+      const ds = String(item.date).substring(0, 10);
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(ds)) return;
+      if (!mergedDayMeta[ds]) {
+        mergedDayMeta[ds] = { type: item.type || '', port: item.port || null, ipm: item.ipm || null };
+      }
+      if (item.ipm && !mergedOverrides[ds]) {
+        mergedOverrides[ds] = String(item.ipm).toUpperCase();
+      }
+    });
+  }
+  if (parsed.period && typeof parsed.period === 'object') {
+    if (!src.startDate && parsed.period.start) src.startDate = parsed.period.start;
+    if (!src.endDate && parsed.period.end) src.endDate = parsed.period.end;
+  }
+  src.overrides = mergedOverrides;
+  src.dayMeta = mergedDayMeta;
+
+  portManningState = normalizePortManningState(src, portManningState && portManningState.myCode);
   savePortManningState();
-  if (typeof renderDashCalendar === 'function') renderDashCalendar();
-  if (typeof renderUpcomingEventsList === 'function') renderUpcomingEventsList();
+  refreshPortManningViews();
   return true;
 }
 
@@ -13907,11 +14328,10 @@ function importPortManningJson(event) {
       const cnt = Object.keys(getPortManningScheduleMap()).length;
       if (typeof showFinProUndoToast === 'function') {
         showFinProUndoToast(`⚓ Port Manning yedeği yüklendi (${cnt} gün)`, () => {
-          portManningState = JSON.parse(prevSnap);
+          portManningState = normalizePortManningState(JSON.parse(prevSnap));
           savePortManningState();
           openPortManningModal();
-          if (typeof renderDashCalendar === 'function') renderDashCalendar();
-          if (typeof renderUpcomingEventsList === 'function') renderUpcomingEventsList();
+          refreshPortManningViews();
         });
       } else {
         alert(`Port Manning yedeği yüklendi (${cnt} gün).`);
@@ -13929,9 +14349,7 @@ function setPortManningOverride(dateStr, code) {
   if (code === null) delete portManningState.overrides[dateStr];
   else portManningState.overrides[dateStr] = { code: String(code).toUpperCase(), note: '' };
   savePortManningState();
-  if (typeof renderDashCalendar === 'function') renderDashCalendar();
-  if (typeof renderUpcomingEventsList === 'function') renderUpcomingEventsList();
-  if (typeof renderEventModalList === 'function') renderEventModalList();
+  refreshPortManningViews();
 }
 
 function promptPortManningOverride(dateStr) {
@@ -16650,7 +17068,7 @@ renderVaultDocs();
 async function exportVaultBackup() {
 try {
 const docs = await getAllVaultDocs();
-const payload = { version: 'V.11.88', exportedAt: new Date().toISOString(), userProfile, docs };
+const payload = { version: 'V.11.90', exportedAt: new Date().toISOString(), userProfile, docs };
 const blob = new Blob([JSON.stringify(payload)], { type: 'application/json' });
 const url = URL.createObjectURL(blob);
 const a = document.createElement('a');
@@ -16689,13 +17107,13 @@ const routeCount = Array.isArray(knownRoutes) ? knownRoutes.length : 0;
 const portCount = Array.isArray(knownPorts) ? knownPorts.length : 0;
 const favCount = Array.isArray(favTemplates) ? favTemplates.length : 0;
 const todayFmt = fmtTrDateShort(dateToStr(new Date()));
-openFinProPdfModal('FinPro V.11.88 - Kullanım Kılavuzu', `
+openFinProPdfModal('FinPro V.11.90 - Kullanım Kılavuzu', `
 <div class="hero">
 <div>
 <div style="font-size:17px;font-weight:800;">FinPro • Otomatik Kullanım Kılavuzu</div>
 <div style="font-size:10px;color:#bae6fd;margin-top:3px;">Aktif Kurulum: ${catCount} Kategori • ${routeCount} Cruise • ${portCount} Liman • ${favCount} Favori Şablon • Tarih: ${todayFmt}</div>
 </div>
-<div style="background:rgba(16,185,129,0.22);border:1px solid rgba(110,231,183,0.55);padding:4px 10px;border-radius:99px;font-size:10px;font-weight:800;">V.11.88</div>
+<div style="background:rgba(16,185,129,0.22);border:1px solid rgba(110,231,183,0.55);padding:4px 10px;border-radius:99px;font-size:10px;font-weight:800;">V.11.90</div>
 </div>
 <div class="sec">
 <div class="sec-hdr"><span class="sec-title">1. Dashboard &amp; Hızlı Kontrol Merkezi</span><span class="sec-tag">Ana Ekran</span></div>
@@ -18051,7 +18469,7 @@ e.target.value = '';
 window.addEventListener('online', () => { if (document.getElementById('view-goldsilver')?.classList.contains('active')) renderTvHybridChart(); });
 window.addEventListener('offline', () => { if (document.getElementById('view-goldsilver')?.classList.contains('active')) { tvHybridState.mode = 'offline'; renderTvHybridChart(); } });
 
-        // ==================== V.11.88: 5 SAYFALIK DETAYLI KONTRAT KAPANIŞ RAPORU (PDF) ====================
+        // ==================== V.11.89: 5 SAYFALIK DETAYLI KONTRAT KAPANIŞ RAPORU (PDF) ====================
         
         function calcContractFatigueStats(shipArg, startArg, endArg, focusYm) {
             const shipName = (shipArg || (typeof safakData !== 'undefined' && safakData.name) || (document.getElementById('global-ship')?.value) || 'TÜM GEMİLER').trim();
@@ -20547,7 +20965,7 @@ function executeCustomDashButton(id) {
 function exportThemePackageJson() {
   const pkg = {
     app: 'FinPro',
-    version: 'V.11.88',
+    version: 'V.11.90',
     themeDesignerState,
     svgCustomLibrary
   };
