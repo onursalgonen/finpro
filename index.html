@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="theme-color" content="#0f172a">
-<title>FinPro (V.11.82) - Platin</title>
+<title>FinPro (V.11.88) - Platin</title>
 <link rel="manifest" href="./manifest.json">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -223,7 +223,7 @@ html[data-fp-has-accent="1"] #dash-cal-title-txt .material-icons{color:var(--fp-
 <h1 class="font-bold text-2xl text-white tracking-wide truncate flex items-center">
 <span class="material-icons mr-2 text-blue-500">account_balance_wallet</span>Fin<span class="text-blue-500">Pro</span>
 </h1>
-<p class="text-[10px] text-blue-400 mt-0.5 uppercase tracking-widest font-bold flex items-center">V.11.82 <span class="font-extrabold ml-1" style="color:#fde047;">(Platin • Pt)</span></p>
+<p class="text-[10px] text-blue-400 mt-0.5 uppercase tracking-widest font-bold flex items-center">V.11.88 <span class="font-extrabold ml-1" style="color:#fde047;">(Platin • Pt)</span></p>
 </div>
 <button onclick="toggleSidebar()" class="text-slate-400 hover:text-white p-1 rounded hover:bg-slate-700"><span class="material-icons">menu</span></button>
 </div>
@@ -786,7 +786,7 @@ html[data-fp-has-accent="1"] #dash-cal-title-txt .material-icons{color:var(--fp-
 <div id="dash-sunday-recap-card" class="hidden mb-6"></div>
 </div>
 <div id="dash-custom-buttons" data-fp-block="custom_buttons" class="hidden mb-6 p-3 rounded-xl bg-white border border-slate-200 shadow-sm flex flex-wrap items-center gap-2 w-full"></div>
-<div id="dash-cruise-card" data-fp-block="cruise" class="mb-6 card p-5 border-t-4 border-fuchsia-500 w-full"><div class="flex flex-col md:flex-row justify-between items-center gap-3"><div class="flex items-center w-full md:w-auto min-w-0"><span id="dash-cruise-icon" class="material-icons text-3xl mr-4 text-fuchsia-500">map</span><div class="min-w-0"><p id="dash-current-cruise-label" class="text-[10px] font-bold text-slate-400 uppercase tracking-widest">Şu An Bulunduğum Cruise</p><h3 id="dash-current-cruise" class="text-lg font-bold text-slate-700">-</h3><div id="dash-current-cruise-sub" class="text-xs text-slate-500 font-semibold mt-0.5"></div></div></div><div id="dash-current-cruise-port" class="w-full md:w-auto flex justify-center"></div><div class="flex flex-col gap-1.5 items-stretch"><button onclick="openRouteModal()" class="bg-fuchsia-500 hover:bg-fuchsia-600 text-white text-sm px-6 py-2.5 rounded-lg font-bold shadow-lg transition flex items-center justify-center whitespace-nowrap"><span class="material-icons text-sm mr-2">add_location_alt</span> Yeni Cruise Ekle</button><button onclick="openAutoCruiseModal()" class="bg-indigo-600 hover:bg-indigo-700 text-white text-xs px-5 py-2 rounded-lg font-bold shadow transition flex items-center justify-center whitespace-nowrap"><span class="material-icons text-sm mr-1.5">autorenew</span> Otomatik Cruise</button></div></div><div id="dash-port-quick-bar" class="hidden mt-3 pt-2.5 border-t border-dashed border-slate-200"></div></div>
+<div id="dash-cruise-card" data-fp-block="cruise" class="mb-6 card p-5 border-t-4 border-fuchsia-500 w-full"><div class="flex flex-col md:flex-row justify-between items-center gap-3"><div class="flex items-center w-full md:w-auto min-w-0"><span id="dash-cruise-icon" class="material-icons text-3xl mr-4 text-fuchsia-500">map</span><div class="min-w-0"><p id="dash-current-cruise-label" class="text-[10px] font-bold text-slate-400 uppercase tracking-widest">Şu An Bulunduğum Cruise</p><h3 id="dash-current-cruise" class="text-lg font-bold text-slate-700">-</h3><div id="dash-current-cruise-sub" class="text-xs text-slate-500 font-semibold mt-0.5"></div></div></div><div id="dash-current-cruise-port" class="w-full md:w-auto flex justify-center"></div><div class="flex flex-col gap-1.5 items-stretch"><button onclick="openRouteModal()" class="bg-fuchsia-500 hover:bg-fuchsia-600 text-white text-sm px-6 py-2.5 rounded-lg font-bold shadow-lg transition flex items-center justify-center whitespace-nowrap"><span class="material-icons text-sm mr-2">add_location_alt</span> Yeni Cruise Ekle</button><button onclick="openAutoCruiseModal()" class="bg-indigo-600 hover:bg-indigo-700 text-white text-xs px-5 py-2 rounded-lg font-bold shadow transition flex items-center justify-center whitespace-nowrap"><span class="material-icons text-sm mr-1.5">autorenew</span> Otomatik Cruise</button><button type="button" onclick="openPortManningModal()" class="bg-teal-600 hover:bg-teal-700 text-white text-xs px-4 py-2 rounded-lg font-bold shadow transition flex items-center justify-center whitespace-nowrap">⚓ Oto Port Manning</button></div></div><div id="dash-port-quick-bar" class="hidden mt-3 pt-2.5 border-t border-dashed border-slate-200"></div></div>
 <div id="dash-fav-buttons" data-fp-block="favs" class="hidden w-full mb-6 p-3 rounded-xl bg-white border border-slate-200 shadow-sm flex flex-wrap items-center gap-2"></div>
 <div data-fp-block="kpi" class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6 finpro-3col-kpi w-full">
 <div onclick="document.getElementById('nav-safak').click()" class="card bg-gradient-to-r from-red-500 to-red-600 text-white cursor-pointer hover:shadow-lg transition flex items-center justify-between p-4"><div class="flex items-center"><span class="material-icons mr-3 text-3xl">date_range</span><div><p class="text-[10px] font-bold uppercase text-red-200" id="dash-safak-title">KONTRAT ŞAFAK</p><h4 class="font-black text-xl" id="dash-safak-rem">0 GÜN KALDI</h4></div></div><div class="text-right"><p class="text-xs font-bold text-red-200" id="dash-safak-tot">0/0 Gün</p><p class="text-lg font-black text-yellow-300" id="dash-safak-pct">%0</p></div></div>
@@ -832,6 +832,7 @@ html[data-fp-has-accent="1"] #dash-cal-title-txt .material-icons{color:var(--fp-
 <span class="flex items-center"><span class="mr-0.5">🧳</span> Bavul SKT</span>
 <span class="flex items-center"><span class="mr-0.5">🧺</span> Laundry</span>
 <span class="flex items-center"><span class="mr-0.5">🏢</span> Safe Case</span>
+<span class="flex items-center"><span class="mr-0.5">⚓</span> PM</span>
 </div>
 <div id="dash-cal-today-box" style="margin-top:6px;padding:6px;border-radius:10px;background:rgba(255,255,255,0.84);border:1px solid rgba(255,255,255,0.95);">
 <p class="text-[8px] font-black text-slate-500 uppercase tracking-wider mb-1.5 flex items-center justify-between">Bugün <span id="dash-today-date" class="text-slate-600 normal-case"></span></p>
@@ -1880,12 +1881,26 @@ Filtreleri Temizle
 </div>
 <div id="pc-list" class="mt-4 pt-3 border-t space-y-2 max-h-56 overflow-y-auto"></div>
 </div>
-</div><div class="lg:col-span-2 space-y-6"><div class="grid grid-cols-2 md:grid-cols-5 gap-3"><div class="p-3 border rounded shadow-sm text-center bg-white"><p class="text-[9px] font-bold text-slate-400 uppercase">Kontrat Süresi</p><p class="text-xl font-black text-slate-700" id="sf-tot">0 GÜN</p></div><div class="p-3 border rounded shadow-sm text-center bg-emerald-50"><p class="text-[9px] font-bold text-emerald-600 uppercase">Tamamlanan</p><p class="text-xl font-black text-emerald-700" id="sf-done">0 GÜN</p></div><div class="p-3 border rounded shadow-sm text-center bg-red-50"><p class="text-[9px] font-bold text-red-500 uppercase">Kalan Şafak (Gün)</p><p class="text-xl font-black text-red-600" id="sf-rem">0 GÜN</p></div><div class="p-3 border rounded shadow-sm text-center bg-orange-50"><p class="text-[9px] font-bold text-orange-600 uppercase">Kalan Ay/Gün</p><p class="text-lg font-black text-orange-700 mt-0.5" id="sf-rem-month">0 Ay 0 Gün</p></div><div class="p-3 border rounded shadow-sm text-center bg-slate-800 text-white"><p class="text-[9px] font-bold text-slate-400 uppercase">İlerleme</p><p class="text-xl font-black" id="sf-pct">%0</p></div></div><div class="card p-4 overflow-hidden bg-slate-900 border-none"><div class="flex justify-between items-center mb-4"><h4 class="font-black text-white text-sm" id="sf-title-display">ŞAFAK TABLOSU</h4><span class="bg-red-500 text-white text-[10px] font-bold px-2 py-1 rounded">1 NUMARA EN TEPEDE BAŞLAR</span></div><div id="safak-grid-container" class="safak-grid"></div></div></div><div class="lg:col-span-3 card p-0 overflow-hidden border-t-4 border-slate-700 mt-2"><div class="p-4 border-b bg-slate-50 flex items-center justify-between"><h3 class="font-bold text-slate-700 flex items-center"><span class="material-icons mr-2 text-slate-500">history</span> Geçmiş Kontratlar & Veri Yönetimi</h3></div><div class="overflow-x-auto max-h-[300px] overflow-y-auto"><table class="excel-table text-left w-full"><thead class="bg-slate-100 sticky top-0"><tr><th>Kontrat (Gemi) Adı</th><th>Başlangıç</th><th>Bitiş</th><th>Kayıtlı İşlem</th><th>Yönetim Merkezi</th></tr></thead><tbody id="past-contracts-tbody"></tbody></table></div></div></div></section>
+</div><div class="lg:col-span-2 space-y-6"><div class="grid grid-cols-2 md:grid-cols-5 gap-3"><div class="p-3 border rounded shadow-sm text-center bg-white"><p class="text-[9px] font-bold text-slate-400 uppercase">Kontrat Süresi</p><p class="text-xl font-black text-slate-700" id="sf-tot">0 GÜN</p></div><div class="p-3 border rounded shadow-sm text-center bg-emerald-50"><p class="text-[9px] font-bold text-emerald-600 uppercase">Tamamlanan</p><p class="text-xl font-black text-emerald-700" id="sf-done">0 GÜN</p><p class="text-[10px] font-bold text-emerald-600/80 mt-0.5" id="sf-done-month">0 Ay 0 Gün</p></div><div class="p-3 border rounded shadow-sm text-center bg-red-50"><p class="text-[9px] font-bold text-red-500 uppercase">Kalan Şafak (Gün)</p><p class="text-xl font-black text-red-600" id="sf-rem">0 GÜN</p></div><div class="p-3 border rounded shadow-sm text-center bg-orange-50"><p class="text-[9px] font-bold text-orange-600 uppercase">Kalan Ay/Gün</p><p class="text-lg font-black text-orange-700 mt-0.5" id="sf-rem-month">0 Ay 0 Gün</p></div><div class="p-3 border rounded shadow-sm text-center bg-slate-800 text-white"><p class="text-[9px] font-bold text-slate-400 uppercase">İlerleme</p><p class="text-xl font-black" id="sf-pct">%0</p></div></div><div class="card p-4 overflow-hidden bg-slate-900 border-none"><div class="flex justify-between items-center mb-4"><h4 class="font-black text-white text-sm" id="sf-title-display">ŞAFAK TABLOSU</h4><span class="bg-red-500 text-white text-[10px] font-bold px-2 py-1 rounded">1 NUMARA EN TEPEDE BAŞLAR</span></div><div id="safak-grid-container" class="safak-grid"></div></div></div><div class="lg:col-span-3 card p-0 overflow-hidden border-t-4 border-slate-700 mt-2"><div class="p-4 border-b bg-slate-50 flex items-center justify-between"><h3 class="font-bold text-slate-700 flex items-center"><span class="material-icons mr-2 text-slate-500">history</span> Geçmiş Kontratlar & Veri Yönetimi</h3></div><div class="overflow-x-auto max-h-[300px] overflow-y-auto"><table class="excel-table text-left w-full"><thead class="bg-slate-100 sticky top-0"><tr><th>Kontrat (Gemi) Adı</th><th>Başlangıç</th><th>Bitiş</th><th>Kayıtlı İşlem</th><th>Yönetim Merkezi</th></tr></thead><tbody id="past-contracts-tbody"></tbody></table></div></div></div></section>
 </div>
 </main>
 <div id="shop-modal" class="hidden fixed inset-0 bg-slate-900/80 z-50 flex items-center justify-center backdrop-blur-sm p-3 md:p-4" onclick="if(event.target===this) closeShopModal()">
 <div class="w-full max-w-md max-h-[92vh] overflow-y-auto rounded-xl shadow-2xl">
-<div class="card border-t-4 border-orange-500"><h3 class="font-bold text-slate-800 mb-4 border-b pb-2 flex items-center justify-between"><span id="shop-form-title" class="flex items-center"><span class="material-icons mr-2 text-orange-500">add_shopping_cart</span> Sipariş Ekle</span><div class="flex items-center gap-2"><button id="btn-cancel-shop-edit" onclick="cancelShopEdit()" class="hidden text-xs bg-red-100 text-red-600 px-2 py-1 rounded font-bold">İptal</button><button onclick="closeShopModal()" class="text-slate-400 hover:text-red-500 flex items-center" title="Kapat"><span class="material-icons text-lg">close</span></button></div></h3><input type="hidden" id="edit-shop-id"><input type="hidden" id="linked_txn_id"><div class="mb-3 p-2.5 bg-indigo-50 border border-indigo-200 rounded-lg"><label class="block text-[10px] font-bold text-indigo-700 uppercase mb-1 flex items-center"><span class="material-icons text-xs mr-1">link</span> Bağlantı ID (Günlük Giriş Kayıt No)</label><input type="text" id="sh-link-id" oninput="matchLinkId(this.value)" placeholder="Örn: 1761234567890" class="w-full border border-indigo-300 p-2 rounded bg-white font-mono text-xs"><p id="sh-link-status" class="text-[10px] font-bold mt-1"></p></div><div class="space-y-3"><div><label class="block text-xs font-bold text-slate-500 mb-1">Tarih</label><input type="date" id="sh-date" class="w-full border p-2 rounded bg-slate-50"></div><div><label class="block text-xs font-bold text-slate-500 mb-1">Platform</label><select id="sh-platform" class="w-full border p-2 rounded bg-slate-50 font-bold"><option value="AMAZON">Amazon</option><option value="ALIEXPRESS">Aliexpress</option><option value="OTHER">Diğer</option></select></div><div><label class="block text-xs font-bold text-slate-500 mb-1">Gemi / Kontrat</label><input list="ship-datalist-shop" id="sh-ship" placeholder="Seçim..." class="w-full border p-2 rounded bg-slate-50 font-bold uppercase text-sm transition-colors"><datalist id="ship-datalist-shop"></datalist></div><div><label class="block text-xs font-bold text-slate-500 mb-1">Order Code</label><input type="text" id="sh-code" class="w-full border p-2 rounded bg-slate-50 text-xs"></div><div><label class="block text-xs font-bold text-slate-500 mb-1">Track ID</label><input type="text" id="sh-track" class="w-full border p-2 rounded bg-slate-50 text-xs"></div><div class="grid grid-cols-2 gap-2"><div><label class="block text-xs font-bold text-slate-500 mb-1">Item Count</label><input type="number" id="sh-count" class="w-full border p-2 rounded bg-slate-50 text-center" placeholder="1"></div><div><label class="block text-xs font-bold text-slate-500 mb-1">Status</label><select id="sh-status" onchange="onShopStatusSelectChange()" class="w-full border p-2 rounded bg-slate-50 font-bold text-[10px] uppercase"><option value="DELIVERED">Delivered</option><option value="CANCELLED">Cancelled</option><option value="ON THE WAY">On the way</option><option value="SAFE CASE">Safe Case</option><option value="IN-PAID">In-Paid</option><option value="OUT">Out</option></select></div></div><div id="sh-safecase-wrap" class="hidden"><label class="block text-xs font-bold text-amber-700 mb-1">🏢 Safe Case (Şirkete Ulaşma Tarihi)</label><input type="date" id="sh-safecase-date" class="w-full border border-amber-300 p-2 rounded bg-amber-50/70 text-xs font-bold text-amber-900"></div><div><label class="block text-xs font-bold text-slate-500 mb-1">Kime Alındı? (Hediye / Kişi)</label><input type="text" id="sh-recipient" list="gift-recipient-datalist" placeholder="Örn: Anne, Baba, Kardeş (isteğe bağlı)" class="w-full border p-2 rounded bg-pink-50/60 border-pink-200 text-xs font-bold"><datalist id="gift-recipient-datalist"></datalist></div><div><label class="block text-xs font-bold text-slate-500 mb-1">Item Description</label><textarea id="sh-desc" rows="2" class="w-full border p-2 rounded bg-slate-50 text-xs"></textarea></div><div><label class="block text-xs font-bold text-slate-500 mb-1">Grand Total ($)</label><input type="number" step="0.01" id="sh-total" class="w-full border p-3 rounded bg-white text-lg font-black text-orange-600 shadow-inner"></div><button onclick="saveShopping()" id="btn-save-shop" class="w-full btn bg-orange-500 hover:bg-orange-600 text-white py-3 shadow-lg">Ekle</button></div></div>
+<div class="card border-t-4 border-orange-500"><h3 class="font-bold text-slate-800 mb-4 border-b pb-2 flex items-center justify-between"><span id="shop-form-title" class="flex items-center"><span class="material-icons mr-2 text-orange-500">add_shopping_cart</span> Sipariş Ekle</span><div class="flex items-center gap-2"><button id="btn-cancel-shop-edit" onclick="cancelShopEdit()" class="hidden text-xs bg-red-100 text-red-600 px-2 py-1 rounded font-bold">İptal</button><button onclick="closeShopModal()" class="text-slate-400 hover:text-red-500 flex items-center" title="Kapat"><span class="material-icons text-lg">close</span></button></div></h3><input type="hidden" id="edit-shop-id"><input type="hidden" id="linked_txn_id"><div class="mb-3 p-2.5 bg-indigo-50 border border-indigo-200 rounded-lg"><label class="block text-[10px] font-bold text-indigo-700 uppercase mb-1 flex items-center"><span class="material-icons text-xs mr-1">link</span> Bağlantı ID (Günlük Giriş Kayıt No)</label><input type="text" id="sh-link-id" oninput="matchLinkId(this.value)" placeholder="Örn: 1761234567890" class="w-full border border-indigo-300 p-2 rounded bg-white font-mono text-xs"><p id="sh-link-status" class="text-[10px] font-bold mt-1"></p></div><div class="space-y-3"><div><label class="block text-xs font-bold text-slate-500 mb-1">Tarih</label><input type="date" id="sh-date" class="w-full border p-2 rounded bg-slate-50"></div><div><label class="block text-xs font-bold text-slate-500 mb-1">Platform</label><select id="sh-platform" class="w-full border p-2 rounded bg-slate-50 font-bold"><option value="AMAZON">Amazon</option><option value="ALIEXPRESS">Aliexpress</option><option value="OTHER">Diğer</option></select></div><div><label class="block text-xs font-bold text-slate-500 mb-1">Gemi / Kontrat</label><input list="ship-datalist-shop" id="sh-ship" placeholder="Seçim..." class="w-full border p-2 rounded bg-slate-50 font-bold uppercase text-sm transition-colors"><datalist id="ship-datalist-shop"></datalist></div><div><label class="block text-xs font-bold text-slate-500 mb-1">Order Code</label><input type="text" id="sh-code" class="w-full border p-2 rounded bg-slate-50 text-xs"></div><div><label class="block text-xs font-bold text-slate-500 mb-1">Track ID</label><input type="text" id="sh-track" class="w-full border p-2 rounded bg-slate-50 text-xs"></div><div class="grid grid-cols-2 gap-2"><div><label class="block text-xs font-bold text-slate-500 mb-1">Item Count</label><input type="number" id="sh-count" class="w-full border p-2 rounded bg-slate-50 text-center" placeholder="1"></div><div><label class="block text-xs font-bold text-slate-500 mb-1">Status</label><select id="sh-status" onchange="onShopStatusSelectChange()" class="w-full border p-2 rounded bg-slate-50 font-bold text-[10px] uppercase"><option value="DELIVERED">Delivered</option><option value="CANCELLED">Cancelled</option><option value="ON THE WAY">On the way</option><option value="SAFE CASE">Safe Case</option><option value="IN-PAID">In-Paid</option><option value="OUT">Out</option></select></div></div><div id="sh-safecase-wrap" class="hidden space-y-2 p-2.5 rounded-xl bg-amber-50/60 border border-amber-200">
+<div>
+<label class="block text-xs font-bold text-amber-800 mb-1">🏢 Safe Case (Şirkete Ulaşma Tarihi)</label>
+<input type="date" id="sh-safecase-date" class="w-full border border-amber-300 p-2 rounded bg-white text-xs font-bold text-amber-900">
+</div>
+<div>
+<div class="flex items-center justify-between gap-2 mb-1">
+<label class="text-[11px] font-bold text-amber-800">📷 Safe Case Fotoğrafları <span id="sh-sc-photo-count" class="text-[10px] font-black text-amber-600">(0/6)</span></label>
+<button type="button" onclick="document.getElementById('sh-safecase-photo-input').click()" class="px-2.5 py-1 rounded-lg bg-amber-600 hover:bg-amber-700 text-white text-[10px] font-extrabold shadow-sm">📷 Foto Ekle</button>
+<input type="file" id="sh-safecase-photo-input" accept="image/*" multiple class="hidden" onchange="handleSafeCasePhotoUpload(event)">
+</div>
+<div id="sh-safecase-photos-preview" class="flex flex-wrap gap-2"></div>
+<p class="text-[9.5px] text-amber-700/80 mt-1">Fotoğraflar otomatik sıkıştırılır. Sipariş <b>DELIVERED</b> olunca tüm fotolar otomatik silinir.</p>
+</div>
+</div><div><label class="block text-xs font-bold text-slate-500 mb-1">Kime Alındı? (Hediye / Kişi)</label><input type="text" id="sh-recipient" list="gift-recipient-datalist" placeholder="Örn: Anne, Baba, Kardeş (isteğe bağlı)" class="w-full border p-2 rounded bg-pink-50/60 border-pink-200 text-xs font-bold"><datalist id="gift-recipient-datalist"></datalist></div><div><label class="block text-xs font-bold text-slate-500 mb-1">Item Description</label><textarea id="sh-desc" rows="2" class="w-full border p-2 rounded bg-slate-50 text-xs"></textarea></div><div><label class="block text-xs font-bold text-slate-500 mb-1">Grand Total ($)</label><input type="number" step="0.01" id="sh-total" class="w-full border p-3 rounded bg-white text-lg font-black text-orange-600 shadow-inner"></div><button onclick="saveShopping()" id="btn-save-shop" class="w-full btn bg-orange-500 hover:bg-orange-600 text-white py-3 shadow-lg">Ekle</button></div></div>
 </div>
 </div>
 <div id="entry-calc-modal" style="z-index:9999;" class="hidden fixed inset-0 bg-slate-900/80 flex items-center justify-center backdrop-blur-sm p-4" onclick="if(event.target===this) closeEntryCalc()">
@@ -2675,7 +2690,7 @@ if (Object.keys(mainData).length > 0) zipFiles.push({ name: 'finpro-ana-veri.jso
 if (gsPayload) zipFiles.push({ name: 'finpro-altin-gumus.json', content: JSON.stringify(gsPayload, null, 2) });
 if (bavulPayload) zipFiles.push({ name: 'finpro-bavul.json', content: JSON.stringify(bavulPayload, null, 2) });
 if (vaultPayload) zipFiles.push({ name: 'finpro-evrak-kasasi.json', content: JSON.stringify(vaultPayload, null, 2) });
-zipFiles.push({ name: 'yedek-bilgi.txt', content: `FinPro V.11.82 Yedek Paketi\nTarih: ${new Date().toISOString()}\nModuller: ${[...selected].join(', ')}\n` });
+zipFiles.push({ name: 'yedek-bilgi.txt', content: `FinPro V.11.88 Yedek Paketi\nTarih: ${new Date().toISOString()}\nModuller: ${[...selected].join(', ')}\n` });
 const blob = buildFinProZip(zipFiles);
 const fileName = `finpro-yedek-${todayStr}.zip`;
 closeBackupExportModal();
@@ -2710,7 +2725,7 @@ URL.revokeObjectURL(url);
 }
 async function exportData() {
 try { recordFinProBackupTimestamp(); } catch(e){}
-const data = { records, categories, shoppingRecords, walletNotes, simulation, safakData, pastContracts, extTransfers, customReports, knownCruises, knownRoutes, routeMeta, shipCodes, calendarEvents, budgetLimits, personalCountdowns, simScenarios, activeSimScenarioId, shopPlatforms, celebrationSettings, knownPorts, favTemplates, favDashEnabled, laundryState, svgCustomLibrary, themeDesignerState };
+const data = { records, categories, shoppingRecords, walletNotes, simulation, safakData, pastContracts, extTransfers, customReports, knownCruises, knownRoutes, routeMeta, shipCodes, calendarEvents, budgetLimits, personalCountdowns, simScenarios, activeSimScenarioId, shopPlatforms, celebrationSettings, knownPorts, favTemplates, favDashEnabled, laundryState, svgCustomLibrary, themeDesignerState, portManningState };
 const jsonString = JSON.stringify(data); const fileName = "finans_yedek_v8_2.json";
 if (navigator.canShare) { const file = new File([jsonString], fileName, { type: "application/json" }); if (navigator.canShare({ files: [file] })) { try { await navigator.share({ files: [file], title: 'FinPro Veritabanı Yedeği', text: 'FinPro JSON yedeği.' }); return; } catch (err) { console.log("Paylaşım iptal", err); } } }
 const a = document.createElement('a'); a.href = "data:text/json;charset=utf-8," + encodeURIComponent(jsonString); a.download = fileName; a.click();
@@ -2752,7 +2767,7 @@ _applyLegacyImportJson(fakeEvt);
 fr.readAsArrayBuffer(f);
 return;
 }
-const r = new FileReader(); const _applyLegacyImportJson = async (evt) => { try { const d = JSON.parse(evt.target.result); await applyImportedDataObj(d); if(d.records) records = d.records; if(d.shoppingRecords) shoppingRecords = d.shoppingRecords; if(d.categories) categories = d.categories; if(d.walletNotes) walletNotes = d.walletNotes; if(d.simulation) simulation = d.simulation; if(d.safakData) safakData = d.safakData; if(d.pastContracts) pastContracts = d.pastContracts; if(d.extTransfers) extTransfers = d.extTransfers; if(d.customReports) customReports = d.customReports; if(d.knownCruises) knownCruises = d.knownCruises; if(d.knownRoutes) knownRoutes = d.knownRoutes; if(d.routeMeta) routeMeta = d.routeMeta; if(d.shipCodes) shipCodes = d.shipCodes; if(d.calendarEvents) calendarEvents = d.calendarEvents; if(d.budgetLimits) budgetLimits = d.budgetLimits; if(d.personalCountdowns) personalCountdowns = d.personalCountdowns; if(Array.isArray(d.simScenarios) && d.simScenarios.length > 0) simScenarios = d.simScenarios; if(d.activeSimScenarioId) activeSimScenarioId = d.activeSimScenarioId; if(Array.isArray(d.shopPlatforms) && d.shopPlatforms.length > 0) shopPlatforms = d.shopPlatforms; if(d.celebrationSettings) celebrationSettings = d.celebrationSettings; if(Array.isArray(d.knownPorts)) knownPorts = d.knownPorts; if(Array.isArray(d.favTemplates)) favTemplates = d.favTemplates; if(typeof d.favDashEnabled === 'boolean') favDashEnabled = d.favDashEnabled; if(d.laundryState && typeof d.laundryState === 'object') { laundryState = d.laundryState; saveLaundryState(); } if(Array.isArray(d.svgCustomLibrary)) { svgCustomLibrary = d.svgCustomLibrary; saveSvgCustomLibrary(); } if(d.themeDesignerState && typeof d.themeDesignerState === "object") { themeDesignerState = { ...getDefaultThemeDesignerState(), ...d.themeDesignerState }; saveThemeDesignerState(); applyThemeDesigner(); } saveData(); alert("Yedek yüklendi!"); refreshAllViews(); } catch(error) { alert("Format hatası!"); } }; r.onload = _applyLegacyImportJson; r.readAsText(f); e.target.value = ''; }
+const r = new FileReader(); const _applyLegacyImportJson = async (evt) => { try { const d = JSON.parse(evt.target.result); await applyImportedDataObj(d); if(d.records) records = d.records; if(d.shoppingRecords) shoppingRecords = d.shoppingRecords; if(d.categories) categories = d.categories; if(d.walletNotes) walletNotes = d.walletNotes; if(d.simulation) simulation = d.simulation; if(d.safakData) safakData = d.safakData; if(d.pastContracts) pastContracts = d.pastContracts; if(d.extTransfers) extTransfers = d.extTransfers; if(d.customReports) customReports = d.customReports; if(d.knownCruises) knownCruises = d.knownCruises; if(d.knownRoutes) knownRoutes = d.knownRoutes; if(d.routeMeta) routeMeta = d.routeMeta; if(d.shipCodes) shipCodes = d.shipCodes; if(d.calendarEvents) calendarEvents = d.calendarEvents; if(d.budgetLimits) budgetLimits = d.budgetLimits; if(d.personalCountdowns) personalCountdowns = d.personalCountdowns; if(Array.isArray(d.simScenarios) && d.simScenarios.length > 0) simScenarios = d.simScenarios; if(d.activeSimScenarioId) activeSimScenarioId = d.activeSimScenarioId; if(Array.isArray(d.shopPlatforms) && d.shopPlatforms.length > 0) shopPlatforms = d.shopPlatforms; if(d.celebrationSettings) celebrationSettings = d.celebrationSettings; if(Array.isArray(d.knownPorts)) knownPorts = d.knownPorts; if(Array.isArray(d.favTemplates)) favTemplates = d.favTemplates; if(typeof d.favDashEnabled === 'boolean') favDashEnabled = d.favDashEnabled; if(d.laundryState && typeof d.laundryState === 'object') { laundryState = d.laundryState; saveLaundryState(); } if(Array.isArray(d.svgCustomLibrary)) { svgCustomLibrary = d.svgCustomLibrary; saveSvgCustomLibrary(); } if(d.themeDesignerState && typeof d.themeDesignerState === "object") { themeDesignerState = { ...getDefaultThemeDesignerState(), ...d.themeDesignerState }; saveThemeDesignerState(); applyThemeDesigner(); } if(d.portManningState && typeof d.portManningState === "object") { portManningState = { ...getDefaultPortManningState(), ...d.portManningState }; savePortManningState(); } saveData(); alert("Yedek yüklendi!"); refreshAllViews(); } catch(error) { alert("Format hatası!"); } }; r.onload = _applyLegacyImportJson; r.readAsText(f); e.target.value = ''; }
 async function exportAdvancedExcel(event) {
 const btn = event && event.currentTarget ? event.currentTarget : null;
 const originalHTML = btn ? btn.innerHTML : '';
@@ -2786,7 +2801,7 @@ return;
 }
 try {
 const wb = new ExcelJS.Workbook();
-wb.creator = 'FinPro V.11.82 Master';
+wb.creator = 'FinPro V.11.88 Master';
 wb.created = new Date();
 const headerFont = { bold: true, color: { argb: 'FFFFFFFF' } };
 const usdFmt = '"$"#,##0.00';
@@ -2796,7 +2811,7 @@ const wsDash = wb.addWorksheet('Dashboard');
 wsDash.columns = [{ width: 4 }, { width: 34 }, { width: 24 }, { width: 26 }];
 wsDash.mergeCells('B2:D2');
 const titleCell = wsDash.getCell('B2');
-titleCell.value = 'FINPRO V.11.82 - MASTER FİNANSAL RAPOR';
+titleCell.value = 'FINPRO V.11.88 - MASTER FİNANSAL RAPOR';
 titleCell.font = { size: 15, bold: true, color: { argb: 'FFFFFFFF' } };
 titleCell.fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: 'FF0F172A' } };
 titleCell.alignment = { vertical: 'middle', horizontal: 'center' };
@@ -3043,7 +3058,7 @@ const fileName = `FinPro_V11.5_Master_Export_${dateToStr(new Date())}.xlsx`;
 if (navigator.canShare) {
 const file = new File([blob], fileName, { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' });
 if (navigator.canShare({ files: [file] })) {
-try { await navigator.share({ files: [file], title: 'FinPro V.11.82 Gelişmiş Excel Raporu' }); setTimeout(restoreBtn, 400); return; } catch (e) {}
+try { await navigator.share({ files: [file], title: 'FinPro V.11.88 Gelişmiş Excel Raporu' }); setTimeout(restoreBtn, 400); return; } catch (e) {}
 }
 }
 const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = fileName;
@@ -5167,6 +5182,153 @@ function confirmShopRefund() {
   }
 }
 
+let _draftSafeCasePhotos = [];
+let _quickScPhotoTargetId = null;
+
+function compressSafeCasePhoto(file, maxDim = 960, quality = 0.68) {
+  return new Promise((resolve, reject) => {
+    if (!file || !file.type || !file.type.startsWith('image/')) {
+      return reject(new Error('Geçersiz görsel'));
+    }
+    const reader = new FileReader();
+    reader.onload = ev => {
+      const img = new Image();
+      img.onload = () => {
+        try {
+          let w = img.naturalWidth || img.width;
+          let h = img.naturalHeight || img.height;
+          if (w > maxDim || h > maxDim) {
+            if (w >= h) { h = Math.round((h * maxDim) / w); w = maxDim; }
+            else { w = Math.round((w * maxDim) / h); h = maxDim; }
+          }
+          const canvas = document.createElement('canvas');
+          canvas.width = Math.max(1, w);
+          canvas.height = Math.max(1, h);
+          const ctx = canvas.getContext('2d');
+          ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+          resolve(canvas.toDataURL('image/jpeg', quality));
+        } catch (err) {
+          reject(err);
+        }
+      };
+      img.onerror = () => reject(new Error('Görsel okunamadı'));
+      img.src = ev.target.result;
+    };
+    reader.onerror = () => reject(new Error('Dosya okunamadı'));
+    reader.readAsDataURL(file);
+  });
+}
+
+function renderDraftSafeCasePhotos() {
+  const box = document.getElementById('sh-safecase-photos-preview');
+  const cnt = document.getElementById('sh-sc-photo-count');
+  const list = Array.isArray(_draftSafeCasePhotos) ? _draftSafeCasePhotos : [];
+  if (cnt) cnt.innerText = `(${list.length}/6)`;
+  if (!box) return;
+  if (!list.length) {
+    box.innerHTML = '<span class="text-[10px] text-amber-700/60 italic">Henüz foto eklenmedi.</span>';
+    return;
+  }
+  box.innerHTML = list.map((p, idx) => {
+    const src = typeof p === 'string' ? p : (p.dataUrl || '');
+    return `<div class="relative w-14 h-14 rounded-lg overflow-hidden border border-amber-300 bg-white shadow-sm shrink-0">
+      <img src="${src}" class="w-full h-full object-cover cursor-pointer" onclick="openSafeCasePhotoLightbox(this.src)" alt="Safe Case">
+      <button type="button" onclick="removeDraftSafeCasePhoto(${idx})" class="absolute top-0.5 right-0.5 w-4 h-4 rounded-full bg-rose-600 text-white text-[9px] font-black flex items-center justify-center leading-none shadow" title="Fotoyu Sil">✕</button>
+    </div>`;
+  }).join('');
+}
+
+async function handleSafeCasePhotoUpload(event) {
+  const files = Array.from(event.target?.files || []);
+  event.target.value = '';
+  if (!files.length) return;
+  if (!Array.isArray(_draftSafeCasePhotos)) _draftSafeCasePhotos = [];
+  const remaining = Math.max(0, 6 - _draftSafeCasePhotos.length);
+  if (remaining <= 0) return alert('Bir Safe Case siparişi için en fazla 6 fotoğraf eklenebilir.');
+  const toProcess = files.slice(0, remaining);
+  let added = 0;
+  for (const f of toProcess) {
+    try {
+      const dataUrl = await compressSafeCasePhoto(f, 960, 0.68);
+      _draftSafeCasePhotos.push({ id: 'scp_' + Date.now() + '_' + Math.floor(Math.random()*9999), dataUrl, addedAt: new Date().toISOString().substring(0, 10) });
+      added++;
+    } catch (err) {
+      console.warn('Safe Case foto sıkıştırma hatası:', err);
+    }
+  }
+  renderDraftSafeCasePhotos();
+  if (added > 0 && typeof showFinProUndoToast === 'function') {
+    showFinProUndoToast(`📷 ${added} fotoğraf sıkıştırılıp eklendi`, () => {});
+  }
+}
+
+function removeDraftSafeCasePhoto(idx) {
+  if (!Array.isArray(_draftSafeCasePhotos)) return;
+  _draftSafeCasePhotos.splice(idx, 1);
+  renderDraftSafeCasePhotos();
+}
+
+function openSafeCasePhotoLightbox(src) {
+  const m = document.getElementById('safecase-photo-lightbox');
+  const img = document.getElementById('sc-lightbox-img');
+  if (!m || !img || !src) return;
+  img.src = src;
+  m.classList.remove('hidden');
+  m.classList.add('flex');
+}
+
+function closeSafeCasePhotoLightbox() {
+  const m = document.getElementById('safecase-photo-lightbox');
+  const img = document.getElementById('sc-lightbox-img');
+  if (m) { m.classList.add('hidden'); m.classList.remove('flex'); }
+  if (img) img.src = '';
+}
+
+function triggerQuickSafeCasePhoto(shopId) {
+  _quickScPhotoTargetId = shopId;
+  const inp = document.getElementById('sc-quick-photo-input');
+  if (inp) inp.click();
+}
+
+async function handleQuickSafeCasePhotoUpload(event) {
+  const files = Array.from(event.target?.files || []);
+  event.target.value = '';
+  if (!files.length || _quickScPhotoTargetId == null) return;
+  const s = (shoppingRecords || []).find(x => String(x.id) === String(_quickScPhotoTargetId));
+  if (!s) return;
+  if (!Array.isArray(s.safeCasePhotos)) s.safeCasePhotos = [];
+  const remaining = Math.max(0, 6 - s.safeCasePhotos.length);
+  if (remaining <= 0) return alert('Bu sipariş için en fazla 6 fotoğraf eklenebilir.');
+  let added = 0;
+  for (const f of files.slice(0, remaining)) {
+    try {
+      const dataUrl = await compressSafeCasePhoto(f, 960, 0.68);
+      s.safeCasePhotos.push({ id: 'scp_' + Date.now() + '_' + Math.floor(Math.random()*9999), dataUrl, addedAt: new Date().toISOString().substring(0, 10) });
+      added++;
+    } catch (err) {
+      console.warn('Quick Safe Case foto hatası:', err);
+    }
+  }
+  if (added > 0) {
+    saveData();
+    refreshAllViews();
+    if (document.getElementById('ontheway-packages-modal') && !document.getElementById('ontheway-packages-modal').classList.contains('hidden')) {
+      openOnTheWayModal('SAFE CASE');
+    }
+  }
+}
+
+function deleteSafeCasePhotoFromOrder(shopId, photoId) {
+  const s = (shoppingRecords || []).find(x => String(x.id) === String(shopId));
+  if (!s || !Array.isArray(s.safeCasePhotos)) return;
+  s.safeCasePhotos = s.safeCasePhotos.filter(p => String(typeof p === 'string' ? p : p.id) !== String(photoId));
+  saveData();
+  refreshAllViews();
+  if (document.getElementById('ontheway-packages-modal') && !document.getElementById('ontheway-packages-modal').classList.contains('hidden')) {
+    openOnTheWayModal('SAFE CASE');
+  }
+}
+
 function onShopStatusSelectChange() {
   const st = document.getElementById('sh-status')?.value || '';
   const wrap = document.getElementById('sh-safecase-wrap');
@@ -5178,8 +5340,10 @@ function onShopStatusSelectChange() {
       const now = new Date();
       dtEl.value = now.getFullYear() + '-' + String(now.getMonth()+1).padStart(2,'0') + '-' + String(now.getDate()).padStart(2,'0');
     }
-  } else if (dtEl.value) {
+    renderDraftSafeCasePhotos();
+  } else if (dtEl.value || (_draftSafeCasePhotos && _draftSafeCasePhotos.length > 0)) {
     wrap.classList.remove('hidden');
+    renderDraftSafeCasePhotos();
   } else {
     wrap.classList.add('hidden');
   }
@@ -5212,7 +5376,15 @@ function saveShopping() {
       const newLink = linkedTxnId || null;
       let safeCaseDate = scInputVal || oldRec.safeCaseDate || '';
       if (status === 'SAFE CASE' && !safeCaseDate) safeCaseDate = todayIso;
-      shoppingRecords[idx] = { ...oldRec, id: editShopId, date, platform, ship, code, track, count, status, desc, total, linkedTxnId: newLink, recipient, safeCaseDate };
+      let safeCasePhotos = Array.isArray(_draftSafeCasePhotos) ? _draftSafeCasePhotos.slice() : (Array.isArray(oldRec.safeCasePhotos) ? oldRec.safeCasePhotos.slice() : []);
+      if (status === 'DELIVERED') {
+        const deletedCnt = safeCasePhotos.length;
+        safeCasePhotos = [];
+        if (deletedCnt > 0 && typeof showFinProUndoToast === 'function') {
+          showFinProUndoToast(`Teslim edildi: ${deletedCnt} Safe Case fotosu otomatik silindi`, () => {});
+        }
+      }
+      shoppingRecords[idx] = { ...oldRec, id: editShopId, date, platform, ship, code, track, count, status, desc, total, linkedTxnId: newLink, recipient, safeCaseDate, safeCasePhotos };
       targetShopId = editShopId;
       if ((status === 'OUT' || status === 'CANCELLED') && !(oldRec.refundedAmount > 0) && total > 0) shouldAskRefund = true;
       if(oldLink && String(oldLink) !== String(newLink)) { const ro = records.find(x => String(x.id) === String(oldLink)); if(ro) ro.shopLinked = shoppingRecords.some(x => String(x.linkedTxnId) === String(oldLink)); }
@@ -5222,7 +5394,8 @@ function saveShopping() {
   } else {
     const newId = Date.now();
     const safeCaseDate = scInputVal || (status === 'SAFE CASE' ? todayIso : '');
-    shoppingRecords.push({ id: newId, date, platform, ship, code, track, count, status, desc, total, linkedTxnId: linkedTxnId || null, recipient, safeCaseDate });
+    const safeCasePhotos = status === 'DELIVERED' ? [] : (Array.isArray(_draftSafeCasePhotos) ? _draftSafeCasePhotos.slice() : []);
+    shoppingRecords.push({ id: newId, date, platform, ship, code, track, count, status, desc, total, linkedTxnId: linkedTxnId || null, recipient, safeCaseDate, safeCasePhotos });
     targetShopId = newId;
     if ((status === 'OUT' || status === 'CANCELLED') && total > 0) shouldAskRefund = true;
     if(linkedTxnId) { const r = records.find(x => String(x.id) === String(linkedTxnId)); if(r) r.shopLinked = true; }
@@ -5240,7 +5413,7 @@ function saveShopping() {
   refreshAllViews();
   const _sm = document.getElementById('shop-modal'); if(_sm) _sm.classList.add('hidden');
   if (shouldAskRefund && targetShopId) setTimeout(() => openShopRefundModal(targetShopId), 120);
-} function editShop(id) { const _sm2 = document.getElementById('shop-modal'); if(_sm2) _sm2.classList.remove('hidden'); const s = shoppingRecords.find(x => x.id === id); if(!s) return; editShopId = s.id; document.getElementById('sh-date').value = s.date; document.getElementById('sh-platform').value = s.platform; if(!safakData.isActive) document.getElementById('sh-ship').value = s.ship || ''; document.getElementById('sh-code').value = s.code; document.getElementById('sh-track').value = s.track; document.getElementById('sh-count').value = s.count; document.getElementById('sh-status').value = s.status; if(document.getElementById('sh-safecase-date')) document.getElementById('sh-safecase-date').value = s.safeCaseDate || ''; onShopStatusSelectChange(); if(document.getElementById('sh-recipient')) document.getElementById('sh-recipient').value = s.recipient || ''; document.getElementById('sh-desc').value = s.desc; document.getElementById('sh-total').value = s.total; const linkIdEl3 = document.getElementById('sh-link-id'); if(linkIdEl3) linkIdEl3.value = s.linkedTxnId || ''; const linkedEl3 = document.getElementById('linked_txn_id'); if(linkedEl3) linkedEl3.value = s.linkedTxnId || ''; const linkStatusEl3 = document.getElementById('sh-link-status'); if(linkStatusEl3) { if(s.linkedTxnId) { const r3 = records.find(x => String(x.id) === String(s.linkedTxnId)); linkStatusEl3.innerHTML = r3 ? `<span class="text-emerald-600">✓ Eşleşti: ${r3.categoryName||'-'} • ${r3.date||'-'} • $${(r3.value||0).toFixed(2)}</span>` : '<span class="text-amber-600">Bağlı ID bulundu ama kaynak kayıt silinmiş.</span>'; } else { linkStatusEl3.innerText = ''; } } document.getElementById('shop-form-title').innerHTML = `<span class="material-icons mr-2 text-yellow-500">edit</span> Sipariş Düzenle`; document.getElementById('btn-save-shop').innerText = "Güncelle"; document.getElementById('btn-cancel-shop-edit').classList.remove('hidden'); } function cancelShopEdit(skipModalClose = false) { editShopId = null; document.getElementById('sh-date').valueAsDate = new Date(); document.getElementById('sh-code').value = ''; document.getElementById('sh-track').value = ''; document.getElementById('sh-count').value = '1'; if(document.getElementById('sh-recipient')) document.getElementById('sh-recipient').value = ''; document.getElementById('sh-desc').value = ''; document.getElementById('sh-total').value = ''; const linkedEl = document.getElementById('linked_txn_id'); if(linkedEl) linkedEl.value = ''; const linkIdEl2 = document.getElementById('sh-link-id'); if(linkIdEl2) linkIdEl2.value = ''; const linkStatusEl2 = document.getElementById('sh-link-status'); if(linkStatusEl2) linkStatusEl2.innerText = ''; if(!safakData.isActive) document.getElementById('sh-ship').value = ''; document.getElementById('shop-form-title').innerHTML = `<span class="material-icons mr-2 text-orange-500">add_shopping_cart</span> Sipariş Ekle`; document.getElementById('btn-save-shop').innerText = "Ekle"; document.getElementById('btn-cancel-shop-edit').classList.add('hidden'); if(!skipModalClose) { const _sm3 = document.getElementById('shop-modal'); if(_sm3) _sm3.classList.add('hidden'); } } function deleteShop(id) { if(confirm('Silinsin mi?')) { const s = shoppingRecords.find(x => x.id === id); shoppingRecords = shoppingRecords.filter(x => x.id !== id); if(s && s.linkedTxnId) { const r = records.find(x => String(x.id) === String(s.linkedTxnId)); if(r) r.shopLinked = shoppingRecords.some(x => String(x.linkedTxnId) === String(s.linkedTxnId)); } syncLinkedSubCategories(); saveData(); refreshAllViews(); } }
+} function editShop(id) { const _sm2 = document.getElementById('shop-modal'); if(_sm2) _sm2.classList.remove('hidden'); const s = shoppingRecords.find(x => x.id === id); if(!s) return; editShopId = s.id; document.getElementById('sh-date').value = s.date; document.getElementById('sh-platform').value = s.platform; if(!safakData.isActive) document.getElementById('sh-ship').value = s.ship || ''; document.getElementById('sh-code').value = s.code; document.getElementById('sh-track').value = s.track; document.getElementById('sh-count').value = s.count; document.getElementById('sh-status').value = s.status; if(document.getElementById('sh-safecase-date')) document.getElementById('sh-safecase-date').value = s.safeCaseDate || ''; _draftSafeCasePhotos = Array.isArray(s.safeCasePhotos) ? s.safeCasePhotos.slice() : []; onShopStatusSelectChange(); if(document.getElementById('sh-recipient')) document.getElementById('sh-recipient').value = s.recipient || ''; document.getElementById('sh-desc').value = s.desc; document.getElementById('sh-total').value = s.total; const linkIdEl3 = document.getElementById('sh-link-id'); if(linkIdEl3) linkIdEl3.value = s.linkedTxnId || ''; const linkedEl3 = document.getElementById('linked_txn_id'); if(linkedEl3) linkedEl3.value = s.linkedTxnId || ''; const linkStatusEl3 = document.getElementById('sh-link-status'); if(linkStatusEl3) { if(s.linkedTxnId) { const r3 = records.find(x => String(x.id) === String(s.linkedTxnId)); linkStatusEl3.innerHTML = r3 ? `<span class="text-emerald-600">✓ Eşleşti: ${r3.categoryName||'-'} • ${r3.date||'-'} • $${(r3.value||0).toFixed(2)}</span>` : '<span class="text-amber-600">Bağlı ID bulundu ama kaynak kayıt silinmiş.</span>'; } else { linkStatusEl3.innerText = ''; } } document.getElementById('shop-form-title').innerHTML = `<span class="material-icons mr-2 text-yellow-500">edit</span> Sipariş Düzenle`; document.getElementById('btn-save-shop').innerText = "Güncelle"; document.getElementById('btn-cancel-shop-edit').classList.remove('hidden'); } function cancelShopEdit(skipModalClose = false) { editShopId = null; document.getElementById('sh-date').valueAsDate = new Date(); document.getElementById('sh-code').value = ''; document.getElementById('sh-track').value = ''; document.getElementById('sh-count').value = '1'; if(document.getElementById('sh-safecase-date')) document.getElementById('sh-safecase-date').value = ''; _draftSafeCasePhotos = []; renderDraftSafeCasePhotos(); if(document.getElementById('sh-recipient')) document.getElementById('sh-recipient').value = ''; document.getElementById('sh-desc').value = ''; document.getElementById('sh-total').value = ''; const linkedEl = document.getElementById('linked_txn_id'); if(linkedEl) linkedEl.value = ''; const linkIdEl2 = document.getElementById('sh-link-id'); if(linkIdEl2) linkIdEl2.value = ''; const linkStatusEl2 = document.getElementById('sh-link-status'); if(linkStatusEl2) linkStatusEl2.innerText = ''; if(!safakData.isActive) document.getElementById('sh-ship').value = ''; document.getElementById('shop-form-title').innerHTML = `<span class="material-icons mr-2 text-orange-500">add_shopping_cart</span> Sipariş Ekle`; document.getElementById('btn-save-shop').innerText = "Ekle"; document.getElementById('btn-cancel-shop-edit').classList.add('hidden'); if(!skipModalClose) { const _sm3 = document.getElementById('shop-modal'); if(_sm3) _sm3.classList.add('hidden'); } } function deleteShop(id) { if(confirm('Silinsin mi?')) { const s = shoppingRecords.find(x => x.id === id); shoppingRecords = shoppingRecords.filter(x => x.id !== id); if(s && s.linkedTxnId) { const r = records.find(x => String(x.id) === String(s.linkedTxnId)); if(r) r.shopLinked = shoppingRecords.some(x => String(x.linkedTxnId) === String(s.linkedTxnId)); } syncLinkedSubCategories(); saveData(); refreshAllViews(); } }
 function sendShopToBavul(shopId) {
 const s = shoppingRecords.find(x => x.id === shopId);
 if (!s) return;
@@ -5478,7 +5651,9 @@ if (s.safeCaseDate) {
     const scN = new Date(s.safeCaseDate + 'T00:00:00');
     if (!isNaN(scN)) scDaysStr = ' • ' + Math.max(0, Math.round((tdN - scN) / 86400000)) + 'g';
   }
-  safeCaseBadgeHtml = `<div class="mt-0.5"><span class="inline-block px-1 py-0.5 rounded bg-amber-50 text-amber-800 border border-amber-200 text-[8.5px] font-bold normal-case">🏢 ${s.safeCaseDate}${scDaysStr}</span></div>`;
+  const _scPhotoCnt = Array.isArray(s.safeCasePhotos) ? s.safeCasePhotos.length : 0;
+  const _scPhotoPill = _scPhotoCnt > 0 ? ` <button type="button" onclick="openOnTheWayModal('SAFE CASE')" class="ml-1 inline-block px-1 py-0.5 rounded bg-amber-200/80 text-amber-950 font-black text-[8px]">📷 ${_scPhotoCnt}</button>` : '';
+  safeCaseBadgeHtml = `<div class="mt-0.5"><span class="inline-block px-1 py-0.5 rounded bg-amber-50 text-amber-800 border border-amber-200 text-[8.5px] font-bold normal-case">🏢 ${s.safeCaseDate}${scDaysStr}</span>${_scPhotoPill}</div>`;
 }
 const totalCellHtml = refAmt > 0
   ? `<span class="line-through text-slate-400 text-[10px] mr-1">$${val.toFixed(2)}</span><b class="text-emerald-700">$${Math.max(0, val - refAmt).toFixed(2)}</b>`
@@ -5486,7 +5661,12 @@ const totalCellHtml = refAmt > 0
 const quickRefundBtn = ((s.status === 'OUT' || s.status === 'CANCELLED') && refAmt <= 0 && val > 0)
   ? `<button onclick="openShopRefundModal(${s.id})" class="text-emerald-600 mx-1" title="Dönen Ücreti Hesaba Yatır"><span class="material-icons text-[14px]">currency_exchange</span></button>`
   : '';
-_shRows.push(`<tr><td class="text-slate-400">${idx+1}</td><td>${s.date||'-'}</td><td class="text-[10px] font-bold text-indigo-500">${s.ship||'-'}</td><td class="${platformColor} font-bold text-[10px]">${s.platform||'-'}</td><td class="text-[10px]">${s.code||'-'}</td><td class="text-[10px]">${s.track||'-'}</td><td class="text-pink-500 font-bold">(${items} ITEM)</td><td class="shop-desc-cell text-left text-[10px]">${safeDesc}${refundBadgeHtml}</td><td class="${stColor} font-bold text-[10px] uppercase">${s.status||'-'}${safeCaseBadgeHtml}</td><td class="font-bold text-slate-700">${totalCellHtml}</td><td class="whitespace-nowrap">${quickRefundBtn}<button onclick="editShop(${s.id})" class="text-yellow-500 mx-1" title="Düzenle"><span class="material-icons text-[14px]">edit</span></button><button onclick="deleteShop(${s.id})" class="text-red-500 mx-1" title="Sil"><span class="material-icons text-[14px]">delete</span></button>${s.status !== 'CANCELLED' ? `<button onclick="sendShopToBavul(${s.id})" class="text-sky-600 mx-1" title="Bavul Organizatörüne Aktar"><span class="material-icons text-[14px]">luggage</span></button>` : ''}</td></tr>`);
+_shRows.push(`<tr><td class="text-slate-400">${idx+1}</td><td>${s.date||'-'}</td><td class="text-[10px] font-bold text-indigo-500">${s.ship||'-'}</td><td class="${platformColor} font-bold text-[10px]">${s.platform||'-'}</td><td class="text-[10px]">${s.code||'-'}</td><td class="text-[10px]">${(() => {
+  const ci = s.track ? detectCarrierInfo(s.track, s.platform) : null;
+  if (!ci) return '-';
+  const safeT = String(s.track).replace(/"/g, '&quot;');
+  return `<div class="inline-flex items-center gap-1 flex-wrap"><a href="${ci.url}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 font-mono font-bold hover:underline" style="color:${ci.color};" title="${ci.name} ile takip et"><span class="px-1 py-0.5 rounded text-[8px] font-black text-white leading-none" style="background:${ci.color};">${ci.short}</span><span>${s.track}</span></a><button type="button" data-trk="${safeT}" onclick="copyOtwTrackCode(this.dataset.trk)" class="text-slate-400 hover:text-slate-700" title="Takip kodunu kopyala"><span class="material-icons text-[12px] align-middle">content_copy</span></button></div>`;
+})()}</td><td class="text-pink-500 font-bold">(${items} ITEM)</td><td class="shop-desc-cell text-left text-[10px]">${safeDesc}${refundBadgeHtml}</td><td class="${stColor} font-bold text-[10px] uppercase">${s.status||'-'}${safeCaseBadgeHtml}</td><td class="font-bold text-slate-700">${totalCellHtml}</td><td class="whitespace-nowrap">${quickRefundBtn}<button onclick="editShop(${s.id})" class="text-yellow-500 mx-1" title="Düzenle"><span class="material-icons text-[14px]">edit</span></button><button onclick="deleteShop(${s.id})" class="text-red-500 mx-1" title="Sil"><span class="material-icons text-[14px]">delete</span></button>${s.status !== 'CANCELLED' ? `<button onclick="sendShopToBavul(${s.id})" class="text-sky-600 mx-1" title="Bavul Organizatörüne Aktar"><span class="material-icons text-[14px]">luggage</span></button>` : ''}</td></tr>`);
 } }); if(isShopActive) { tbody.innerHTML = _shRows.join(''); document.getElementById('shop-indicator-panel').innerHTML = ['DELIVERED','CANCELLED','ON THE WAY','SAFE CASE','IN-PAID','OUT'].map(k => { const o = statMap[k]; return `<div class="p-3 border rounded-lg shadow-sm text-center flex flex-col justify-center ${o.col}"><p class="text-[10px] font-black uppercase tracking-wider mb-1">${k}</p><p class="text-lg font-black leading-tight">$${o.val.toFixed(2)}</p><p class="text-[9px] mt-1 opacity-80 font-bold">${o.pack} PKT / ${o.items} ADET</p></div>`; }).join(''); } const _shopFilteredRecs = getFilteredRecordsNoMonth(records);
 const _refundRecIdSet = new Set((shoppingRecords || []).map(x => x && x.refundRecordId != null ? String(x.refundRecordId) : '').filter(Boolean));
 const _grossShopExp = _shopFilteredRecs.filter(r => {
@@ -7163,76 +7343,162 @@ function getTodayYmdDh() {
   return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
 }
 
+const DB_DH_WEEKLY_REPORT = 'finApp_dh_weekly_report_v1';
+const DB_DH_DISMISSED_WEEK = 'finApp_dh_dismissed_week_v1';
+let _dhLastWeeklyAutoSnap = null;
+
+function getDhWeekKey(ymd) {
+  try {
+    if (typeof getWeekMondayStr === 'function') {
+      const d = ymd ? new Date(ymd + 'T00:00:00') : new Date();
+      const mk = getWeekMondayStr(d);
+      if (mk) return mk;
+    }
+  } catch (e) {}
+  const d = ymd ? new Date(ymd + 'T00:00:00') : new Date();
+  const day = d.getDay() || 7;
+  d.setDate(d.getDate() - (day - 1));
+  return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+}
+
+function getDhWeeklyReport() {
+  try { return JSON.parse(localStorage.getItem(DB_DH_WEEKLY_REPORT) || 'null'); } catch (e) { return null; }
+}
+
 function updateDhAutoStatusLabel() {
   const el = document.getElementById('dh-auto-status');
   if (!el) return;
   let last = '';
   try { last = localStorage.getItem(DB_DH_LAST_SCAN) || ''; } catch(e) {}
-  el.innerText = last ? `• Aylık Oto-Tarama Aktif (Son: ${last})` : '• Aylık Oto-Tarama Aktif';
+  const rep = getDhWeeklyReport();
+  const repTxt = rep ? ` • Son Rapor: ${rep.foundCount} bulundu / ${rep.fixedCount} oto-düzeltildi` : '';
+  el.innerText = last ? `• Haftalık Oto-Tarama & Düzeltme Aktif (Son: ${last})${repTxt}` : '• Haftalık Oto-Tarama & Düzeltme Aktif';
+}
+
+function undoLastWeeklyAutoHealthFix() {
+  if (!_dhLastWeeklyAutoSnap) return;
+  records = JSON.parse(_dhLastWeeklyAutoSnap.records);
+  shoppingRecords = JSON.parse(_dhLastWeeklyAutoSnap.shoppingRecords);
+  extTransfers = JSON.parse(_dhLastWeeklyAutoSnap.extTransfers);
+  _dhLastWeeklyAutoSnap = null;
+  saveData();
+  refreshAllViews();
+  runDataHealthScan();
 }
 
 function renderDashDataHealthBanner() {
   const el = document.getElementById('dash-data-health-banner');
   if (!el) return;
-  const curYm = getTodayYmdDh().slice(0, 7);
-  let dismissedYm = '';
-  try { dismissedYm = localStorage.getItem(DB_DH_DISMISSED_MONTH) || ''; } catch(e) {}
+  const curWk = getDhWeekKey(getTodayYmdDh());
+  let dismissedWk = '';
+  try { dismissedWk = localStorage.getItem(DB_DH_DISMISSED_WEEK) || ''; } catch(e) {}
   const list = Array.isArray(_dhMonthlyIssues) ? _dhMonthlyIssues : [];
-  if (!list.length || dismissedYm === curYm) {
+  const rep = getDhWeeklyReport();
+  const hasCurReport = !!(rep && rep.weekKey === curWk);
+
+  if ((!list.length && !hasCurReport) || dismissedWk === curWk) {
     el.classList.add('hidden');
     el.innerHTML = '';
     return;
   }
-  const cRoute = list.filter(x => x.kind === 'ROUTE').length;
-  const cShip = list.filter(x => x.kind === 'SHIP').length;
-  const cTr = list.filter(x => x.kind === 'TRANSFER_FIX').length;
-  const cLink = list.filter(x => x.kind === 'LINK_SHOP' || x.kind === 'LINK_EXT').length;
+
+  const counts = hasCurReport && rep.counts ? rep.counts : {
+    ROUTE: list.filter(x => x.kind === 'ROUTE').length,
+    SHIP: list.filter(x => x.kind === 'SHIP').length,
+    TRANSFER_FIX: list.filter(x => x.kind === 'TRANSFER_FIX').length,
+    LINK: list.filter(x => x.kind === 'LINK_SHOP' || x.kind === 'LINK_EXT').length
+  };
   const pills = [];
-  if (cRoute) pills.push(`<span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-amber-100 text-amber-900">${cRoute} Cruise</span>`);
-  if (cShip) pills.push(`<span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-blue-100 text-blue-900">${cShip} Gemi</span>`);
-  if (cTr) pills.push(`<span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-rose-100 text-rose-900">${cTr} İçi Transfer</span>`);
-  if (cLink) pills.push(`<span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-purple-100 text-purple-900">${cLink} Shop/DİNA</span>`);
+  if (counts.ROUTE) pills.push(`<span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-amber-100 text-amber-900">${counts.ROUTE} Cruise</span>`);
+  if (counts.SHIP) pills.push(`<span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-blue-100 text-blue-900">${counts.SHIP} Gemi</span>`);
+  if (counts.TRANSFER_FIX) pills.push(`<span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-rose-100 text-rose-900">${counts.TRANSFER_FIX} İçi Transfer</span>`);
+  if (counts.LINK) pills.push(`<span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-purple-100 text-purple-900">${counts.LINK} Shop/DİNA</span>`);
+
+  const allClean = list.length === 0;
+  const fixedCnt = hasCurReport ? (rep.fixedCount || 0) : 0;
+  const foundCnt = hasCurReport ? (rep.foundCount || 0) : list.length;
+  const titleText = allClean
+    ? (fixedCnt > 0 ? `🩺 Haftalık Oto-Rapor (${rep.date}): ${foundCnt} Sorun Bulundu & Otomatik Düzeltildi ✅` : `🩺 Haftalık Oto-Rapor (${rep.date}): Veri Sağlığı Temiz ✅`)
+    : `🩺 Haftalık Veri Sağlığı Uyarısı: ${list.length} Kalan Sorun (${fixedCnt} Oto-Düzeltildi)`;
+  const subText = allClean
+    ? (fixedCnt > 0 ? `${rep.scannedCount || 0} kayıt tarandı; tüm hatalar otomatik onarıldı.` : `${rep.scannedCount || 0} kayıt tarandı; hata tespit edilmedi.`)
+    : 'Otomatik düzeltilemeyen veya yeni eklenen kayıtlar için kontrol önerilir.';
+
+  const bgCls = allClean
+    ? 'border-emerald-400 bg-gradient-to-r from-emerald-50 via-teal-50 to-sky-50'
+    : 'border-amber-400 bg-gradient-to-r from-amber-50 via-orange-50 to-rose-50';
+  const iconBg = allClean ? 'bg-emerald-600' : 'bg-amber-500';
 
   el.classList.remove('hidden');
-  el.innerHTML = `<div class="p-4 rounded-2xl border-2 border-amber-400 bg-gradient-to-r from-amber-50 via-orange-50 to-rose-50 shadow-md flex flex-col md:flex-row md:items-center justify-between gap-3">
+  el.innerHTML = `<div class="p-4 rounded-2xl border-2 ${bgCls} shadow-md flex flex-col md:flex-row md:items-center justify-between gap-3">
     <div class="flex items-start gap-3">
-      <div class="w-10 h-10 rounded-xl bg-amber-500 text-white flex items-center justify-center shrink-0 shadow-sm"><span class="material-icons text-xl">health_and_safety</span></div>
+      <div class="w-10 h-10 rounded-xl ${iconBg} text-white flex items-center justify-center shrink-0 shadow-sm"><span class="material-icons text-xl">health_and_safety</span></div>
       <div>
-        <div class="text-sm font-black text-slate-900 flex flex-wrap items-center gap-1.5">
-          <span>🩺 Aylık Veri Sağlığı Uyarısı: ${list.length} Sorun Bulundu</span>
-        </div>
-        <div class="text-xs font-semibold text-slate-700 mt-0.5">Veri sağlığı bozuk görünüyor, düzelteyim mi?</div>
-        <div class="flex flex-wrap gap-1.5 mt-1.5">${pills.join('')}</div>
+        <div class="text-sm font-black text-slate-900 flex flex-wrap items-center gap-1.5"><span>${titleText}</span></div>
+        <div class="text-xs font-semibold text-slate-700 mt-0.5">${subText}</div>
+        ${pills.length ? `<div class="flex flex-wrap gap-1.5 mt-1.5">${pills.join('')}</div>` : ''}
       </div>
     </div>
     <div class="flex flex-wrap items-center gap-2 shrink-0">
-      <button type="button" onclick="fixMonthlyDataHealthFromDash()" class="px-3.5 py-2 rounded-xl text-xs font-black bg-emerald-600 hover:bg-emerald-700 text-white shadow-sm transition flex items-center gap-1">
-        <span class="material-icons text-sm">auto_fix_high</span> Evet, Düzelteyim (${list.length})
-      </button>
-      <button type="button" onclick="inspectMonthlyDataHealthFromDash()" class="px-3 py-2 rounded-xl text-xs font-extrabold bg-white border border-slate-300 hover:bg-slate-100 text-slate-800 transition">🔍 İncele</button>
-      <button type="button" onclick="dismissMonthlyDataHealthBanner()" class="px-2.5 py-2 rounded-xl text-xs font-bold text-slate-500 hover:text-slate-800 hover:bg-white/70 transition">Sonra</button>
+      ${!allClean ? `<button type="button" onclick="fixMonthlyDataHealthFromDash()" class="px-3.5 py-2 rounded-xl text-xs font-black bg-emerald-600 hover:bg-emerald-700 text-white shadow-sm transition flex items-center gap-1"><span class="material-icons text-sm">auto_fix_high</span> Düzelt (${list.length})</button>` : ''}
+      ${(_dhLastWeeklyAutoSnap && fixedCnt > 0) ? `<button type="button" onclick="undoLastWeeklyAutoHealthFix()" class="px-3 py-2 rounded-xl text-xs font-extrabold bg-white border border-rose-300 text-rose-700 hover:bg-rose-50 transition">↩ Geri Al</button>` : ''}
+      <button type="button" onclick="inspectMonthlyDataHealthFromDash()" class="px-3 py-2 rounded-xl text-xs font-extrabold bg-white border border-slate-300 hover:bg-slate-100 text-slate-800 transition">🔍 Raporu İncele</button>
+      <button type="button" onclick="dismissMonthlyDataHealthBanner()" class="px-2.5 py-2 rounded-xl text-xs font-bold text-slate-500 hover:text-slate-800 hover:bg-white/70 transition">Kapat</button>
     </div>
   </div>`;
 }
 
 function checkMonthlyDataHealthAutoScan(forceRun) {
   const todayStr = getTodayYmdDh();
-  const curYm = todayStr.slice(0, 7);
+  const curWk = getDhWeekKey(todayStr);
   let lastScan = '';
   try { lastScan = localStorage.getItem(DB_DH_LAST_SCAN) || ''; } catch(e) {}
   let daysSince = 999;
   if (lastScan && /^\d{4}-\d{2}-\d{2}$/.test(lastScan)) {
     daysSince = Math.floor((new Date(todayStr) - new Date(lastScan)) / 86400000);
   }
-  const isDue = !!forceRun || !lastScan || lastScan.slice(0, 7) !== curYm || daysSince >= 30;
+  const isDue = !!forceRun || !lastScan || daysSince >= 7;
   const curVer = typeof _perfDataVer !== 'undefined' ? _perfDataVer : 0;
 
   if (isDue) {
-    _dhMonthlyIssues = scanDataHealthIssues();
-    _dhLastPerfVerChecked = curVer;
-    try { localStorage.setItem(DB_DH_LAST_SCAN, todayStr); } catch(e) {}
+    const foundIssues = scanDataHealthIssues();
+    const counts = {
+      ROUTE: foundIssues.filter(x => x.kind === 'ROUTE').length,
+      SHIP: foundIssues.filter(x => x.kind === 'SHIP').length,
+      TRANSFER_FIX: foundIssues.filter(x => x.kind === 'TRANSFER_FIX').length,
+      LINK: foundIssues.filter(x => x.kind === 'LINK_SHOP' || x.kind === 'LINK_EXT').length
+    };
+    let fixedCount = 0;
+    if (foundIssues.length > 0) {
+      _dhLastWeeklyAutoSnap = {
+        records: JSON.stringify(records),
+        shoppingRecords: JSON.stringify(shoppingRecords),
+        extTransfers: JSON.stringify(extTransfers)
+      };
+      foundIssues.forEach(iss => { if (applySingleHealthFixObj(iss)) fixedCount++; });
+      if (fixedCount > 0) {
+        try { saveData(); } catch (e) {}
+      }
+    }
+    const remainingIssues = scanDataHealthIssues();
+    _dhMonthlyIssues = remainingIssues;
+    _dhLastPerfVerChecked = typeof _perfDataVer !== 'undefined' ? _perfDataVer : curVer;
+    const report = {
+      date: todayStr,
+      weekKey: curWk,
+      scannedCount: (Array.isArray(records) ? records.length : 0),
+      foundCount: foundIssues.length,
+      fixedCount,
+      remainingCount: remainingIssues.length,
+      counts,
+      sampleIssues: foundIssues.slice(0, 8).map(x => ({ kind: x.kind, sugVal: x.sugVal || '', msg: x.msg || '' }))
+    };
+    try {
+      localStorage.setItem(DB_DH_LAST_SCAN, todayStr);
+      localStorage.setItem(DB_DH_WEEKLY_REPORT, JSON.stringify(report));
+      if (forceRun) localStorage.removeItem(DB_DH_DISMISSED_WEEK);
+    } catch(e) {}
   } else if (_dhMonthlyIssues && _dhMonthlyIssues.length > 0 && _dhLastPerfVerChecked !== curVer) {
-    // Re-validate open banner if user modified records in this session
     _dhMonthlyIssues = scanDataHealthIssues();
     _dhLastPerfVerChecked = curVer;
   }
@@ -7263,7 +7529,7 @@ function inspectMonthlyDataHealthFromDash() {
 }
 
 function dismissMonthlyDataHealthBanner() {
-  try { localStorage.setItem(DB_DH_DISMISSED_MONTH, getTodayYmdDh().slice(0, 7)); } catch(e) {}
+  try { localStorage.setItem(DB_DH_DISMISSED_WEEK, getDhWeekKey(getTodayYmdDh())); } catch(e) {}
   const el = document.getElementById('dash-data-health-banner');
   if (el) { el.classList.add('hidden'); el.innerHTML = ''; }
 }
@@ -8213,6 +8479,7 @@ const pcMap = getPersonalCountdownsMap();
 const bavulCal = getBavulCalendarSummary();
 const laundryCal = typeof getLaundryCalendarSummary === 'function' ? getLaundryCalendarSummary() : { dueByDate: {}, givenByDate: {}, activeRecords: [] };
 const safeCaseCal = typeof getSafeCaseCalendarSummary === 'function' ? getSafeCaseCalendarSummary() : { byDate: {}, activeRecords: [] };
+const pmCalMap = typeof getPortManningScheduleMap === 'function' ? getPortManningScheduleMap() : {};
 const noSpendInfo = getNoSpendStreakInfo();
 const today = new Date(); today.setHours(0,0,0,0);
 const tId = getCalThemeId();
@@ -8325,6 +8592,12 @@ if (scCell.length) {
   titleParts.push('🏢 Safe Case: ' + scCell.map(x => (x.desc || x.platform || 'Paket') + ' ($' + (Number(x.total) || 0).toFixed(2) + ')').join(', '));
   if (!isToday) cellClasses += ' ring-1 ring-amber-500';
   if (!msBadge) msBadge = `<span class="absolute top-0 right-0.5 text-[7px] leading-none">🏢</span>`;
+}
+const pmCell = pmCalMap[dateStr];
+if (pmCell) {
+  titleParts.push('⚓ Port Manning: ' + pmCell.code + (pmCell.isMine ? ' (Senin Günün)' : ''));
+  if (pmCell.isMine && !isToday) cellClasses += ' ring-1 ring-teal-500';
+  if (!msBadge) msBadge = `<span class="absolute top-0 right-0.5 text-[6.5px] font-black leading-none ${pmCell.isMine ? 'text-teal-700' : 'text-amber-700'}">${pmCell.code}</span>`;
 }
 const vaultNotesToday = dayEvents.filter(e => e.isVaultNote);
 if(vaultNotesToday.length > 0 && !msBadge) {
@@ -8599,6 +8872,7 @@ const pcMap = getPersonalCountdownsMap();
 const bavulCal = getBavulCalendarSummary();
 const laundryCal = typeof getLaundryCalendarSummary === 'function' ? getLaundryCalendarSummary() : { dueByDate: {}, givenByDate: {}, activeRecords: [] };
 const safeCaseCal = typeof getSafeCaseCalendarSummary === 'function' ? getSafeCaseCalendarSummary() : { byDate: {}, activeRecords: [] };
+const pmCalMap = typeof getPortManningScheduleMap === 'function' ? getPortManningScheduleMap() : {};
 const noSpendInfo = getNoSpendStreakInfo();
 const today = new Date(); today.setHours(0,0,0,0);
 const dailyFin = {};
@@ -8661,7 +8935,9 @@ const laundryLgBadges = lDueLg.slice(0, 1).map(l => `<div class="text-[8px] font
   + (!lDueLg.length ? lGivenLg.slice(0, 1).map(l => `<div class="text-[8px] font-bold truncate px-1 py-0.5 rounded bg-slate-100 text-slate-700">🧺 Verildi (${l.totalQty} Parça)</div>`).join('') : '');
 const scLg = safeCaseCal.byDate[dateStr] || [];
 const safeCaseLgBadges = scLg.slice(0, 1).map(s => `<div class="text-[8px] font-bold truncate px-1 py-0.5 rounded bg-amber-100 text-amber-900">🏢 Safe Case (${scLg.length} Pkt)</div>`).join('');
-const evBadges = sktBadges + laundryLgBadges + safeCaseLgBadges + pcBadges + dayEvents.slice(0, 2).map(e => `<div class="flex items-center gap-1 text-[9px] font-semibold truncate ${isToday ? 'text-white/95' : 'text-slate-700'}"><span class="w-1.5 h-1.5 rounded-full flex-shrink-0 ${EVENT_DOT_COLORS[e.color] || 'bg-slate-400'}"></span><span class="truncate">${e.title}</span></div>`).join('') + (dayEvents.length > 2 ? `<div class="text-[8px] font-bold opacity-75">+${dayEvents.length - 2} etkinlik</div>` : '');
+const pmLg = pmCalMap[dateStr];
+const pmLgBadge = pmLg ? `<div class="text-[8px] font-bold truncate px-1 py-0.5 rounded ${pmLg.isMine ? 'bg-teal-600 text-white' : 'bg-amber-100 text-amber-900'}">⚓ PM:${pmLg.code}</div>` : '';
+const evBadges = sktBadges + laundryLgBadges + safeCaseLgBadges + pmLgBadge + pcBadges + dayEvents.slice(0, 2).map(e => `<div class="flex items-center gap-1 text-[9px] font-semibold truncate ${isToday ? 'text-white/95' : 'text-slate-700'}"><span class="w-1.5 h-1.5 rounded-full flex-shrink-0 ${EVENT_DOT_COLORS[e.color] || 'bg-slate-400'}"></span><span class="truncate">${e.title}</span></div>`).join('') + (dayEvents.length > 2 ? `<div class="text-[8px] font-bold opacity-75">+${dayEvents.length - 2} etkinlik</div>` : '');
 let finHtml = '';
 if(fin) {
 finHtml = `<div class="flex items-center justify-between gap-1 text-[9px] font-black pt-1 border-t ${isToday ? 'border-white/20' : 'border-slate-200/70'}">
@@ -8913,6 +9189,13 @@ scCalUp.activeRecords.forEach(sc => {
   const lblSc = sc.desc || sc.platform || 'Paket';
   contractInfo += `<div onclick="openOnTheWayModal('SAFE CASE')" class="flex items-center justify-between text-[8px] leading-tight pb-1 mb-1 border-b cursor-pointer hover:bg-amber-50 rounded px-0.5"><span class="flex items-center font-bold text-amber-800 truncate"><span class="mr-1">🏢</span>Safe Case: ${lblSc}</span><span class="font-black text-amber-700 flex-shrink-0 ml-1">${tagSc}</span></div>`;
 });
+const pmUpMap = typeof getPortManningScheduleMap === 'function' ? getPortManningScheduleMap() : {};
+const nextMinePm = Object.keys(pmUpMap).sort().find(k => k >= todayStr && pmUpMap[k].isMine);
+if (nextMinePm) {
+  const diffPm = Math.round((parseYMD(nextMinePm) - today) / 86400000);
+  const tagPm = diffPm === 0 ? 'Bugün!' : diffPm + ' gün';
+  contractInfo += `<div onclick="openPortManningModal()" class="flex items-center justify-between text-[8px] leading-tight pb-1 mb-1 border-b cursor-pointer hover:bg-teal-50 rounded px-0.5"><span class="flex items-center font-bold text-teal-800 truncate"><span class="mr-1">⚓</span>Port Manning (${pmUpMap[nextMinePm].code})</span><span class="font-black ${diffPm===0?'text-rose-600':'text-teal-700'} flex-shrink-0 ml-1">${tagPm}</span></div>`;
+}
 const bCal = getBavulCalendarSummary();
 if(bCal.totalItems > 0) {
 contractInfo += `<div onclick="switchTab('luggage', document.getElementById('nav-luggage'))" class="flex items-center justify-between text-[8px] leading-tight pb-1 mb-1 border-b cursor-pointer hover:bg-sky-50 rounded px-0.5"><span class="flex items-center font-bold text-sky-700"><span class="mr-1">🧳</span>Bavul Hazırlık (${bCal.totalKg.toFixed(1)} kg)</span><span class="font-black text-sky-600 flex-shrink-0 ml-1">${bCal.packedItems}/${bCal.totalItems} (%${bCal.pct})</span></div>`;
@@ -8981,9 +9264,11 @@ const laundryBanner = lDueHere.map(l => `<div class="flex items-center justify-b
 const scCalM = typeof getSafeCaseCalendarSummary === 'function' ? getSafeCaseCalendarSummary() : { byDate: {} };
 const scHere = scCalM.byDate[eventModalDate] || [];
 const safeCaseBanner = scHere.map(s => `<div class="flex items-center justify-between gap-2 bg-amber-50 border border-amber-300 text-amber-900 rounded-lg px-3 py-2 text-xs font-bold mb-2"><span>🏢 Safe Case (${s.platform || 'Online'} • $${(Number(s.total)||0).toFixed(2)}): ${typeof escapeHtml==='function'?escapeHtml(s.desc||'Paket'):(s.desc||'Paket')}</span><button onclick="document.getElementById('event-modal').classList.add('hidden'); openOnTheWayModal('SAFE CASE')" class="underline text-[11px] flex-shrink-0">Safe Case Aç</button></div>`).join('');
+const pmHere = typeof getPortManningForDate === 'function' ? getPortManningForDate(eventModalDate) : null;
+const pmBanner = pmHere ? `<div class="flex items-center justify-between gap-2 ${pmHere.isMine ? 'bg-teal-50 border-teal-400 text-teal-950' : 'bg-amber-50 border-amber-300 text-amber-900'} border rounded-lg px-3 py-2 text-xs font-bold mb-2"><span>⚓ Port Manning: <b>${pmHere.code}</b>${pmHere.isMine ? ' (Senin Günün)' : ''}${pmHere.isOverride ? ' • Manuel' : ''}</span><div class="flex items-center gap-2 shrink-0"><button onclick="promptPortManningOverride('${eventModalDate}')" class="underline text-[10px]">Değiştir</button><button onclick="setPortManningOverride('${eventModalDate}','SKIP')" class="underline text-[10px] text-rose-600">Pas Geç</button></div></div>` : '';
 const dayEvents = getEventsForDate(eventModalDate, cellDate);
-if(dayEvents.length === 0) { list.innerHTML = msBanner + pcBanner + laundryBanner + safeCaseBanner + sktBanner + bavulQuickBar + '<p class="text-xs text-slate-400 italic">Bu günde henüz etkinlik yok.</p>'; return; }
-list.innerHTML = msBanner + pcBanner + laundryBanner + safeCaseBanner + sktBanner + bavulQuickBar + dayEvents.map(e => {
+if(dayEvents.length === 0) { list.innerHTML = msBanner + pcBanner + pmBanner + laundryBanner + safeCaseBanner + sktBanner + bavulQuickBar + '<p class="text-xs text-slate-400 italic">Bu günde henüz etkinlik yok.</p>'; return; }
+list.innerHTML = msBanner + pcBanner + pmBanner + laundryBanner + safeCaseBanner + sktBanner + bavulQuickBar + dayEvents.map(e => {
 const recLabel = e.recurring ? ` <span class="text-[9px] text-slate-400 font-bold uppercase ml-1">(her ${getEventIntervalDays(e)} günde${e.repeatUntil ? ', ' + e.repeatUntil + "'e kadar" : ', süresiz'})</span>` : '';
 if (e.isVaultNote) {
 const safeTxt = typeof escapeHtml === 'function' ? escapeHtml(e.rawText || e.title || '') : (e.rawText || e.title || '');
@@ -9703,7 +9988,7 @@ if (document.getElementById('sf-end')) document.getElementById('sf-end').value =
 saveData();
 refreshAllViews();
 }
-function calcSafak() { const start = new Date(safakData.start); const end = new Date(safakData.end); const today = new Date(); if(isNaN(start) || isNaN(end)) { document.getElementById('sf-tot').innerText = "0 GÜN"; document.getElementById('sf-done').innerText = "0 GÜN"; document.getElementById('sf-rem').innerText = "0 GÜN"; document.getElementById('sf-rem-month').innerText = "0 Ay 0 Gün"; document.getElementById('sf-pct').innerText = "%0"; document.getElementById('safak-grid-container').innerHTML = ''; document.getElementById('dash-safak-rem').innerText = "KONTRAT YOK"; return; } const totalDays = Math.ceil((end - start) / (1000 * 60 * 60 * 24)); let doneDays = Math.ceil((today - start) / (1000 * 60 * 60 * 24)); if(doneDays < 0) doneDays = 0; if(doneDays > totalDays) doneDays = totalDays; const remDays = totalDays - doneDays; const pct = totalDays > 0 ? Math.round((doneDays / totalDays) * 100) : 0; const remMonths = Math.floor(remDays / 30); const remDaysMod = remDays % 30; document.getElementById('sf-tot').innerText = totalDays + " GÜN"; document.getElementById('sf-done').innerText = doneDays + " GÜN"; document.getElementById('sf-rem').innerText = remDays + " GÜN"; document.getElementById('sf-rem-month').innerText = `${remMonths} Ay ${remDaysMod} Gün`; document.getElementById('sf-pct').innerText = "%" + pct; document.getElementById('dash-safak-title').innerText = (safakData.name || 'KONTRAT') + ' ŞAFAK'; document.getElementById('dash-safak-rem').innerText = remDays + " GÜN KALDI"; document.getElementById('dash-safak-tot').innerText = `${doneDays}/${totalDays} Gün`; document.getElementById('dash-safak-pct').innerText = `%${pct}`; const grid = document.getElementById('safak-grid-container'); const _sBoxes = []; for(let i = 1; i <= totalDays; i++) { let isPassed = i > remDays; let content = isPassed ? `<span class="material-icons text-slate-500 text-[14px]">close</span>` : i; let colorClass = isPassed ? 'bg-slate-800/60 shadow-inner' : 'bg-red-600 text-white font-black shadow-md'; _sBoxes.push(`<div class="safak-box ${colorClass}">${content}</div>`); } grid.innerHTML = _sBoxes.join(''); }
+function calcSafak() { const start = new Date(safakData.start); const end = new Date(safakData.end); const today = new Date(); if(isNaN(start) || isNaN(end)) { document.getElementById('sf-tot').innerText = "0 GÜN"; document.getElementById('sf-done').innerText = "0 GÜN"; if(document.getElementById('sf-done-month')) document.getElementById('sf-done-month').innerText = "0 Ay 0 Gün"; document.getElementById('sf-rem').innerText = "0 GÜN"; document.getElementById('sf-rem-month').innerText = "0 Ay 0 Gün"; document.getElementById('sf-pct').innerText = "%0"; document.getElementById('safak-grid-container').innerHTML = ''; document.getElementById('dash-safak-rem').innerText = "KONTRAT YOK"; return; } const totalDays = Math.ceil((end - start) / (1000 * 60 * 60 * 24)); let doneDays = Math.ceil((today - start) / (1000 * 60 * 60 * 24)); if(doneDays < 0) doneDays = 0; if(doneDays > totalDays) doneDays = totalDays; const remDays = totalDays - doneDays; const pct = totalDays > 0 ? Math.round((doneDays / totalDays) * 100) : 0; const doneMonths = Math.floor(doneDays / 30); const doneDaysMod = doneDays % 30; const remMonths = Math.floor(remDays / 30); const remDaysMod = remDays % 30; document.getElementById('sf-tot').innerText = totalDays + " GÜN"; document.getElementById('sf-done').innerText = doneDays + " GÜN"; if(document.getElementById('sf-done-month')) document.getElementById('sf-done-month').innerText = `${doneMonths} Ay ${doneDaysMod} Gün`; document.getElementById('sf-rem').innerText = remDays + " GÜN"; document.getElementById('sf-rem-month').innerText = `${remMonths} Ay ${remDaysMod} Gün`; document.getElementById('sf-pct').innerText = "%" + pct; document.getElementById('dash-safak-title').innerText = (safakData.name || 'KONTRAT') + ' ŞAFAK'; document.getElementById('dash-safak-rem').innerText = remDays + " GÜN KALDI"; document.getElementById('dash-safak-tot').innerText = `${doneDays}/${totalDays} Gün (${doneMonths} Ay ${doneDaysMod} Gün)`; document.getElementById('dash-safak-pct').innerText = `%${pct}`; const grid = document.getElementById('safak-grid-container'); const _sBoxes = []; for(let i = 1; i <= totalDays; i++) { let isPassed = i > remDays; let content = isPassed ? `<span class="material-icons text-slate-500 text-[14px]">close</span>` : i; let colorClass = isPassed ? 'bg-slate-800/60 shadow-inner' : 'bg-red-600 text-white font-black shadow-md'; _sBoxes.push(`<div class="safak-box ${colorClass}">${content}</div>`); } grid.innerHTML = _sBoxes.join(''); }
 let gsState = { activeAsset: 'gold', prices: { gold: { gram: 3000, ons: 2350 }, silver: { gram: 35, ons: 29.50 }, usdTry: 33.20 }, portfolio: { gold: [], silver: [] }, rsi: { gold: { current: 55, target: 70 }, silver: { current: 50, target: 65 } }, contacts: [], priceHistory: { labels: [], gold: [], silver: [] }, lastUpdated: null, lastUpdatedAt: 0, updatedAt: 0 };
 const GS_DB_NAME = "GoldSilverPlatformDB"; const GS_DB_VERSION = 1; const GS_STORE_NAME = "app_state"; let gsDb; let gsChartInstance = null; let gsTrendChartInstance = null; let gsPendingMailData = null;
 let rsiBalanceChartInstance = null; let rsiMainChartInstance = null;
@@ -10017,11 +10302,11 @@ const m = String(v || '').match(/V\.(\d+)/i);
 const maj = m ? parseInt(m[1], 10) : 11;
 return FINPRO_MAJOR_ELEMENTS[maj] || FINPRO_MAJOR_ELEMENTS[11];
 }
-const FINPRO_CURRENT_VER = 'V.11.82';
+const FINPRO_CURRENT_VER = 'V.11.88';
 const DB_LAST_SEEN_VER = 'finApp_LastSeenVersion';
 const FINPRO_CHANGELOG = [
 {
-ver: 'V.11.82',
+ver: 'V.11.88',
 title: 'Yana Açılan Menü & Tema Seçenekleri Onarımı',
 newFeatures: [],
 design: [],
@@ -10363,6 +10648,82 @@ if (toast) toast.classList.remove('hidden');
 });
 }
 </script>
+<input type="file" id="sc-quick-photo-input" accept="image/*" multiple class="hidden" onchange="handleQuickSafeCasePhotoUpload(event)">
+<div id="safecase-photo-lightbox" class="fixed inset-0 hidden items-center justify-center p-4" style="z-index:9998;background:rgba(15,23,42,0.92);" onclick="closeSafeCasePhotoLightbox()">
+<button type="button" onclick="closeSafeCasePhotoLightbox()" class="absolute top-4 right-4 w-9 h-9 rounded-full bg-white/15 hover:bg-white/25 text-white font-black text-base flex items-center justify-center">✕</button>
+<img id="sc-lightbox-img" src="" alt="Safe Case Foto" class="max-w-full max-h-[88vh] rounded-xl shadow-2xl border border-white/20" onclick="event.stopPropagation()">
+</div>
+<div id="port-manning-modal" class="fixed inset-0 hidden items-center justify-center p-4" style="z-index:60;background:rgba(15,23,42,0.75);backdrop-filter:blur(4px);" onclick="if(event.target===this) closePortManningModal()">
+<div class="bg-white w-full max-w-lg rounded-2xl shadow-2xl overflow-hidden border border-slate-200 flex flex-col" style="max-height:90vh;">
+<div class="px-5 py-3.5 text-white flex items-center justify-between" style="background:linear-gradient(135deg,#0f172a,#0f766e);">
+<div>
+<h3 class="text-sm font-black">⚓ Oto Port Manning Kurulumu</h3>
+<p class="text-[10.5px] text-teal-100 mt-0.5">Harfi otomatik algıla ve bitiş tarihine kadar devam ettir</p>
+</div>
+<button type="button" onclick="closePortManningModal()" class="w-7 h-7 rounded-lg flex items-center justify-center text-xs font-bold hover:bg-white/20" style="background:rgba(255,255,255,0.12);">✕</button>
+</div>
+<div class="p-4 overflow-y-auto space-y-3 text-xs">
+<div class="flex items-center justify-between gap-2 p-2.5 rounded-xl bg-teal-50 border border-teal-200">
+<label class="flex items-center gap-2 font-black text-teal-950 cursor-pointer">
+<input type="checkbox" id="pm-enabled" onchange="updatePortManningPreview()" class="w-4 h-4 accent-teal-600">
+<span>Oto Port Manning Aktif</span>
+</label>
+<button type="button" onclick="autoFillPortManningFromHistory()" class="px-2.5 py-1 rounded-lg bg-teal-700 hover:bg-teal-800 text-white text-[10px] font-extrabold">🔍 Harfi Oto Algıla</button>
+</div>
+<div class="grid grid-cols-2 gap-3">
+<div>
+<label class="block text-[10px] font-bold text-slate-600 uppercase mb-1">Senin Harfin / Kodun</label>
+<input type="text" id="pm-my-code" maxlength="6" placeholder="A" oninput="updatePortManningPreview()" class="w-full border border-slate-300 rounded-lg p-2 font-black uppercase bg-slate-50 text-teal-800">
+</div>
+<div>
+<label class="block text-[10px] font-bold text-slate-600 uppercase mb-1">Döngü Sırası (virgülle)</label>
+<input type="text" id="pm-cycle" placeholder="A,B,C,D" oninput="updatePortManningPreview()" class="w-full border border-slate-300 rounded-lg p-2 font-bold uppercase bg-slate-50">
+</div>
+</div>
+<div class="grid grid-cols-2 gap-3">
+<div>
+<label class="block text-[10px] font-bold text-slate-600 uppercase mb-1">Başlangıç Tarihi</label>
+<input type="date" id="pm-start-date" onchange="updatePortManningPreview()" class="w-full border border-slate-300 rounded-lg p-2 font-bold bg-slate-50">
+</div>
+<div>
+<label class="block text-[10px] font-bold text-slate-600 uppercase mb-1">Bitiş Tarihi</label>
+<input type="date" id="pm-end-date" onchange="updatePortManningPreview()" class="w-full border border-slate-300 rounded-lg p-2 font-bold bg-slate-50">
+</div>
+</div>
+<div class="grid grid-cols-2 gap-3">
+<div>
+<label class="block text-[10px] font-bold text-slate-600 uppercase mb-1">İlerleme Kuralı</label>
+<select id="pm-mode" onchange="onPmModeChange()" class="w-full border border-slate-300 rounded-lg p-2 font-bold bg-slate-50">
+<option value="port_days">Her Liman Gününde (Port Day)</option>
+<option value="every_n_days">Her N Günde Bir</option>
+<option value="cruise_day">Her Cruise Başında</option>
+</select>
+</div>
+<div id="pm-interval-wrap">
+<label class="block text-[10px] font-bold text-slate-600 uppercase mb-1">Gün Aralığı (N)</label>
+<input type="number" id="pm-interval-days" min="1" max="30" value="1" oninput="updatePortManningPreview()" class="w-full border border-slate-300 rounded-lg p-2 font-bold bg-slate-50">
+</div>
+</div>
+<div id="pm-detect-info" class="text-[11px] font-semibold text-teal-800 bg-teal-50/70 border border-teal-200 rounded-lg px-3 py-2 hidden"></div>
+<div id="pm-preview-box" class="p-2.5 rounded-xl bg-slate-50 border border-slate-200 text-[11px] text-slate-700"></div>
+<div class="flex flex-wrap items-center justify-between gap-2 p-2.5 rounded-xl bg-slate-100 border border-slate-200">
+<span class="text-[10.5px] font-bold text-slate-600">💾 Port Manning JSON Yedek</span>
+<div class="flex items-center gap-1.5">
+<button type="button" onclick="exportPortManningJson()" class="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-900 text-white text-[10px] font-extrabold">⬇ Yedek Al</button>
+<button type="button" onclick="document.getElementById('pm-json-import-input').click()" class="px-2.5 py-1.5 rounded-lg bg-white hover:bg-slate-50 border border-slate-300 text-slate-800 text-[10px] font-extrabold">⬆ Yükle</button>
+<input type="file" id="pm-json-import-input" accept=".json,application/json" class="hidden" onchange="importPortManningJson(event)">
+</div>
+</div>
+<div class="flex items-center justify-between gap-2 pt-2 border-t border-slate-200">
+<button type="button" onclick="clearPortManningState()" class="px-3 py-2 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 font-extrabold text-xs">Temizle</button>
+<div class="flex items-center gap-2">
+<button type="button" onclick="closePortManningModal()" class="px-3 py-2 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs">İptal</button>
+<button type="button" onclick="savePortManningModal()" class="px-4 py-2 rounded-lg bg-teal-600 hover:bg-teal-700 text-white font-black text-xs shadow">Bitiş Tarihine Kadar Uygula</button>
+</div>
+</div>
+</div>
+</div>
+</div>
 <div id="ontheway-packages-modal" class="fixed inset-0 hidden items-center justify-center p-4" style="z-index:55;background:rgba(15,23,42,0.72);backdrop-filter:blur(4px);" onclick="if(event.target===this) closeOnTheWayModal()">
 <div class="bg-white w-full max-w-lg rounded-2xl shadow-2xl overflow-hidden border border-slate-200 flex flex-col" style="max-height:85vh;">
 <div class="px-5 py-3.5 text-white flex items-center justify-between shrink-0" style="background:linear-gradient(135deg,#0f172a,#0369a1);">
@@ -10401,9 +10762,9 @@ if (toast) toast.classList.remove('hidden');
 <div class="px-5 py-4 text-white flex items-center justify-between shrink-0" style="background:linear-gradient(135deg,#0f172a 0%,#0369a1 55%,#0f766e 100%);">
 <div>
 <div class="text-[10px] font-extrabold uppercase tracking-wider text-sky-200">Güncelleme Tamamlandı</div>
-<h3 id="wn-modal-title" class="text-base font-black mt-0.5">🚀 FinPro V.11.82 (Platin) Yayında!</h3>
+<h3 id="wn-modal-title" class="text-base font-black mt-0.5">🚀 FinPro V.11.88 (Platin) Yayında!</h3>
 </div>
-<span id="wn-modal-ver" class="px-2.5 py-1 rounded-full text-[11px] font-black" style="background:rgba(255,255,255,0.18);">V.11.82</span>
+<span id="wn-modal-ver" class="px-2.5 py-1 rounded-full text-[11px] font-black" style="background:rgba(255,255,255,0.18);">V.11.88</span>
 </div>
 <div id="wn-modal-body" class="p-4 sm:p-5 overflow-y-auto space-y-3"></div>
 <div class="px-5 py-3 bg-slate-50 border-t border-slate-200 flex items-center justify-between shrink-0">
@@ -13242,6 +13603,345 @@ ${btnsHtml || `<span class="text-[10.5px] text-slate-400 italic">Kategoriler &gt
 }
 let _otwModalMode = 'ON THE WAY';
 
+const DB_PORT_MANNING = 'finApp_port_manning_v1';
+function getDefaultPortManningState() {
+  return {
+    enabled: false,
+    myCode: 'A',
+    cycle: ['A', 'B', 'C', 'D'],
+    mode: 'port_days',
+    intervalDays: 1,
+    startDate: '',
+    endDate: '',
+    overrides: {}
+  };
+}
+let portManningState = (() => {
+  try {
+    const saved = JSON.parse(localStorage.getItem(DB_PORT_MANNING) || 'null');
+    return saved && typeof saved === 'object' ? { ...getDefaultPortManningState(), ...saved } : getDefaultPortManningState();
+  } catch (e) {
+    return getDefaultPortManningState();
+  }
+})();
+function savePortManningState() {
+  try { localStorage.setItem(DB_PORT_MANNING, JSON.stringify(portManningState)); } catch (e) {}
+}
+
+function parsePortManningCodeFromText(title) {
+  const s = String(title || '').trim();
+  if (!s) return null;
+  let m = s.match(/(?:port\s*manning|\bpm\b)\s*[:\-]?\s*([A-Z0-9]{1,4})\b/i);
+  if (m) return m[1].toUpperCase();
+  if (/(?:port\s*manning|\bpm\b)/i.test(s)) return 'PM';
+  return null;
+}
+
+function detectPortManningStartLetter() {
+  const candidates = [];
+  if (portManningState && portManningState.overrides) {
+    Object.keys(portManningState.overrides).forEach(ds => {
+      const ov = portManningState.overrides[ds];
+      if (ov && ov.code && ov.code !== 'SKIP') candidates.push({ date: ds, code: String(ov.code).toUpperCase(), source: 'override' });
+    });
+  }
+  if (typeof events !== 'undefined' && Array.isArray(events)) {
+    events.forEach(ev => {
+      if (!ev || !ev.date) return;
+      const code = parsePortManningCodeFromText(ev.title);
+      if (code) candidates.push({ date: String(ev.date).substring(0, 10), code, source: 'event', title: ev.title });
+    });
+  }
+  candidates.sort((a, b) => String(b.date).localeCompare(String(a.date)));
+  return candidates[0] || null;
+}
+
+function _isPortDayForPm(ds) {
+  if (typeof getCruiseForDate === 'function' && typeof getRouteDayInfo === 'function') {
+    const r = getCruiseForDate(ds);
+    if (r) {
+      const dp = getRouteDayInfo(r, ds);
+      if (dp && String(dp.type).toLowerCase() === 'port') return true;
+    }
+  }
+  return false;
+}
+
+function _isCruiseStartForPm(ds) {
+  if (typeof routeMeta !== 'undefined' && routeMeta) {
+    return Object.values(routeMeta).some(m => m && m.start === ds);
+  }
+  return false;
+}
+
+function getPortManningScheduleMap(cfgOverride) {
+  const cfg = cfgOverride || portManningState;
+  const map = {};
+  if (!cfg || !cfg.enabled || !cfg.startDate || !cfg.endDate) return map;
+  const sDt = new Date(cfg.startDate + 'T00:00:00');
+  const eDt = new Date(cfg.endDate + 'T00:00:00');
+  if (isNaN(sDt) || isNaN(eDt) || sDt > eDt) return map;
+
+  const cycle = (Array.isArray(cfg.cycle) && cfg.cycle.length ? cfg.cycle : [cfg.myCode || 'PM'])
+    .map(x => String(x || '').trim().toUpperCase())
+    .filter(Boolean);
+  if (!cycle.length) cycle.push('PM');
+  const myCode = String(cfg.myCode || cycle[0]).trim().toUpperCase();
+  const mode = cfg.mode || 'port_days';
+  const intervalDays = Math.max(1, parseInt(cfg.intervalDays, 10) || 1);
+  const overrides = (cfg.overrides && typeof cfg.overrides === 'object') ? cfg.overrides : {};
+
+  let stepIdx = 0;
+  let dayIdx = 0;
+  const cur = new Date(sDt.getTime());
+  const maxDays = 1095;
+  while (cur <= eDt && dayIdx < maxDays) {
+    const ds = cur.getFullYear() + '-' + String(cur.getMonth() + 1).padStart(2, '0') + '-' + String(cur.getDate()).padStart(2, '0');
+    const ov = overrides[ds];
+    if (ov && ov.code === 'SKIP') {
+      cur.setDate(cur.getDate() + 1);
+      dayIdx++;
+      continue;
+    }
+    if (ov && ov.code) {
+      const code = String(ov.code).toUpperCase();
+      map[ds] = { code, isMine: code === myCode, isOverride: true, note: ov.note || '' };
+      const ci = cycle.indexOf(code);
+      if (ci >= 0) stepIdx = (ci + 1) % cycle.length;
+      cur.setDate(cur.getDate() + 1);
+      dayIdx++;
+      continue;
+    }
+    let matches = false;
+    if (mode === 'port_days') matches = _isPortDayForPm(ds);
+    else if (mode === 'cruise_day') matches = _isCruiseStartForPm(ds);
+    else matches = (dayIdx % intervalDays === 0);
+
+    if (matches) {
+      const code = cycle[stepIdx % cycle.length];
+      map[ds] = { code, isMine: code === myCode, isOverride: false, note: '' };
+      stepIdx++;
+    }
+    cur.setDate(cur.getDate() + 1);
+    dayIdx++;
+  }
+  return map;
+}
+
+function getPortManningForDate(ds) {
+  const m = getPortManningScheduleMap();
+  return m[String(ds || '').substring(0, 10)] || null;
+}
+
+function onPmModeChange() {
+  const mode = document.getElementById('pm-mode')?.value || 'port_days';
+  const wrap = document.getElementById('pm-interval-wrap');
+  if (wrap) wrap.style.opacity = mode === 'every_n_days' ? '1' : '0.45';
+  updatePortManningPreview();
+}
+
+function readPmModalDraft() {
+  const cycleRaw = (document.getElementById('pm-cycle')?.value || '').split(',').map(x => x.trim().toUpperCase()).filter(Boolean);
+  const myCode = (document.getElementById('pm-my-code')?.value || 'A').trim().toUpperCase() || 'A';
+  return {
+    enabled: !!document.getElementById('pm-enabled')?.checked,
+    myCode,
+    cycle: cycleRaw.length ? cycleRaw : [myCode],
+    mode: document.getElementById('pm-mode')?.value || 'port_days',
+    intervalDays: Math.max(1, parseInt(document.getElementById('pm-interval-days')?.value, 10) || 1),
+    startDate: document.getElementById('pm-start-date')?.value || '',
+    endDate: document.getElementById('pm-end-date')?.value || '',
+    overrides: portManningState.overrides || {}
+  };
+}
+
+function updatePortManningPreview() {
+  const box = document.getElementById('pm-preview-box');
+  if (!box) return;
+  const draft = readPmModalDraft();
+  if (!draft.startDate || !draft.endDate) {
+    box.innerHTML = '<span class="text-slate-400">Önizleme için başlangıç ve bitiş tarihini seçin.</span>';
+    return;
+  }
+  const map = getPortManningScheduleMap({ ...draft, enabled: true });
+  const keys = Object.keys(map).sort();
+  const mine = keys.filter(k => map[k].isMine);
+  const sample = keys.slice(0, 6).map(k => `<span class="inline-block px-1.5 py-0.5 rounded text-[9.5px] font-bold mr-1 mb-1 ${map[k].isMine ? 'bg-teal-600 text-white' : 'bg-amber-100 text-amber-900'}">${k.slice(5)}: ${map[k].code}</span>`).join('');
+  box.innerHTML = `<div class="font-bold text-slate-800 mb-1">Önizleme: ${keys.length} Nöbet • <span class="text-teal-700">${mine.length} Senin Günün (${draft.myCode})</span></div>${sample ? '<div>' + sample + (keys.length > 6 ? '<span class="text-[9.5px] text-slate-400">...</span>' : '') + '</div>' : '<div class="text-slate-400 italic">Bu aralıkta seçili kurala uygun gün bulunamadı. (İpucu: Liman günleri tanımlı değilse "Her N Günde Bir" modunu deneyebilirsin.)</div>'}`;
+}
+
+function autoFillPortManningFromHistory() {
+  const det = detectPortManningStartLetter();
+  const info = document.getElementById('pm-detect-info');
+  if (!det) {
+    if (info) { info.classList.remove('hidden'); info.innerText = 'Takvimde önceki Port Manning harfi bulunamadı. Harfi elle girip başlatabilirsin.'; }
+    return;
+  }
+  const myEl = document.getElementById('pm-my-code');
+  const stEl = document.getElementById('pm-start-date');
+  if (myEl && !myEl.value) myEl.value = det.code;
+  const cyc = (document.getElementById('pm-cycle')?.value || 'A,B,C,D').split(',').map(x => x.trim().toUpperCase()).filter(Boolean);
+  const idx = cyc.indexOf(det.code);
+  if (idx >= 0) {
+    const rotated = [...cyc.slice(idx), ...cyc.slice(0, idx)];
+    if (document.getElementById('pm-cycle')) document.getElementById('pm-cycle').value = rotated.join(',');
+  }
+  if (stEl && det.date) stEl.value = det.date;
+  if (info) { info.classList.remove('hidden'); info.innerText = `✓ Otomatik algılandı: "${det.code}" (${det.date}) — döngü bu harften başlatıldı.`; }
+  updatePortManningPreview();
+}
+
+function openPortManningModal() {
+  const m = document.getElementById('port-manning-modal');
+  if (!m) return;
+  const todayStr = typeof dateToStr === 'function' ? dateToStr(new Date()) : new Date().toISOString().substring(0, 10);
+  const defEnd = (typeof safakData !== 'undefined' && safakData && safakData.end) ? safakData.end : todayStr;
+  document.getElementById('pm-enabled').checked = !!portManningState.enabled;
+  document.getElementById('pm-my-code').value = portManningState.myCode || 'A';
+  document.getElementById('pm-cycle').value = (Array.isArray(portManningState.cycle) ? portManningState.cycle : ['A','B','C','D']).join(',');
+  document.getElementById('pm-mode').value = portManningState.mode || 'port_days';
+  document.getElementById('pm-interval-days').value = portManningState.intervalDays || 1;
+  document.getElementById('pm-start-date').value = portManningState.startDate || todayStr;
+  document.getElementById('pm-end-date').value = portManningState.endDate || defEnd;
+  const info = document.getElementById('pm-detect-info');
+  if (info) info.classList.add('hidden');
+  onPmModeChange();
+  m.classList.remove('hidden');
+  m.classList.add('flex');
+}
+
+function closePortManningModal() {
+  const m = document.getElementById('port-manning-modal');
+  if (m) { m.classList.add('hidden'); m.classList.remove('flex'); }
+}
+
+function savePortManningModal() {
+  const draft = readPmModalDraft();
+  if (draft.enabled && (!draft.startDate || !draft.endDate || draft.startDate > draft.endDate)) {
+    return alert('Lütfen geçerli bir başlangıç ve bitiş tarihi seçin.');
+  }
+  portManningState = { ...portManningState, ...draft };
+  savePortManningState();
+  closePortManningModal();
+  if (typeof renderDashCalendar === 'function') renderDashCalendar();
+  if (typeof renderUpcomingEventsList === 'function') renderUpcomingEventsList();
+  if (typeof showFinProUndoToast === 'function') {
+    const cnt = Object.keys(getPortManningScheduleMap()).length;
+    showFinProUndoToast(draft.enabled ? `⚓ Oto Port Manning aktif (${cnt} gün)` : 'Oto Port Manning kapatıldı', () => {});
+  }
+}
+
+function clearPortManningState() {
+  portManningState = getDefaultPortManningState();
+  savePortManningState();
+  closePortManningModal();
+  if (typeof renderDashCalendar === 'function') renderDashCalendar();
+  if (typeof renderUpcomingEventsList === 'function') renderUpcomingEventsList();
+}
+
+async function exportPortManningJson() {
+  try {
+    const payload = {
+      type: 'finpro_port_manning',
+      version: typeof FINPRO_CURRENT_VER !== 'undefined' ? FINPRO_CURRENT_VER : 'V.11.88',
+      exportedAt: new Date().toISOString(),
+      portManningState: portManningState || getDefaultPortManningState()
+    };
+    const jsonString = JSON.stringify(payload, null, 2);
+    const fileName = 'finpro_port_manning_yedek.json';
+    if (typeof navigator !== 'undefined' && navigator.canShare && typeof File === 'function') {
+      const file = new File([jsonString], fileName, { type: 'application/json' });
+      if (navigator.canShare({ files: [file] })) {
+        try {
+          await navigator.share({ files: [file], title: 'FinPro Port Manning Yedeği', text: 'Oto Port Manning JSON yedeği.' });
+          return;
+        } catch (err) {
+          if (err && err.name === 'AbortError') return;
+        }
+      }
+    }
+    const a = document.createElement('a');
+    a.href = 'data:application/json;charset=utf-8,' + encodeURIComponent(jsonString);
+    a.download = fileName;
+    a.click();
+    if (typeof showFinProUndoToast === 'function') {
+      showFinProUndoToast('⚓ Port Manning JSON yedeği indirildi', () => {});
+    }
+  } catch (e) {
+    alert('Yedek oluşturulamadı: ' + (e && e.message ? e.message : e));
+  }
+}
+
+function applyPortManningJsonObj(parsed) {
+  if (!parsed || typeof parsed !== 'object') return false;
+  const src = (parsed.portManningState && typeof parsed.portManningState === 'object')
+    ? parsed.portManningState
+    : ((parsed.cycle || parsed.myCode || parsed.overrides || typeof parsed.enabled === 'boolean') ? parsed : null);
+  if (!src) return false;
+  const def = getDefaultPortManningState();
+  portManningState = {
+    ...def,
+    ...src,
+    cycle: Array.isArray(src.cycle) && src.cycle.length ? src.cycle.map(x => String(x || '').trim().toUpperCase()).filter(Boolean) : def.cycle,
+    overrides: (src.overrides && typeof src.overrides === 'object') ? { ...src.overrides } : {}
+  };
+  savePortManningState();
+  if (typeof renderDashCalendar === 'function') renderDashCalendar();
+  if (typeof renderUpcomingEventsList === 'function') renderUpcomingEventsList();
+  return true;
+}
+
+function importPortManningJson(event) {
+  const f = event && event.target && event.target.files ? event.target.files[0] : null;
+  if (event && event.target) event.target.value = '';
+  if (!f) return;
+  const prevSnap = JSON.stringify(portManningState);
+  const r = new FileReader();
+  r.onload = ev => {
+    try {
+      const parsed = JSON.parse(String(ev.target.result || ''));
+      if (!applyPortManningJsonObj(parsed)) {
+        return alert('Geçersiz Port Manning yedek dosyası!');
+      }
+      openPortManningModal();
+      const cnt = Object.keys(getPortManningScheduleMap()).length;
+      if (typeof showFinProUndoToast === 'function') {
+        showFinProUndoToast(`⚓ Port Manning yedeği yüklendi (${cnt} gün)`, () => {
+          portManningState = JSON.parse(prevSnap);
+          savePortManningState();
+          openPortManningModal();
+          if (typeof renderDashCalendar === 'function') renderDashCalendar();
+          if (typeof renderUpcomingEventsList === 'function') renderUpcomingEventsList();
+        });
+      } else {
+        alert(`Port Manning yedeği yüklendi (${cnt} gün).`);
+      }
+    } catch (e) {
+      alert('JSON okuma hatası: ' + (e && e.message ? e.message : e));
+    }
+  };
+  r.readAsText(f);
+}
+
+function setPortManningOverride(dateStr, code) {
+  if (!dateStr) return;
+  if (!portManningState.overrides) portManningState.overrides = {};
+  if (code === null) delete portManningState.overrides[dateStr];
+  else portManningState.overrides[dateStr] = { code: String(code).toUpperCase(), note: '' };
+  savePortManningState();
+  if (typeof renderDashCalendar === 'function') renderDashCalendar();
+  if (typeof renderUpcomingEventsList === 'function') renderUpcomingEventsList();
+  if (typeof renderEventModalList === 'function') renderEventModalList();
+}
+
+function promptPortManningOverride(dateStr) {
+  const cur = getPortManningForDate(dateStr);
+  const val = prompt(`${dateStr} için Port Manning harfi/kodu girin (boş bırakırsanız otomatik olur):`, cur ? cur.code : (portManningState.myCode || 'A'));
+  if (val === null) return;
+  const trimmed = val.trim().toUpperCase();
+  setPortManningOverride(dateStr, trimmed ? trimmed : null);
+}
+
 function getSafeCaseCalendarSummary() {
   const byDate = {};
   const activeRecords = [];
@@ -13297,6 +13997,51 @@ const m = document.getElementById('ontheway-packages-modal');
 if (m) { m.classList.add('hidden'); m.classList.remove('flex'); }
 }
 
+function detectCarrierInfo(trackCode, platform) {
+  const raw = String(trackCode || '').trim();
+  if (!raw || raw === '-') return null;
+  const code = raw.replace(/\s+/g, '');
+  const up = code.toUpperCase();
+  const enc = encodeURIComponent(code);
+  const plat = String(platform || '').toUpperCase();
+
+  // Türk kargo firmaları ve Hepsiburada / HepsiJET öncelikli kontrol
+  if (/^HJ\d+/i.test(up) || plat === 'HEPSIBURADA' || plat === 'HEPSIJET') {
+    return { name: 'HepsiJET', short: 'HB', color: '#ea580c', url: 'https://www.hepsijet.com/' };
+  }
+  if (/^(RR|RA|RB|RC|CP|EA|EE|KP)\d{9}TR$/i.test(up) || plat === 'PTT') {
+    return { name: 'PTT Kargo', short: 'PTT', color: '#ca8a04', url: 'https://www.turkiye.gov.tr/ptt-gonderi-takip' };
+  }
+  if (/^YK\d+/i.test(up) || plat.includes('YURTICI') || plat.includes('YURTİÇİ')) {
+    return { name: 'Yurtiçi', short: 'YK', color: '#1e40af', url: 'https://www.yurticikargo.com/' };
+  }
+  if (/^AR\d+/i.test(up) || plat.includes('ARAS')) {
+    return { name: 'Aras Kargo', short: 'ARAS', color: '#dc2626', url: 'https://www.araskargo.com.tr/' };
+  }
+  if (/^TBA\d+/i.test(up)) {
+    return { name: 'Amazon', short: 'AMZ', color: '#0f172a', url: `https://track.amazon.com/tracking/${enc}` };
+  }
+  if (/^1Z[0-9A-Z]{16}$/i.test(up)) {
+    return { name: 'UPS', short: 'UPS', color: '#78350f', url: `https://www.ups.com/track?tracknum=${enc}` };
+  }
+  if (/^1LS/i.test(up) || /^D\d{14}$/i.test(up)) {
+    return { name: 'OnTrac', short: 'ONT', color: '#0369a1', url: `https://www.ontrac.com/tracking/?number=${enc}` };
+  }
+  if (/^9[2345]\d{18,22}$/.test(up) || /^(EA|EC|CP|RA|RB|LZ)[A-Z0-9]{9}US$/i.test(up)) {
+    return { name: 'USPS', short: 'USPS', color: '#1d4ed8', url: `https://tools.usps.com/go/TrackConfirmAction?tLabels=${enc}` };
+  }
+  if (/^(\d{12}|\d{15}|\d{20}|\d{22})$/.test(up)) {
+    return { name: 'FedEx', short: 'FDX', color: '#6d28d9', url: `https://www.fedex.com/fedextrack/?trknbr=${enc}` };
+  }
+  if (/^(AP|LP|CN|CA|SY|UB|YT|SF|VR)[A-Z0-9]{6,}$/i.test(up) || plat === 'ALIEXPRESS') {
+    return { name: 'Cainiao', short: 'ALI', color: '#dc2626', url: `https://global.cainiao.com/detail.htm?mailNoList=${enc}` };
+  }
+  if (/^\d{10}$/.test(up) || /^JD\d+$/i.test(up)) {
+    return { name: 'DHL', short: 'DHL', color: '#b45309', url: `https://www.dhl.com/en/express/tracking.html?AWB=${enc}` };
+  }
+  return { name: '17TRACK', short: 'TRK', color: '#475569', url: `https://t.17track.net/en#nums=${enc}` };
+}
+
 async function copyOtwTrackCode(code) {
 if (!code) { alert('Takip kodu girilmemiş.'); return; }
 try {
@@ -13311,9 +14056,14 @@ function markOtwPackageDelivered(id, mode) {
 const s = (shoppingRecords || []).find(x => String(x.id) === String(id));
 if (!s) return;
 s.status = 'DELIVERED';
+const deletedCnt = Array.isArray(s.safeCasePhotos) ? s.safeCasePhotos.length : 0;
+if (deletedCnt > 0) s.safeCasePhotos = [];
 saveData();
 refreshAllViews();
 openOnTheWayModal(mode || _otwModalMode || 'ON THE WAY');
+if (deletedCnt > 0 && typeof showFinProUndoToast === 'function') {
+  showFinProUndoToast(`Teslim alındı! ${deletedCnt} Safe Case fotosu otomatik silindi.`, () => {});
+}
 }
 
 function openOnTheWayModal(mode) {
@@ -13354,10 +14104,33 @@ return `<div class="bg-white border border-slate-200 rounded-xl p-3 shadow-sm" s
 <span class="text-xs font-black text-slate-900 shrink-0">$${(Number(s.total) || 0).toFixed(2)}</span>
 </div>
 <div class="text-[10px] text-slate-500 mb-2">Sipariş: ${s.date || '-'} • Gemi: ${s.ship || '-'}${scInfo}${s.recipient ? ' • 🎁 ' + s.recipient : ''}</div>
+${isSafeCase ? (() => {
+  const phs = Array.isArray(s.safeCasePhotos) ? s.safeCasePhotos : [];
+  const thumbs = phs.map(p => {
+    const pid = typeof p === 'string' ? p : (p.id || '');
+    const src = typeof p === 'string' ? p : (p.dataUrl || '');
+    return `<div class="relative w-12 h-12 rounded-lg overflow-hidden border border-amber-300 bg-white shadow-sm shrink-0">
+      <img src="${src}" class="w-full h-full object-cover cursor-pointer" onclick="openSafeCasePhotoLightbox(this.src)" alt="Safe Case">
+      <button type="button" onclick="deleteSafeCasePhotoFromOrder('${s.id}', '${pid}')" class="absolute top-0.5 right-0.5 w-4 h-4 rounded-full bg-rose-600 text-white text-[9px] font-black flex items-center justify-center leading-none shadow" title="Fotoyu Sil">✕</button>
+    </div>`;
+  }).join('');
+  return `<div class="mb-2 p-2 rounded-lg bg-amber-50/70 border border-amber-200 flex flex-wrap items-center justify-between gap-2">
+    <div class="flex flex-wrap items-center gap-1.5">${thumbs || '<span class="text-[10px] text-amber-700/70 italic">Fotoğraf yok</span>'}</div>
+    <button type="button" onclick="triggerQuickSafeCasePhoto('${s.id}')" class="px-2 py-1 rounded bg-amber-600 hover:bg-amber-700 text-white text-[10px] font-extrabold shrink-0">📷 Foto Ekle (${phs.length}/6)</button>
+  </div>`;
+})() : ''}
 <div class="flex flex-wrap items-center justify-between gap-2 bg-slate-50 border border-slate-200 rounded-lg px-2.5 py-1.5">
-<span class="text-[11px] font-mono font-bold text-slate-700">${trk ? 'Takip: ' + trk : 'Takip kodu girilmedi'}</span>
-<div class="flex items-center gap-1.5">
-${trk ? `<button type="button" data-trk="${safeTrk}" onclick="copyOtwTrackCode(this.dataset.trk)" class="px-2 py-1 rounded text-[10px] font-bold bg-slate-200 text-slate-700 hover:bg-slate-300">📋 Kopyala</button>` : ''}
+${(() => {
+  const ci = trk ? detectCarrierInfo(trk, s.platform) : null;
+  if (!ci) return '<span class="text-[11px] font-mono font-bold text-slate-500">Takip kodu girilmedi</span><div class="flex items-center gap-1.5">';
+  return `<div class="flex items-center gap-1.5 min-w-0 flex-wrap">
+    <span class="px-1.5 py-0.5 rounded text-[9px] font-black text-white shrink-0" style="background:${ci.color};">${ci.short}</span>
+    <span class="text-[11px] font-mono font-bold text-slate-700 truncate">${trk}</span>
+  </div>
+  <div class="flex items-center gap-1.5">
+    <a href="${ci.url}" target="_blank" rel="noopener noreferrer" class="px-2 py-1 rounded text-[10px] font-extrabold text-white hover:opacity-90" style="background:${ci.color};" title="${ci.name} ile takip et">🔗 ${ci.name}</a>
+    <button type="button" data-trk="${safeTrk}" onclick="copyOtwTrackCode(this.dataset.trk)" class="px-2 py-1 rounded text-[10px] font-bold bg-slate-200 text-slate-700 hover:bg-slate-300">📋 Kopyala</button>`;
+})()}
 <button type="button" onclick="markOtwPackageDelivered('${s.id}', '${activeMode}')" class="px-2.5 py-1 rounded text-[10px] font-extrabold text-white" style="background:#059669;">✓ Teslim Aldım</button>
 </div>
 </div>
@@ -15877,7 +16650,7 @@ renderVaultDocs();
 async function exportVaultBackup() {
 try {
 const docs = await getAllVaultDocs();
-const payload = { version: 'V.11.82', exportedAt: new Date().toISOString(), userProfile, docs };
+const payload = { version: 'V.11.88', exportedAt: new Date().toISOString(), userProfile, docs };
 const blob = new Blob([JSON.stringify(payload)], { type: 'application/json' });
 const url = URL.createObjectURL(blob);
 const a = document.createElement('a');
@@ -15916,13 +16689,13 @@ const routeCount = Array.isArray(knownRoutes) ? knownRoutes.length : 0;
 const portCount = Array.isArray(knownPorts) ? knownPorts.length : 0;
 const favCount = Array.isArray(favTemplates) ? favTemplates.length : 0;
 const todayFmt = fmtTrDateShort(dateToStr(new Date()));
-openFinProPdfModal('FinPro V.11.82 - Kullanım Kılavuzu', `
+openFinProPdfModal('FinPro V.11.88 - Kullanım Kılavuzu', `
 <div class="hero">
 <div>
 <div style="font-size:17px;font-weight:800;">FinPro • Otomatik Kullanım Kılavuzu</div>
 <div style="font-size:10px;color:#bae6fd;margin-top:3px;">Aktif Kurulum: ${catCount} Kategori • ${routeCount} Cruise • ${portCount} Liman • ${favCount} Favori Şablon • Tarih: ${todayFmt}</div>
 </div>
-<div style="background:rgba(16,185,129,0.22);border:1px solid rgba(110,231,183,0.55);padding:4px 10px;border-radius:99px;font-size:10px;font-weight:800;">V.11.82</div>
+<div style="background:rgba(16,185,129,0.22);border:1px solid rgba(110,231,183,0.55);padding:4px 10px;border-radius:99px;font-size:10px;font-weight:800;">V.11.88</div>
 </div>
 <div class="sec">
 <div class="sec-hdr"><span class="sec-title">1. Dashboard &amp; Hızlı Kontrol Merkezi</span><span class="sec-tag">Ana Ekran</span></div>
@@ -17278,7 +18051,7 @@ e.target.value = '';
 window.addEventListener('online', () => { if (document.getElementById('view-goldsilver')?.classList.contains('active')) renderTvHybridChart(); });
 window.addEventListener('offline', () => { if (document.getElementById('view-goldsilver')?.classList.contains('active')) { tvHybridState.mode = 'offline'; renderTvHybridChart(); } });
 
-        // ==================== V.11.82: 5 SAYFALIK DETAYLI KONTRAT KAPANIŞ RAPORU (PDF) ====================
+        // ==================== V.11.88: 5 SAYFALIK DETAYLI KONTRAT KAPANIŞ RAPORU (PDF) ====================
         
         function calcContractFatigueStats(shipArg, startArg, endArg, focusYm) {
             const shipName = (shipArg || (typeof safakData !== 'undefined' && safakData.name) || (document.getElementById('global-ship')?.value) || 'TÜM GEMİLER').trim();
@@ -19774,7 +20547,7 @@ function executeCustomDashButton(id) {
 function exportThemePackageJson() {
   const pkg = {
     app: 'FinPro',
-    version: 'V.11.82',
+    version: 'V.11.88',
     themeDesignerState,
     svgCustomLibrary
   };
