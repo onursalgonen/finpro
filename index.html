@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="theme-color" content="#0f172a">
-<title>FinPro (V.11.92) - Platin</title>
+<title>FinPro (V.11.93) - Platin</title>
 <link rel="manifest" href="./manifest.json">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -223,7 +223,7 @@ html[data-fp-has-accent="1"] #dash-cal-title-txt .material-icons{color:var(--fp-
 <h1 class="font-bold text-2xl text-white tracking-wide truncate flex items-center">
 <span class="material-icons mr-2 text-blue-500">account_balance_wallet</span>Fin<span class="text-blue-500">Pro</span>
 </h1>
-<p class="text-[10px] text-blue-400 mt-0.5 uppercase tracking-widest font-bold flex items-center">V.11.92 <span class="font-extrabold ml-1" style="color:#fde047;">(Platin • Pt)</span></p>
+<p class="text-[10px] text-blue-400 mt-0.5 uppercase tracking-widest font-bold flex items-center">V.11.93 <span class="font-extrabold ml-1" style="color:#fde047;">(Platin • Pt)</span></p>
 </div>
 <button onclick="toggleSidebar()" class="text-slate-400 hover:text-white p-1 rounded hover:bg-slate-700"><span class="material-icons">menu</span></button>
 </div>
@@ -2717,7 +2717,7 @@ if (Object.keys(mainData).length > 0) zipFiles.push({ name: 'finpro-ana-veri.jso
 if (gsPayload) zipFiles.push({ name: 'finpro-altin-gumus.json', content: JSON.stringify(gsPayload, null, 2) });
 if (bavulPayload) zipFiles.push({ name: 'finpro-bavul.json', content: JSON.stringify(bavulPayload, null, 2) });
 if (vaultPayload) zipFiles.push({ name: 'finpro-evrak-kasasi.json', content: JSON.stringify(vaultPayload, null, 2) });
-zipFiles.push({ name: 'yedek-bilgi.txt', content: `FinPro V.11.92 Yedek Paketi\nTarih: ${new Date().toISOString()}\nModuller: ${[...selected].join(', ')}\n` });
+zipFiles.push({ name: 'yedek-bilgi.txt', content: `FinPro V.11.93 Yedek Paketi\nTarih: ${new Date().toISOString()}\nModuller: ${[...selected].join(', ')}\n` });
 const blob = buildFinProZip(zipFiles);
 const fileName = `finpro-yedek-${todayStr}.zip`;
 closeBackupExportModal();
@@ -2828,7 +2828,7 @@ return;
 }
 try {
 const wb = new ExcelJS.Workbook();
-wb.creator = 'FinPro V.11.92 Master';
+wb.creator = 'FinPro V.11.93 Master';
 wb.created = new Date();
 const headerFont = { bold: true, color: { argb: 'FFFFFFFF' } };
 const usdFmt = '"$"#,##0.00';
@@ -2838,7 +2838,7 @@ const wsDash = wb.addWorksheet('Dashboard');
 wsDash.columns = [{ width: 4 }, { width: 34 }, { width: 24 }, { width: 26 }];
 wsDash.mergeCells('B2:D2');
 const titleCell = wsDash.getCell('B2');
-titleCell.value = 'FINPRO V.11.92 - MASTER FİNANSAL RAPOR';
+titleCell.value = 'FINPRO V.11.93 - MASTER FİNANSAL RAPOR';
 titleCell.font = { size: 15, bold: true, color: { argb: 'FFFFFFFF' } };
 titleCell.fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: 'FF0F172A' } };
 titleCell.alignment = { vertical: 'middle', horizontal: 'center' };
@@ -3085,7 +3085,7 @@ const fileName = `FinPro_V11.5_Master_Export_${dateToStr(new Date())}.xlsx`;
 if (navigator.canShare) {
 const file = new File([blob], fileName, { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' });
 if (navigator.canShare({ files: [file] })) {
-try { await navigator.share({ files: [file], title: 'FinPro V.11.92 Gelişmiş Excel Raporu' }); setTimeout(restoreBtn, 400); return; } catch (e) {}
+try { await navigator.share({ files: [file], title: 'FinPro V.11.93 Gelişmiş Excel Raporu' }); setTimeout(restoreBtn, 400); return; } catch (e) {}
 }
 }
 const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = fileName;
@@ -5776,8 +5776,9 @@ const _sortedByDate = filteredShop.slice().sort((a,b) => String(a.date||'').loca
 const _pkgOrder = []; const _pkgMap = new Map();
 _sortedByDate.forEach(s => {
   const _cKey = String(s.code || '').trim().toUpperCase();
-  const _gKey = _cKey ? ('CODE:' + _cKey) : ('SINGLE:' + s._origNo);
-  if (!_pkgMap.has(_gKey)) { _pkgMap.set(_gKey, { key: _gKey, code: _cKey, items: [] }); _pkgOrder.push(_gKey); }
+  const _isUngrouped = _cKey && shopPkgMeta && shopPkgMeta[_cKey] && shopPkgMeta[_cKey].ungrouped;
+  const _gKey = (_cKey && !_isUngrouped) ? ('CODE:' + _cKey) : ('SINGLE:' + s._origNo);
+  if (!_pkgMap.has(_gKey)) { _pkgMap.set(_gKey, { key: _gKey, code: _isUngrouped ? '' : _cKey, items: [] }); _pkgOrder.push(_gKey); }
   _pkgMap.get(_gKey).items.push(s);
 });
 const _pkgCounted = new Set();
@@ -5785,12 +5786,23 @@ _pkgOrder.forEach(_gKey => {
   const _pkg = _pkgMap.get(_gKey);
   const _isMultiPkg = !!_pkg.code && _pkg.items.length > 1;
   if (isShopActive && _isMultiPkg) {
+    const _pkgMeta = (shopPkgMeta && shopPkgMeta[_pkg.code]) || {};
+    const _pkgShip = Number(_pkgMeta.shipping) || 0;
+    const _pkgTax = Number(_pkgMeta.tax) || 0;
+    const _pkgTaxRate = _pkgMeta.taxRate != null ? Number(_pkgMeta.taxRate) : null;
     const _pkgTotalItems = _pkg.items.reduce((a, b) => a + (Number(b.count) || 1), 0);
-    const _pkgTotalUsd = _pkg.items.reduce((a, b) => a + (b.status === 'CANCELLED' ? 0 : Math.max(0, (Number(b.total) || 0) - (Number(b.refundedAmount) || 0))), 0);
+    const _pkgItemsUsd = _pkg.items.reduce((a, b) => a + (b.status === 'CANCELLED' ? 0 : Math.max(0, (Number(b.total) || 0) - (Number(b.refundedAmount) || 0))), 0);
+    const _pkgGrandUsd = Math.round((_pkgItemsUsd + _pkgShip + _pkgTax) * 100) / 100;
     const _pkgDates = [...new Set(_pkg.items.map(x => x.date).filter(Boolean))];
     const _dateSpan = _pkgDates.length > 1 ? `${_pkgDates[0]} → ${_pkgDates[_pkgDates.length - 1]}` : (_pkgDates[0] || '-');
     const _safeCode = typeof escapeHtml === 'function' ? escapeHtml(_pkg.items[0].code || _pkg.code) : (_pkg.items[0].code || _pkg.code);
-    _shRows.push(`<tr class="bg-indigo-50/90 border-l-4 border-indigo-500"><td colspan="11" class="text-left px-3 py-1.5 text-[10px] font-black text-indigo-900">📦 Tek Paket • Kod: <span class="font-mono bg-white px-1.5 py-0.5 rounded border border-indigo-200">${_safeCode}</span> • ${_pkg.items.length} Sipariş (${_pkgTotalItems} ITEM) • ${_dateSpan} • Toplam: <span class="text-indigo-700">$${_pkgTotalUsd.toFixed(2)}</span></td></tr>`);
+    const _safeCodeAttr = String(_pkg.code).replace(/&/g, '&amp;').replace(/"/g, '&quot;');
+    const _safeLbl = _pkgMeta.label ? (typeof escapeHtml === 'function' ? escapeHtml(_pkgMeta.label) : _pkgMeta.label) : 'Tek Paket';
+    const _pkgExtra = [];
+    if (_pkgShip > 0) _pkgExtra.push(`Kargo: $${_pkgShip.toFixed(2)}`);
+    if (_pkgTax > 0) _pkgExtra.push(`Tax: $${_pkgTax.toFixed(2)}${_pkgTaxRate != null ? ' (%' + _pkgTaxRate.toFixed(2) + ')' : ''}`);
+    const _pkgExtraHtml = _pkgExtra.length ? ` • <span class="text-amber-700">${_pkgExtra.join(' • ')}</span>` : '';
+    _shRows.push(`<tr class="bg-indigo-50/90 border-l-4 border-indigo-500"><td colspan="11" class="text-left px-3 py-1.5 text-[10px] font-black text-indigo-900"><div class="flex flex-wrap items-center justify-between gap-2"><div>📦 ${_safeLbl} • Kod: <span class="font-mono bg-white px-1.5 py-0.5 rounded border border-indigo-200">${_safeCode}</span> • ${_pkg.items.length} Sipariş (${_pkgTotalItems} ITEM) • ${_dateSpan}${_pkgExtraHtml} • Toplam: <span class="text-indigo-700">$${_pkgGrandUsd.toFixed(2)}</span></div><div class="flex items-center gap-1 shrink-0"><button type="button" data-pkg="${_safeCodeAttr}" onclick="openShopPkgEditModal(this.dataset.pkg)" class="px-2 py-0.5 rounded bg-white hover:bg-indigo-100 border border-indigo-300 text-indigo-800 text-[9.5px] font-extrabold shadow-sm">✏️ Düzenle</button><button type="button" data-pkg="${_safeCodeAttr}" onclick="removeShopPackageGrouping(this.dataset.pkg)" class="px-2 py-0.5 rounded bg-rose-50 hover:bg-rose-100 border border-rose-200 text-rose-700 text-[9.5px] font-extrabold">🗑 Paketi Sil</button></div></div></td></tr>`);
   }
   _pkg.items.forEach(s => { const val = s.total || 0; const items = s.count || 1; if(statMap[s.status]) { statMap[s.status].val += val; statMap[s.status].items += items; const _pkSt = _pkg.code ? (s.status + '|' + _pkg.code) : (s.status + '|S|' + s._origNo); if (!_pkgCounted.has(_pkSt)) { _pkgCounted.add(_pkSt); statMap[s.status].pack += 1; } } const refAmt = Number(s.refundedAmount) || 0;
 const netVal = s.status === 'CANCELLED' ? 0 : Math.max(0, val - refAmt);
@@ -10483,9 +10495,19 @@ const m = String(v || '').match(/V\.(\d+)/i);
 const maj = m ? parseInt(m[1], 10) : 11;
 return FINPRO_MAJOR_ELEMENTS[maj] || FINPRO_MAJOR_ELEMENTS[11];
 }
-const FINPRO_CURRENT_VER = 'V.11.92';
+const FINPRO_CURRENT_VER = 'V.11.93';
 const DB_LAST_SEEN_VER = 'finApp_LastSeenVersion';
 const FINPRO_CHANGELOG = [
+{
+ver: 'V.11.93',
+title: 'Tek Paket Düzenle (Shipping & Tax) & Paketi Sil',
+newFeatures: [
+'<b>✏️ Paket Düzenleme:</b> Otomatik <i>Tek Paket</i> başlık satırına <b>Düzenle</b> butonu eklendi; paket adı/notu, paket bazlı <b>Shipping ($)</b>, manuel <b>Tax ($)</b>, <b>Tax (%)</b> oranı ve <b>Tax % Hesapla</b> desteğiyle paket toplamı yönetilir.',
+'<b>🗑 Paketi Sil (Gruplamayı Kaldır):</b> Sipariş kayıtlarını silmeden sadece <i>Tek Paket</i> özelliğini kaldırır (geri alma bildirimli).'
+],
+design: [],
+fixes: []
+},
 {
 ver: 'V.11.92',
 title: 'Online Alışveriş Aynı Kod (Tek Paket) Gruplama',
@@ -10998,6 +11020,62 @@ if (toast) toast.classList.remove('hidden');
 <button type="button" onclick="closeSafeCasePhotoLightbox()" class="absolute top-4 right-4 w-9 h-9 rounded-full bg-white/15 hover:bg-white/25 text-white font-black text-base flex items-center justify-center">✕</button>
 <img id="sc-lightbox-img" src="" alt="Safe Case Foto" class="max-w-full max-h-[88vh] rounded-xl shadow-2xl border border-white/20" onclick="event.stopPropagation()">
 </div>
+<div id="shop-pkg-edit-modal" class="fixed inset-0 hidden items-center justify-center p-4" style="z-index:62;background:rgba(15,23,42,0.75);backdrop-filter:blur(4px);" onclick="if(event.target===this) closeShopPkgEditModal()">
+<div class="bg-white w-full max-w-md rounded-2xl shadow-2xl overflow-hidden border border-slate-200 flex flex-col" style="max-height:90vh;">
+<div class="px-5 py-3.5 text-white flex items-center justify-between" style="background:linear-gradient(135deg,#1e1b4b,#4338ca);">
+<div>
+<h3 class="text-sm font-black">📦 Paket Düzenle</h3>
+<p id="spkg-modal-sub" class="text-[10.5px] text-indigo-200 mt-0.5 font-mono">-</p>
+</div>
+<button type="button" onclick="closeShopPkgEditModal()" class="w-7 h-7 rounded-lg flex items-center justify-center text-xs font-bold hover:bg-white/20" style="background:rgba(255,255,255,0.14);">✕</button>
+</div>
+<div class="p-4 overflow-y-auto space-y-3 text-xs">
+<input type="hidden" id="spkg-code">
+<div class="p-2.5 rounded-xl bg-indigo-50 border border-indigo-200 flex items-center justify-between gap-2">
+<span class="text-[10.5px] font-bold text-indigo-900">Ürünler Toplamı (Mevcut Satırlar)</span>
+<span id="spkg-items-sum" class="text-sm font-black text-indigo-800">$0.00</span>
+</div>
+<div>
+<label class="block text-[10px] font-bold text-slate-600 uppercase mb-1">Paket Adı / Not (İsteğe Bağlı)</label>
+<input type="text" id="spkg-label" placeholder="Örn: Tek Paket, Amazon Kutu #1" class="w-full border border-slate-300 rounded-lg p-2 font-bold bg-slate-50 text-slate-800">
+</div>
+<div class="p-2.5 rounded-xl bg-orange-50/70 border border-orange-200 space-y-2">
+<div class="flex items-center justify-between gap-2">
+<span class="text-[10px] font-black text-orange-900 uppercase">🧮 Paket Shipping &amp; Tax</span>
+<button type="button" onclick="calcShopPkgTaxFromTotals()" class="px-2 py-0.5 rounded bg-orange-600 hover:bg-orange-700 text-white text-[9.5px] font-extrabold">Tax % Hesapla</button>
+</div>
+<div class="grid grid-cols-2 gap-2">
+<div>
+<label class="block text-[10px] font-bold text-slate-600 mb-0.5">Shipping ($)</label>
+<input type="number" step="0.01" min="0" id="spkg-shipping" oninput="recalcShopPkgPricing('shipping')" placeholder="0.00" class="w-full border border-orange-200 p-2 rounded bg-white text-xs font-bold">
+</div>
+<div>
+<label class="block text-[10px] font-bold text-slate-600 mb-0.5">Tax ($) <span class="text-slate-400">(Manuel)</span></label>
+<input type="number" step="0.01" min="0" id="spkg-tax" oninput="recalcShopPkgPricing('tax')" placeholder="2.97" class="w-full border border-orange-200 p-2 rounded bg-white text-xs font-bold text-amber-800">
+</div>
+</div>
+<div class="grid grid-cols-2 gap-2">
+<div>
+<label class="block text-[10px] font-bold text-slate-600 mb-0.5">Tax (%) <span class="text-slate-400">(Oran)</span></label>
+<input type="number" step="0.01" min="0" id="spkg-tax-rate" oninput="recalcShopPkgPricing('taxRate')" placeholder="7.02" class="w-full border border-orange-200 p-2 rounded bg-white text-xs font-bold text-indigo-700">
+</div>
+<div>
+<label class="block text-[10px] font-bold text-slate-600 mb-0.5">Grand Total ($)</label>
+<input type="number" step="0.01" min="0" id="spkg-target-total" oninput="recalcShopPkgPricing('total')" placeholder="45.26" class="w-full border border-orange-300 p-2 rounded bg-white text-xs font-black text-orange-600">
+</div>
+</div>
+<div id="spkg-breakdown-info" class="text-[10px] font-bold text-slate-700 bg-white border border-orange-200 rounded-lg px-2 py-1.5"></div>
+</div>
+<div class="flex items-center justify-between gap-2 pt-2 border-t border-slate-200">
+<button type="button" onclick="removeShopPackageGrouping(document.getElementById('spkg-code').value)" class="px-3 py-2 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 font-extrabold text-[11px]">🗑 Paketi Sil</button>
+<div class="flex items-center gap-2">
+<button type="button" onclick="closeShopPkgEditModal()" class="px-3 py-2 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs">İptal</button>
+<button type="button" onclick="saveShopPkgEdit()" class="px-4 py-2 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white font-black text-xs shadow">Kaydet</button>
+</div>
+</div>
+</div>
+</div>
+</div>
 <div id="port-manning-modal" class="fixed inset-0 hidden items-center justify-center p-4" style="z-index:60;background:rgba(15,23,42,0.75);backdrop-filter:blur(4px);" onclick="if(event.target===this) closePortManningModal()">
 <div class="bg-white w-full max-w-lg rounded-2xl shadow-2xl overflow-hidden border border-slate-200 flex flex-col" style="max-height:90vh;">
 <div class="px-5 py-3.5 text-white flex items-center justify-between" style="background:linear-gradient(135deg,#0f172a,#0f766e);">
@@ -11118,9 +11196,9 @@ if (toast) toast.classList.remove('hidden');
 <div class="px-5 py-4 text-white flex items-center justify-between shrink-0" style="background:linear-gradient(135deg,#0f172a 0%,#0369a1 55%,#0f766e 100%);">
 <div>
 <div class="text-[10px] font-extrabold uppercase tracking-wider text-sky-200">Güncelleme Tamamlandı</div>
-<h3 id="wn-modal-title" class="text-base font-black mt-0.5">🚀 FinPro V.11.92 (Platin) Yayında!</h3>
+<h3 id="wn-modal-title" class="text-base font-black mt-0.5">🚀 FinPro V.11.93 (Platin) Yayında!</h3>
 </div>
-<span id="wn-modal-ver" class="px-2.5 py-1 rounded-full text-[11px] font-black" style="background:rgba(255,255,255,0.18);">V.11.92</span>
+<span id="wn-modal-ver" class="px-2.5 py-1 rounded-full text-[11px] font-black" style="background:rgba(255,255,255,0.18);">V.11.93</span>
 </div>
 <div id="wn-modal-body" class="p-4 sm:p-5 overflow-y-auto space-y-3"></div>
 <div class="px-5 py-3 bg-slate-50 border-t border-slate-200 flex items-center justify-between shrink-0">
@@ -13959,6 +14037,155 @@ ${btnsHtml || `<span class="text-[10.5px] text-slate-400 italic">Kategoriler &gt
 }
 let _otwModalMode = 'ON THE WAY';
 
+const DB_SHOP_PKG_META = 'finApp_shop_pkg_meta_v1';
+let shopPkgMeta = (() => {
+  try {
+    const raw = JSON.parse(localStorage.getItem(DB_SHOP_PKG_META) || '{}');
+    return raw && typeof raw === 'object' ? raw : {};
+  } catch (e) {
+    return {};
+  }
+})();
+function saveShopPkgMeta() {
+  try { localStorage.setItem(DB_SHOP_PKG_META, JSON.stringify(shopPkgMeta)); } catch (e) {}
+}
+function getShopPkgItems(codeKey) {
+  const ck = String(codeKey || '').trim().toUpperCase();
+  if (!ck || typeof shoppingRecords === 'undefined' || !Array.isArray(shoppingRecords)) return [];
+  return shoppingRecords.filter(s => String(s && s.code || '').trim().toUpperCase() === ck);
+}
+function getShopPkgSubtotal(codeKey) {
+  return Math.round(getShopPkgItems(codeKey).reduce((a, b) => a + (b.status === 'CANCELLED' ? 0 : Math.max(0, (Number(b.total) || 0) - (Number(b.refundedAmount) || 0))), 0) * 100) / 100;
+}
+function updateShopPkgBreakdownUi(sub, ship, tax, rate, total) {
+  const box = document.getElementById('spkg-breakdown-info');
+  if (!box) return;
+  const rTxt = (rate !== null && !isNaN(rate)) ? ` (%${Number(rate).toFixed(2)})` : '';
+  box.innerHTML = `Ara: <b>$${Number(sub || 0).toFixed(2)}</b> + Kargo: <b>$${Number(ship || 0).toFixed(2)}</b> + Tax: <b class="text-amber-700">$${Number(tax || 0).toFixed(2)}${rTxt}</b> = <b class="text-orange-600">$${Number(total || 0).toFixed(2)}</b>`;
+}
+function openShopPkgEditModal(codeKey) {
+  const ck = String(codeKey || '').trim().toUpperCase();
+  if (!ck) return;
+  const m = document.getElementById('shop-pkg-edit-modal');
+  if (!m) return;
+  const items = getShopPkgItems(ck);
+  const sub = getShopPkgSubtotal(ck);
+  const meta = shopPkgMeta[ck] || {};
+  document.getElementById('spkg-code').value = ck;
+  document.getElementById('spkg-modal-sub').textContent = `Kod: ${ck} • ${items.length} Sipariş`;
+  document.getElementById('spkg-items-sum').textContent = '$' + sub.toFixed(2);
+  document.getElementById('spkg-label').value = meta.label || '';
+  const ship = meta.shipping != null && Number(meta.shipping) > 0 ? Number(meta.shipping) : '';
+  const tax = meta.tax != null && Number(meta.tax) > 0 ? Number(meta.tax) : '';
+  const rate = meta.taxRate != null ? Number(meta.taxRate) : '';
+  const total = Math.round((sub + (Number(ship) || 0) + (Number(tax) || 0)) * 100) / 100;
+  document.getElementById('spkg-shipping').value = ship !== '' ? ship.toFixed(2) : '';
+  document.getElementById('spkg-tax').value = tax !== '' ? tax.toFixed(2) : '';
+  document.getElementById('spkg-tax-rate').value = rate !== '' ? rate.toFixed(2) : '';
+  document.getElementById('spkg-target-total').value = total.toFixed(2);
+  updateShopPkgBreakdownUi(sub, Number(ship) || 0, Number(tax) || 0, rate === '' ? null : rate, total);
+  m.classList.remove('hidden');
+  m.classList.add('flex');
+}
+function closeShopPkgEditModal() {
+  const m = document.getElementById('shop-pkg-edit-modal');
+  if (m) { m.classList.add('hidden'); m.classList.remove('flex'); }
+}
+function recalcShopPkgPricing(src) {
+  const ck = document.getElementById('spkg-code')?.value || '';
+  const sub = getShopPkgSubtotal(ck);
+  const shipEl = document.getElementById('spkg-shipping');
+  const taxEl = document.getElementById('spkg-tax');
+  const rateEl = document.getElementById('spkg-tax-rate');
+  const totEl = document.getElementById('spkg-target-total');
+  const parseOpt = el => (!el || String(el.value).trim() === '' || isNaN(parseFloat(el.value))) ? null : parseFloat(el.value);
+  const round2 = v => Math.round(v * 100) / 100;
+  let ship = parseOpt(shipEl) || 0;
+  let tax = parseOpt(taxEl);
+  let rate = parseOpt(rateEl);
+  let total = parseOpt(totEl);
+
+  if (src === 'taxRate') {
+    if (rate !== null && rate >= 0) {
+      tax = round2(sub * (rate / 100));
+      if (taxEl) taxEl.value = tax.toFixed(2);
+    }
+    total = round2(sub + ship + (tax || 0));
+    if (totEl) totEl.value = total.toFixed(2);
+  } else if (src === 'tax') {
+    if (tax !== null && tax >= 0 && sub > 0) {
+      rate = round2((tax / sub) * 100);
+      if (rateEl) rateEl.value = rate.toFixed(2);
+    }
+    total = round2(sub + ship + (tax || 0));
+    if (totEl) totEl.value = total.toFixed(2);
+  } else if (src === 'shipping') {
+    total = round2(sub + ship + (tax || 0));
+    if (totEl) totEl.value = total.toFixed(2);
+  } else if (src === 'total') {
+    if (total !== null && total >= 0) {
+      const diff = round2(total - sub - ship);
+      if (diff >= 0) {
+        tax = diff;
+        if (taxEl) taxEl.value = tax.toFixed(2);
+        rate = sub > 0 ? round2((tax / sub) * 100) : 0;
+        if (rateEl) rateEl.value = rate.toFixed(2);
+      }
+    }
+  }
+  updateShopPkgBreakdownUi(sub, ship, tax || 0, rate, total != null ? total : round2(sub + ship + (tax || 0)));
+}
+function calcShopPkgTaxFromTotals() {
+  const ck = document.getElementById('spkg-code')?.value || '';
+  const sub = getShopPkgSubtotal(ck);
+  const ship = parseFloat(document.getElementById('spkg-shipping')?.value) || 0;
+  const total = parseFloat(document.getElementById('spkg-target-total')?.value);
+  if (sub <= 0 || isNaN(total)) {
+    return alert('Tax % hesaplamak için geçerli bir Grand Total ($) tutarı girin.');
+  }
+  const tax = Math.round((total - sub - ship) * 100) / 100;
+  if (tax < 0) return alert('Grand Total, Ürünler Toplamı + Shipping tutarından küçük olamaz.');
+  const rate = Math.round((tax / sub) * 10000) / 100;
+  if (document.getElementById('spkg-tax')) document.getElementById('spkg-tax').value = tax.toFixed(2);
+  if (document.getElementById('spkg-tax-rate')) document.getElementById('spkg-tax-rate').value = rate.toFixed(2);
+  updateShopPkgBreakdownUi(sub, ship, tax, rate, total);
+}
+function saveShopPkgEdit() {
+  const ck = String(document.getElementById('spkg-code')?.value || '').trim().toUpperCase();
+  if (!ck) return;
+  const label = (document.getElementById('spkg-label')?.value || '').trim();
+  const shipRaw = document.getElementById('spkg-shipping')?.value || '';
+  const taxRaw = document.getElementById('spkg-tax')?.value || '';
+  const rateRaw = document.getElementById('spkg-tax-rate')?.value || '';
+  const shipping = shipRaw !== '' && !isNaN(parseFloat(shipRaw)) ? Math.max(0, parseFloat(shipRaw)) : 0;
+  const tax = taxRaw !== '' && !isNaN(parseFloat(taxRaw)) ? Math.max(0, parseFloat(taxRaw)) : 0;
+  const taxRate = rateRaw !== '' && !isNaN(parseFloat(rateRaw)) ? Math.max(0, parseFloat(rateRaw)) : null;
+  shopPkgMeta[ck] = { code: ck, label, shipping, tax, taxRate, ungrouped: false };
+  saveShopPkgMeta();
+  closeShopPkgEditModal();
+  if (typeof renderShopping === 'function') renderShopping();
+  if (typeof showFinProUndoToast === 'function') {
+    showFinProUndoToast(`📦 Paket güncellendi (${ck})`, () => {});
+  }
+}
+function removeShopPackageGrouping(codeKey) {
+  const ck = String(codeKey || '').trim().toUpperCase();
+  if (!ck) return;
+  if (!confirm(`${ck} paket gruplaması kaldırılsın mı? (Sipariş kayıtları silinmez, sadece Tek Paket özelliği kaldırılır.)`)) return;
+  const prev = shopPkgMeta[ck] ? JSON.parse(JSON.stringify(shopPkgMeta[ck])) : null;
+  shopPkgMeta[ck] = { code: ck, label: '', shipping: 0, tax: 0, taxRate: null, ungrouped: true };
+  saveShopPkgMeta();
+  closeShopPkgEditModal();
+  if (typeof renderShopping === 'function') renderShopping();
+  if (typeof showFinProUndoToast === 'function') {
+    showFinProUndoToast(`📦 Paket özelliği kaldırıldı (${ck})`, () => {
+      if (prev) shopPkgMeta[ck] = prev;
+      else delete shopPkgMeta[ck];
+      saveShopPkgMeta();
+      if (typeof renderShopping === 'function') renderShopping();
+    });
+  }
+}
 const DB_PORT_MANNING = 'finApp_port_manning_v1';
 function getDefaultPortManningState() {
   return {
@@ -14422,7 +14649,7 @@ async function exportPortManningJson() {
     const norm = normalizePortManningState(portManningState);
     const payload = {
       type: 'finpro-port-manning',
-      version: typeof FINPRO_CURRENT_VER !== 'undefined' ? FINPRO_CURRENT_VER : 'V.11.92',
+      version: typeof FINPRO_CURRENT_VER !== 'undefined' ? FINPRO_CURRENT_VER : 'V.11.93',
       exportedAt: new Date().toISOString(),
       portManningState: {
         ...norm,
@@ -17254,7 +17481,7 @@ renderVaultDocs();
 async function exportVaultBackup() {
 try {
 const docs = await getAllVaultDocs();
-const payload = { version: 'V.11.92', exportedAt: new Date().toISOString(), userProfile, docs };
+const payload = { version: 'V.11.93', exportedAt: new Date().toISOString(), userProfile, docs };
 const blob = new Blob([JSON.stringify(payload)], { type: 'application/json' });
 const url = URL.createObjectURL(blob);
 const a = document.createElement('a');
@@ -17293,13 +17520,13 @@ const routeCount = Array.isArray(knownRoutes) ? knownRoutes.length : 0;
 const portCount = Array.isArray(knownPorts) ? knownPorts.length : 0;
 const favCount = Array.isArray(favTemplates) ? favTemplates.length : 0;
 const todayFmt = fmtTrDateShort(dateToStr(new Date()));
-openFinProPdfModal('FinPro V.11.92 - Kullanım Kılavuzu', `
+openFinProPdfModal('FinPro V.11.93 - Kullanım Kılavuzu', `
 <div class="hero">
 <div>
 <div style="font-size:17px;font-weight:800;">FinPro • Otomatik Kullanım Kılavuzu</div>
 <div style="font-size:10px;color:#bae6fd;margin-top:3px;">Aktif Kurulum: ${catCount} Kategori • ${routeCount} Cruise • ${portCount} Liman • ${favCount} Favori Şablon • Tarih: ${todayFmt}</div>
 </div>
-<div style="background:rgba(16,185,129,0.22);border:1px solid rgba(110,231,183,0.55);padding:4px 10px;border-radius:99px;font-size:10px;font-weight:800;">V.11.92</div>
+<div style="background:rgba(16,185,129,0.22);border:1px solid rgba(110,231,183,0.55);padding:4px 10px;border-radius:99px;font-size:10px;font-weight:800;">V.11.93</div>
 </div>
 <div class="sec">
 <div class="sec-hdr"><span class="sec-title">1. Dashboard &amp; Hızlı Kontrol Merkezi</span><span class="sec-tag">Ana Ekran</span></div>
@@ -21151,7 +21378,7 @@ function executeCustomDashButton(id) {
 function exportThemePackageJson() {
   const pkg = {
     app: 'FinPro',
-    version: 'V.11.92',
+    version: 'V.11.93',
     themeDesignerState,
     svgCustomLibrary
   };
