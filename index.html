@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="theme-color" content="#0f172a">
-<title>FinPro (V.11.91) - Platin</title>
+<title>FinPro (V.11.92) - Platin</title>
 <link rel="manifest" href="./manifest.json">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -223,7 +223,7 @@ html[data-fp-has-accent="1"] #dash-cal-title-txt .material-icons{color:var(--fp-
 <h1 class="font-bold text-2xl text-white tracking-wide truncate flex items-center">
 <span class="material-icons mr-2 text-blue-500">account_balance_wallet</span>Fin<span class="text-blue-500">Pro</span>
 </h1>
-<p class="text-[10px] text-blue-400 mt-0.5 uppercase tracking-widest font-bold flex items-center">V.11.91 <span class="font-extrabold ml-1" style="color:#fde047;">(Platin • Pt)</span></p>
+<p class="text-[10px] text-blue-400 mt-0.5 uppercase tracking-widest font-bold flex items-center">V.11.92 <span class="font-extrabold ml-1" style="color:#fde047;">(Platin • Pt)</span></p>
 </div>
 <button onclick="toggleSidebar()" class="text-slate-400 hover:text-white p-1 rounded hover:bg-slate-700"><span class="material-icons">menu</span></button>
 </div>
@@ -2717,7 +2717,7 @@ if (Object.keys(mainData).length > 0) zipFiles.push({ name: 'finpro-ana-veri.jso
 if (gsPayload) zipFiles.push({ name: 'finpro-altin-gumus.json', content: JSON.stringify(gsPayload, null, 2) });
 if (bavulPayload) zipFiles.push({ name: 'finpro-bavul.json', content: JSON.stringify(bavulPayload, null, 2) });
 if (vaultPayload) zipFiles.push({ name: 'finpro-evrak-kasasi.json', content: JSON.stringify(vaultPayload, null, 2) });
-zipFiles.push({ name: 'yedek-bilgi.txt', content: `FinPro V.11.91 Yedek Paketi\nTarih: ${new Date().toISOString()}\nModuller: ${[...selected].join(', ')}\n` });
+zipFiles.push({ name: 'yedek-bilgi.txt', content: `FinPro V.11.92 Yedek Paketi\nTarih: ${new Date().toISOString()}\nModuller: ${[...selected].join(', ')}\n` });
 const blob = buildFinProZip(zipFiles);
 const fileName = `finpro-yedek-${todayStr}.zip`;
 closeBackupExportModal();
@@ -2828,7 +2828,7 @@ return;
 }
 try {
 const wb = new ExcelJS.Workbook();
-wb.creator = 'FinPro V.11.91 Master';
+wb.creator = 'FinPro V.11.92 Master';
 wb.created = new Date();
 const headerFont = { bold: true, color: { argb: 'FFFFFFFF' } };
 const usdFmt = '"$"#,##0.00';
@@ -2838,7 +2838,7 @@ const wsDash = wb.addWorksheet('Dashboard');
 wsDash.columns = [{ width: 4 }, { width: 34 }, { width: 24 }, { width: 26 }];
 wsDash.mergeCells('B2:D2');
 const titleCell = wsDash.getCell('B2');
-titleCell.value = 'FINPRO V.11.91 - MASTER FİNANSAL RAPOR';
+titleCell.value = 'FINPRO V.11.92 - MASTER FİNANSAL RAPOR';
 titleCell.font = { size: 15, bold: true, color: { argb: 'FFFFFFFF' } };
 titleCell.fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: 'FF0F172A' } };
 titleCell.alignment = { vertical: 'middle', horizontal: 'center' };
@@ -3085,7 +3085,7 @@ const fileName = `FinPro_V11.5_Master_Export_${dateToStr(new Date())}.xlsx`;
 if (navigator.canShare) {
 const file = new File([blob], fileName, { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' });
 if (navigator.canShare({ files: [file] })) {
-try { await navigator.share({ files: [file], title: 'FinPro V.11.91 Gelişmiş Excel Raporu' }); setTimeout(restoreBtn, 400); return; } catch (e) {}
+try { await navigator.share({ files: [file], title: 'FinPro V.11.92 Gelişmiş Excel Raporu' }); setTimeout(restoreBtn, 400); return; } catch (e) {}
 }
 }
 const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = fileName;
@@ -5771,7 +5771,28 @@ const dateEl = document.getElementById('sh-date'); if(dateEl) dateEl.value = r.d
 if(!safakData.isActive) { const shipEl = document.getElementById('sh-ship'); if(shipEl) shipEl.value = (r.cruise && r.cruise !== 'INVALID') ? r.cruise : ''; }
 const totalEl = document.getElementById('sh-total'); if(totalEl) totalEl.value = r.value || 0;
 if(statusEl) statusEl.innerHTML = `<span class="text-emerald-600">✓ Eşleşti: ${r.categoryName||'-'} • ${r.date||'-'} • $${(r.value||0).toFixed(2)}</span>`;
-} function renderShopping() { const tbody = document.getElementById('shopping-tbody'); tbody.innerHTML = ''; const y = document.getElementById('global-year').value; const g = document.getElementById('global-ship').value.trim().toUpperCase(); let filteredShop = shoppingRecords; if(y && y !== 'ALL') filteredShop = filteredShop.filter(s => s.date && String(s.date).startsWith(y)); if(g && g !== 'ALL' && g !== 'TÜM GEMILER' && g !== '') filteredShop = filteredShop.filter(s => s.ship && String(s.ship).toUpperCase() === g); let statMap = { 'DELIVERED': { val:0, pack:0, items:0, col:'bg-emerald-100 text-emerald-800 border-emerald-400' }, 'CANCELLED': { val:0, pack:0, items:0, col:'bg-red-100 text-red-800 border-red-400' }, 'ON THE WAY':{ val:0, pack:0, items:0, col:'bg-yellow-100 text-yellow-800 border-yellow-400' }, 'SAFE CASE': { val:0, pack:0, items:0, col:'bg-blue-100 text-blue-800 border-blue-400' }, 'IN-PAID':   { val:0, pack:0, items:0, col:'bg-purple-100 text-purple-800 border-purple-400' }, 'OUT':       { val:0, pack:0, items:0, col:'bg-slate-200 text-slate-800 border-slate-400' } }; let totalListSpend = 0; const _shRows = []; const isShopActive = document.getElementById('view-shopping').classList.contains('active'); filteredShop.sort((a,b) => String(a.date||'').localeCompare(String(b.date||''))).forEach((s, idx) => { const val = s.total || 0; const items = s.count || 1; if(statMap[s.status]) { statMap[s.status].val += val; statMap[s.status].pack += 1; statMap[s.status].items += items; } const refAmt = Number(s.refundedAmount) || 0;
+} function renderShopping() { const tbody = document.getElementById('shopping-tbody'); tbody.innerHTML = ''; const y = document.getElementById('global-year').value; const g = document.getElementById('global-ship').value.trim().toUpperCase(); let filteredShop = shoppingRecords; if(y && y !== 'ALL') filteredShop = filteredShop.filter(s => s.date && String(s.date).startsWith(y)); if(g && g !== 'ALL' && g !== 'TÜM GEMILER' && g !== '') filteredShop = filteredShop.filter(s => s.ship && String(s.ship).toUpperCase() === g); let statMap = { 'DELIVERED': { val:0, pack:0, items:0, col:'bg-emerald-100 text-emerald-800 border-emerald-400' }, 'CANCELLED': { val:0, pack:0, items:0, col:'bg-red-100 text-red-800 border-red-400' }, 'ON THE WAY':{ val:0, pack:0, items:0, col:'bg-yellow-100 text-yellow-800 border-yellow-400' }, 'SAFE CASE': { val:0, pack:0, items:0, col:'bg-blue-100 text-blue-800 border-blue-400' }, 'IN-PAID':   { val:0, pack:0, items:0, col:'bg-purple-100 text-purple-800 border-purple-400' }, 'OUT':       { val:0, pack:0, items:0, col:'bg-slate-200 text-slate-800 border-slate-400' } }; let totalListSpend = 0; const _shRows = []; const isShopActive = document.getElementById('view-shopping').classList.contains('active');
+const _sortedByDate = filteredShop.slice().sort((a,b) => String(a.date||'').localeCompare(String(b.date||''))).map((s, idx) => ({ ...s, _origNo: idx + 1 }));
+const _pkgOrder = []; const _pkgMap = new Map();
+_sortedByDate.forEach(s => {
+  const _cKey = String(s.code || '').trim().toUpperCase();
+  const _gKey = _cKey ? ('CODE:' + _cKey) : ('SINGLE:' + s._origNo);
+  if (!_pkgMap.has(_gKey)) { _pkgMap.set(_gKey, { key: _gKey, code: _cKey, items: [] }); _pkgOrder.push(_gKey); }
+  _pkgMap.get(_gKey).items.push(s);
+});
+const _pkgCounted = new Set();
+_pkgOrder.forEach(_gKey => {
+  const _pkg = _pkgMap.get(_gKey);
+  const _isMultiPkg = !!_pkg.code && _pkg.items.length > 1;
+  if (isShopActive && _isMultiPkg) {
+    const _pkgTotalItems = _pkg.items.reduce((a, b) => a + (Number(b.count) || 1), 0);
+    const _pkgTotalUsd = _pkg.items.reduce((a, b) => a + (b.status === 'CANCELLED' ? 0 : Math.max(0, (Number(b.total) || 0) - (Number(b.refundedAmount) || 0))), 0);
+    const _pkgDates = [...new Set(_pkg.items.map(x => x.date).filter(Boolean))];
+    const _dateSpan = _pkgDates.length > 1 ? `${_pkgDates[0]} → ${_pkgDates[_pkgDates.length - 1]}` : (_pkgDates[0] || '-');
+    const _safeCode = typeof escapeHtml === 'function' ? escapeHtml(_pkg.items[0].code || _pkg.code) : (_pkg.items[0].code || _pkg.code);
+    _shRows.push(`<tr class="bg-indigo-50/90 border-l-4 border-indigo-500"><td colspan="11" class="text-left px-3 py-1.5 text-[10px] font-black text-indigo-900">📦 Tek Paket • Kod: <span class="font-mono bg-white px-1.5 py-0.5 rounded border border-indigo-200">${_safeCode}</span> • ${_pkg.items.length} Sipariş (${_pkgTotalItems} ITEM) • ${_dateSpan} • Toplam: <span class="text-indigo-700">$${_pkgTotalUsd.toFixed(2)}</span></td></tr>`);
+  }
+  _pkg.items.forEach(s => { const val = s.total || 0; const items = s.count || 1; if(statMap[s.status]) { statMap[s.status].val += val; statMap[s.status].items += items; const _pkSt = _pkg.code ? (s.status + '|' + _pkg.code) : (s.status + '|S|' + s._origNo); if (!_pkgCounted.has(_pkSt)) { _pkgCounted.add(_pkSt); statMap[s.status].pack += 1; } } const refAmt = Number(s.refundedAmount) || 0;
 const netVal = s.status === 'CANCELLED' ? 0 : Math.max(0, val - refAmt);
 totalListSpend += netVal;
 if(isShopActive) {
@@ -5802,13 +5823,13 @@ const totalCellHtml = (refAmt > 0
 const quickRefundBtn = ((s.status === 'OUT' || s.status === 'CANCELLED') && refAmt <= 0 && val > 0)
   ? `<button onclick="openShopRefundModal(${s.id})" class="text-emerald-600 mx-1" title="Dönen Ücreti Hesaba Yatır"><span class="material-icons text-[14px]">currency_exchange</span></button>`
   : '';
-_shRows.push(`<tr><td class="text-slate-400">${idx+1}</td><td>${s.date||'-'}</td><td class="text-[10px] font-bold text-indigo-500">${s.ship||'-'}</td><td class="${platformColor} font-bold text-[10px]">${s.platform||'-'}</td><td class="text-[10px]">${s.code||'-'}</td><td class="text-[10px]">${(() => {
+_shRows.push(`<tr${_isMultiPkg ? ' class="bg-indigo-50/35 border-l-4 border-indigo-300"' : ''}><td class="text-slate-400 font-bold">${s._origNo}</td><td>${s.date||'-'}</td><td class="text-[10px] font-bold text-indigo-500">${s.ship||'-'}</td><td class="${platformColor} font-bold text-[10px]">${s.platform||'-'}</td><td class="text-[10px]">${s.code||'-'}</td><td class="text-[10px]">${(() => {
   const ci = s.track ? detectCarrierInfo(s.track, s.platform) : null;
   if (!ci) return '-';
   const safeT = String(s.track).replace(/"/g, '&quot;');
   return `<div class="inline-flex items-center gap-1 flex-wrap"><a href="${ci.url}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 font-mono font-bold hover:underline" style="color:${ci.color};" title="${ci.name} ile takip et"><span class="px-1 py-0.5 rounded text-[8px] font-black text-white leading-none" style="background:${ci.color};">${ci.short}</span><span>${s.track}</span></a><button type="button" data-trk="${safeT}" onclick="copyOtwTrackCode(this.dataset.trk)" class="text-slate-400 hover:text-slate-700" title="Takip kodunu kopyala"><span class="material-icons text-[12px] align-middle">content_copy</span></button></div>`;
 })()}</td><td class="text-pink-500 font-bold">(${items} ITEM)</td><td class="shop-desc-cell text-left text-[10px]">${safeDesc}${refundBadgeHtml}</td><td class="${stColor} font-bold text-[10px] uppercase">${s.status||'-'}${safeCaseBadgeHtml}</td><td class="font-bold text-slate-700">${totalCellHtml}</td><td class="whitespace-nowrap">${quickRefundBtn}<button onclick="editShop(${s.id})" class="text-yellow-500 mx-1" title="Düzenle"><span class="material-icons text-[14px]">edit</span></button><button onclick="deleteShop(${s.id})" class="text-red-500 mx-1" title="Sil"><span class="material-icons text-[14px]">delete</span></button>${s.status !== 'CANCELLED' ? `<button onclick="sendShopToBavul(${s.id})" class="text-sky-600 mx-1" title="Bavul Organizatörüne Aktar"><span class="material-icons text-[14px]">luggage</span></button>` : ''}</td></tr>`);
-} }); if(isShopActive) { tbody.innerHTML = _shRows.join(''); document.getElementById('shop-indicator-panel').innerHTML = ['DELIVERED','CANCELLED','ON THE WAY','SAFE CASE','IN-PAID','OUT'].map(k => { const o = statMap[k]; return `<div class="p-3 border rounded-lg shadow-sm text-center flex flex-col justify-center ${o.col}"><p class="text-[10px] font-black uppercase tracking-wider mb-1">${k}</p><p class="text-lg font-black leading-tight">$${o.val.toFixed(2)}</p><p class="text-[9px] mt-1 opacity-80 font-bold">${o.pack} PKT / ${o.items} ADET</p></div>`; }).join(''); } const _shopFilteredRecs = getFilteredRecordsNoMonth(records);
+} }); }); if(isShopActive) { tbody.innerHTML = _shRows.join(''); document.getElementById('shop-indicator-panel').innerHTML = ['DELIVERED','CANCELLED','ON THE WAY','SAFE CASE','IN-PAID','OUT'].map(k => { const o = statMap[k]; return `<div class="p-3 border rounded-lg shadow-sm text-center flex flex-col justify-center ${o.col}"><p class="text-[10px] font-black uppercase tracking-wider mb-1">${k}</p><p class="text-lg font-black leading-tight">$${o.val.toFixed(2)}</p><p class="text-[9px] mt-1 opacity-80 font-bold">${o.pack} PKT / ${o.items} ADET</p></div>`; }).join(''); } const _shopFilteredRecs = getFilteredRecordsNoMonth(records);
 const _refundRecIdSet = new Set((shoppingRecords || []).map(x => x && x.refundRecordId != null ? String(x.refundRecordId) : '').filter(Boolean));
 const _grossShopExp = _shopFilteredRecs.filter(r => {
   if (r.type !== 'OUTGOING' || r.isTransfer) return false;
@@ -10462,9 +10483,21 @@ const m = String(v || '').match(/V\.(\d+)/i);
 const maj = m ? parseInt(m[1], 10) : 11;
 return FINPRO_MAJOR_ELEMENTS[maj] || FINPRO_MAJOR_ELEMENTS[11];
 }
-const FINPRO_CURRENT_VER = 'V.11.91';
+const FINPRO_CURRENT_VER = 'V.11.92';
 const DB_LAST_SEEN_VER = 'finApp_LastSeenVersion';
 const FINPRO_CHANGELOG = [
+{
+ver: 'V.11.92',
+title: 'Online Alışveriş Aynı Kod (Tek Paket) Gruplama',
+newFeatures: [
+'<b>📦 Tek Paket Sıralaması:</b> Online Alışveriş tablosunda aynı <i>Order Code</i> değerine sahip siparişler farklı tarihlerde alınmış olsalar bile alt alta <b>Tek Paket</b> başlığıyla gruplanır (toplam sipariş, adet, tarih aralığı ve toplam tutar dahil).',
+'<b>Orijinal Sıra No Korunur:</b> Gruplanan satırlar kendi orijinal tarih sırasındaki numarasını (<i>#1, #2, ...</i>) kaybetmez.'
+],
+design: [],
+fixes: [
+'<b>Paket Sayımı:</b> Aynı durumdaki aynı kodlu siparişler üst durum kartlarında tek paket (<i>PKT</i>) olarak sayılır.'
+]
+},
 {
 ver: 'V.11.91',
 title: 'Online Alışveriş Shipping & Tax Hesaplayıcı',
@@ -11085,9 +11118,9 @@ if (toast) toast.classList.remove('hidden');
 <div class="px-5 py-4 text-white flex items-center justify-between shrink-0" style="background:linear-gradient(135deg,#0f172a 0%,#0369a1 55%,#0f766e 100%);">
 <div>
 <div class="text-[10px] font-extrabold uppercase tracking-wider text-sky-200">Güncelleme Tamamlandı</div>
-<h3 id="wn-modal-title" class="text-base font-black mt-0.5">🚀 FinPro V.11.91 (Platin) Yayında!</h3>
+<h3 id="wn-modal-title" class="text-base font-black mt-0.5">🚀 FinPro V.11.92 (Platin) Yayında!</h3>
 </div>
-<span id="wn-modal-ver" class="px-2.5 py-1 rounded-full text-[11px] font-black" style="background:rgba(255,255,255,0.18);">V.11.91</span>
+<span id="wn-modal-ver" class="px-2.5 py-1 rounded-full text-[11px] font-black" style="background:rgba(255,255,255,0.18);">V.11.92</span>
 </div>
 <div id="wn-modal-body" class="p-4 sm:p-5 overflow-y-auto space-y-3"></div>
 <div class="px-5 py-3 bg-slate-50 border-t border-slate-200 flex items-center justify-between shrink-0">
@@ -14389,7 +14422,7 @@ async function exportPortManningJson() {
     const norm = normalizePortManningState(portManningState);
     const payload = {
       type: 'finpro-port-manning',
-      version: typeof FINPRO_CURRENT_VER !== 'undefined' ? FINPRO_CURRENT_VER : 'V.11.91',
+      version: typeof FINPRO_CURRENT_VER !== 'undefined' ? FINPRO_CURRENT_VER : 'V.11.92',
       exportedAt: new Date().toISOString(),
       portManningState: {
         ...norm,
@@ -17221,7 +17254,7 @@ renderVaultDocs();
 async function exportVaultBackup() {
 try {
 const docs = await getAllVaultDocs();
-const payload = { version: 'V.11.91', exportedAt: new Date().toISOString(), userProfile, docs };
+const payload = { version: 'V.11.92', exportedAt: new Date().toISOString(), userProfile, docs };
 const blob = new Blob([JSON.stringify(payload)], { type: 'application/json' });
 const url = URL.createObjectURL(blob);
 const a = document.createElement('a');
@@ -17260,13 +17293,13 @@ const routeCount = Array.isArray(knownRoutes) ? knownRoutes.length : 0;
 const portCount = Array.isArray(knownPorts) ? knownPorts.length : 0;
 const favCount = Array.isArray(favTemplates) ? favTemplates.length : 0;
 const todayFmt = fmtTrDateShort(dateToStr(new Date()));
-openFinProPdfModal('FinPro V.11.91 - Kullanım Kılavuzu', `
+openFinProPdfModal('FinPro V.11.92 - Kullanım Kılavuzu', `
 <div class="hero">
 <div>
 <div style="font-size:17px;font-weight:800;">FinPro • Otomatik Kullanım Kılavuzu</div>
 <div style="font-size:10px;color:#bae6fd;margin-top:3px;">Aktif Kurulum: ${catCount} Kategori • ${routeCount} Cruise • ${portCount} Liman • ${favCount} Favori Şablon • Tarih: ${todayFmt}</div>
 </div>
-<div style="background:rgba(16,185,129,0.22);border:1px solid rgba(110,231,183,0.55);padding:4px 10px;border-radius:99px;font-size:10px;font-weight:800;">V.11.91</div>
+<div style="background:rgba(16,185,129,0.22);border:1px solid rgba(110,231,183,0.55);padding:4px 10px;border-radius:99px;font-size:10px;font-weight:800;">V.11.92</div>
 </div>
 <div class="sec">
 <div class="sec-hdr"><span class="sec-title">1. Dashboard &amp; Hızlı Kontrol Merkezi</span><span class="sec-tag">Ana Ekran</span></div>
@@ -21118,7 +21151,7 @@ function executeCustomDashButton(id) {
 function exportThemePackageJson() {
   const pkg = {
     app: 'FinPro',
-    version: 'V.11.91',
+    version: 'V.11.92',
     themeDesignerState,
     svgCustomLibrary
   };
