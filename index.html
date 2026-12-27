@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="theme-color" content="#0f172a">
-<title>FinPro (V.11.94) - Platin</title>
+<title>FinPro (V.12.0) - Titanyum</title>
 <link rel="manifest" href="./manifest.json">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -223,7 +223,7 @@ html[data-fp-has-accent="1"] #dash-cal-title-txt .material-icons{color:var(--fp-
 <h1 class="font-bold text-2xl text-white tracking-wide truncate flex items-center">
 <span class="material-icons mr-2 text-blue-500">account_balance_wallet</span>Fin<span class="text-blue-500">Pro</span>
 </h1>
-<p class="text-[10px] text-blue-400 mt-0.5 uppercase tracking-widest font-bold flex items-center">V.11.94 <span class="font-extrabold ml-1" style="color:#fde047;">(Platin • Pt)</span></p>
+<p class="text-[10px] text-blue-400 mt-0.5 uppercase tracking-widest font-bold flex items-center">V.12.0 <span class="font-extrabold ml-1" style="color:#fde047;">(Titanyum • Ti)</span></p>
 </div>
 <button onclick="toggleSidebar()" class="text-slate-400 hover:text-white p-1 rounded hover:bg-slate-700"><span class="material-icons">menu</span></button>
 </div>
@@ -779,6 +779,7 @@ html[data-fp-has-accent="1"] #dash-cal-title-txt .material-icons{color:var(--fp-
 <div id="dash-laundry-alert" class="hidden mb-4 space-y-2"></div>
 <div id="active-contract-banner" class="mb-6 card p-5 flex flex-col md:flex-row justify-between items-center bg-slate-900 shadow-xl border-none"></div>
 <div id="dash-budget-alerts" class="hidden mb-6 space-y-2"></div>
+<div id="dash-port-manning-alert" class="hidden mb-4"></div>
 <div id="dash-today-events-alert" class="hidden mb-6 space-y-2"></div>
 <div id="dash-report-ready-alert" class="hidden mb-6 space-y-2"></div>
 <div id="dash-backup-reminder" class="hidden mb-6"></div>
@@ -2341,24 +2342,34 @@ let budgetPro = { mode: 0, lockedSurplus: {}, goal: { name: 'Bilgisayar', target
 let vaultDocExpiryMeta = []; try { vaultDocExpiryMeta = JSON.parse(localStorage.getItem(DB_DOC_EXPIRY_META) || '[]') || []; } catch(e) { vaultDocExpiryMeta = []; }
 let userProfile = { firstName: '', lastName: '', birthDate: '', role: '' }; try { const up = JSON.parse(localStorage.getItem(DB_USER_PROFILE) || 'null'); if (up) userProfile = { ...userProfile, ...up }; } catch(e) {}
 let seenReports = {}; try { seenReports = JSON.parse(localStorage.getItem(DB_SEEN_REPORTS) || '{}') || {}; } catch(e) { seenReports = {}; }
-let records = JSON.parse(localStorage.getItem(DB_REC)) || [];
-let shoppingRecords = JSON.parse(localStorage.getItem(DB_SHOP)) || [];
-let extTransfers = JSON.parse(localStorage.getItem(DB_EXT)) || [];
-let customReports = JSON.parse(localStorage.getItem(DB_CR)) || [];
-let walletNotes = JSON.parse(localStorage.getItem(DB_WAL)) || {100:0, 50:0, 20:0, 10:0, 5:0, 2:0, 1:0};
-let simulation = JSON.parse(localStorage.getItem(DB_SIM)) || [{id: 1, desc: 'ELDE OLAN', val: 0}, {id: 2, desc: 'ALTIN', val: 0}];
-let safakData = JSON.parse(localStorage.getItem(DB_SFK)) || {isActive: false, name: '', start: '', end: ''};
-let pastContracts = JSON.parse(localStorage.getItem(DB_PAST)) || [];
-let knownCruises = JSON.parse(localStorage.getItem(DB_CRU)) || [];
-let knownRoutes = JSON.parse(localStorage.getItem(DB_ROUTE)) || [];
-let calendarEvents = JSON.parse(localStorage.getItem(DB_EVENTS)) || [];
-let routeMeta = JSON.parse(localStorage.getItem(DB_ROUTE_META)) || {};
-let shipCodes = JSON.parse(localStorage.getItem(DB_SHIP_CODES)) || {};
-let budgetLimits = JSON.parse(localStorage.getItem(DB_LIMITS)) || {};
-let personalCountdowns = JSON.parse(localStorage.getItem(DB_COUNTDOWNS)) || [];
-let simScenarios = JSON.parse(localStorage.getItem(DB_SIM_SCENARIOS)) || null;
+function safeLsJson(key, fallback) {
+  try {
+    const raw = localStorage.getItem(key);
+    if (!raw) return fallback;
+    const parsed = JSON.parse(raw);
+    return (parsed === null || parsed === undefined) ? fallback : parsed;
+  } catch (e) {
+    return fallback;
+  }
+}
+let records = safeLsJson(DB_REC, []);
+let shoppingRecords = safeLsJson(DB_SHOP, []);
+let extTransfers = safeLsJson(DB_EXT, []);
+let customReports = safeLsJson(DB_CR, []);
+let walletNotes = safeLsJson(DB_WAL, {100:0, 50:0, 20:0, 10:0, 5:0, 2:0, 1:0});
+let simulation = safeLsJson(DB_SIM, [{id: 1, desc: 'ELDE OLAN', val: 0}, {id: 2, desc: 'ALTIN', val: 0}]);
+let safakData = safeLsJson(DB_SFK, {isActive: false, name: '', start: '', end: ''});
+let pastContracts = safeLsJson(DB_PAST, []);
+let knownCruises = safeLsJson(DB_CRU, []);
+let knownRoutes = safeLsJson(DB_ROUTE, []);
+let calendarEvents = safeLsJson(DB_EVENTS, []);
+let routeMeta = safeLsJson(DB_ROUTE_META, {});
+let shipCodes = safeLsJson(DB_SHIP_CODES, {});
+let budgetLimits = safeLsJson(DB_LIMITS, {});
+let personalCountdowns = safeLsJson(DB_COUNTDOWNS, []);
+let simScenarios = safeLsJson(DB_SIM_SCENARIOS, null);
 let activeSimScenarioId = localStorage.getItem(DB_SIM_ACTIVE) || 'default';
-let knownPorts = JSON.parse(localStorage.getItem(DB_PORTS)) || ['Miami', 'Port Canaveral', 'Galveston', 'Cozumel', 'Costa Maya', 'Roatan', 'Nassau', 'CocoCay', 'Grand Cayman', 'Ocho Rios'];
+let knownPorts = safeLsJson(DB_PORTS, ['Miami', 'Port Canaveral', 'Galveston', 'Cozumel', 'Costa Maya', 'Roatan', 'Nassau', 'CocoCay', 'Grand Cayman', 'Ocho Rios']);
 if (!Array.isArray(knownPorts)) knownPorts = [];
 let favTemplates = JSON.parse(localStorage.getItem(DB_FAV_TPL)) || [];
 if (!Array.isArray(favTemplates)) favTemplates = [];
@@ -2688,10 +2699,10 @@ const fmt = document.querySelector('input[name="bk-format"]:checked')?.value || 
 const todayStr = dateToStr(new Date());
 const mainData = {};
 if (selected.has('finance')) {
-Object.assign(mainData, { records, categories, shoppingRecords, walletNotes, extTransfers, customReports, budgetLimits, shopPlatforms, favTemplates, favDashEnabled });
+Object.assign(mainData, { records, categories, shoppingRecords, shopPkgMeta, walletNotes, extTransfers, customReports, budgetLimits, shopPlatforms, favTemplates, favDashEnabled });
 }
 if (selected.has('cruises')) {
-Object.assign(mainData, { safakData, pastContracts, knownCruises, knownRoutes, routeMeta, shipCodes, knownPorts });
+Object.assign(mainData, { safakData, pastContracts, knownCruises, knownRoutes, routeMeta, shipCodes, knownPorts, portManningState });
 }
 if (selected.has('calendar')) {
 Object.assign(mainData, { calendarEvents, personalCountdowns, celebrationSettings });
@@ -2717,7 +2728,7 @@ if (Object.keys(mainData).length > 0) zipFiles.push({ name: 'finpro-ana-veri.jso
 if (gsPayload) zipFiles.push({ name: 'finpro-altin-gumus.json', content: JSON.stringify(gsPayload, null, 2) });
 if (bavulPayload) zipFiles.push({ name: 'finpro-bavul.json', content: JSON.stringify(bavulPayload, null, 2) });
 if (vaultPayload) zipFiles.push({ name: 'finpro-evrak-kasasi.json', content: JSON.stringify(vaultPayload, null, 2) });
-zipFiles.push({ name: 'yedek-bilgi.txt', content: `FinPro V.11.94 Yedek Paketi\nTarih: ${new Date().toISOString()}\nModuller: ${[...selected].join(', ')}\n` });
+zipFiles.push({ name: 'yedek-bilgi.txt', content: `FinPro V.12.0 Yedek Paketi\nTarih: ${new Date().toISOString()}\nModuller: ${[...selected].join(', ')}\n` });
 const blob = buildFinProZip(zipFiles);
 const fileName = `finpro-yedek-${todayStr}.zip`;
 closeBackupExportModal();
@@ -2752,7 +2763,7 @@ URL.revokeObjectURL(url);
 }
 async function exportData() {
 try { recordFinProBackupTimestamp(); } catch(e){}
-const data = { records, categories, shoppingRecords, walletNotes, simulation, safakData, pastContracts, extTransfers, customReports, knownCruises, knownRoutes, routeMeta, shipCodes, calendarEvents, budgetLimits, personalCountdowns, simScenarios, activeSimScenarioId, shopPlatforms, celebrationSettings, knownPorts, favTemplates, favDashEnabled, laundryState, svgCustomLibrary, themeDesignerState, portManningState };
+const data = { records, categories, shoppingRecords, walletNotes, simulation, safakData, pastContracts, extTransfers, customReports, knownCruises, knownRoutes, routeMeta, shipCodes, calendarEvents, budgetLimits, personalCountdowns, simScenarios, activeSimScenarioId, shopPlatforms, celebrationSettings, knownPorts, favTemplates, favDashEnabled, laundryState, svgCustomLibrary, themeDesignerState, portManningState, shopPkgMeta };
 const jsonString = JSON.stringify(data); const fileName = "finans_yedek_v8_2.json";
 if (navigator.canShare) { const file = new File([jsonString], fileName, { type: "application/json" }); if (navigator.canShare({ files: [file] })) { try { await navigator.share({ files: [file], title: 'FinPro Veritabanı Yedeği', text: 'FinPro JSON yedeği.' }); return; } catch (err) { console.log("Paylaşım iptal", err); } } }
 const a = document.createElement('a'); a.href = "data:text/json;charset=utf-8," + encodeURIComponent(jsonString); a.download = fileName; a.click();
@@ -2794,7 +2805,7 @@ _applyLegacyImportJson(fakeEvt);
 fr.readAsArrayBuffer(f);
 return;
 }
-const r = new FileReader(); const _applyLegacyImportJson = async (evt) => { try { const d = JSON.parse(evt.target.result); await applyImportedDataObj(d); if(d.records) records = d.records; if(d.shoppingRecords) shoppingRecords = d.shoppingRecords; if(d.categories) categories = d.categories; if(d.walletNotes) walletNotes = d.walletNotes; if(d.simulation) simulation = d.simulation; if(d.safakData) safakData = d.safakData; if(d.pastContracts) pastContracts = d.pastContracts; if(d.extTransfers) extTransfers = d.extTransfers; if(d.customReports) customReports = d.customReports; if(d.knownCruises) knownCruises = d.knownCruises; if(d.knownRoutes) knownRoutes = d.knownRoutes; if(d.routeMeta) routeMeta = d.routeMeta; if(d.shipCodes) shipCodes = d.shipCodes; if(d.calendarEvents) calendarEvents = d.calendarEvents; if(d.budgetLimits) budgetLimits = d.budgetLimits; if(d.personalCountdowns) personalCountdowns = d.personalCountdowns; if(Array.isArray(d.simScenarios) && d.simScenarios.length > 0) simScenarios = d.simScenarios; if(d.activeSimScenarioId) activeSimScenarioId = d.activeSimScenarioId; if(Array.isArray(d.shopPlatforms) && d.shopPlatforms.length > 0) shopPlatforms = d.shopPlatforms; if(d.celebrationSettings) celebrationSettings = d.celebrationSettings; if(Array.isArray(d.knownPorts)) knownPorts = d.knownPorts; if(Array.isArray(d.favTemplates)) favTemplates = d.favTemplates; if(typeof d.favDashEnabled === 'boolean') favDashEnabled = d.favDashEnabled; if(d.laundryState && typeof d.laundryState === 'object') { laundryState = d.laundryState; saveLaundryState(); } if(Array.isArray(d.svgCustomLibrary)) { svgCustomLibrary = d.svgCustomLibrary; saveSvgCustomLibrary(); } if(d.themeDesignerState && typeof d.themeDesignerState === "object") { themeDesignerState = { ...getDefaultThemeDesignerState(), ...d.themeDesignerState }; saveThemeDesignerState(); applyThemeDesigner(); } if(d.portManningState && typeof d.portManningState === "object") { portManningState = { ...getDefaultPortManningState(), ...d.portManningState }; savePortManningState(); } saveData(); alert("Yedek yüklendi!"); refreshAllViews(); } catch(error) { alert("Format hatası!"); } }; r.onload = _applyLegacyImportJson; r.readAsText(f); e.target.value = ''; }
+const r = new FileReader(); const _applyLegacyImportJson = async (evt) => { try { const d = JSON.parse(evt.target.result); await applyImportedDataObj(d); if(d.records) records = d.records; if(d.shoppingRecords) shoppingRecords = d.shoppingRecords; if(d.categories) categories = d.categories; if(d.walletNotes) walletNotes = d.walletNotes; if(d.simulation) simulation = d.simulation; if(d.safakData) safakData = d.safakData; if(d.pastContracts) pastContracts = d.pastContracts; if(d.extTransfers) extTransfers = d.extTransfers; if(d.customReports) customReports = d.customReports; if(d.knownCruises) knownCruises = d.knownCruises; if(d.knownRoutes) knownRoutes = d.knownRoutes; if(d.routeMeta) routeMeta = d.routeMeta; if(d.shipCodes) shipCodes = d.shipCodes; if(d.calendarEvents) calendarEvents = d.calendarEvents; if(d.budgetLimits) budgetLimits = d.budgetLimits; if(d.personalCountdowns) personalCountdowns = d.personalCountdowns; if(Array.isArray(d.simScenarios) && d.simScenarios.length > 0) simScenarios = d.simScenarios; if(d.activeSimScenarioId) activeSimScenarioId = d.activeSimScenarioId; if(Array.isArray(d.shopPlatforms) && d.shopPlatforms.length > 0) shopPlatforms = d.shopPlatforms; if(d.celebrationSettings) celebrationSettings = d.celebrationSettings; if(Array.isArray(d.knownPorts)) knownPorts = d.knownPorts; if(Array.isArray(d.favTemplates)) favTemplates = d.favTemplates; if(typeof d.favDashEnabled === 'boolean') favDashEnabled = d.favDashEnabled; if(d.laundryState && typeof d.laundryState === 'object') { laundryState = d.laundryState; saveLaundryState(); } if(Array.isArray(d.svgCustomLibrary)) { svgCustomLibrary = d.svgCustomLibrary; saveSvgCustomLibrary(); } if(d.themeDesignerState && typeof d.themeDesignerState === "object") { themeDesignerState = { ...getDefaultThemeDesignerState(), ...d.themeDesignerState }; saveThemeDesignerState(); applyThemeDesigner(); } if(d.portManningState && typeof d.portManningState === "object") { portManningState = { ...getDefaultPortManningState(), ...d.portManningState }; savePortManningState(); } if(d.shopPkgMeta && typeof d.shopPkgMeta === "object") { shopPkgMeta = d.shopPkgMeta; if(typeof saveShopPkgMeta === "function") saveShopPkgMeta(); } saveData(); alert("Yedek yüklendi!"); refreshAllViews(); } catch(error) { alert("Format hatası!"); } }; r.onload = _applyLegacyImportJson; r.readAsText(f); e.target.value = ''; }
 async function exportAdvancedExcel(event) {
 const btn = event && event.currentTarget ? event.currentTarget : null;
 const originalHTML = btn ? btn.innerHTML : '';
@@ -2828,7 +2839,7 @@ return;
 }
 try {
 const wb = new ExcelJS.Workbook();
-wb.creator = 'FinPro V.11.94 Master';
+wb.creator = 'FinPro V.12.0 Master';
 wb.created = new Date();
 const headerFont = { bold: true, color: { argb: 'FFFFFFFF' } };
 const usdFmt = '"$"#,##0.00';
@@ -2838,7 +2849,7 @@ const wsDash = wb.addWorksheet('Dashboard');
 wsDash.columns = [{ width: 4 }, { width: 34 }, { width: 24 }, { width: 26 }];
 wsDash.mergeCells('B2:D2');
 const titleCell = wsDash.getCell('B2');
-titleCell.value = 'FINPRO V.11.94 - MASTER FİNANSAL RAPOR';
+titleCell.value = 'FINPRO V.12.0 - MASTER FİNANSAL RAPOR';
 titleCell.font = { size: 15, bold: true, color: { argb: 'FFFFFFFF' } };
 titleCell.fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: 'FF0F172A' } };
 titleCell.alignment = { vertical: 'middle', horizontal: 'center' };
@@ -3085,7 +3096,7 @@ const fileName = `FinPro_V11.5_Master_Export_${dateToStr(new Date())}.xlsx`;
 if (navigator.canShare) {
 const file = new File([blob], fileName, { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' });
 if (navigator.canShare({ files: [file] })) {
-try { await navigator.share({ files: [file], title: 'FinPro V.11.94 Gelişmiş Excel Raporu' }); setTimeout(restoreBtn, 400); return; } catch (e) {}
+try { await navigator.share({ files: [file], title: 'FinPro V.12.0 Gelişmiş Excel Raporu' }); setTimeout(restoreBtn, 400); return; } catch (e) {}
 }
 }
 const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = fileName;
@@ -3249,6 +3260,7 @@ try { renderDashboardDisciplineCard(); } catch(e){}
 try { if (typeof applyNavStyleUI === 'function') applyNavStyleUI(); } catch(e){}
 try { renderDashboardBudgetAlerts(); } catch(e){}
 try { renderDashboardTodayEventsBanner(); } catch(e){}
+try { renderDashboardPortManningAlert(true); } catch(e){}
 try { renderDashboardLaundryAlert(); } catch(e){}
 try { updateLaundryMenuBadge(); } catch(e){}
 try { renderDashboardReportReadyBanner(); } catch(e){}
@@ -3512,13 +3524,15 @@ function renderKnownCruises() {
 const tbody = document.getElementById('known-cruises-table'); if(!tbody) return;
 const allCruises = [...new Set([...knownCruises, ...records.map(r => r.cruise).filter(c => c && c !== 'INVALID')])].sort();
 if(allCruises.length === 0) { tbody.innerHTML = '<tr><td colspan="3" class="p-4 text-center text-slate-400 italic">Henüz gemi eklenmedi.</td></tr>'; return; }
-tbody.innerHTML = '';
-allCruises.forEach(name => {
-const recCount = records.filter(r => r.cruise === name).length;
-const canDelete = knownCruises.includes(name);
+const _recCntMap = new Map();
+records.forEach(r => { if (r && r.cruise) _recCntMap.set(r.cruise, (_recCntMap.get(r.cruise) || 0) + 1); });
+const _knownSet = new Set(knownCruises);
+tbody.innerHTML = allCruises.map(name => {
+const recCount = _recCntMap.get(name) || 0;
+const canDelete = _knownSet.has(name);
 const safeName = String(name).replace(/"/g, '&quot;');
-tbody.innerHTML += `<tr class="border-b hover:bg-slate-50"><td class="p-3 font-bold text-slate-700">${name} ${recCount > 0 ? `<span class="text-[9px] text-slate-400 font-semibold ml-1">(${recCount} kayıt)</span>` : ''}</td><td class="p-3 text-center"><input type="text" maxlength="4" value="${defaultShipCode(name)}" data-ship="${safeName}" onchange="setShipCode(this.dataset.ship, this.value)" class="w-16 border border-amber-200 bg-amber-50 rounded p-1 text-center text-xs font-black uppercase" title="Gemi kodu - düzenlenebilir"></td><td class="p-3 text-center whitespace-nowrap"><button type="button" data-ship="${safeName}" onclick="openShipContractEndPdf(this.dataset.ship)" class="px-2.5 py-1 rounded text-[10px] font-extrabold mr-1.5 hover:opacity-90 transition" style="background:#991b1b;color:#fff;" title="Bu gemi için 5 sayfalık Kontrat Sonu PDF Raporu">📄 Kontrat Sonu PDF</button>${canDelete ? `<button onclick="deleteKnownCruise('${name}')" class="text-red-500 text-[10px] font-bold border border-red-200 px-2 py-1 rounded hover:bg-red-50">Sil</button>` : `<span class="text-[9px] text-slate-400 italic">Otomatik</span>`}</td></tr>`;
-});
+return `<tr class="border-b hover:bg-slate-50"><td class="p-3 font-bold text-slate-700">${name} ${recCount > 0 ? `<span class="text-[9px] text-slate-400 font-semibold ml-1">(${recCount} kayıt)</span>` : ''}</td><td class="p-3 text-center"><input type="text" maxlength="4" value="${defaultShipCode(name)}" data-ship="${safeName}" onchange="setShipCode(this.dataset.ship, this.value)" class="w-16 border border-amber-200 bg-amber-50 rounded p-1 text-center text-xs font-black uppercase" title="Gemi kodu - düzenlenebilir"></td><td class="p-3 text-center whitespace-nowrap"><button type="button" data-ship="${safeName}" onclick="openShipContractEndPdf(this.dataset.ship)" class="px-2.5 py-1 rounded text-[10px] font-extrabold mr-1.5 hover:opacity-90 transition" style="background:#991b1b;color:#fff;" title="Bu gemi için 5 sayfalık Kontrat Sonu PDF Raporu">📄 Kontrat Sonu PDF</button>${canDelete ? `<button onclick="deleteKnownCruise('${name}')" class="text-red-500 text-[10px] font-bold border border-red-200 px-2 py-1 rounded hover:bg-red-50">Sil</button>` : `<span class="text-[9px] text-slate-400 italic">Otomatik</span>`}</td></tr>`;
+}).join('');
 }
 const ROUTE_COLORS = ['#ef4444','#3b82f6','#10b981','#f59e0b','#8b5cf6','#ec4899','#14b8a6','#f97316','#84cc16','#06b6d4','#a855f7','#eab308'];
 function defaultShipCode(name) { const n = String(name || '').toUpperCase().trim(); if(!n) return ''; if(shipCodes[n]) return shipCodes[n]; if(n.includes('BREEZE')) return 'BR'; return n.replace(/[^A-Z]/g, '').slice(0, 2); }
@@ -5810,9 +5824,17 @@ _pkgOrder.forEach(_gKey => {
     if (_pkgShip > 0) _pkgExtra.push(`Kargo: $${_pkgShip.toFixed(2)}`);
     if (_pkgTax > 0) _pkgExtra.push(`Tax: $${_pkgTax.toFixed(2)}${_pkgTaxRate != null ? ' (%' + _pkgTaxRate.toFixed(2) + ')' : ''}`);
     const _pkgExtraHtml = _pkgExtra.length ? ` • <span class="text-amber-700">${_pkgExtra.join(' • ')}</span>` : '';
-    _shRows.push(`<tr class="bg-indigo-50/90 border-l-4 border-indigo-500"><td colspan="11" class="text-left px-3 py-1.5 text-[10px] font-black text-indigo-900"><div class="flex flex-wrap items-center justify-between gap-2"><div>📦 ${_safeLbl} • Kod: <span class="font-mono bg-white px-1.5 py-0.5 rounded border border-indigo-200">${_safeCode}</span> • ${_pkg.items.length} Sipariş (${_pkgTotalItems} ITEM) • ${_dateSpan}${_pkgExtraHtml} • Toplam: <span class="text-indigo-700">$${_pkgGrandUsd.toFixed(2)}</span></div><div class="flex items-center gap-1 shrink-0"><button type="button" data-pkg="${_safeCodeAttr}" onclick="openShopPkgEditModal(this.dataset.pkg)" class="px-2 py-0.5 rounded bg-white hover:bg-indigo-100 border border-indigo-300 text-indigo-800 text-[9.5px] font-extrabold shadow-sm">✏️ Düzenle</button><button type="button" data-pkg="${_safeCodeAttr}" onclick="removeShopPackageGrouping(this.dataset.pkg)" class="px-2 py-0.5 rounded bg-rose-50 hover:bg-rose-100 border border-rose-200 text-rose-700 text-[9.5px] font-extrabold">🗑 Paketi Sil</button></div></div></td></tr>`);
+    const _pkgTdN = new Date(); _pkgTdN.setHours(0,0,0,0); const _pkgTdMs = _pkgTdN.getTime();
+    const _pkgActiveOrdDays = _pkg.items.filter(x => x.status !== 'DELIVERED' && x.status !== 'CANCELLED').map(x => calcDaysSinceYmd(x.date, _pkgTdMs)).filter(v => v != null);
+    const _pkgScDays = _pkg.items.filter(x => x.status === 'SAFE CASE' && x.safeCaseDate).map(x => calcDaysSinceYmd(x.safeCaseDate, _pkgTdMs)).filter(v => v != null);
+    const _pkgAgeBadges = [];
+    if (_pkgActiveOrdDays.length) _pkgAgeBadges.push(`<span class="inline-block px-1.5 py-0.5 rounded bg-sky-100 text-sky-900 border border-sky-200 text-[8.5px] font-black ml-1">⏳ ${fmtDaysBadge(Math.max(..._pkgActiveOrdDays), 'gün')}</span>`);
+    if (_pkgScDays.length) _pkgAgeBadges.push(`<span class="inline-block px-1.5 py-0.5 rounded bg-amber-100 text-amber-950 border border-amber-300 text-[8.5px] font-black ml-1">🏢 SC ${fmtDaysBadge(Math.max(..._pkgScDays), 'gün')}</span>`);
+    const _pkgCol = getShopPkgColor(_pkg.code);
+_shRows.push(`<tr style="background:${_pkgCol.bg};border-top:2.5px solid ${_pkgCol.border};border-left:4px solid ${_pkgCol.border};border-right:4px solid ${_pkgCol.border};border-bottom:1.5px solid ${_pkgCol.border};"><td colspan="11" class="text-left px-3 py-1.5 text-[10px] font-black" style="color:${_pkgCol.text};"><div class="flex flex-wrap items-center justify-between gap-2"><div><span class="inline-block w-2.5 h-2.5 rounded-full mr-1 align-middle" style="background:${_pkgCol.badgeBg};"></span>📦 ${_safeLbl} • Kod: <span class="font-mono bg-white px-1.5 py-0.5 rounded" style="border:1px solid ${_pkgCol.border};color:${_pkgCol.text};">${_safeCode}</span> • ${_pkg.items.length} Sipariş (${_pkgTotalItems} ITEM) • ${_dateSpan}${_pkgAgeBadges.join('')}${_pkgExtraHtml} • Toplam: <span style="color:${_pkgCol.badgeBg};">$${_pkgGrandUsd.toFixed(2)}</span></div><div class="flex items-center gap-1 shrink-0"><button type="button" data-pkg="${_safeCodeAttr}" onclick="openShopPkgEditModal(this.dataset.pkg)" class="px-2 py-0.5 rounded bg-white hover:opacity-90 text-[9.5px] font-extrabold shadow-sm" style="border:1px solid ${_pkgCol.border};color:${_pkgCol.text};">✏️ Düzenle</button><button type="button" data-pkg="${_safeCodeAttr}" onclick="removeShopPackageGrouping(this.dataset.pkg)" class="px-2 py-0.5 rounded bg-rose-50 hover:bg-rose-100 border border-rose-200 text-rose-700 text-[9.5px] font-extrabold">🗑 Paketi Sil</button></div></div></td></tr>`);
   }
-  _pkg.items.forEach(s => { const val = s.total || 0; const items = s.count || 1; if(statMap[s.status]) { statMap[s.status].val += val; statMap[s.status].items += items; const _pkSt = _pkg.code ? (s.status + '|' + _pkg.code) : (s.status + '|S|' + s._origNo); if (!_pkgCounted.has(_pkSt)) { _pkgCounted.add(_pkSt); statMap[s.status].pack += 1; } } const refAmt = Number(s.refundedAmount) || 0;
+  const _pkgColRow = _isMultiPkg ? getShopPkgColor(_pkg.code) : null;
+  _pkg.items.forEach((s, _pIdx) => { const _isLastInPkg = _isMultiPkg && _pIdx === _pkg.items.length - 1; const val = s.total || 0; const items = s.count || 1; if(statMap[s.status]) { statMap[s.status].val += val; statMap[s.status].items += items; const _pkSt = _pkg.code ? (s.status + '|' + _pkg.code) : (s.status + '|S|' + s._origNo); if (!_pkgCounted.has(_pkSt)) { _pkgCounted.add(_pkSt); statMap[s.status].pack += 1; } } const refAmt = Number(s.refundedAmount) || 0;
 const netVal = s.status === 'CANCELLED' ? 0 : Math.max(0, val - refAmt);
 totalListSpend += netVal;
 if(isShopActive) {
@@ -5820,17 +5842,25 @@ const platformColor = s.platform === 'AMAZON' ? 'bg-slate-800 text-white' : (s.p
 let stColor = s.status === 'DELIVERED' ? 'text-emerald-600' : (s.status === 'CANCELLED' ? 'text-red-500' : (s.status === 'IN-PAID' ? 'text-yellow-600' : 'text-blue-500'));
 const safeDesc = typeof escapeHtml === 'function' ? escapeHtml(s.desc || '-') : (s.desc || '-');
 const refundBadgeHtml = refAmt > 0 ? `<div class="mt-0.5"><span class="inline-block px-1.5 py-0.5 rounded bg-emerald-50 text-emerald-700 border border-emerald-200 text-[9px] font-extrabold">↩️ Hesaba Döndü: +$${refAmt.toFixed(2)} (${s.refundedAccount || 'BANK'}${s.refundedDate ? ' • ' + s.refundedDate : ''})</span></div>` : '';
+let _rowTdMs = null;
+const _getRowTdMs = () => { if (_rowTdMs == null) { const t = new Date(); t.setHours(0,0,0,0); _rowTdMs = t.getTime(); } return _rowTdMs; };
+let _orderAgeHtml = '';
+if (s.date && s.status !== 'DELIVERED' && s.status !== 'CANCELLED') {
+  const _oDays = calcDaysSinceYmd(s.date, _getRowTdMs());
+  if (_oDays != null) {
+    _orderAgeHtml = `<div class="mt-0.5"><span class="inline-block px-1 py-0.5 rounded bg-sky-50 text-sky-800 border border-sky-200 text-[8.5px] font-bold whitespace-nowrap">⏳ ${fmtDaysBadge(_oDays, 'gün')}</span></div>`;
+  }
+}
 let safeCaseBadgeHtml = '';
 if (s.safeCaseDate) {
   let scDaysStr = '';
   if (s.status === 'SAFE CASE') {
-    const tdN = new Date(); tdN.setHours(0,0,0,0);
-    const scN = new Date(s.safeCaseDate + 'T00:00:00');
-    if (!isNaN(scN)) scDaysStr = ' • ' + Math.max(0, Math.round((tdN - scN) / 86400000)) + 'g';
+    const _sDays = calcDaysSinceYmd(s.safeCaseDate, _getRowTdMs());
+    if (_sDays != null) scDaysStr = ' • ' + fmtDaysBadge(_sDays, 'gündür');
   }
   const _scPhotoCnt = Array.isArray(s.safeCasePhotos) ? s.safeCasePhotos.length : 0;
   const _scPhotoPill = _scPhotoCnt > 0 ? ` <button type="button" onclick="openOnTheWayModal('SAFE CASE')" class="ml-1 inline-block px-1 py-0.5 rounded bg-amber-200/80 text-amber-950 font-black text-[8px]">📷 ${_scPhotoCnt}</button>` : '';
-  safeCaseBadgeHtml = `<div class="mt-0.5"><span class="inline-block px-1 py-0.5 rounded bg-amber-50 text-amber-800 border border-amber-200 text-[8.5px] font-bold normal-case">🏢 ${s.safeCaseDate}${scDaysStr}</span>${_scPhotoPill}</div>`;
+  safeCaseBadgeHtml = `<div class="mt-0.5"><span class="inline-block px-1 py-0.5 rounded bg-amber-50 text-amber-800 border border-amber-200 text-[8.5px] font-bold normal-case whitespace-nowrap">🏢 ${s.safeCaseDate}${scDaysStr}</span>${_scPhotoPill}</div>`;
 }
 const _bdParts = [];
 if (s.subtotal != null && !isNaN(Number(s.subtotal))) _bdParts.push(`Ara $${Number(s.subtotal).toFixed(2)}`);
@@ -5843,7 +5873,7 @@ const totalCellHtml = (refAmt > 0
 const quickRefundBtn = ((s.status === 'OUT' || s.status === 'CANCELLED') && refAmt <= 0 && val > 0)
   ? `<button onclick="openShopRefundModal(${s.id})" class="text-emerald-600 mx-1" title="Dönen Ücreti Hesaba Yatır"><span class="material-icons text-[14px]">currency_exchange</span></button>`
   : '';
-_shRows.push(`<tr${_isMultiPkg ? ' class="bg-indigo-50/35 border-l-4 border-indigo-300"' : ''}><td class="text-slate-400 font-bold">${s._origNo}</td><td>${s.date||'-'}</td><td class="text-[10px] font-bold text-indigo-500">${s.ship||'-'}</td><td class="${platformColor} font-bold text-[10px]">${s.platform||'-'}</td><td class="text-[10px]">${s.code||'-'}</td><td class="text-[10px]">${(() => {
+_shRows.push(`<tr${_isMultiPkg ? ` style="background:${_pkgColRow.rowBg};border-left:4px solid ${_pkgColRow.border};border-right:4px solid ${_pkgColRow.border};${_isLastInPkg ? 'border-bottom:2.5px solid ' + _pkgColRow.border + ';' : ''}"` : ''}><td class="text-slate-400 font-bold">${s._origNo}</td><td>${s.date||'-'}${_orderAgeHtml}</td><td class="text-[10px] font-bold text-indigo-500">${s.ship||'-'}</td><td class="${platformColor} font-bold text-[10px]">${s.platform||'-'}</td><td class="text-[10px]">${s.code||'-'}</td><td class="text-[10px]">${(() => {
   const ci = s.track ? detectCarrierInfo(s.track, s.platform) : null;
   if (!ci) return '-';
   const safeT = String(s.track).replace(/"/g, '&quot;');
@@ -5920,11 +5950,87 @@ banner.innerHTML = `<div class="flex items-center mb-2 md:mb-0"><span class="mat
 }
 }
 function renderReportsTab() {
-const allTbody = document.getElementById('rep-alltime-tbody'); allTbody.innerHTML = ''; let yearData = {}; const badge = document.getElementById('legacy-badge');
+const allTbody = document.getElementById('rep-alltime-tbody'); if (!allTbody) return;
+let yearData = {}; const badge = document.getElementById('legacy-badge');
 if (localStorage.getItem('finAppV79_LegacyCleared') !== 'true') { yearData = JSON.parse(JSON.stringify(legacyAllTimeData)); if(badge) { badge.innerText = "Eski Kayıtlar Dahil"; badge.className = "text-[9px] text-teal-600 bg-teal-100 px-2 py-0.5 rounded ml-2 uppercase"; } } else { if(badge) { badge.innerText = "Sadece Yeni Kayıtlar"; badge.className = "text-[9px] text-emerald-600 bg-emerald-100 px-2 py-0.5 rounded ml-2 uppercase"; } }
-records.filter(r => r.date).forEach(r => { let y = String(r.date).substring(0,4); if(!yearData[y]) yearData[y] = { inc:0, tips:0, trf:0, spend:0 }; const c = String(r.categoryName||'').toUpperCase(); const v = Number(r.value) || 0; if(r.type === 'INCOME' && !r.isTransfer) { if(c.includes('TIP') || c.includes('BAHŞİŞ')) yearData[y].tips += v; else yearData[y].inc += v; } if(r.type === 'OUTGOING' && !r.isTransfer) yearData[y].spend += v; if(r.isTransfer && r.type === 'OUTGOING') yearData[y].trf += v; });
-Object.keys(yearData).sort((a,b)=>a-b).forEach((y, i) => { let d = yearData[y]; let net = (d.inc + d.tips) - d.spend; let bg = i % 2 === 0 ? "bg-slate-50" : "bg-white"; allTbody.innerHTML += `<tr class="${bg}"><td class="font-black p-3">${y}</td><td class="text-emerald-600 font-bold p-3 bg-emerald-50">$${d.inc.toLocaleString('en-US', {minimumFractionDigits:2})}</td><td class="text-emerald-500 font-bold p-3 bg-emerald-50">$${d.tips.toLocaleString('en-US', {minimumFractionDigits:2})}</td><td class="text-red-500 font-bold p-3 bg-red-50">$${d.trf.toLocaleString('en-US', {minimumFractionDigits:2})}</td><td class="text-red-600 font-black p-3 bg-red-100">-$${d.spend.toLocaleString('en-US', {minimumFractionDigits:2})}</td><td class="font-black text-blue-700 p-3 bg-blue-50 border-l border-blue-200">$${net.toLocaleString('en-US', {minimumFractionDigits:2})}</td></tr>`; });
-const shipTbody = document.getElementById('rep-ship-tbody'); shipTbody.innerHTML = ''; let shipData = {}; records.forEach(r => { let s = r.cruise; if(!s || s === 'INVALID' || s.trim() === '') return; if(!shipData[s]) shipData[s] = { inc:0, tips:0, trf:0, spend:0 }; const c = String(r.categoryName||'').toUpperCase(); const v = Number(r.value) || 0; if(r.type === 'INCOME' && !r.isTransfer) { if(c.includes('TIP') || c.includes('BAHŞİŞ')) shipData[s].tips += v; else shipData[s].inc += v; } if(r.type === 'OUTGOING' && !r.isTransfer) shipData[s].spend += v; if(r.isTransfer && r.type === 'OUTGOING') shipData[s].trf += v; }); Object.keys(shipData).sort().forEach((s, i) => { let d = shipData[s]; let net = (d.inc + d.tips) - d.spend; let bg = i % 2 === 0 ? "bg-slate-50" : "bg-white"; shipTbody.innerHTML += `<tr class="${bg}"><td class="font-black p-3 text-indigo-700">${s}</td><td class="text-emerald-600 font-bold p-3 bg-emerald-50">$${d.inc.toLocaleString('en-US', {minimumFractionDigits:2})}</td><td class="text-emerald-500 font-bold p-3 bg-emerald-50">$${d.tips.toLocaleString('en-US', {minimumFractionDigits:2})}</td><td class="text-red-500 font-bold p-3 bg-red-50">$${d.trf.toLocaleString('en-US', {minimumFractionDigits:2})}</td><td class="text-red-600 font-black p-3 bg-red-100">-$${d.spend.toLocaleString('en-US', {minimumFractionDigits:2})}</td><td class="font-black text-blue-700 p-3 bg-blue-50 border-l border-blue-200">$${net.toLocaleString('en-US', {minimumFractionDigits:2})}</td></tr>`; }); const allMonths = [...new Set(records.map(r => r.date ? String(r.date).substring(0,7) : ''))].filter(Boolean).sort(); const bBody = document.querySelector('#bank-matrix-table tbody'); bBody.innerHTML = ''; allMonths.forEach(m => { let pay=0, trans=0, dina=0, purch=0, fee=0; records.filter(r => r.date && String(r.date).startsWith(m) && r.account === 'BANK').forEach(r => { const c = String(r.categoryName||'').toLowerCase(); const v = Number(r.value) || 0; if(c.includes('payroll')) pay += v; else if(c.includes('transfer')) trans += v; else if(c.includes('dina')) dina += v; else if(c.includes('purchase') || c.includes('shopping') || c.includes('amazon')) purch += v; else if(c.includes('fee')) fee += v; }); const total = pay - trans - dina - purch - fee; if(pay||trans||dina||purch||fee) bBody.innerHTML += `<tr><td class="font-bold">${formatMonth(m)}</td><td class="cell-blue">$${pay.toFixed(2)}</td><td class="cell-blue">$${trans.toFixed(2)}</td><td class="cell-red">-$${dina.toFixed(2)}</td><td class="cell-red">-$${purch.toFixed(2)}</td><td class="cell-red">-$${fee.toFixed(2)}</td><td class="cell-yellow">$${total.toFixed(2)}</td></tr>`; }); const eBody = document.querySelector('#expense-matrix-table tbody'); eBody.innerHTML = ''; const eFoot = document.getElementById('expense-matrix-foot'); eFoot.innerHTML = ''; let tDep=0, tInt=0, tBar=0, tWat=0, tMar=0, tTip=0, tAma=0, tSpend=0; allMonths.forEach(m => { let dep=0, int=0, bar=0, wat=0, mar=0, tip=0, ama=0; records.filter(r => r.date && String(r.date).startsWith(m)).forEach(r => { const c = String(r.categoryName||'').toLowerCase(); const v = Number(r.value) || 0; if(r.type === 'INCOME' && c.includes('deposit')) dep += v; else if(r.type === 'INCOME' && c.includes('tips')) tip += v; else if(r.type === 'OUTGOING') { if(c.includes('internet')) int += v; else if(c.includes('bar')) bar += v; else if(c.includes('water') || c.includes('su')) wat += v; else if(c.includes('market')) mar += v; else if(c.includes('amazon') || c.includes('shopping') || c.includes('purchase')) ama += v; } }); const totalM = int + bar + wat + mar + ama; tDep+=dep; tInt+=int; tBar+=bar; tWat+=wat; tMar+=mar; tTip+=tip; tAma+=ama; tSpend+=totalM; if(dep||int||bar||wat||mar||tip||ama) eBody.innerHTML += `<tr><td class="font-bold">${formatMonth(m)}</td><td class="cell-blue">$${dep.toFixed(2)}</td><td class="cell-red">-$${int.toFixed(2)}</td><td class="cell-red">-$${bar.toFixed(2)}</td><td class="cell-red">-$${wat.toFixed(2)}</td><td class="cell-red">-$${mar.toFixed(2)}</td><td class="cell-blue">$${tip.toFixed(2)}</td><td class="cell-red">-$${ama.toFixed(2)}</td><td class="cell-red">-$${totalM.toFixed(2)}</td></tr>`; }); eFoot.innerHTML = `<tr class="bg-slate-200 font-black"><td>TOPLAM</td><td class="text-emerald-600">$${tDep.toFixed(2)}</td><td class="text-red-600">-$${tInt.toFixed(2)}</td><td class="text-red-600">-$${tBar.toFixed(2)}</td><td class="text-red-600">-$${tWat.toFixed(2)}</td><td class="text-red-600">-$${tMar.toFixed(2)}</td><td class="text-emerald-600">$${tTip.toFixed(2)}</td><td class="text-red-600">-$${tAma.toFixed(2)}</td><td class="text-red-600">-$${tSpend.toFixed(2)}</td></tr>`;
+const shipData = {};
+const monthMap = {};
+(records || []).forEach(r => {
+  const c = String(r.categoryName || '').toUpperCase();
+  const cLow = c.toLowerCase();
+  const v = Number(r.value) || 0;
+  const isTip = c.includes('TIP') || c.includes('BAHŞİŞ');
+  if (r.date) {
+    const ds = String(r.date);
+    const y = ds.substring(0, 4);
+    if (!yearData[y]) yearData[y] = { inc:0, tips:0, trf:0, spend:0 };
+    if (r.type === 'INCOME' && !r.isTransfer) { if (isTip) yearData[y].tips += v; else yearData[y].inc += v; }
+    if (r.type === 'OUTGOING' && !r.isTransfer) yearData[y].spend += v;
+    if (r.isTransfer && r.type === 'OUTGOING') yearData[y].trf += v;
+    const m = ds.substring(0, 7);
+    if (!monthMap[m]) monthMap[m] = { pay:0, trans:0, dina:0, purch:0, fee:0, dep:0, int:0, bar:0, wat:0, mar:0, tip:0, ama:0 };
+    const mm = monthMap[m];
+    if (r.account === 'BANK') {
+      if (cLow.includes('payroll')) mm.pay += v;
+      else if (cLow.includes('transfer')) mm.trans += v;
+      else if (cLow.includes('dina')) mm.dina += v;
+      else if (cLow.includes('purchase') || cLow.includes('shopping') || cLow.includes('amazon')) mm.purch += v;
+      else if (cLow.includes('fee')) mm.fee += v;
+    }
+    if (r.type === 'INCOME' && cLow.includes('deposit')) mm.dep += v;
+    else if (r.type === 'INCOME' && cLow.includes('tips')) mm.tip += v;
+    else if (r.type === 'OUTGOING') {
+      if (cLow.includes('internet')) mm.int += v;
+      else if (cLow.includes('bar')) mm.bar += v;
+      else if (cLow.includes('water') || cLow.includes('su')) mm.wat += v;
+      else if (cLow.includes('market')) mm.mar += v;
+      else if (cLow.includes('amazon') || cLow.includes('shopping') || cLow.includes('purchase')) mm.ama += v;
+    }
+  }
+  const s = r.cruise;
+  if (s && s !== 'INVALID' && s.trim() !== '') {
+    if (!shipData[s]) shipData[s] = { inc:0, tips:0, trf:0, spend:0 };
+    if (r.type === 'INCOME' && !r.isTransfer) { if (isTip) shipData[s].tips += v; else shipData[s].inc += v; }
+    if (r.type === 'OUTGOING' && !r.isTransfer) shipData[s].spend += v;
+    if (r.isTransfer && r.type === 'OUTGOING') shipData[s].trf += v;
+  }
+});
+allTbody.innerHTML = Object.keys(yearData).sort((a,b)=>a-b).map((y, i) => {
+  const d = yearData[y]; const net = (d.inc + d.tips) - d.spend; const bg = i % 2 === 0 ? "bg-slate-50" : "bg-white";
+  return `<tr class="${bg}"><td class="font-black p-3">${y}</td><td class="text-emerald-600 font-bold p-3 bg-emerald-50">$${d.inc.toLocaleString('en-US', {minimumFractionDigits:2})}</td><td class="text-emerald-500 font-bold p-3 bg-emerald-50">$${d.tips.toLocaleString('en-US', {minimumFractionDigits:2})}</td><td class="text-red-500 font-bold p-3 bg-red-50">$${d.trf.toLocaleString('en-US', {minimumFractionDigits:2})}</td><td class="text-red-600 font-black p-3 bg-red-100">-$${d.spend.toLocaleString('en-US', {minimumFractionDigits:2})}</td><td class="font-black text-blue-700 p-3 bg-blue-50 border-l border-blue-200">$${net.toLocaleString('en-US', {minimumFractionDigits:2})}</td></tr>`;
+}).join('');
+const shipTbody = document.getElementById('rep-ship-tbody');
+if (shipTbody) {
+  shipTbody.innerHTML = Object.keys(shipData).sort().map((s, i) => {
+    const d = shipData[s]; const net = (d.inc + d.tips) - d.spend; const bg = i % 2 === 0 ? "bg-slate-50" : "bg-white";
+    return `<tr class="${bg}"><td class="font-black p-3 text-indigo-700">${s}</td><td class="text-emerald-600 font-bold p-3 bg-emerald-50">$${d.inc.toLocaleString('en-US', {minimumFractionDigits:2})}</td><td class="text-emerald-500 font-bold p-3 bg-emerald-50">$${d.tips.toLocaleString('en-US', {minimumFractionDigits:2})}</td><td class="text-red-500 font-bold p-3 bg-red-50">$${d.trf.toLocaleString('en-US', {minimumFractionDigits:2})}</td><td class="text-red-600 font-black p-3 bg-red-100">-$${d.spend.toLocaleString('en-US', {minimumFractionDigits:2})}</td><td class="font-black text-blue-700 p-3 bg-blue-50 border-l border-blue-200">$${net.toLocaleString('en-US', {minimumFractionDigits:2})}</td></tr>`;
+  }).join('');
+}
+const allMonths = Object.keys(monthMap).filter(Boolean).sort();
+const bBody = document.querySelector('#bank-matrix-table tbody');
+if (bBody) {
+  const bRows = [];
+  allMonths.forEach(m => {
+    const mm = monthMap[m];
+    const total = mm.pay - mm.trans - mm.dina - mm.purch - mm.fee;
+    if (mm.pay||mm.trans||mm.dina||mm.purch||mm.fee) bRows.push(`<tr><td class="font-bold">${formatMonth(m)}</td><td class="cell-blue">$${mm.pay.toFixed(2)}</td><td class="cell-blue">$${mm.trans.toFixed(2)}</td><td class="cell-red">-$${mm.dina.toFixed(2)}</td><td class="cell-red">-$${mm.purch.toFixed(2)}</td><td class="cell-red">-$${mm.fee.toFixed(2)}</td><td class="cell-yellow">$${total.toFixed(2)}</td></tr>`);
+  });
+  bBody.innerHTML = bRows.join('');
+}
+const eBody = document.querySelector('#expense-matrix-table tbody');
+const eFoot = document.getElementById('expense-matrix-foot');
+if (eBody && eFoot) {
+  let tDep=0, tInt=0, tBar=0, tWat=0, tMar=0, tTip=0, tAma=0, tSpend=0;
+  const eRows = [];
+  allMonths.forEach(m => {
+    const mm = monthMap[m];
+    const totalM = mm.int + mm.bar + mm.wat + mm.mar + mm.ama;
+    tDep+=mm.dep; tInt+=mm.int; tBar+=mm.bar; tWat+=mm.wat; tMar+=mm.mar; tTip+=mm.tip; tAma+=mm.ama; tSpend+=totalM;
+    if (mm.dep||mm.int||mm.bar||mm.wat||mm.mar||mm.tip||mm.ama) eRows.push(`<tr><td class="font-bold">${formatMonth(m)}</td><td class="cell-blue">$${mm.dep.toFixed(2)}</td><td class="cell-red">-$${mm.int.toFixed(2)}</td><td class="cell-red">-$${mm.bar.toFixed(2)}</td><td class="cell-red">-$${mm.wat.toFixed(2)}</td><td class="cell-red">-$${mm.mar.toFixed(2)}</td><td class="cell-blue">$${mm.tip.toFixed(2)}</td><td class="cell-red">-$${mm.ama.toFixed(2)}</td><td class="cell-red">-$${totalM.toFixed(2)}</td></tr>`);
+  });
+  eBody.innerHTML = eRows.join('');
+  eFoot.innerHTML = `<tr class="bg-slate-200 font-black"><td>TOPLAM</td><td class="text-emerald-600">$${tDep.toFixed(2)}</td><td class="text-red-600">-$${tInt.toFixed(2)}</td><td class="text-red-600">-$${tBar.toFixed(2)}</td><td class="text-red-600">-$${tWat.toFixed(2)}</td><td class="text-red-600">-$${tMar.toFixed(2)}</td><td class="text-emerald-600">$${tTip.toFixed(2)}</td><td class="text-red-600">-$${tAma.toFixed(2)}</td><td class="text-red-600">-$${tSpend.toFixed(2)}</td></tr>`;
+}
 }
 let qtyReportFilter = 'ALL';
 function setQtyReportFilter(mode) {
@@ -10507,9 +10613,78 @@ const m = String(v || '').match(/V\.(\d+)/i);
 const maj = m ? parseInt(m[1], 10) : 11;
 return FINPRO_MAJOR_ELEMENTS[maj] || FINPRO_MAJOR_ELEMENTS[11];
 }
-const FINPRO_CURRENT_VER = 'V.11.94';
+const FINPRO_CURRENT_VER = 'V.12.0';
 const DB_LAST_SEEN_VER = 'finApp_LastSeenVersion';
 const FINPRO_CHANGELOG = [
+{
+ver: 'V.12.0',
+title: 'Sipariş & Safe Case Gün Sayacı + Otomatik Bakım Turu',
+newFeatures: [
+'<b>⏳ Dashboard Paket Takip Süreleri:</b> Yoldaki Paketler ve Safe Case özet kartlarına en eski sipariş gün sayısı ve Safe Case\'de en uzun bekleme süresi eklendi.',
+'<b>📋 Paket Detay Penceresi:</b> <code>openOnTheWayModal</code> içindeki her kartta <b>Siparişten beri X gün</b> ve (Safe Case\'de ise) <b>Safe Case\'de X gün</b> rozetleri gösteriliyor.',
+'<b>🛒 Online Alışveriş Tablosu:</b> Aktif sipariş satırlarına tarih altında <b>⏳ X gün</b> rozeti, Safe Case rozetine <b>gündür</b> bilgisi ve Tek Paket başlıklarına en uzun bekleme rozetleri eklendi.'
+],
+design: [],
+fixes: [
+'<b>⚡ Otomatik 10. Sürüm Bakımı — Ortak Tarih Hesabı:</b> <code>calcDaysSinceYmd()</code> ve <code>fmtDaysBadge()</code> yardımcılarıyla tekrarlanan tarih nesnesi üretimi kaldırıldı, bozuk tarihlerde <code>NaN</code> koruması sağlandı.',
+'<b>⚡ Otomatik 10. Sürüm Bakımı — Gemi Listesi Hızlandırması:</b> <code>renderKnownCruises()</code> içindeki <code>innerHTML +=</code> DOM tekrarları ve çoklu <code>records.filter()</code> taramaları tek geçişli <code>Map</code> + <code>join(\x27\x27)</code> yapısına çevrildi.'
+]
+},
+{
+ver: 'V.11.99',
+title: 'Yedekleme & Geri Yükleme Tamamlaması',
+newFeatures: [],
+design: [],
+fixes: [
+'<b>🧩 Modüler ZIP / JSON Yedeği (Port Manning):</b> <code>cruises</code> modülü yedeğine <code>portManningState</code> eklendi; artık ZIP veya seçmeli JSON yedeğinde tüm Oto Port Manning ayarları ve döngüsü de saklanır.',
+'<b>📦 Modüler ZIP / JSON Yedeği (Tek Paket):</b> <code>finance</code> modülü yedeğine <code>shopPkgMeta</code> (Tek Paket Shipping / Tax meta verisi) eklendi.',
+'<b>♻️ Geri Yükleme Düzeltmesi:</b> Yedek geri yükleme (<code>_applyLegacyImportJson</code>) sırasında <code>shopPkgMeta</code> verisinin de otomatik geri yüklenip kaydedilmesi sağlandı.'
+]
+},
+{
+ver: 'V.11.98',
+title: 'Performans İyileştirme & Hata Düzeltme Turu',
+newFeatures: [],
+design: [],
+fixes: [
+'<b>⚡ Port Manning Önbelleği:</b> <code>getPortManningScheduleMap()</code> çıktısı önbelleğe alındı; Dashboard her çizildiğinde 6–8 kez 1.095 günlük döngü çalıştırmak yerine tek seferde hesaplayıp önbellekten okur.',
+'<b>⚡ Raporlar Sekmesi Hızlandırması:</b> <code>renderReportsTab()</code> içindeki tüm <code>innerHTML +=</code> DOM tekrarları tek seferde birleştirmeye (<code>join</code>) çevrildi ve aylık filtreleme tek geçişli <code>O(n)</code> yapıya taşındı.',
+'<b>🛡️ Başlangıç Çökme Koruması:</b> 17 kritik <code>localStorage</code> okuması <code>safeLsJson()</code> korumasına alındı; bozuk tek bir anahtar uygulamanın açılmasını engellemez.',
+'<b>💾 Paket Yedekleme Düzeltmesi:</b> <i>Tek Paket</i> Shipping/Tax metadata verisi (<code>shopPkgMeta</code>) ana FinPro JSON yedek/geri yükleme akışına dahil edildi.'
+]
+},
+{
+ver: 'V.11.97',
+title: 'Aynı Paket Belirgin Çerçeve & Dashboard Paket Renk Kodlaması',
+newFeatures: [
+'<b>🎨 Ortak Paket Rengi:</b> Her <i>Order Code</i> için sabit ve ayırt edici bir renk paleti atandı; aynı koda sahip paketler hem tabloda hem Dashboard\'da aynı renkle görünür.',
+'<b>Dashboard Yoldaki Paketler:</b> <i>ON THE WAY</i> kartında çoklu paketler renkli rozetlerle özetlenir; detay penceresinde aynı paketteki ürünler alt alta ve aynı renkli çerçeveyle gösterilir.'
+],
+design: [
+'<b>Belirgin Tablo Çerçevesi:</b> Online Alışveriş tablosundaki <i>Tek Paket</i> başlığı ve içindeki tüm satırlar kalın renkli dış çerçeveyle tek kutu gibi ayrıştırıldı.'
+],
+fixes: []
+},
+{
+ver: 'V.11.96',
+title: 'Tek Paket Toplu Durum/Takip & Oransal Shipping/Tax Dağıtımı',
+newFeatures: [
+'<b>🚚 Toplu Durum &amp; Track ID:</b> <i>Paket Düzenle</i> penceresinden tüm ürünleri tek seferde <code>ON THE WAY / SAFE CASE / DELIVERED</code> yapabilir, Safe Case tarihini ve ortak <b>Track ID</b> bilgisini atayabilirsin (<i>DELIVERED</i> olunca Safe Case fotoğrafları otomatik temizlenir).',
+'<b>⚖️ Oransal Shipping/Tax Dağıtımı:</b> Tek paket olarak girilen kargo ve vergiyi tek tıkla ürün fiyatlarına göre kuruş farkı olmadan paylaştırır ve çift sayımı önler (geri alma bildirimli).'
+],
+design: [],
+fixes: []
+},
+{
+ver: 'V.11.95',
+title: 'Port Manning Uyarı Sistemi (Bugün & Yarın)',
+newFeatures: [
+'<b>⚓ Dashboard Port Manning Uyarısı:</b> Nöbet harfin bugünse ana sayfanın üstünde <b>BUGÜN PORT MANNING SENSİN!</b> yeşil/teal uyarı kartı (liman adı, harf, hızlı <i>Harf Değiştir</i> ve <i>Ayarlar</i> butonlarıyla) ve oturum başına 1 kez bildirim çıkar.',
+'<b>⏰ 1 Gün Önceden Hatırlatma:</b> Yarın nöbetin varsa sarı <b>YARIN PORT MANNING SENSİN</b> ön uyarı kartı görünür.'
+],
+design: [],
+fixes: []
+},
 {
 ver: 'V.11.94',
 title: 'Paket Kodu Bazlı Bütçe Doğrulama (Shipping & Tax Dahil)',
@@ -10878,7 +11053,7 @@ fixes: [
 ver: 'V.11.43',
 title: 'Platin Sürüm Kod Adı (Periyodik Cetvel)',
 newFeatures: [
-'<b>Periyodik Element Kod Adı:</b> Sabit "Master" yazısı yerine V.11 serisi için <b>(Platin • Pt)</b> kod adı tanımlandı; element adı yalnızca V.12, V.13 gibi ana sürüm yükseltmelerinde otomatik değişir.'
+'<b>Periyodik Element Kod Adı:</b> Sabit "Master" yazısı yerine V.11 serisi için <b>(Titanyum • Ti)</b> kod adı tanımlandı; element adı yalnızca V.12, V.13 gibi ana sürüm yükseltmelerinde otomatik değişir.'
 ],
 design: [],
 fixes: []
@@ -11088,6 +11263,32 @@ if (toast) toast.classList.remove('hidden');
 </div>
 </div>
 <div id="spkg-breakdown-info" class="text-[10px] font-bold text-slate-700 bg-white border border-orange-200 rounded-lg px-2 py-1.5"></div>
+<button type="button" onclick="distributeShopPkgExtraToItems()" class="w-full py-1.5 px-2.5 rounded-lg bg-amber-600 hover:bg-amber-700 text-white text-[10px] font-black shadow-sm transition">⚖️ Shipping/Tax'ı Ürünlere Oransal Dağıt</button>
+</div>
+<div class="p-2.5 rounded-xl bg-sky-50/70 border border-sky-200 space-y-2">
+<div class="text-[10px] font-black text-sky-900 uppercase">🚚 Toplu Durum &amp; Takip Güncelle</div>
+<div class="grid grid-cols-2 gap-2">
+<div>
+<label class="block text-[10px] font-bold text-slate-600 mb-0.5">Yeni Durum</label>
+<select id="spkg-bulk-status" onchange="onSpkgBulkStatusChange()" class="w-full border border-sky-200 p-2 rounded bg-white text-[10.5px] font-bold uppercase">
+<option value="">(Değiştirme)</option>
+<option value="ON THE WAY">ON THE WAY</option>
+<option value="SAFE CASE">SAFE CASE</option>
+<option value="DELIVERED">DELIVERED</option>
+<option value="IN-PAID">IN-PAID</option>
+<option value="OUT">OUT</option>
+<option value="CANCELLED">CANCELLED</option>
+</select>
+</div>
+<div>
+<label class="block text-[10px] font-bold text-slate-600 mb-0.5">Toplu Track ID</label>
+<input type="text" id="spkg-bulk-track" placeholder="Boşsa değişmez" class="w-full border border-sky-200 p-2 rounded bg-white text-xs font-mono">
+</div>
+</div>
+<div id="spkg-bulk-sc-wrap" class="hidden">
+<label class="block text-[10px] font-bold text-amber-800 mb-0.5">🏢 Toplu Safe Case Tarihi</label>
+<input type="date" id="spkg-bulk-sc-date" class="w-full border border-amber-300 p-2 rounded bg-white text-xs font-bold text-amber-900">
+</div>
 </div>
 <div class="flex items-center justify-between gap-2 pt-2 border-t border-slate-200">
 <button type="button" onclick="removeShopPackageGrouping(document.getElementById('spkg-code').value)" class="px-3 py-2 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 font-extrabold text-[11px]">🗑 Paketi Sil</button>
@@ -11219,9 +11420,9 @@ if (toast) toast.classList.remove('hidden');
 <div class="px-5 py-4 text-white flex items-center justify-between shrink-0" style="background:linear-gradient(135deg,#0f172a 0%,#0369a1 55%,#0f766e 100%);">
 <div>
 <div class="text-[10px] font-extrabold uppercase tracking-wider text-sky-200">Güncelleme Tamamlandı</div>
-<h3 id="wn-modal-title" class="text-base font-black mt-0.5">🚀 FinPro V.11.94 (Platin) Yayında!</h3>
+<h3 id="wn-modal-title" class="text-base font-black mt-0.5">🚀 FinPro V.12.0 (Titanyum) Yayında!</h3>
 </div>
-<span id="wn-modal-ver" class="px-2.5 py-1 rounded-full text-[11px] font-black" style="background:rgba(255,255,255,0.18);">V.11.94</span>
+<span id="wn-modal-ver" class="px-2.5 py-1 rounded-full text-[11px] font-black" style="background:rgba(255,255,255,0.18);">V.12.0</span>
 </div>
 <div id="wn-modal-body" class="p-4 sm:p-5 overflow-y-auto space-y-3"></div>
 <div class="px-5 py-3 bg-slate-50 border-t border-slate-200 flex items-center justify-between shrink-0">
@@ -14072,6 +14273,23 @@ let shopPkgMeta = (() => {
 function saveShopPkgMeta() {
   try { localStorage.setItem(DB_SHOP_PKG_META, JSON.stringify(shopPkgMeta)); } catch (e) {}
 }
+const SHOP_PKG_PALETTE = [
+  { name: 'indigo',  border: '#4f46e5', bg: '#eef2ff', rowBg: '#f6f8ff', badgeBg: '#4f46e5', text: '#312e81' },
+  { name: 'teal',    border: '#0d9488', bg: '#f0fdfa', rowBg: '#f4fdfb', badgeBg: '#0d9488', text: '#134e4a' },
+  { name: 'rose',    border: '#e11d48', bg: '#fff1f2', rowBg: '#fff7f8', badgeBg: '#e11d48', text: '#881337' },
+  { name: 'violet',  border: '#7c3aed', bg: '#f5f3ff', rowBg: '#faf8ff', badgeBg: '#7c3aed', text: '#4c1d95' },
+  { name: 'cyan',    border: '#0891b2', bg: '#ecfeff', rowBg: '#f4fdff', badgeBg: '#0891b2', text: '#164e63' },
+  { name: 'emerald', border: '#059669', bg: '#ecfdf5', rowBg: '#f4fdf8', badgeBg: '#059669', text: '#064e3b' },
+  { name: 'orange',  border: '#ea580c', bg: '#fff7ed', rowBg: '#fffaf5', badgeBg: '#ea580c', text: '#7c2d12' },
+  { name: 'fuchsia', border: '#c026d3', bg: '#fdf4ff', rowBg: '#fef8ff', badgeBg: '#c026d3', text: '#701a75' }
+];
+function getShopPkgColor(codeKey) {
+  const s = String(codeKey || '').trim().toUpperCase();
+  if (!s) return SHOP_PKG_PALETTE[0];
+  let h = 0;
+  for (let i = 0; i < s.length; i++) h = ((h << 5) - h + s.charCodeAt(i)) | 0;
+  return SHOP_PKG_PALETTE[Math.abs(h) % SHOP_PKG_PALETTE.length];
+}
 function getShopPkgItems(codeKey) {
   const ck = String(codeKey || '').trim().toUpperCase();
   if (!ck || typeof shoppingRecords === 'undefined' || !Array.isArray(shoppingRecords)) return [];
@@ -14106,6 +14324,10 @@ function openShopPkgEditModal(codeKey) {
   document.getElementById('spkg-tax').value = tax !== '' ? tax.toFixed(2) : '';
   document.getElementById('spkg-tax-rate').value = rate !== '' ? rate.toFixed(2) : '';
   document.getElementById('spkg-target-total').value = total.toFixed(2);
+  const bsEl = document.getElementById('spkg-bulk-status'); if (bsEl) bsEl.value = '';
+  const btEl = document.getElementById('spkg-bulk-track'); if (btEl) btEl.value = '';
+  const bdEl = document.getElementById('spkg-bulk-sc-date'); if (bdEl) bdEl.value = '';
+  onSpkgBulkStatusChange();
   updateShopPkgBreakdownUi(sub, Number(ship) || 0, Number(tax) || 0, rate === '' ? null : rate, total);
   m.classList.remove('hidden');
   m.classList.add('flex');
@@ -14173,6 +14395,79 @@ function calcShopPkgTaxFromTotals() {
   if (document.getElementById('spkg-tax-rate')) document.getElementById('spkg-tax-rate').value = rate.toFixed(2);
   updateShopPkgBreakdownUi(sub, ship, tax, rate, total);
 }
+function onSpkgBulkStatusChange() {
+  const st = document.getElementById('spkg-bulk-status')?.value || '';
+  const wrap = document.getElementById('spkg-bulk-sc-wrap');
+  if (wrap) wrap.classList.toggle('hidden', st !== 'SAFE CASE');
+}
+function _allocateProportionalCents(totalVal, weights) {
+  const n = weights.length;
+  const out = new Array(n).fill(0);
+  const targetCents = Math.round((Number(totalVal) || 0) * 100);
+  if (n === 0 || targetCents <= 0) return out;
+  const sumW = weights.reduce((a, b) => a + b, 0);
+  let usedCents = 0;
+  for (let i = 0; i < n; i++) {
+    if (i === n - 1) {
+      out[i] = Math.max(0, targetCents - usedCents) / 100;
+    } else {
+      const share = sumW > 0 ? Math.round(targetCents * (weights[i] / sumW)) : Math.round(targetCents / n);
+      out[i] = share / 100;
+      usedCents += share;
+    }
+  }
+  return out;
+}
+function distributeShopPkgExtraToItems() {
+  const ck = String(document.getElementById('spkg-code')?.value || '').trim().toUpperCase();
+  if (!ck) return;
+  const items = getShopPkgItems(ck).filter(s => s.status !== 'CANCELLED');
+  if (!items.length) return alert('Dağıtılacak aktif ürün bulunamadı.');
+  const shipRaw = document.getElementById('spkg-shipping')?.value || '';
+  const taxRaw = document.getElementById('spkg-tax')?.value || '';
+  const shipTotal = shipRaw !== '' && !isNaN(parseFloat(shipRaw)) ? Math.max(0, parseFloat(shipRaw)) : 0;
+  const taxTotal = taxRaw !== '' && !isNaN(parseFloat(taxRaw)) ? Math.max(0, parseFloat(taxRaw)) : 0;
+  if (shipTotal <= 0 && taxTotal <= 0) {
+    return alert('Önce dağıtılacak Shipping ($) veya Tax ($) tutarını girin.');
+  }
+  const prevShopSnap = JSON.stringify(items.map(s => ({ id: s.id, total: s.total, subtotal: s.subtotal, shipping: s.shipping, tax: s.tax, taxRate: s.taxRate })));
+  const prevMetaSnap = shopPkgMeta[ck] ? JSON.stringify(shopPkgMeta[ck]) : null;
+  const round2 = v => Math.round(v * 100) / 100;
+  const bases = items.map(s => (s.subtotal != null && !isNaN(Number(s.subtotal))) ? Math.max(0, Number(s.subtotal)) : Math.max(0, Number(s.total) || 0));
+  const shipShares = _allocateProportionalCents(shipTotal, bases);
+  const taxShares = _allocateProportionalCents(taxTotal, bases);
+  items.forEach((s, idx) => {
+    const base = bases[idx];
+    const sh = shipShares[idx];
+    const tx = taxShares[idx];
+    s.subtotal = round2(base);
+    s.shipping = round2(sh);
+    s.tax = round2(tx);
+    s.taxRate = base > 0 ? round2((tx / base) * 100) : null;
+    s.total = round2(base + sh + tx);
+  });
+  const label = (document.getElementById('spkg-label')?.value || '').trim();
+  shopPkgMeta[ck] = { code: ck, label, shipping: 0, tax: 0, taxRate: null, ungrouped: false, distributed: true };
+  saveShopPkgMeta();
+  if (typeof saveData === 'function') saveData();
+  if (typeof refreshAllViews === 'function') refreshAllViews();
+  else if (typeof renderShopping === 'function') renderShopping();
+  openShopPkgEditModal(ck);
+  if (typeof showFinProUndoToast === 'function') {
+    showFinProUndoToast(`⚖️ $${round2(shipTotal + taxTotal).toFixed(2)} ${items.length} ürüne oransal dağıtıldı`, () => {
+      const prevItems = JSON.parse(prevShopSnap);
+      prevItems.forEach(p => {
+        const t = shoppingRecords.find(x => x.id === p.id);
+        if (t) { t.total = p.total; t.subtotal = p.subtotal; t.shipping = p.shipping; t.tax = p.tax; t.taxRate = p.taxRate; }
+      });
+      if (prevMetaSnap) shopPkgMeta[ck] = JSON.parse(prevMetaSnap);
+      else delete shopPkgMeta[ck];
+      saveShopPkgMeta();
+      if (typeof saveData === 'function') saveData();
+      if (typeof refreshAllViews === 'function') refreshAllViews();
+    });
+  }
+}
 function saveShopPkgEdit() {
   const ck = String(document.getElementById('spkg-code')?.value || '').trim().toUpperCase();
   if (!ck) return;
@@ -14183,12 +14478,40 @@ function saveShopPkgEdit() {
   const shipping = shipRaw !== '' && !isNaN(parseFloat(shipRaw)) ? Math.max(0, parseFloat(shipRaw)) : 0;
   const tax = taxRaw !== '' && !isNaN(parseFloat(taxRaw)) ? Math.max(0, parseFloat(taxRaw)) : 0;
   const taxRate = rateRaw !== '' && !isNaN(parseFloat(rateRaw)) ? Math.max(0, parseFloat(rateRaw)) : null;
-  shopPkgMeta[ck] = { code: ck, label, shipping, tax, taxRate, ungrouped: false };
+
+  const bulkStatus = (document.getElementById('spkg-bulk-status')?.value || '').trim();
+  const bulkTrack = (document.getElementById('spkg-bulk-track')?.value || '').trim();
+  const bulkScDate = (document.getElementById('spkg-bulk-sc-date')?.value || '').trim();
+  let updatedItems = 0;
+  let clearedPhotos = 0;
+  if (bulkStatus || bulkTrack) {
+    const todayIso = (() => { const d = new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); })();
+    getShopPkgItems(ck).forEach(s => {
+      if (bulkStatus) {
+        s.status = bulkStatus;
+        if (bulkStatus === 'SAFE CASE') {
+          s.safeCaseDate = bulkScDate || s.safeCaseDate || todayIso;
+        }
+        if (bulkStatus === 'DELIVERED' && Array.isArray(s.safeCasePhotos) && s.safeCasePhotos.length) {
+          clearedPhotos += s.safeCasePhotos.length;
+          s.safeCasePhotos = [];
+        }
+      }
+      if (bulkTrack) s.track = bulkTrack;
+      updatedItems++;
+    });
+    if (typeof saveData === 'function') saveData();
+  }
+
+  shopPkgMeta[ck] = { code: ck, label, shipping, tax, taxRate, ungrouped: false, distributed: !(shipping > 0 || tax > 0) && !!(shopPkgMeta[ck] && shopPkgMeta[ck].distributed) };
   saveShopPkgMeta();
   closeShopPkgEditModal();
-  if (typeof renderShopping === 'function') renderShopping();
+  if (typeof refreshAllViews === 'function') refreshAllViews();
+  else if (typeof renderShopping === 'function') renderShopping();
   if (typeof showFinProUndoToast === 'function') {
-    showFinProUndoToast(`📦 Paket güncellendi (${ck})`, () => {});
+    const extra = updatedItems > 0 ? ` • ${updatedItems} ürün güncellendi` : '';
+    const ph = clearedPhotos > 0 ? ` (${clearedPhotos} foto silindi)` : '';
+    showFinProUndoToast(`📦 Paket güncellendi (${ck})${extra}${ph}`, () => {});
   }
 }
 function removeShopPackageGrouping(codeKey) {
@@ -14295,7 +14618,11 @@ let portManningState = (() => {
   }
 })();
 let _lastDetectedPmPattern = null;
+let _pmSchedCacheKey = '';
+let _pmSchedCacheVal = null;
+function invalidatePortManningCache() { _pmSchedCacheKey = ''; _pmSchedCacheVal = null; }
 function savePortManningState() {
+  invalidatePortManningCache();
   try { localStorage.setItem(DB_PORT_MANNING, JSON.stringify(portManningState)); } catch (e) {}
 }
 
@@ -14495,9 +14822,20 @@ function _isCruiseStartForPm(ds) {
 }
 
 function getPortManningScheduleMap(cfgOverride) {
+  const _useCache = !cfgOverride;
+  let _cacheKey = '';
+  if (_useCache) {
+    const _rmCnt = (typeof routeMeta !== 'undefined' && routeMeta) ? Object.keys(routeMeta).length : 0;
+    const _dv = typeof _perfDataVer !== 'undefined' ? _perfDataVer : 0;
+    _cacheKey = _dv + '|' + _rmCnt + '|' + JSON.stringify(portManningState || {});
+    if (_pmSchedCacheVal && _pmSchedCacheKey === _cacheKey) return _pmSchedCacheVal;
+  }
   const cfg = normalizePortManningState(cfgOverride || portManningState);
   const map = {};
-  if (!cfg || !cfg.enabled || !cfg.startDate || !cfg.endDate) return map;
+  if (!cfg || !cfg.enabled || !cfg.startDate || !cfg.endDate) {
+    if (_useCache) { _pmSchedCacheKey = _cacheKey; _pmSchedCacheVal = map; }
+    return map;
+  }
   const sDt = new Date(cfg.startDate + 'T00:00:00');
   const eDt = new Date(cfg.endDate + 'T00:00:00');
   if (isNaN(sDt) || isNaN(eDt) || sDt > eDt) return map;
@@ -14543,6 +14881,7 @@ function getPortManningScheduleMap(cfgOverride) {
     cur.setDate(cur.getDate() + 1);
     dayIdx++;
   }
+  if (_useCache) { _pmSchedCacheKey = _cacheKey; _pmSchedCacheVal = map; }
   return map;
 }
 
@@ -14638,11 +14977,96 @@ function closePortManningModal() {
   if (m) { m.classList.add('hidden'); m.classList.remove('flex'); }
 }
 
+function dismissPortManningAlert(dateStr) {
+  try { sessionStorage.setItem('finpro_pm_alert_dismissed_' + String(dateStr || ''), '1'); } catch (e) {}
+  const box = document.getElementById('dash-port-manning-alert');
+  if (box) { box.classList.add('hidden'); box.innerHTML = ''; }
+}
+function renderDashboardPortManningAlert(triggerToast) {
+  const box = document.getElementById('dash-port-manning-alert');
+  if (!box) return;
+  if (typeof portManningState === 'undefined' || !portManningState || !portManningState.enabled) {
+    box.classList.add('hidden'); box.innerHTML = ''; return;
+  }
+  const today = new Date(); today.setHours(0, 0, 0, 0);
+  const todayStr = typeof dateToStr === 'function' ? dateToStr(today) : (today.getFullYear() + '-' + String(today.getMonth() + 1).padStart(2, '0') + '-' + String(today.getDate()).padStart(2, '0'));
+  const tmr = new Date(today.getTime() + 86400000);
+  const tmrStr = typeof dateToStr === 'function' ? dateToStr(tmr) : (tmr.getFullYear() + '-' + String(tmr.getMonth() + 1).padStart(2, '0') + '-' + String(tmr.getDate()).padStart(2, '0'));
+  const pmToday = typeof getPortManningForDate === 'function' ? getPortManningForDate(todayStr) : null;
+  const pmTmr = typeof getPortManningForDate === 'function' ? getPortManningForDate(tmrStr) : null;
+
+  const isTodayMine = !!(pmToday && pmToday.isMine);
+  const isTmrMine = !isTodayMine && !!(pmTmr && pmTmr.isMine);
+  if (!isTodayMine && !isTmrMine) {
+    box.classList.add('hidden'); box.innerHTML = ''; return;
+  }
+  const keyDate = isTodayMine ? todayStr : tmrStr;
+  let dismissed = false;
+  try { dismissed = sessionStorage.getItem('finpro_pm_alert_dismissed_' + keyDate) === '1'; } catch (e) {}
+  if (dismissed) {
+    box.classList.add('hidden'); box.innerHTML = ''; return;
+  }
+
+  const info = isTodayMine ? pmToday : pmTmr;
+  const safePort = info.port ? (typeof escapeHtml === 'function' ? escapeHtml(String(info.port)) : String(info.port)) : '';
+  const srcTag = info.isProjected ? 'Tahmini ↗' : 'Kayıtlı';
+  if (isTodayMine) {
+    box.className = 'mb-4 card p-3.5 border-2 border-teal-500 shadow-lg';
+    box.style.background = 'linear-gradient(135deg,#ecfdf5 0%,#ccfbf1 100%)';
+    box.innerHTML = `<div class="flex flex-wrap items-center justify-between gap-2.5">
+      <div class="flex items-center gap-3 min-w-0">
+        <span class="w-10 h-10 rounded-xl bg-teal-600 text-white flex items-center justify-center text-xl font-black shadow shrink-0">⚓</span>
+        <div class="min-w-0">
+          <div class="flex flex-wrap items-center gap-1.5">
+            <span class="text-xs font-black text-teal-950 uppercase tracking-wide">BUGÜN PORT MANNING SENSİN!</span>
+            <span class="px-2 py-0.5 rounded-full bg-teal-700 text-white text-[10px] font-black">Harf: ${info.code}</span>
+            <span class="px-1.5 py-0.5 rounded bg-white/80 border border-teal-200 text-teal-800 text-[9.5px] font-bold">${srcTag}</span>
+          </div>
+          <p class="text-[11px] font-bold text-teal-800 mt-0.5">${todayStr}${safePort ? ' • Liman: ' + safePort : ''}</p>
+        </div>
+      </div>
+      <div class="flex flex-wrap items-center gap-1.5 shrink-0">
+        <button type="button" onclick="promptPortManningOverride('${todayStr}')" class="px-2.5 py-1.5 rounded-lg bg-white hover:bg-teal-50 border border-teal-300 text-teal-900 text-[10px] font-extrabold">Harf Değiştir</button>
+        <button type="button" onclick="openPortManningModal()" class="px-2.5 py-1.5 rounded-lg bg-teal-700 hover:bg-teal-800 text-white text-[10px] font-extrabold">Ayarlar</button>
+        <button type="button" onclick="dismissPortManningAlert('${todayStr}')" class="px-2 py-1.5 rounded-lg bg-teal-900/10 hover:bg-teal-900/20 text-teal-900 text-[10px] font-black" title="Bugün için gizle">✕</button>
+      </div>
+    </div>`;
+    if (triggerToast && typeof showFinProUndoToast === 'function') {
+      try {
+        if (sessionStorage.getItem('finpro_pm_toast_shown_' + todayStr) !== '1') {
+          sessionStorage.setItem('finpro_pm_toast_shown_' + todayStr, '1');
+          showFinProUndoToast(`⚓ Bugün Port Manning sensin! (${info.code}${safePort ? ' • ' + safePort : ''})`, () => openPortManningModal());
+        }
+      } catch (e) {}
+    }
+  } else {
+    box.className = 'mb-4 card p-3 border-2 border-amber-400 shadow-md';
+    box.style.background = 'linear-gradient(135deg,#fffbeb 0%,#fef3c7 100%)';
+    box.innerHTML = `<div class="flex flex-wrap items-center justify-between gap-2.5">
+      <div class="flex items-center gap-3 min-w-0">
+        <span class="w-9 h-9 rounded-xl bg-amber-500 text-white flex items-center justify-center text-lg font-black shadow shrink-0">⏰</span>
+        <div class="min-w-0">
+          <div class="flex flex-wrap items-center gap-1.5">
+            <span class="text-xs font-black text-amber-950 uppercase tracking-wide">YARIN PORT MANNING SENSİN</span>
+            <span class="px-2 py-0.5 rounded-full bg-amber-600 text-white text-[10px] font-black">Harf: ${info.code}</span>
+            <span class="px-1.5 py-0.5 rounded bg-white/80 border border-amber-200 text-amber-800 text-[9.5px] font-bold">${srcTag}</span>
+          </div>
+          <p class="text-[11px] font-bold text-amber-800 mt-0.5">${tmrStr}${safePort ? ' • Liman: ' + safePort : ''}</p>
+        </div>
+      </div>
+      <div class="flex items-center gap-1.5 shrink-0">
+        <button type="button" onclick="openPortManningModal()" class="px-2.5 py-1.5 rounded-lg bg-amber-600 hover:bg-amber-700 text-white text-[10px] font-extrabold">Ayarlar</button>
+        <button type="button" onclick="dismissPortManningAlert('${tmrStr}')" class="px-2 py-1.5 rounded-lg bg-amber-900/10 hover:bg-amber-900/20 text-amber-900 text-[10px] font-black" title="Gizle">✕</button>
+      </div>
+    </div>`;
+  }
+}
 function refreshPortManningViews() {
   if (typeof renderDashCalendar === 'function') renderDashCalendar();
   if (typeof renderUpcomingEventsList === 'function') renderUpcomingEventsList();
   if (typeof renderCurrentCruiseCard === 'function') renderCurrentCruiseCard();
   if (typeof renderEventModalList === 'function') renderEventModalList();
+  if (typeof renderDashboardPortManningAlert === 'function') renderDashboardPortManningAlert(false);
 }
 
 function savePortManningModal() {
@@ -14672,7 +15096,7 @@ async function exportPortManningJson() {
     const norm = normalizePortManningState(portManningState);
     const payload = {
       type: 'finpro-port-manning',
-      version: typeof FINPRO_CURRENT_VER !== 'undefined' ? FINPRO_CURRENT_VER : 'V.11.94',
+      version: typeof FINPRO_CURRENT_VER !== 'undefined' ? FINPRO_CURRENT_VER : 'V.12.0',
       exportedAt: new Date().toISOString(),
       portManningState: {
         ...norm,
@@ -14812,6 +15236,23 @@ function getSafeCaseCalendarSummary() {
   return { byDate, activeRecords };
 }
 
+function calcDaysSinceYmd(ymd, todayMs) {
+  if (!ymd) return null;
+  const ds = String(ymd).substring(0, 10);
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(ds)) return null;
+  const p = ds.split('-').map(Number);
+  const dt = new Date(p[0], p[1] - 1, p[2]);
+  if (isNaN(dt)) return null;
+  let td = todayMs;
+  if (td == null) { const n = new Date(); n.setHours(0,0,0,0); td = n.getTime(); }
+  return Math.max(0, Math.round((td - dt.getTime()) / 86400000));
+}
+function fmtDaysBadge(days, suffix) {
+  if (days == null) return '';
+  if (days === 0) return 'Bugün';
+  return suffix ? `${days} ${suffix}` : `${days}g`;
+}
+
 function renderDashboardOnTheWayPackages() {
 const el = document.getElementById('dash-packages-ontheway-bar');
 if (!el) return;
@@ -14820,13 +15261,28 @@ const otwList = allShop.filter(s => s.status === 'ON THE WAY');
 const scList = allShop.filter(s => s.status === 'SAFE CASE');
 if (otwList.length === 0 && scList.length === 0) { el.classList.add('hidden'); el.innerHTML = ''; return; }
 const cards = [];
+const _dashTd = new Date(); _dashTd.setHours(0,0,0,0); const _dashTdMs = _dashTd.getTime();
 if (otwList.length > 0) {
   const tot = otwList.reduce((s, x) => s + (Number(x.total) || 0), 0);
   const plats = [...new Set(otwList.map(x => x.platform).filter(Boolean))].slice(0, 3).join(', ');
+  const otwOrderDays = otwList.map(x => calcDaysSinceYmd(x.date, _dashTdMs)).filter(v => v != null);
+  const otwOldest = otwOrderDays.length ? Math.max(...otwOrderDays) : null;
+  const otwAgePill = otwOldest != null ? `<span class="inline-flex items-center px-1.5 py-0.5 rounded bg-sky-200/80 text-sky-950 text-[9.5px] font-black ml-1">⏳ En eski: ${fmtDaysBadge(otwOldest, 'gün')}</span>` : '';
   cards.push(`<div onclick="openOnTheWayModal('ON THE WAY')" class="rounded-xl p-3.5 flex flex-wrap items-center justify-between gap-2 shadow-sm cursor-pointer hover:shadow-md transition" style="background:linear-gradient(135deg,#eff6ff,#e0f2fe);border:1.5px solid #38bdf8;border-left:5px solid #0284c7;">
 <div>
-<div class="text-xs font-black text-sky-900">📦 ${otwList.length} Paket Yolda • Toplam $${tot.toFixed(2)}</div>
+<div class="text-xs font-black text-sky-900">📦 ${otwList.length} Paket Yolda • Toplam $${tot.toFixed(2)} ${otwAgePill}</div>
 <div class="text-[11px] text-sky-700 mt-0.5">${plats ? plats + ' kargoların' : 'Siparişlerin'} teslimat bekliyor • Takip kodları için dokun.</div>
+${(() => {
+  const cm = {};
+  otwList.forEach(x => { const ck = String(x.code || '').trim().toUpperCase(); if (ck && !(shopPkgMeta && shopPkgMeta[ck] && shopPkgMeta[ck].ungrouped)) cm[ck] = (cm[ck] || 0) + 1; });
+  const multi = Object.keys(cm).filter(k => cm[k] > 1);
+  if (!multi.length) return '';
+  return '<div class="flex flex-wrap gap-1 mt-1.5">' + multi.map(k => {
+    const col = getShopPkgColor(k);
+    const shortK = k.length > 12 ? k.slice(-8) : k;
+    return `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[9px] font-black text-white shadow-sm" style="background:${col.badgeBg};" title="Kod: ${k}">📦 …${shortK} (${cm[k]})</span>`;
+  }).join('') + '</div>';
+})()}
 </div>
 <span class="px-3 py-1.5 rounded-lg text-[11px] font-extrabold text-white shadow" style="background:#0284c7;">🔍 Takip Kodlarını Aç →</span>
 </div>`);
@@ -14834,10 +15290,18 @@ if (otwList.length > 0) {
 if (scList.length > 0) {
   const scTot = scList.reduce((s, x) => s + (Number(x.total) || 0), 0);
   const scPlats = [...new Set(scList.map(x => x.platform).filter(Boolean))].slice(0, 3).join(', ');
+  const scDaysArr = scList.map(x => calcDaysSinceYmd(x.safeCaseDate, _dashTdMs)).filter(v => v != null);
+  const scOldestOrderArr = scList.map(x => calcDaysSinceYmd(x.date, _dashTdMs)).filter(v => v != null);
+  const scLongest = scDaysArr.length ? Math.max(...scDaysArr) : null;
+  const scOrdOldest = scOldestOrderArr.length ? Math.max(...scOldestOrderArr) : null;
+  const scMetaParts = [];
+  if (scOrdOldest != null) scMetaParts.push(`⏳ En eski sipariş: ${fmtDaysBadge(scOrdOldest, 'gün')}`);
+  if (scLongest != null) scMetaParts.push(`🏢 Safe Case'de en uzun: ${fmtDaysBadge(scLongest, 'gün')}`);
+  const scMetaHtml = scMetaParts.length ? `<div class="flex flex-wrap gap-1 mt-1">${scMetaParts.map(t => `<span class="inline-flex items-center px-1.5 py-0.5 rounded bg-amber-200/80 text-amber-950 text-[9.5px] font-black">${t}</span>`).join('')}</div>` : '';
   cards.push(`<div onclick="openOnTheWayModal('SAFE CASE')" class="rounded-xl p-3.5 flex flex-wrap items-center justify-between gap-2 shadow-sm cursor-pointer hover:shadow-md transition" style="background:linear-gradient(135deg,#fffbeb,#fef3c7);border:1.5px solid #fbbf24;border-left:5px solid #d97706;">
 <div>
 <div class="text-xs font-black text-amber-950">🏢 ${scList.length} Paket Safe Case'de • Toplam $${scTot.toFixed(2)}</div>
-<div class="text-[11px] text-amber-800 mt-0.5">${scPlats ? scPlats + ' paketlerin' : 'Siparişlerin'} şirkette bekliyor • Detay ve teslim alma için dokun.</div>
+<div class="text-[11px] text-amber-800 mt-0.5">${scPlats ? scPlats + ' paketlerin' : 'Siparişlerin'} şirkette bekliyor • Detay ve teslim alma için dokun.</div>${scMetaHtml}
 </div>
 <span class="px-3 py-1.5 rounded-lg text-[11px] font-extrabold text-white shadow" style="background:#d97706;">🏢 Safe Case'i Aç →</span>
 </div>`);
@@ -14939,25 +15403,50 @@ body.innerHTML = isSafeCase
   : '<div class="text-center py-6 text-xs text-slate-400 italic">Şu an yolda olan (ON THE WAY) paket bulunmuyor.</div>';
 } else {
 const tdN = new Date(); tdN.setHours(0,0,0,0);
-body.innerHTML = list.map(s => {
+const _otwCodeCounts = {};
+list.forEach(x => { const ck = String(x.code || '').trim().toUpperCase(); if (ck && !(shopPkgMeta && shopPkgMeta[ck] && shopPkgMeta[ck].ungrouped)) _otwCodeCounts[ck] = (_otwCodeCounts[ck] || 0) + 1; });
+const _otwSorted = list.slice().sort((a, b) => {
+  const ca = String(a.code || '').trim().toUpperCase(), cb = String(b.code || '').trim().toUpperCase();
+  const ma = (_otwCodeCounts[ca] || 0) > 1 ? 0 : 1, mb = (_otwCodeCounts[cb] || 0) > 1 ? 0 : 1;
+  if (ma !== mb) return ma - mb;
+  if (ma === 0 && ca !== cb) return ca.localeCompare(cb);
+  return String(a.date || '').localeCompare(String(b.date || ''));
+});
+body.innerHTML = _otwSorted.map(s => {
 const platCol = s.platform === 'AMAZON' ? '#0f172a' : (s.platform === 'ALIEXPRESS' ? '#dc2626' : '#0284c7');
 const trk = (s.track || '').trim();
 const safeTrk = trk.replace(/"/g, '&quot;');
+const _ck = String(s.code || '').trim().toUpperCase();
+const _isPkgGroup = !!(_ck && (_otwCodeCounts[_ck] || 0) > 1);
+const _pCol = _isPkgGroup ? getShopPkgColor(_ck) : null;
+const _cardStyle = _isPkgGroup
+  ? `background:${_pCol.rowBg};border:2px solid ${_pCol.border};border-left:6px solid ${_pCol.border};`
+  : `border-left:4px solid ${isSafeCase ? '#d97706' : '#f59e0b'};`;
+const _pkgBadge = _isPkgGroup
+  ? `<span class="px-1.5 py-0.5 rounded-full text-[8.5px] font-black text-white shrink-0" style="background:${_pCol.badgeBg};" title="Aynı paket kodu: ${_ck}">📦 ${_ck.length > 10 ? '…' + _ck.slice(-6) : _ck} (${_otwCodeCounts[_ck]})</span>`
+  : '';
+const _tdMsModal = tdN.getTime();
+const _ordDays = calcDaysSinceYmd(s.date, _tdMsModal);
+const _ordPill = _ordDays != null ? `<span class="inline-flex items-center px-1.5 py-0.5 rounded bg-sky-100 text-sky-900 border border-sky-200 text-[9px] font-black">⏳ Siparişten beri: ${fmtDaysBadge(_ordDays, 'gün')}</span>` : '';
 let scInfo = '';
+let _scPill = '';
 if (isSafeCase && s.safeCaseDate) {
-  const scN = new Date(s.safeCaseDate + 'T00:00:00');
-  const daysStr = !isNaN(scN) ? ' (' + Math.max(0, Math.round((tdN - scN) / 86400000)) + 'g)' : '';
-  scInfo = ` • 🏢 Safe Case: ${s.safeCaseDate}${daysStr}`;
+  const _scDays = calcDaysSinceYmd(s.safeCaseDate, _tdMsModal);
+  const daysStr = _scDays != null ? ` (${fmtDaysBadge(_scDays, 'gündür orada')})` : '';
+  scInfo = ` • 🏢 Safe Case: ${s.safeCaseDate}`;
+  if (_scDays != null) _scPill = `<span class="inline-flex items-center px-1.5 py-0.5 rounded bg-amber-100 text-amber-950 border border-amber-300 text-[9px] font-black">🏢 Safe Case'de: ${fmtDaysBadge(_scDays, 'gün')}</span>`;
 }
-return `<div class="bg-white border border-slate-200 rounded-xl p-3 shadow-sm" style="border-left:4px solid ${isSafeCase ? '#d97706' : '#f59e0b'};">
+const _agePillsRow = (_ordPill || _scPill) ? `<div class="flex flex-wrap items-center gap-1.5 mb-2">${_ordPill}${_scPill}</div>` : '';
+return `<div class="bg-white border border-slate-200 rounded-xl p-3 shadow-sm" style="${_cardStyle}">
 <div class="flex items-center justify-between gap-2 mb-1">
-<div class="flex items-center gap-1.5 min-w-0">
+<div class="flex items-center gap-1.5 min-w-0 flex-wrap">
 <span class="px-2 py-0.5 rounded-full text-[9px] font-black text-white shrink-0" style="background:${platCol};">${s.platform || 'ONLINE'}</span>
+${_pkgBadge}
 <span class="text-xs font-extrabold text-slate-800 truncate">${s.desc || 'Online Sipariş'}</span>
 </div>
 <span class="text-xs font-black text-slate-900 shrink-0">$${(Number(s.total) || 0).toFixed(2)}</span>
 </div>
-<div class="text-[10px] text-slate-500 mb-2">Sipariş: ${s.date || '-'} • Gemi: ${s.ship || '-'}${scInfo}${s.recipient ? ' • 🎁 ' + s.recipient : ''}</div>
+<div class="text-[10px] text-slate-500 mb-1.5">Sipariş: ${s.date || '-'} • Gemi: ${s.ship || '-'}${scInfo}${s.recipient ? ' • 🎁 ' + s.recipient : ''}</div>${_agePillsRow}
 ${isSafeCase ? (() => {
   const phs = Array.isArray(s.safeCasePhotos) ? s.safeCasePhotos : [];
   const thumbs = phs.map(p => {
@@ -17504,7 +17993,7 @@ renderVaultDocs();
 async function exportVaultBackup() {
 try {
 const docs = await getAllVaultDocs();
-const payload = { version: 'V.11.94', exportedAt: new Date().toISOString(), userProfile, docs };
+const payload = { version: 'V.12.0', exportedAt: new Date().toISOString(), userProfile, docs };
 const blob = new Blob([JSON.stringify(payload)], { type: 'application/json' });
 const url = URL.createObjectURL(blob);
 const a = document.createElement('a');
@@ -17543,13 +18032,13 @@ const routeCount = Array.isArray(knownRoutes) ? knownRoutes.length : 0;
 const portCount = Array.isArray(knownPorts) ? knownPorts.length : 0;
 const favCount = Array.isArray(favTemplates) ? favTemplates.length : 0;
 const todayFmt = fmtTrDateShort(dateToStr(new Date()));
-openFinProPdfModal('FinPro V.11.94 - Kullanım Kılavuzu', `
+openFinProPdfModal('FinPro V.12.0 - Kullanım Kılavuzu', `
 <div class="hero">
 <div>
 <div style="font-size:17px;font-weight:800;">FinPro • Otomatik Kullanım Kılavuzu</div>
 <div style="font-size:10px;color:#bae6fd;margin-top:3px;">Aktif Kurulum: ${catCount} Kategori • ${routeCount} Cruise • ${portCount} Liman • ${favCount} Favori Şablon • Tarih: ${todayFmt}</div>
 </div>
-<div style="background:rgba(16,185,129,0.22);border:1px solid rgba(110,231,183,0.55);padding:4px 10px;border-radius:99px;font-size:10px;font-weight:800;">V.11.94</div>
+<div style="background:rgba(16,185,129,0.22);border:1px solid rgba(110,231,183,0.55);padding:4px 10px;border-radius:99px;font-size:10px;font-weight:800;">V.12.0</div>
 </div>
 <div class="sec">
 <div class="sec-hdr"><span class="sec-title">1. Dashboard &amp; Hızlı Kontrol Merkezi</span><span class="sec-tag">Ana Ekran</span></div>
@@ -21401,7 +21890,7 @@ function executeCustomDashButton(id) {
 function exportThemePackageJson() {
   const pkg = {
     app: 'FinPro',
-    version: 'V.11.94',
+    version: 'V.12.0',
     themeDesignerState,
     svgCustomLibrary
   };
