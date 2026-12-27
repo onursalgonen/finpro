@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="theme-color" content="#0f172a">
-<title>FinPro (V.11.90) - Platin</title>
+<title>FinPro (V.11.91) - Platin</title>
 <link rel="manifest" href="./manifest.json">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -223,7 +223,7 @@ html[data-fp-has-accent="1"] #dash-cal-title-txt .material-icons{color:var(--fp-
 <h1 class="font-bold text-2xl text-white tracking-wide truncate flex items-center">
 <span class="material-icons mr-2 text-blue-500">account_balance_wallet</span>Fin<span class="text-blue-500">Pro</span>
 </h1>
-<p class="text-[10px] text-blue-400 mt-0.5 uppercase tracking-widest font-bold flex items-center">V.11.90 <span class="font-extrabold ml-1" style="color:#fde047;">(Platin • Pt)</span></p>
+<p class="text-[10px] text-blue-400 mt-0.5 uppercase tracking-widest font-bold flex items-center">V.11.91 <span class="font-extrabold ml-1" style="color:#fde047;">(Platin • Pt)</span></p>
 </div>
 <button onclick="toggleSidebar()" class="text-slate-400 hover:text-white p-1 rounded hover:bg-slate-700"><span class="material-icons">menu</span></button>
 </div>
@@ -1900,7 +1900,34 @@ Filtreleri Temizle
 <div id="sh-safecase-photos-preview" class="flex flex-wrap gap-2"></div>
 <p class="text-[9.5px] text-amber-700/80 mt-1">Fotoğraflar otomatik sıkıştırılır. Sipariş <b>DELIVERED</b> olunca tüm fotolar otomatik silinir.</p>
 </div>
-</div><div><label class="block text-xs font-bold text-slate-500 mb-1">Kime Alındı? (Hediye / Kişi)</label><input type="text" id="sh-recipient" list="gift-recipient-datalist" placeholder="Örn: Anne, Baba, Kardeş (isteğe bağlı)" class="w-full border p-2 rounded bg-pink-50/60 border-pink-200 text-xs font-bold"><datalist id="gift-recipient-datalist"></datalist></div><div><label class="block text-xs font-bold text-slate-500 mb-1">Item Description</label><textarea id="sh-desc" rows="2" class="w-full border p-2 rounded bg-slate-50 text-xs"></textarea></div><div><label class="block text-xs font-bold text-slate-500 mb-1">Grand Total ($)</label><input type="number" step="0.01" id="sh-total" class="w-full border p-3 rounded bg-white text-lg font-black text-orange-600 shadow-inner"></div><button onclick="saveShopping()" id="btn-save-shop" class="w-full btn bg-orange-500 hover:bg-orange-600 text-white py-3 shadow-lg">Ekle</button></div></div>
+</div><div><label class="block text-xs font-bold text-slate-500 mb-1">Kime Alındı? (Hediye / Kişi)</label><input type="text" id="sh-recipient" list="gift-recipient-datalist" placeholder="Örn: Anne, Baba, Kardeş (isteğe bağlı)" class="w-full border p-2 rounded bg-pink-50/60 border-pink-200 text-xs font-bold"><datalist id="gift-recipient-datalist"></datalist></div><div><label class="block text-xs font-bold text-slate-500 mb-1">Item Description</label><textarea id="sh-desc" rows="2" class="w-full border p-2 rounded bg-slate-50 text-xs"></textarea></div><div class="p-2.5 rounded-xl bg-orange-50/60 border border-orange-200 space-y-2">
+<div class="flex items-center justify-between gap-2">
+<span class="text-[10px] font-black text-orange-900 uppercase tracking-wider">🧮 Fiyat Kırılımı (Shipping &amp; Tax)</span>
+<button type="button" onclick="calcShopTaxFromTotals()" class="px-2 py-0.5 rounded bg-orange-600 hover:bg-orange-700 text-white text-[9.5px] font-extrabold shadow-sm" title="Subtotal + Shipping ve Grand Total farkından Tax tutarı ve % oranını hesapla">Tax % Hesapla</button>
+</div>
+<div class="grid grid-cols-2 gap-2">
+<div>
+<label class="block text-[10px] font-bold text-slate-600 mb-0.5">Subtotal ($)</label>
+<input type="number" step="0.01" min="0" id="sh-subtotal" oninput="recalcShopPricing('subtotal')" placeholder="42.29" class="w-full border border-orange-200 p-2 rounded bg-white text-xs font-bold text-slate-800">
+</div>
+<div>
+<label class="block text-[10px] font-bold text-slate-600 mb-0.5">Shipping ($)</label>
+<input type="number" step="0.01" min="0" id="sh-shipping" oninput="recalcShopPricing('shipping')" placeholder="0.00" class="w-full border border-orange-200 p-2 rounded bg-white text-xs font-bold text-slate-800">
+</div>
+</div>
+<div class="grid grid-cols-2 gap-2">
+<div>
+<label class="block text-[10px] font-bold text-slate-600 mb-0.5">Tax ($) <span class="text-slate-400 font-semibold">(Manuel)</span></label>
+<input type="number" step="0.01" min="0" id="sh-tax" oninput="recalcShopPricing('tax')" placeholder="2.97" class="w-full border border-orange-200 p-2 rounded bg-white text-xs font-bold text-amber-800">
+</div>
+<div>
+<label class="block text-[10px] font-bold text-slate-600 mb-0.5">Tax (%) <span class="text-slate-400 font-semibold">(Oran)</span></label>
+<input type="number" step="0.01" min="0" id="sh-tax-rate" oninput="recalcShopPricing('taxRate')" placeholder="7.02" class="w-full border border-orange-200 p-2 rounded bg-white text-xs font-bold text-indigo-700">
+</div>
+</div>
+<div id="sh-price-breakdown-info" class="hidden text-[10px] font-bold text-slate-700 bg-white/90 border border-orange-200 rounded-lg px-2 py-1.5"></div>
+</div>
+<div><label class="block text-xs font-bold text-slate-500 mb-1">Grand Total ($)</label><input type="number" step="0.01" id="sh-total" oninput="recalcShopPricing('total')" class="w-full border p-3 rounded bg-white text-lg font-black text-orange-600 shadow-inner"></div><button onclick="saveShopping()" id="btn-save-shop" class="w-full btn bg-orange-500 hover:bg-orange-600 text-white py-3 shadow-lg">Ekle</button></div></div>
 </div>
 </div>
 <div id="entry-calc-modal" style="z-index:9999;" class="hidden fixed inset-0 bg-slate-900/80 flex items-center justify-center backdrop-blur-sm p-4" onclick="if(event.target===this) closeEntryCalc()">
@@ -2690,7 +2717,7 @@ if (Object.keys(mainData).length > 0) zipFiles.push({ name: 'finpro-ana-veri.jso
 if (gsPayload) zipFiles.push({ name: 'finpro-altin-gumus.json', content: JSON.stringify(gsPayload, null, 2) });
 if (bavulPayload) zipFiles.push({ name: 'finpro-bavul.json', content: JSON.stringify(bavulPayload, null, 2) });
 if (vaultPayload) zipFiles.push({ name: 'finpro-evrak-kasasi.json', content: JSON.stringify(vaultPayload, null, 2) });
-zipFiles.push({ name: 'yedek-bilgi.txt', content: `FinPro V.11.90 Yedek Paketi\nTarih: ${new Date().toISOString()}\nModuller: ${[...selected].join(', ')}\n` });
+zipFiles.push({ name: 'yedek-bilgi.txt', content: `FinPro V.11.91 Yedek Paketi\nTarih: ${new Date().toISOString()}\nModuller: ${[...selected].join(', ')}\n` });
 const blob = buildFinProZip(zipFiles);
 const fileName = `finpro-yedek-${todayStr}.zip`;
 closeBackupExportModal();
@@ -2801,7 +2828,7 @@ return;
 }
 try {
 const wb = new ExcelJS.Workbook();
-wb.creator = 'FinPro V.11.90 Master';
+wb.creator = 'FinPro V.11.91 Master';
 wb.created = new Date();
 const headerFont = { bold: true, color: { argb: 'FFFFFFFF' } };
 const usdFmt = '"$"#,##0.00';
@@ -2811,7 +2838,7 @@ const wsDash = wb.addWorksheet('Dashboard');
 wsDash.columns = [{ width: 4 }, { width: 34 }, { width: 24 }, { width: 26 }];
 wsDash.mergeCells('B2:D2');
 const titleCell = wsDash.getCell('B2');
-titleCell.value = 'FINPRO V.11.90 - MASTER FİNANSAL RAPOR';
+titleCell.value = 'FINPRO V.11.91 - MASTER FİNANSAL RAPOR';
 titleCell.font = { size: 15, bold: true, color: { argb: 'FFFFFFFF' } };
 titleCell.fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: 'FF0F172A' } };
 titleCell.alignment = { vertical: 'middle', horizontal: 'center' };
@@ -3058,7 +3085,7 @@ const fileName = `FinPro_V11.5_Master_Export_${dateToStr(new Date())}.xlsx`;
 if (navigator.canShare) {
 const file = new File([blob], fileName, { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' });
 if (navigator.canShare({ files: [file] })) {
-try { await navigator.share({ files: [file], title: 'FinPro V.11.90 Gelişmiş Excel Raporu' }); setTimeout(restoreBtn, 400); return; } catch (e) {}
+try { await navigator.share({ files: [file], title: 'FinPro V.11.91 Gelişmiş Excel Raporu' }); setTimeout(restoreBtn, 400); return; } catch (e) {}
 }
 }
 const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = fileName;
@@ -5349,6 +5376,110 @@ function onShopStatusSelectChange() {
   }
 }
 
+function getShopPricingInputs() {
+  const parseOpt = (id) => {
+    const el = document.getElementById(id);
+    if (!el || String(el.value).trim() === '') return null;
+    const n = parseFloat(el.value);
+    return isNaN(n) ? null : n;
+  };
+  return {
+    subtotal: parseOpt('sh-subtotal'),
+    shipping: parseOpt('sh-shipping'),
+    tax: parseOpt('sh-tax'),
+    taxRate: parseOpt('sh-tax-rate'),
+    total: parseOpt('sh-total')
+  };
+}
+function updateShopBreakdownInfo(sub, ship, tax, rate, total) {
+  const box = document.getElementById('sh-price-breakdown-info');
+  if (!box) return;
+  if (sub === null && ship === null && tax === null) {
+    box.classList.add('hidden');
+    box.textContent = '';
+    return;
+  }
+  const s = sub || 0, sh = ship || 0, t = tax || 0;
+  const g = total !== null ? total : (s + sh + t);
+  const rTxt = (rate !== null && !isNaN(rate)) ? ` (%${Number(rate).toFixed(2)})` : '';
+  box.classList.remove('hidden');
+  box.innerHTML = `Ara: <b>$${s.toFixed(2)}</b> + Kargo: <b>$${sh.toFixed(2)}</b> + Tax: <b class="text-amber-700">$${t.toFixed(2)}${rTxt}</b> = <b class="text-orange-600">$${g.toFixed(2)}</b>`;
+}
+function recalcShopPricing(src) {
+  const subEl = document.getElementById('sh-subtotal');
+  const shipEl = document.getElementById('sh-shipping');
+  const taxEl = document.getElementById('sh-tax');
+  const rateEl = document.getElementById('sh-tax-rate');
+  const totEl = document.getElementById('sh-total');
+  if (!totEl) return;
+
+  const p = getShopPricingInputs();
+  let sub = p.subtotal, ship = p.shipping, tax = p.tax, rate = p.taxRate, total = p.total;
+  const round2 = (v) => Math.round(v * 100) / 100;
+
+  if (src === 'taxRate') {
+    if (sub !== null && rate !== null && rate >= 0) {
+      tax = round2(sub * (rate / 100));
+      if (taxEl) taxEl.value = tax.toFixed(2);
+      total = round2(sub + (ship || 0) + tax);
+      totEl.value = total.toFixed(2);
+    }
+  } else if (src === 'tax') {
+    if (sub !== null && sub > 0 && tax !== null && tax >= 0) {
+      rate = round2((tax / sub) * 100);
+      if (rateEl) rateEl.value = rate.toFixed(2);
+    }
+    if (sub !== null || ship !== null || tax !== null) {
+      total = round2((sub || 0) + (ship || 0) + (tax || 0));
+      totEl.value = total.toFixed(2);
+    }
+  } else if (src === 'subtotal' || src === 'shipping') {
+    if (sub !== null) {
+      if (tax === null && rate !== null && rate >= 0) {
+        tax = round2(sub * (rate / 100));
+        if (taxEl) taxEl.value = tax.toFixed(2);
+      } else if (tax !== null && sub > 0 && src === 'subtotal') {
+        rate = round2((tax / sub) * 100);
+        if (rateEl) rateEl.value = rate.toFixed(2);
+      }
+      total = round2(sub + (ship || 0) + (tax || 0));
+      totEl.value = total.toFixed(2);
+    } else if (ship !== null || tax !== null) {
+      total = round2((sub || 0) + (ship || 0) + (tax || 0));
+      totEl.value = total.toFixed(2);
+    }
+  } else if (src === 'total') {
+    if (sub !== null && total !== null && total >= 0) {
+      const diffTax = round2(total - sub - (ship || 0));
+      if (diffTax >= 0) {
+        tax = diffTax;
+        if (taxEl) taxEl.value = tax.toFixed(2);
+        rate = sub > 0 ? round2((tax / sub) * 100) : 0;
+        if (rateEl) rateEl.value = rate.toFixed(2);
+      }
+    }
+  }
+  updateShopBreakdownInfo(sub, ship, tax, rate, total);
+}
+function calcShopTaxFromTotals() {
+  const p = getShopPricingInputs();
+  const sub = p.subtotal;
+  const ship = p.shipping || 0;
+  const total = p.total;
+  if (sub === null || sub <= 0 || total === null) {
+    return alert('Tax % hesaplamak için önce Subtotal ($) ve Grand Total ($) tutarlarını girin.');
+  }
+  const tax = Math.round((total - sub - ship) * 100) / 100;
+  if (tax < 0) {
+    return alert('Grand Total, Subtotal + Shipping toplamından küçük olamaz.');
+  }
+  const rate = Math.round((tax / sub) * 10000) / 100;
+  const taxEl = document.getElementById('sh-tax');
+  const rateEl = document.getElementById('sh-tax-rate');
+  if (taxEl) taxEl.value = tax.toFixed(2);
+  if (rateEl) rateEl.value = rate.toFixed(2);
+  updateShopBreakdownInfo(sub, p.shipping, tax, rate, total);
+}
 function saveShopping() {
   const date = document.getElementById('sh-date').value;
   const platform = document.getElementById('sh-platform').value;
@@ -5358,7 +5489,12 @@ function saveShopping() {
   const status = document.getElementById('sh-status').value;
   const recipient = (document.getElementById('sh-recipient')?.value || '').trim();
   const desc = document.getElementById('sh-desc').value.trim();
+  const _sp = getShopPricingInputs();
   const total = parseFloat(document.getElementById('sh-total').value);
+  const subtotal = _sp.subtotal;
+  const shipping = _sp.shipping;
+  const tax = _sp.tax;
+  const taxRate = _sp.taxRate;
   const ship = safakData.isActive ? safakData.name : (document.getElementById('sh-ship').value.trim().toUpperCase() || 'INVALID');
   const linkedTxnIdEl = document.getElementById('linked_txn_id');
   const linkedTxnId = linkedTxnIdEl ? linkedTxnIdEl.value : '';
@@ -5384,7 +5520,7 @@ function saveShopping() {
           showFinProUndoToast(`Teslim edildi: ${deletedCnt} Safe Case fotosu otomatik silindi`, () => {});
         }
       }
-      shoppingRecords[idx] = { ...oldRec, id: editShopId, date, platform, ship, code, track, count, status, desc, total, linkedTxnId: newLink, recipient, safeCaseDate, safeCasePhotos };
+      shoppingRecords[idx] = { ...oldRec, id: editShopId, date, platform, ship, code, track, count, status, desc, total, subtotal, shipping, tax, taxRate, linkedTxnId: newLink, recipient, safeCaseDate, safeCasePhotos };
       targetShopId = editShopId;
       if ((status === 'OUT' || status === 'CANCELLED') && !(oldRec.refundedAmount > 0) && total > 0) shouldAskRefund = true;
       if(oldLink && String(oldLink) !== String(newLink)) { const ro = records.find(x => String(x.id) === String(oldLink)); if(ro) ro.shopLinked = shoppingRecords.some(x => String(x.linkedTxnId) === String(oldLink)); }
@@ -5395,13 +5531,13 @@ function saveShopping() {
     const newId = Date.now();
     const safeCaseDate = scInputVal || (status === 'SAFE CASE' ? todayIso : '');
     const safeCasePhotos = status === 'DELIVERED' ? [] : (Array.isArray(_draftSafeCasePhotos) ? _draftSafeCasePhotos.slice() : []);
-    shoppingRecords.push({ id: newId, date, platform, ship, code, track, count, status, desc, total, linkedTxnId: linkedTxnId || null, recipient, safeCaseDate, safeCasePhotos });
+    shoppingRecords.push({ id: newId, date, platform, ship, code, track, count, status, desc, total, subtotal, shipping, tax, taxRate, linkedTxnId: linkedTxnId || null, recipient, safeCaseDate, safeCasePhotos });
     targetShopId = newId;
     if ((status === 'OUT' || status === 'CANCELLED') && total > 0) shouldAskRefund = true;
     if(linkedTxnId) { const r = records.find(x => String(x.id) === String(linkedTxnId)); if(r) r.shopLinked = true; }
     if(document.getElementById('sh-recipient')) document.getElementById('sh-recipient').value = ''; if(document.getElementById('sh-safecase-date')) document.getElementById('sh-safecase-date').value = ''; if(document.getElementById('sh-safecase-wrap')) document.getElementById('sh-safecase-wrap').classList.add('hidden');
     document.getElementById('sh-desc').value = '';
-    document.getElementById('sh-total').value = '';
+    document.getElementById('sh-total').value = ''; ['sh-subtotal','sh-shipping','sh-tax','sh-tax-rate'].forEach(i => { const e = document.getElementById(i); if (e) e.value = ''; }); updateShopBreakdownInfo(null,null,null,null,null);
     if(document.getElementById('sh-safecase-date')) document.getElementById('sh-safecase-date').value = '';
     if(document.getElementById('sh-safecase-wrap')) document.getElementById('sh-safecase-wrap').classList.add('hidden');
     if(linkedTxnIdEl) linkedTxnIdEl.value = '';
@@ -5413,7 +5549,7 @@ function saveShopping() {
   refreshAllViews();
   const _sm = document.getElementById('shop-modal'); if(_sm) _sm.classList.add('hidden');
   if (shouldAskRefund && targetShopId) setTimeout(() => openShopRefundModal(targetShopId), 120);
-} function editShop(id) { const _sm2 = document.getElementById('shop-modal'); if(_sm2) _sm2.classList.remove('hidden'); const s = shoppingRecords.find(x => x.id === id); if(!s) return; editShopId = s.id; document.getElementById('sh-date').value = s.date; document.getElementById('sh-platform').value = s.platform; if(!safakData.isActive) document.getElementById('sh-ship').value = s.ship || ''; document.getElementById('sh-code').value = s.code; document.getElementById('sh-track').value = s.track; document.getElementById('sh-count').value = s.count; document.getElementById('sh-status').value = s.status; if(document.getElementById('sh-safecase-date')) document.getElementById('sh-safecase-date').value = s.safeCaseDate || ''; _draftSafeCasePhotos = Array.isArray(s.safeCasePhotos) ? s.safeCasePhotos.slice() : []; onShopStatusSelectChange(); if(document.getElementById('sh-recipient')) document.getElementById('sh-recipient').value = s.recipient || ''; document.getElementById('sh-desc').value = s.desc; document.getElementById('sh-total').value = s.total; const linkIdEl3 = document.getElementById('sh-link-id'); if(linkIdEl3) linkIdEl3.value = s.linkedTxnId || ''; const linkedEl3 = document.getElementById('linked_txn_id'); if(linkedEl3) linkedEl3.value = s.linkedTxnId || ''; const linkStatusEl3 = document.getElementById('sh-link-status'); if(linkStatusEl3) { if(s.linkedTxnId) { const r3 = records.find(x => String(x.id) === String(s.linkedTxnId)); linkStatusEl3.innerHTML = r3 ? `<span class="text-emerald-600">✓ Eşleşti: ${r3.categoryName||'-'} • ${r3.date||'-'} • $${(r3.value||0).toFixed(2)}</span>` : '<span class="text-amber-600">Bağlı ID bulundu ama kaynak kayıt silinmiş.</span>'; } else { linkStatusEl3.innerText = ''; } } document.getElementById('shop-form-title').innerHTML = `<span class="material-icons mr-2 text-yellow-500">edit</span> Sipariş Düzenle`; document.getElementById('btn-save-shop').innerText = "Güncelle"; document.getElementById('btn-cancel-shop-edit').classList.remove('hidden'); } function cancelShopEdit(skipModalClose = false) { editShopId = null; document.getElementById('sh-date').valueAsDate = new Date(); document.getElementById('sh-code').value = ''; document.getElementById('sh-track').value = ''; document.getElementById('sh-count').value = '1'; if(document.getElementById('sh-safecase-date')) document.getElementById('sh-safecase-date').value = ''; _draftSafeCasePhotos = []; renderDraftSafeCasePhotos(); if(document.getElementById('sh-recipient')) document.getElementById('sh-recipient').value = ''; document.getElementById('sh-desc').value = ''; document.getElementById('sh-total').value = ''; const linkedEl = document.getElementById('linked_txn_id'); if(linkedEl) linkedEl.value = ''; const linkIdEl2 = document.getElementById('sh-link-id'); if(linkIdEl2) linkIdEl2.value = ''; const linkStatusEl2 = document.getElementById('sh-link-status'); if(linkStatusEl2) linkStatusEl2.innerText = ''; if(!safakData.isActive) document.getElementById('sh-ship').value = ''; document.getElementById('shop-form-title').innerHTML = `<span class="material-icons mr-2 text-orange-500">add_shopping_cart</span> Sipariş Ekle`; document.getElementById('btn-save-shop').innerText = "Ekle"; document.getElementById('btn-cancel-shop-edit').classList.add('hidden'); if(!skipModalClose) { const _sm3 = document.getElementById('shop-modal'); if(_sm3) _sm3.classList.add('hidden'); } } function deleteShop(id) { if(confirm('Silinsin mi?')) { const s = shoppingRecords.find(x => x.id === id); shoppingRecords = shoppingRecords.filter(x => x.id !== id); if(s && s.linkedTxnId) { const r = records.find(x => String(x.id) === String(s.linkedTxnId)); if(r) r.shopLinked = shoppingRecords.some(x => String(x.linkedTxnId) === String(s.linkedTxnId)); } syncLinkedSubCategories(); saveData(); refreshAllViews(); } }
+} function editShop(id) { const _sm2 = document.getElementById('shop-modal'); if(_sm2) _sm2.classList.remove('hidden'); const s = shoppingRecords.find(x => x.id === id); if(!s) return; editShopId = s.id; document.getElementById('sh-date').value = s.date; document.getElementById('sh-platform').value = s.platform; if(!safakData.isActive) document.getElementById('sh-ship').value = s.ship || ''; document.getElementById('sh-code').value = s.code; document.getElementById('sh-track').value = s.track; document.getElementById('sh-count').value = s.count; document.getElementById('sh-status').value = s.status; if(document.getElementById('sh-safecase-date')) document.getElementById('sh-safecase-date').value = s.safeCaseDate || ''; _draftSafeCasePhotos = Array.isArray(s.safeCasePhotos) ? s.safeCasePhotos.slice() : []; onShopStatusSelectChange(); if(document.getElementById('sh-recipient')) document.getElementById('sh-recipient').value = s.recipient || ''; document.getElementById('sh-desc').value = s.desc; document.getElementById('sh-total').value = s.total; if(document.getElementById('sh-subtotal')) document.getElementById('sh-subtotal').value = s.subtotal != null ? s.subtotal : ''; if(document.getElementById('sh-shipping')) document.getElementById('sh-shipping').value = s.shipping != null ? s.shipping : ''; if(document.getElementById('sh-tax')) document.getElementById('sh-tax').value = s.tax != null ? s.tax : ''; if(document.getElementById('sh-tax-rate')) document.getElementById('sh-tax-rate').value = s.taxRate != null ? s.taxRate : ''; updateShopBreakdownInfo(s.subtotal != null ? Number(s.subtotal) : null, s.shipping != null ? Number(s.shipping) : null, s.tax != null ? Number(s.tax) : null, s.taxRate != null ? Number(s.taxRate) : null, Number(s.total) || 0); const linkIdEl3 = document.getElementById('sh-link-id'); if(linkIdEl3) linkIdEl3.value = s.linkedTxnId || ''; const linkedEl3 = document.getElementById('linked_txn_id'); if(linkedEl3) linkedEl3.value = s.linkedTxnId || ''; const linkStatusEl3 = document.getElementById('sh-link-status'); if(linkStatusEl3) { if(s.linkedTxnId) { const r3 = records.find(x => String(x.id) === String(s.linkedTxnId)); linkStatusEl3.innerHTML = r3 ? `<span class="text-emerald-600">✓ Eşleşti: ${r3.categoryName||'-'} • ${r3.date||'-'} • $${(r3.value||0).toFixed(2)}</span>` : '<span class="text-amber-600">Bağlı ID bulundu ama kaynak kayıt silinmiş.</span>'; } else { linkStatusEl3.innerText = ''; } } document.getElementById('shop-form-title').innerHTML = `<span class="material-icons mr-2 text-yellow-500">edit</span> Sipariş Düzenle`; document.getElementById('btn-save-shop').innerText = "Güncelle"; document.getElementById('btn-cancel-shop-edit').classList.remove('hidden'); } function cancelShopEdit(skipModalClose = false) { editShopId = null; document.getElementById('sh-date').valueAsDate = new Date(); document.getElementById('sh-code').value = ''; document.getElementById('sh-track').value = ''; document.getElementById('sh-count').value = '1'; if(document.getElementById('sh-safecase-date')) document.getElementById('sh-safecase-date').value = ''; _draftSafeCasePhotos = []; renderDraftSafeCasePhotos(); if(document.getElementById('sh-recipient')) document.getElementById('sh-recipient').value = ''; document.getElementById('sh-desc').value = ''; document.getElementById('sh-total').value = ''; ['sh-subtotal','sh-shipping','sh-tax','sh-tax-rate'].forEach(i => { const e = document.getElementById(i); if (e) e.value = ''; }); updateShopBreakdownInfo(null,null,null,null,null); const linkedEl = document.getElementById('linked_txn_id'); if(linkedEl) linkedEl.value = ''; const linkIdEl2 = document.getElementById('sh-link-id'); if(linkIdEl2) linkIdEl2.value = ''; const linkStatusEl2 = document.getElementById('sh-link-status'); if(linkStatusEl2) linkStatusEl2.innerText = ''; if(!safakData.isActive) document.getElementById('sh-ship').value = ''; document.getElementById('shop-form-title').innerHTML = `<span class="material-icons mr-2 text-orange-500">add_shopping_cart</span> Sipariş Ekle`; document.getElementById('btn-save-shop').innerText = "Ekle"; document.getElementById('btn-cancel-shop-edit').classList.add('hidden'); if(!skipModalClose) { const _sm3 = document.getElementById('shop-modal'); if(_sm3) _sm3.classList.add('hidden'); } } function deleteShop(id) { if(confirm('Silinsin mi?')) { const s = shoppingRecords.find(x => x.id === id); shoppingRecords = shoppingRecords.filter(x => x.id !== id); if(s && s.linkedTxnId) { const r = records.find(x => String(x.id) === String(s.linkedTxnId)); if(r) r.shopLinked = shoppingRecords.some(x => String(x.linkedTxnId) === String(s.linkedTxnId)); } syncLinkedSubCategories(); saveData(); refreshAllViews(); } }
 function sendShopToBavul(shopId) {
 const s = shoppingRecords.find(x => x.id === shopId);
 if (!s) return;
@@ -5655,9 +5791,14 @@ if (s.safeCaseDate) {
   const _scPhotoPill = _scPhotoCnt > 0 ? ` <button type="button" onclick="openOnTheWayModal('SAFE CASE')" class="ml-1 inline-block px-1 py-0.5 rounded bg-amber-200/80 text-amber-950 font-black text-[8px]">📷 ${_scPhotoCnt}</button>` : '';
   safeCaseBadgeHtml = `<div class="mt-0.5"><span class="inline-block px-1 py-0.5 rounded bg-amber-50 text-amber-800 border border-amber-200 text-[8.5px] font-bold normal-case">🏢 ${s.safeCaseDate}${scDaysStr}</span>${_scPhotoPill}</div>`;
 }
-const totalCellHtml = refAmt > 0
+const _bdParts = [];
+if (s.subtotal != null && !isNaN(Number(s.subtotal))) _bdParts.push(`Ara $${Number(s.subtotal).toFixed(2)}`);
+if (s.shipping != null && Number(s.shipping) > 0) _bdParts.push(`Kargo $${Number(s.shipping).toFixed(2)}`);
+if (s.tax != null && Number(s.tax) > 0) _bdParts.push(`Tax $${Number(s.tax).toFixed(2)}${s.taxRate != null ? ' (%' + Number(s.taxRate).toFixed(2) + ')' : ''}`);
+const _bdSubHtml = _bdParts.length ? `<div class="text-[8px] font-semibold text-slate-400 leading-tight mt-0.5 whitespace-nowrap">${_bdParts.join(' • ')}</div>` : '';
+const totalCellHtml = (refAmt > 0
   ? `<span class="line-through text-slate-400 text-[10px] mr-1">$${val.toFixed(2)}</span><b class="text-emerald-700">$${Math.max(0, val - refAmt).toFixed(2)}</b>`
-  : `$${val.toFixed(2)}`;
+  : `$${val.toFixed(2)}`) + _bdSubHtml;
 const quickRefundBtn = ((s.status === 'OUT' || s.status === 'CANCELLED') && refAmt <= 0 && val > 0)
   ? `<button onclick="openShopRefundModal(${s.id})" class="text-emerald-600 mx-1" title="Dönen Ücreti Hesaba Yatır"><span class="material-icons text-[14px]">currency_exchange</span></button>`
   : '';
@@ -10321,9 +10462,21 @@ const m = String(v || '').match(/V\.(\d+)/i);
 const maj = m ? parseInt(m[1], 10) : 11;
 return FINPRO_MAJOR_ELEMENTS[maj] || FINPRO_MAJOR_ELEMENTS[11];
 }
-const FINPRO_CURRENT_VER = 'V.11.90';
+const FINPRO_CURRENT_VER = 'V.11.91';
 const DB_LAST_SEEN_VER = 'finApp_LastSeenVersion';
 const FINPRO_CHANGELOG = [
+{
+ver: 'V.11.91',
+title: 'Online Alışveriş Shipping & Tax Hesaplayıcı',
+newFeatures: [
+'<b>🧮 Fiyat Kırılımı (Shipping &amp; Tax):</b> Sipariş ekleme/düzenleme penceresine <i>Subtotal ($)</i>, <i>Shipping ($)</i>, manuel <i>Tax ($)</i> ve <i>Tax (%)</i> alanları eklendi.',
+'<b>Tax % Hesaplayıcı:</b> Subtotal + Shipping ve Grand Total girildiğinde aradaki farktan otomatik <b>Tax ($)</b> ve <b>Tax (%)</b> hesaplanır; dilersen yüzde oranını veya dolar tutarını elle girip Grand Total\'i otomatik güncelleyebilirsin.'
+],
+design: [
+'<b>Tablo Kırılımı:</b> Online Alışveriş tablosundaki <i>Total</i> sütununda ara toplam, kargo ve vergi detayı kompakt alt satır olarak gösterilir.'
+],
+fixes: []
+},
 {
 ver: 'V.11.90',
 title: 'Yeni Ne Eklendi Sürüm Sıralaması & Değişiklik Günlüğü',
@@ -10932,9 +11085,9 @@ if (toast) toast.classList.remove('hidden');
 <div class="px-5 py-4 text-white flex items-center justify-between shrink-0" style="background:linear-gradient(135deg,#0f172a 0%,#0369a1 55%,#0f766e 100%);">
 <div>
 <div class="text-[10px] font-extrabold uppercase tracking-wider text-sky-200">Güncelleme Tamamlandı</div>
-<h3 id="wn-modal-title" class="text-base font-black mt-0.5">🚀 FinPro V.11.90 (Platin) Yayında!</h3>
+<h3 id="wn-modal-title" class="text-base font-black mt-0.5">🚀 FinPro V.11.91 (Platin) Yayında!</h3>
 </div>
-<span id="wn-modal-ver" class="px-2.5 py-1 rounded-full text-[11px] font-black" style="background:rgba(255,255,255,0.18);">V.11.90</span>
+<span id="wn-modal-ver" class="px-2.5 py-1 rounded-full text-[11px] font-black" style="background:rgba(255,255,255,0.18);">V.11.91</span>
 </div>
 <div id="wn-modal-body" class="p-4 sm:p-5 overflow-y-auto space-y-3"></div>
 <div class="px-5 py-3 bg-slate-50 border-t border-slate-200 flex items-center justify-between shrink-0">
@@ -14236,7 +14389,7 @@ async function exportPortManningJson() {
     const norm = normalizePortManningState(portManningState);
     const payload = {
       type: 'finpro-port-manning',
-      version: typeof FINPRO_CURRENT_VER !== 'undefined' ? FINPRO_CURRENT_VER : 'V.11.90',
+      version: typeof FINPRO_CURRENT_VER !== 'undefined' ? FINPRO_CURRENT_VER : 'V.11.91',
       exportedAt: new Date().toISOString(),
       portManningState: {
         ...norm,
@@ -17068,7 +17221,7 @@ renderVaultDocs();
 async function exportVaultBackup() {
 try {
 const docs = await getAllVaultDocs();
-const payload = { version: 'V.11.90', exportedAt: new Date().toISOString(), userProfile, docs };
+const payload = { version: 'V.11.91', exportedAt: new Date().toISOString(), userProfile, docs };
 const blob = new Blob([JSON.stringify(payload)], { type: 'application/json' });
 const url = URL.createObjectURL(blob);
 const a = document.createElement('a');
@@ -17107,13 +17260,13 @@ const routeCount = Array.isArray(knownRoutes) ? knownRoutes.length : 0;
 const portCount = Array.isArray(knownPorts) ? knownPorts.length : 0;
 const favCount = Array.isArray(favTemplates) ? favTemplates.length : 0;
 const todayFmt = fmtTrDateShort(dateToStr(new Date()));
-openFinProPdfModal('FinPro V.11.90 - Kullanım Kılavuzu', `
+openFinProPdfModal('FinPro V.11.91 - Kullanım Kılavuzu', `
 <div class="hero">
 <div>
 <div style="font-size:17px;font-weight:800;">FinPro • Otomatik Kullanım Kılavuzu</div>
 <div style="font-size:10px;color:#bae6fd;margin-top:3px;">Aktif Kurulum: ${catCount} Kategori • ${routeCount} Cruise • ${portCount} Liman • ${favCount} Favori Şablon • Tarih: ${todayFmt}</div>
 </div>
-<div style="background:rgba(16,185,129,0.22);border:1px solid rgba(110,231,183,0.55);padding:4px 10px;border-radius:99px;font-size:10px;font-weight:800;">V.11.90</div>
+<div style="background:rgba(16,185,129,0.22);border:1px solid rgba(110,231,183,0.55);padding:4px 10px;border-radius:99px;font-size:10px;font-weight:800;">V.11.91</div>
 </div>
 <div class="sec">
 <div class="sec-hdr"><span class="sec-title">1. Dashboard &amp; Hızlı Kontrol Merkezi</span><span class="sec-tag">Ana Ekran</span></div>
@@ -20965,7 +21118,7 @@ function executeCustomDashButton(id) {
 function exportThemePackageJson() {
   const pkg = {
     app: 'FinPro',
-    version: 'V.11.90',
+    version: 'V.11.91',
     themeDesignerState,
     svgCustomLibrary
   };
