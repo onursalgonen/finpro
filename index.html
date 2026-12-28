@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="theme-color" content="#0f172a">
-<title>FinPro (V.12.0) - Titanyum</title>
+<title>FinPro (V.12.1) - Titanyum</title>
 <link rel="manifest" href="./manifest.json">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -223,7 +223,7 @@ html[data-fp-has-accent="1"] #dash-cal-title-txt .material-icons{color:var(--fp-
 <h1 class="font-bold text-2xl text-white tracking-wide truncate flex items-center">
 <span class="material-icons mr-2 text-blue-500">account_balance_wallet</span>Fin<span class="text-blue-500">Pro</span>
 </h1>
-<p class="text-[10px] text-blue-400 mt-0.5 uppercase tracking-widest font-bold flex items-center">V.12.0 <span class="font-extrabold ml-1" style="color:#fde047;">(Titanyum • Ti)</span></p>
+<p class="text-[10px] text-blue-400 mt-0.5 uppercase tracking-widest font-bold flex items-center">V.12.1 <span class="font-extrabold ml-1" style="color:#fde047;">(Titanyum • Ti)</span></p>
 </div>
 <button onclick="toggleSidebar()" class="text-slate-400 hover:text-white p-1 rounded hover:bg-slate-700"><span class="material-icons">menu</span></button>
 </div>
@@ -2728,7 +2728,7 @@ if (Object.keys(mainData).length > 0) zipFiles.push({ name: 'finpro-ana-veri.jso
 if (gsPayload) zipFiles.push({ name: 'finpro-altin-gumus.json', content: JSON.stringify(gsPayload, null, 2) });
 if (bavulPayload) zipFiles.push({ name: 'finpro-bavul.json', content: JSON.stringify(bavulPayload, null, 2) });
 if (vaultPayload) zipFiles.push({ name: 'finpro-evrak-kasasi.json', content: JSON.stringify(vaultPayload, null, 2) });
-zipFiles.push({ name: 'yedek-bilgi.txt', content: `FinPro V.12.0 Yedek Paketi\nTarih: ${new Date().toISOString()}\nModuller: ${[...selected].join(', ')}\n` });
+zipFiles.push({ name: 'yedek-bilgi.txt', content: `FinPro V.12.1 Yedek Paketi\nTarih: ${new Date().toISOString()}\nModuller: ${[...selected].join(', ')}\n` });
 const blob = buildFinProZip(zipFiles);
 const fileName = `finpro-yedek-${todayStr}.zip`;
 closeBackupExportModal();
@@ -2839,7 +2839,7 @@ return;
 }
 try {
 const wb = new ExcelJS.Workbook();
-wb.creator = 'FinPro V.12.0 Master';
+wb.creator = 'FinPro V.12.1 Master';
 wb.created = new Date();
 const headerFont = { bold: true, color: { argb: 'FFFFFFFF' } };
 const usdFmt = '"$"#,##0.00';
@@ -2849,7 +2849,7 @@ const wsDash = wb.addWorksheet('Dashboard');
 wsDash.columns = [{ width: 4 }, { width: 34 }, { width: 24 }, { width: 26 }];
 wsDash.mergeCells('B2:D2');
 const titleCell = wsDash.getCell('B2');
-titleCell.value = 'FINPRO V.12.0 - MASTER FİNANSAL RAPOR';
+titleCell.value = 'FINPRO V.12.1 - MASTER FİNANSAL RAPOR';
 titleCell.font = { size: 15, bold: true, color: { argb: 'FFFFFFFF' } };
 titleCell.fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: 'FF0F172A' } };
 titleCell.alignment = { vertical: 'middle', horizontal: 'center' };
@@ -3096,7 +3096,7 @@ const fileName = `FinPro_V11.5_Master_Export_${dateToStr(new Date())}.xlsx`;
 if (navigator.canShare) {
 const file = new File([blob], fileName, { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' });
 if (navigator.canShare({ files: [file] })) {
-try { await navigator.share({ files: [file], title: 'FinPro V.12.0 Gelişmiş Excel Raporu' }); setTimeout(restoreBtn, 400); return; } catch (e) {}
+try { await navigator.share({ files: [file], title: 'FinPro V.12.1 Gelişmiş Excel Raporu' }); setTimeout(restoreBtn, 400); return; } catch (e) {}
 }
 }
 const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = fileName;
@@ -5873,7 +5873,7 @@ const totalCellHtml = (refAmt > 0
 const quickRefundBtn = ((s.status === 'OUT' || s.status === 'CANCELLED') && refAmt <= 0 && val > 0)
   ? `<button onclick="openShopRefundModal(${s.id})" class="text-emerald-600 mx-1" title="Dönen Ücreti Hesaba Yatır"><span class="material-icons text-[14px]">currency_exchange</span></button>`
   : '';
-_shRows.push(`<tr${_isMultiPkg ? ` style="background:${_pkgColRow.rowBg};border-left:4px solid ${_pkgColRow.border};border-right:4px solid ${_pkgColRow.border};${_isLastInPkg ? 'border-bottom:2.5px solid ' + _pkgColRow.border + ';' : ''}"` : ''}><td class="text-slate-400 font-bold">${s._origNo}</td><td>${s.date||'-'}${_orderAgeHtml}</td><td class="text-[10px] font-bold text-indigo-500">${s.ship||'-'}</td><td class="${platformColor} font-bold text-[10px]">${s.platform||'-'}</td><td class="text-[10px]">${s.code||'-'}</td><td class="text-[10px]">${(() => {
+_shRows.push(`<tr${_isMultiPkg ? ` style="background:${_pkgColRow.rowBg};border-left:4px solid ${_pkgColRow.border};border-right:4px solid ${_pkgColRow.border};${_isLastInPkg ? 'border-bottom:2.5px solid ' + _pkgColRow.border + ';' : ''}"` : ''}><td class="text-slate-400 font-bold">${s._origNo}</td><td>${s.date||'-'}${_orderAgeHtml}</td><td class="text-[10px] font-bold text-indigo-500">${s.ship||'-'}</td><td class="text-[10px] font-bold">${renderShopPlatformBadgeHtml(s.platform, 15)}</td><td class="text-[10px]">${s.code||'-'}</td><td class="text-[10px]">${(() => {
   const ci = s.track ? detectCarrierInfo(s.track, s.platform) : null;
   if (!ci) return '-';
   const safeT = String(s.track).replace(/"/g, '&quot;');
@@ -10613,9 +10613,20 @@ const m = String(v || '').match(/V\.(\d+)/i);
 const maj = m ? parseInt(m[1], 10) : 11;
 return FINPRO_MAJOR_ELEMENTS[maj] || FINPRO_MAJOR_ELEMENTS[11];
 }
-const FINPRO_CURRENT_VER = 'V.12.0';
+const FINPRO_CURRENT_VER = 'V.12.1';
 const DB_LAST_SEEN_VER = 'finApp_LastSeenVersion';
 const FINPRO_CHANGELOG = [
+{
+ver: 'V.12.1',
+title: 'Alışveriş Marka SVG Logoları (Amazon, Hepsiburada, AliExpress)',
+newFeatures: [
+'<b>🏷️ SVG Kütüphanesi Öncelikli Marka Logoları:</b> <code>getShopPlatformSvgHtml()</code> ve <code>renderShopPlatformBadgeHtml()</code> eklendi. SVG Kütüphanende (<code>svgCustomLibrary</code>) kayıtlı <b>Amazon</b>, <b>Hepsiburada</b> ve <b>AliExpress</b> logoları otomatik algılanır; yoksa yerleşik marka SVG logoları kullanılır.',
+'<b>🛒 Online Alışveriş Tablosu:</b> Platform sütununda düz metin yerine SVG logolu marka rozetleri gösteriliyor.',
+'<b>📊 Dashboard Alışveriş Uyarıları:</b> Yoldaki Paketler, Safe Case özet kartları ve paket takip penceresindeki her kartta ilgili platformun SVG logosu görünüyor.'
+],
+design: [],
+fixes: []
+},
 {
 ver: 'V.12.0',
 title: 'Sipariş & Safe Case Gün Sayacı + Otomatik Bakım Turu',
@@ -11420,9 +11431,9 @@ if (toast) toast.classList.remove('hidden');
 <div class="px-5 py-4 text-white flex items-center justify-between shrink-0" style="background:linear-gradient(135deg,#0f172a 0%,#0369a1 55%,#0f766e 100%);">
 <div>
 <div class="text-[10px] font-extrabold uppercase tracking-wider text-sky-200">Güncelleme Tamamlandı</div>
-<h3 id="wn-modal-title" class="text-base font-black mt-0.5">🚀 FinPro V.12.0 (Titanyum) Yayında!</h3>
+<h3 id="wn-modal-title" class="text-base font-black mt-0.5">🚀 FinPro V.12.1 (Titanyum) Yayında!</h3>
 </div>
-<span id="wn-modal-ver" class="px-2.5 py-1 rounded-full text-[11px] font-black" style="background:rgba(255,255,255,0.18);">V.12.0</span>
+<span id="wn-modal-ver" class="px-2.5 py-1 rounded-full text-[11px] font-black" style="background:rgba(255,255,255,0.18);">V.12.1</span>
 </div>
 <div id="wn-modal-body" class="p-4 sm:p-5 overflow-y-auto space-y-3"></div>
 <div class="px-5 py-3 bg-slate-50 border-t border-slate-200 flex items-center justify-between shrink-0">
@@ -15096,7 +15107,7 @@ async function exportPortManningJson() {
     const norm = normalizePortManningState(portManningState);
     const payload = {
       type: 'finpro-port-manning',
-      version: typeof FINPRO_CURRENT_VER !== 'undefined' ? FINPRO_CURRENT_VER : 'V.12.0',
+      version: typeof FINPRO_CURRENT_VER !== 'undefined' ? FINPRO_CURRENT_VER : 'V.12.1',
       exportedAt: new Date().toISOString(),
       portManningState: {
         ...norm,
@@ -15236,6 +15247,71 @@ function getSafeCaseCalendarSummary() {
   return { byDate, activeRecords };
 }
 
+function _normBrandKey(s) {
+  return String(s || '').toUpperCase().replace(/İ/g, 'I').replace(/I/g, 'I').replace(/Ş/g, 'S').replace(/Ğ/g, 'G').replace(/Ü/g, 'U').replace(/Ö/g, 'O').replace(/Ç/g, 'C').replace(/[^A-Z0-9]/g, '');
+}
+function getShopPlatformSvgHtml(platform, sizePx) {
+  const norm = _normBrandKey(platform);
+  if (!norm) return '';
+  const sz = sizePx || 15;
+  const fitSvg = (svgHtml) => {
+    let s = String(svgHtml || '').trim();
+    if (!s || !s.toLowerCase().includes('<svg')) return '';
+    s = s.replace(/\s(width|height)\s*=\s*(['"])[^'"]*\2/gi, '');
+    s = s.replace(/<svg\b/i, `<svg width="${sz}" height="${sz}" style="width:${sz}px;height:${sz}px;display:block;flex-shrink:0;"`);
+    return s;
+  };
+  const brandKeys = [];
+  if (norm.includes('AMAZON') || norm === 'AMZ') brandKeys.push('AMAZON', 'AMZ');
+  else if (norm.includes('HEPSIBURADA') || norm.includes('HEPSIJET') || norm === 'HB') brandKeys.push('HEPSIBURADA', 'HEPSIJET', 'HB');
+  else if (norm.includes('ALIEXPRESS') || norm === 'ALI') brandKeys.push('ALIEXPRESS', 'ALI');
+  else brandKeys.push(norm);
+  // 1) Prioritize user's custom SVG library entries
+  const customList = (typeof svgCustomLibrary !== 'undefined' && Array.isArray(svgCustomLibrary)) ? svgCustomLibrary : [];
+  for (const bk of brandKeys) {
+    const fc = customList.find(it => {
+      if (!it || !it.html) return false;
+      const lbl = _normBrandKey(it.label), key = _normBrandKey(it.key);
+      return lbl.includes(bk) || key.includes(bk);
+    });
+    if (fc) return fitSvg(fc.html);
+  }
+  // 2) Fallback to built-in SVG library (Alışveriş marka logoları dahil)
+  const allItems = typeof getAllSvgLibraryItems === 'function' ? getAllSvgLibraryItems() : [];
+  for (const bk of brandKeys) {
+    const fa = allItems.find(it => {
+      if (!it || !it.html) return false;
+      const lbl = _normBrandKey(it.label), key = _normBrandKey(it.key);
+      return lbl.includes(bk) || key.includes(bk);
+    });
+    if (fa) return fitSvg(fa.html);
+  }
+  return '';
+}
+function renderShopPlatformBadgeHtml(platform, sizePx, extraCls) {
+  const name = String(platform || '-').trim() || '-';
+  const norm = _normBrandKey(name);
+  const bg = norm.includes('AMAZON') ? '#0f172a' : (norm.includes('ALIEXPRESS') ? '#dc2626' : (norm.includes('HEPSIBURADA') || norm.includes('HEPSIJET') ? '#ea580c' : '#2563eb'));
+  const svg = getShopPlatformSvgHtml(name, sizePx || 14);
+  const safeName = typeof escapeHtml === 'function' ? escapeHtml(name) : name;
+  if (svg) {
+    return `<span class="inline-flex items-center gap-1 px-1.5 py-0.5 rounded bg-white border border-slate-200 text-slate-800 font-black text-[9.5px] shadow-sm whitespace-nowrap ${extraCls || ''}" title="${safeName}">${svg}<span>${safeName}</span></span>`;
+  }
+  return `<span class="inline-flex items-center px-2 py-0.5 rounded text-[9.5px] font-black text-white whitespace-nowrap ${extraCls || ''}" style="background:${bg};">${safeName}</span>`;
+}
+function renderDashPlatformLogosRow(items, sizePx) {
+  const seen = new Set();
+  const pills = [];
+  (items || []).forEach(x => {
+    const p = String(x && x.platform || '').trim();
+    const k = _normBrandKey(p);
+    if (!k || seen.has(k)) return;
+    seen.add(k);
+    pills.push(renderShopPlatformBadgeHtml(p, sizePx || 14));
+  });
+  return pills.length ? `<div class="flex flex-wrap items-center gap-1 mt-1">${pills.join('')}</div>` : '';
+}
+
 function calcDaysSinceYmd(ymd, todayMs) {
   if (!ymd) return null;
   const ds = String(ymd).substring(0, 10);
@@ -15271,7 +15347,7 @@ if (otwList.length > 0) {
   cards.push(`<div onclick="openOnTheWayModal('ON THE WAY')" class="rounded-xl p-3.5 flex flex-wrap items-center justify-between gap-2 shadow-sm cursor-pointer hover:shadow-md transition" style="background:linear-gradient(135deg,#eff6ff,#e0f2fe);border:1.5px solid #38bdf8;border-left:5px solid #0284c7;">
 <div>
 <div class="text-xs font-black text-sky-900">📦 ${otwList.length} Paket Yolda • Toplam $${tot.toFixed(2)} ${otwAgePill}</div>
-<div class="text-[11px] text-sky-700 mt-0.5">${plats ? plats + ' kargoların' : 'Siparişlerin'} teslimat bekliyor • Takip kodları için dokun.</div>
+<div class="text-[11px] text-sky-700 mt-0.5">${plats ? plats + ' kargoların' : 'Siparişlerin'} teslimat bekliyor • Takip kodları için dokun.</div>${renderDashPlatformLogosRow(otwList, 14)}
 ${(() => {
   const cm = {};
   otwList.forEach(x => { const ck = String(x.code || '').trim().toUpperCase(); if (ck && !(shopPkgMeta && shopPkgMeta[ck] && shopPkgMeta[ck].ungrouped)) cm[ck] = (cm[ck] || 0) + 1; });
@@ -15301,7 +15377,7 @@ if (scList.length > 0) {
   cards.push(`<div onclick="openOnTheWayModal('SAFE CASE')" class="rounded-xl p-3.5 flex flex-wrap items-center justify-between gap-2 shadow-sm cursor-pointer hover:shadow-md transition" style="background:linear-gradient(135deg,#fffbeb,#fef3c7);border:1.5px solid #fbbf24;border-left:5px solid #d97706;">
 <div>
 <div class="text-xs font-black text-amber-950">🏢 ${scList.length} Paket Safe Case'de • Toplam $${scTot.toFixed(2)}</div>
-<div class="text-[11px] text-amber-800 mt-0.5">${scPlats ? scPlats + ' paketlerin' : 'Siparişlerin'} şirkette bekliyor • Detay ve teslim alma için dokun.</div>${scMetaHtml}
+<div class="text-[11px] text-amber-800 mt-0.5">${scPlats ? scPlats + ' paketlerin' : 'Siparişlerin'} şirkette bekliyor • Detay ve teslim alma için dokun.</div>${renderDashPlatformLogosRow(scList, 14)}${scMetaHtml}
 </div>
 <span class="px-3 py-1.5 rounded-lg text-[11px] font-extrabold text-white shadow" style="background:#d97706;">🏢 Safe Case'i Aç →</span>
 </div>`);
@@ -15440,7 +15516,7 @@ const _agePillsRow = (_ordPill || _scPill) ? `<div class="flex flex-wrap items-c
 return `<div class="bg-white border border-slate-200 rounded-xl p-3 shadow-sm" style="${_cardStyle}">
 <div class="flex items-center justify-between gap-2 mb-1">
 <div class="flex items-center gap-1.5 min-w-0 flex-wrap">
-<span class="px-2 py-0.5 rounded-full text-[9px] font-black text-white shrink-0" style="background:${platCol};">${s.platform || 'ONLINE'}</span>
+${renderShopPlatformBadgeHtml(s.platform || 'ONLINE', 14, 'shrink-0')}
 ${_pkgBadge}
 <span class="text-xs font-extrabold text-slate-800 truncate">${s.desc || 'Online Sipariş'}</span>
 </div>
@@ -17993,7 +18069,7 @@ renderVaultDocs();
 async function exportVaultBackup() {
 try {
 const docs = await getAllVaultDocs();
-const payload = { version: 'V.12.0', exportedAt: new Date().toISOString(), userProfile, docs };
+const payload = { version: 'V.12.1', exportedAt: new Date().toISOString(), userProfile, docs };
 const blob = new Blob([JSON.stringify(payload)], { type: 'application/json' });
 const url = URL.createObjectURL(blob);
 const a = document.createElement('a');
@@ -18032,13 +18108,13 @@ const routeCount = Array.isArray(knownRoutes) ? knownRoutes.length : 0;
 const portCount = Array.isArray(knownPorts) ? knownPorts.length : 0;
 const favCount = Array.isArray(favTemplates) ? favTemplates.length : 0;
 const todayFmt = fmtTrDateShort(dateToStr(new Date()));
-openFinProPdfModal('FinPro V.12.0 - Kullanım Kılavuzu', `
+openFinProPdfModal('FinPro V.12.1 - Kullanım Kılavuzu', `
 <div class="hero">
 <div>
 <div style="font-size:17px;font-weight:800;">FinPro • Otomatik Kullanım Kılavuzu</div>
 <div style="font-size:10px;color:#bae6fd;margin-top:3px;">Aktif Kurulum: ${catCount} Kategori • ${routeCount} Cruise • ${portCount} Liman • ${favCount} Favori Şablon • Tarih: ${todayFmt}</div>
 </div>
-<div style="background:rgba(16,185,129,0.22);border:1px solid rgba(110,231,183,0.55);padding:4px 10px;border-radius:99px;font-size:10px;font-weight:800;">V.12.0</div>
+<div style="background:rgba(16,185,129,0.22);border:1px solid rgba(110,231,183,0.55);padding:4px 10px;border-radius:99px;font-size:10px;font-weight:800;">V.12.1</div>
 </div>
 <div class="sec">
 <div class="sec-hdr"><span class="sec-title">1. Dashboard &amp; Hızlı Kontrol Merkezi</span><span class="sec-tag">Ana Ekran</span></div>
@@ -20634,7 +20710,10 @@ const BUILTIN_APP_SVGS = [
   { key: 'svg_gold_bar', label: 'Altın / Gümüş', category: 'Hesap & Emtia', html: '<svg width="18" height="18" viewBox="0 0 24 24" fill="#fef3c7" stroke="#b45309" stroke-width="2"><path d="M5 17l3-10h8l3 10H5z"/></svg>' },
   { key: 'svg_alert_bell', label: 'Uyarı / Zil', category: 'Uyarı & İndikatör', html: '<svg width="18" height="18" viewBox="0 0 24 24" fill="#fff7ed" stroke="#ea580c" stroke-width="2"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>' },
   { key: 'svg_insight_chart', label: 'İndikatör', category: 'Uyarı & İndikatör', html: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#d97706" stroke-width="2"><path d="M3 3v18h18"/><path d="M7 14l4-4 4 3 5-6"/></svg>' },
-  { key: 'svg_soda', label: 'Kola / Kutu', category: 'Favoriler', html: '<svg width="18" height="18" viewBox="0 0 24 24" fill="#fef2f2" stroke="#dc2626" stroke-width="2"><rect x="7" y="4" width="10" height="16" rx="2"/><path d="M7 9h10M10 4l1-2h2"/></svg>' }
+  { key: 'svg_soda', label: 'Kola / Kutu', category: 'Favoriler', html: '<svg width="18" height="18" viewBox="0 0 24 24" fill="#fef2f2" stroke="#dc2626" stroke-width="2"><rect x="7" y="4" width="10" height="16" rx="2"/><path d="M7 9h10M10 4l1-2h2"/></svg>' },
+  { key: 'svg_brand_amazon', label: 'Amazon Logo', category: 'Alışveriş', html: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none"><rect x="1.5" y="1.5" width="21" height="21" rx="5" fill="#0f172a"/><path d="M6.2 15.2c3.2 2.4 8.2 2.4 11.4.2" stroke="#f59e0b" stroke-width="2.1" stroke-linecap="round"/><path d="M15.8 14.3l2.2.8-.6 2.2" stroke="#f59e0b" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><text x="12" y="12.2" text-anchor="middle" fill="#ffffff" font-family="sans-serif" font-size="10.5" font-weight="900">a</text></svg>' },
+  { key: 'svg_brand_hepsiburada', label: 'Hepsiburada Logo', category: 'Alışveriş', html: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none"><rect x="1.5" y="1.5" width="21" height="21" rx="5" fill="#ff6000"/><text x="12" y="15.8" text-anchor="middle" fill="#ffffff" font-family="sans-serif" font-size="10.5" font-weight="900">hb</text></svg>' },
+  { key: 'svg_brand_aliexpress', label: 'AliExpress Logo', category: 'Alışveriş', html: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none"><rect x="1.5" y="1.5" width="21" height="21" rx="5" fill="#e62e04"/><path d="M7.5 10.5V8.8a4.5 4.5 0 0 1 9 0v1.7" stroke="#fde047" stroke-width="1.8" stroke-linecap="round"/><rect x="5.8" y="10.2" width="12.4" height="8.5" rx="2.2" fill="#ffffff"/><text x="12" y="16.9" text-anchor="middle" fill="#e62e04" font-family="sans-serif" font-size="7.6" font-weight="900">AE</text></svg>' }
 ];
 
 const BUILTIN_CATALOG_SVGS = [
@@ -21890,7 +21969,7 @@ function executeCustomDashButton(id) {
 function exportThemePackageJson() {
   const pkg = {
     app: 'FinPro',
-    version: 'V.12.0',
+    version: 'V.12.1',
     themeDesignerState,
     svgCustomLibrary
   };
