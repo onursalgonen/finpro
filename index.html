@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="theme-color" content="#0f172a">
-<title>FinPro (V.12.15) - Titanyum</title>
+<title>FinPro (V.12.16) - Titanyum</title>
 <link rel="manifest" href="./manifest.json">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -538,7 +538,7 @@ html[data-fp-has-accent="1"] #dash-cal-title-txt .material-icons{color:var(--fp-
 <h1 class="font-bold text-2xl text-white tracking-wide truncate flex items-center">
 <span class="material-icons mr-2 text-blue-500">account_balance_wallet</span>Fin<span class="text-blue-500">Pro</span>
 </h1>
-<p class="text-[10px] text-blue-400 mt-0.5 uppercase tracking-widest font-bold flex items-center">V.12.15 <span class="font-extrabold ml-1" style="color:#fde047;">(Titanyum • Ti)</span></p>
+<p class="text-[10px] text-blue-400 mt-0.5 uppercase tracking-widest font-bold flex items-center">V.12.16 <span class="font-extrabold ml-1" style="color:#fde047;">(Titanyum • Ti)</span></p>
 </div>
 <button onclick="toggleSidebar()" class="text-slate-400 hover:text-white p-1 rounded hover:bg-slate-700"><span class="material-icons">menu</span></button>
 </div>
@@ -1126,7 +1126,7 @@ html[data-fp-has-accent="1"] #dash-cal-title-txt .material-icons{color:var(--fp-
 <section id="view-dashboard" class="view-section active">
 <div id="dash-bento-topbar">
   <div class="flex items-center gap-2">
-    <span class="text-xs font-black tracking-wide">FinPro V.12.15</span>
+    <span class="text-xs font-black tracking-wide">FinPro V.12.16</span>
     <span class="text-[10px] font-bold" style="color:#7dd3fc;">Titanyum • Ti</span>
   </div>
   <div class="flex items-center gap-1.5">
@@ -2148,14 +2148,23 @@ Filtreleri Temizle
 </div>
 <div class="p-4 bg-slate-50/70 border-b flex flex-wrap gap-2 items-center">
 <input type="hidden" id="edit-shop-platform-id">
-<input type="text" id="new-shop-platform-name" placeholder="Platform Adı (Örn: Temu, Hepsiburada)" class="flex-1 min-w-[200px] border p-2 rounded-lg bg-white text-sm font-bold">
+<input type="hidden" id="new-shop-platform-svg-key">
+<input type="text" id="new-shop-platform-name" placeholder="Platform Adı (Örn: Temu, Hepsiburada)" class="flex-1 min-w-[180px] border p-2 rounded-lg bg-white text-sm font-bold">
+<div class="flex items-center gap-1">
+<button type="button" id="btn-pick-shop-platform-logo" onclick="openShopPlatformSvgPicker(null)" class="btn bg-white hover:bg-orange-50 border border-slate-300 text-slate-700 text-xs px-3 py-2 flex items-center gap-2 shadow-sm">
+<span id="shop-platform-logo-preview" class="inline-flex items-center justify-center min-w-[18px] h-[18px]"><span class="material-icons text-[16px] text-orange-500">image</span></span>
+<span id="shop-platform-logo-label" class="font-bold">Logo Seç</span>
+</button>
+<button type="button" id="btn-clear-shop-platform-logo" onclick="clearShopPlatformFormLogo()" title="Seçili logoyu kaldır" class="hidden btn bg-slate-100 hover:bg-red-50 border border-slate-200 text-slate-500 hover:text-red-600 text-xs px-2 py-2">×</button>
+</div>
 <button type="button" id="btn-save-shop-platform" onclick="saveShopPlatform()" class="btn bg-orange-500 hover:bg-orange-600 text-white text-xs px-4 py-2 shadow">Ekle</button>
 <button type="button" id="btn-cancel-shop-platform" onclick="cancelShopPlatformEdit()" class="hidden btn bg-slate-200 hover:bg-slate-300 text-slate-700 text-xs px-3 py-2">İptal</button>
 </div>
-<div class="overflow-x-auto max-h-[260px] overflow-y-auto">
+<div class="overflow-x-auto max-h-[300px] overflow-y-auto">
 <table class="w-full text-left text-sm">
 <thead class="bg-white sticky top-0 border-b">
 <tr class="text-slate-500 uppercase text-[10px] tracking-wider">
+<th class="p-3 w-[88px]">Logo</th>
 <th class="p-3">Platform Adı</th>
 <th class="p-3">Kod</th>
 <th class="p-3 text-center">İşlem</th>
@@ -3140,7 +3149,7 @@ if (Object.keys(mainData).length > 0) zipFiles.push({ name: 'finpro-ana-veri.jso
 if (gsPayload) zipFiles.push({ name: 'finpro-altin-gumus.json', content: JSON.stringify(gsPayload, null, 2) });
 if (bavulPayload) zipFiles.push({ name: 'finpro-bavul.json', content: JSON.stringify(bavulPayload, null, 2) });
 if (vaultPayload) zipFiles.push({ name: 'finpro-evrak-kasasi.json', content: JSON.stringify(vaultPayload, null, 2) });
-zipFiles.push({ name: 'yedek-bilgi.txt', content: `FinPro V.12.15 Yedek Paketi\nTarih: ${new Date().toISOString()}\nModuller: ${[...selected].join(', ')}\n` });
+zipFiles.push({ name: 'yedek-bilgi.txt', content: `FinPro V.12.16 Yedek Paketi\nTarih: ${new Date().toISOString()}\nModuller: ${[...selected].join(', ')}\n` });
 const blob = buildFinProZip(zipFiles); try { if(typeof addFinProLog==='function') addFinProLog('UPDATE','UPD-BACKUP-ZIP',`Modüler ZIP yedeği oluşturuldu (${[...selected].join(', ')})`); } catch(e){}
 const fileName = `finpro-yedek-${todayStr}.zip`;
 closeBackupExportModal();
@@ -3251,7 +3260,7 @@ return;
 }
 try {
 const wb = new ExcelJS.Workbook();
-wb.creator = 'FinPro V.12.15 Master';
+wb.creator = 'FinPro V.12.16 Master';
 wb.created = new Date();
 const headerFont = { bold: true, color: { argb: 'FFFFFFFF' } };
 const usdFmt = '"$"#,##0.00';
@@ -3261,7 +3270,7 @@ const wsDash = wb.addWorksheet('Dashboard');
 wsDash.columns = [{ width: 4 }, { width: 34 }, { width: 24 }, { width: 26 }];
 wsDash.mergeCells('B2:D2');
 const titleCell = wsDash.getCell('B2');
-titleCell.value = 'FINPRO V.12.15 - MASTER FİNANSAL RAPOR';
+titleCell.value = 'FINPRO V.12.16 - MASTER FİNANSAL RAPOR';
 titleCell.font = { size: 15, bold: true, color: { argb: 'FFFFFFFF' } };
 titleCell.fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: 'FF0F172A' } };
 titleCell.alignment = { vertical: 'middle', horizontal: 'center' };
@@ -3508,7 +3517,7 @@ const fileName = `FinPro_V11.5_Master_Export_${dateToStr(new Date())}.xlsx`;
 if (navigator.canShare) {
 const file = new File([blob], fileName, { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' });
 if (navigator.canShare({ files: [file] })) {
-try { await navigator.share({ files: [file], title: 'FinPro V.12.15 Gelişmiş Excel Raporu' }); setTimeout(restoreBtn, 400); return; } catch (e) {}
+try { await navigator.share({ files: [file], title: 'FinPro V.12.16 Gelişmiş Excel Raporu' }); setTimeout(restoreBtn, 400); return; } catch (e) {}
 }
 }
 const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = fileName;
@@ -3775,41 +3784,94 @@ const cur = sel.value;
 sel.innerHTML = (shopPlatforms || []).map(p => `<option value="${p.id}">${p.name}</option>`).join('');
 if (cur && (shopPlatforms || []).some(p => p.id === cur)) sel.value = cur;
 }
+function _findSvgItemByKey(svgKey) {
+if (!svgKey) return null;
+const customList = (typeof svgCustomLibrary !== 'undefined' && Array.isArray(svgCustomLibrary)) ? svgCustomLibrary : [];
+const fc = customList.find(it => it && it.key === svgKey && it.html);
+if (fc) return fc;
+const allItems = typeof getAllSvgLibraryItems === 'function' ? getAllSvgLibraryItems() : [];
+return allItems.find(it => it && it.key === svgKey && it.html) || null;
+}
+function _fitShopLogoSvg(svgHtml, sz) {
+let s = String(svgHtml || '').trim();
+if (!s || !s.toLowerCase().includes('<svg')) return '';
+const h = sz || 18;
+s = s.replace(/\s(width|height)\s*=\s*(['"])[^'"]*\2/gi, '');
+s = s.replace(/<svg\b/i, `<svg height="${h}" style="height:${h}px;width:auto;max-width:${Math.round(h * 3.5)}px;display:block;flex-shrink:0;"`);
+return s;
+}
+function updateShopPlatformFormLogoPreview(svgKey) {
+const keyEl = document.getElementById('new-shop-platform-svg-key');
+const prevEl = document.getElementById('shop-platform-logo-preview');
+const lblEl = document.getElementById('shop-platform-logo-label');
+const clrEl = document.getElementById('btn-clear-shop-platform-logo');
+if (keyEl) keyEl.value = svgKey || '';
+const item = _findSvgItemByKey(svgKey);
+if (item && prevEl) {
+prevEl.innerHTML = _fitShopLogoSvg(item.html, 18) || '<span class="material-icons text-[16px] text-orange-500">image</span>';
+if (lblEl) lblEl.textContent = item.label || 'Logo Seçildi';
+if (clrEl) clrEl.classList.remove('hidden');
+} else {
+if (prevEl) prevEl.innerHTML = '<span class="material-icons text-[16px] text-orange-500">image</span>';
+if (lblEl) lblEl.textContent = 'Logo Seç';
+if (clrEl) clrEl.classList.add('hidden');
+}
+}
+function clearShopPlatformFormLogo() {
+updateShopPlatformFormLogoPreview('');
+}
 function renderShopPlatforms() {
 const tbody = document.getElementById('known-platforms-table');
 if (!tbody) return;
 if (!shopPlatforms.length) {
-tbody.innerHTML = '<tr><td colspan="3" class="p-4 text-center text-xs text-slate-400 italic">Henüz platform eklenmedi.</td></tr>';
+tbody.innerHTML = '<tr><td colspan="4" class="p-4 text-center text-xs text-slate-400 italic">Henüz platform eklenmedi.</td></tr>';
 return;
 }
-tbody.innerHTML = shopPlatforms.map(p => `
+tbody.innerHTML = shopPlatforms.map(p => {
+const directItem = p.svgKey ? _findSvgItemByKey(p.svgKey) : null;
+const logoSvg = directItem ? _fitShopLogoSvg(directItem.html, 20) : (typeof getShopPlatformSvgHtml === 'function' ? getShopPlatformSvgHtml(p.name, 20) : '');
+const logoCell = logoSvg
+  ? `<button type="button" onclick="openShopPlatformSvgPicker('${p.id}')" title="Logoyu değiştir" class="inline-flex items-center justify-center px-2 py-1 rounded-lg border ${directItem ? 'border-orange-300 bg-orange-50/70' : 'border-slate-200 bg-white'} hover:border-orange-400 transition">${logoSvg}</button>`
+  : `<button type="button" onclick="openShopPlatformSvgPicker('${p.id}')" title="SVG Kütüphanesinden logo seç" class="inline-flex items-center gap-1 px-2 py-1 rounded-lg border border-dashed border-slate-300 text-[10px] font-bold text-slate-400 hover:border-orange-400 hover:text-orange-600 transition">+ Logo</button>`;
+return `
 <tr class="border-b hover:bg-slate-50">
+<td class="p-3">${logoCell}</td>
 <td class="p-3 font-bold text-slate-800">${p.name}</td>
 <td class="p-3 font-mono text-xs text-slate-500">${p.id}</td>
-<td class="p-3 text-center space-x-2">
+<td class="p-3 text-center space-x-2 whitespace-nowrap">
+<button type="button" onclick="openShopPlatformSvgPicker('${p.id}')" class="text-xs font-bold text-orange-600 hover:underline">Logo</button>
 <button type="button" onclick="editShopPlatform('${p.id}')" class="text-xs font-bold text-blue-600 hover:underline">Düzenle</button>
 <button type="button" onclick="deleteShopPlatform('${p.id}')" class="text-xs font-bold text-red-500 hover:underline">Sil</button>
 </td>
-</tr>
-`).join('');
+</tr>`;
+}).join('');
 }
 function saveShopPlatform() {
 const nameEl = document.getElementById('new-shop-platform-name');
 const editEl = document.getElementById('edit-shop-platform-id');
+const svgKeyEl = document.getElementById('new-shop-platform-svg-key');
 const name = (nameEl?.value || '').trim();
+const svgKey = (svgKeyEl?.value || '').trim();
 if (!name) return alert('Lütfen bir platform adı girin.');
 const editId = editEl ? editEl.value : '';
 if (editId) {
 const idx = shopPlatforms.findIndex(p => p.id === editId);
-if (idx > -1) shopPlatforms[idx].name = name;
+if (idx > -1) {
+shopPlatforms[idx].name = name;
+if (svgKey) shopPlatforms[idx].svgKey = svgKey;
+else delete shopPlatforms[idx].svgKey;
+}
 cancelShopPlatformEdit();
 } else {
 const code = name.toUpperCase().replace(/[^A-Z0-9ĞÜŞİÖÇ]/gi, '_').replace(/Ğ/g,'G').replace(/Ü/g,'U').replace(/Ş/g,'S').replace(/İ/g,'I').replace(/Ö/g,'O').replace(/Ç/g,'C');
 if (shopPlatforms.some(p => p.id === code || p.name.toLowerCase() === name.toLowerCase())) {
 return alert('Bu platform zaten listede var.');
 }
-shopPlatforms.push({ id: code || ('PLAT_' + Date.now()), name });
+const newObj = { id: code || ('PLAT_' + Date.now()), name };
+if (svgKey) newObj.svgKey = svgKey;
+shopPlatforms.push(newObj);
 if (nameEl) nameEl.value = '';
+updateShopPlatformFormLogoPreview('');
 }
 saveData();
 updateShopPlatformSelect();
@@ -3821,12 +3883,14 @@ const p = shopPlatforms.find(x => x.id === id);
 if (!p) return;
 document.getElementById('edit-shop-platform-id').value = p.id;
 document.getElementById('new-shop-platform-name').value = p.name;
+updateShopPlatformFormLogoPreview(p.svgKey || '');
 document.getElementById('btn-save-shop-platform').innerText = 'Güncelle';
 document.getElementById('btn-cancel-shop-platform').classList.remove('hidden');
 }
 function cancelShopPlatformEdit() {
 document.getElementById('edit-shop-platform-id').value = '';
 document.getElementById('new-shop-platform-name').value = '';
+updateShopPlatformFormLogoPreview('');
 document.getElementById('btn-save-shop-platform').innerText = 'Ekle';
 document.getElementById('btn-cancel-shop-platform').classList.add('hidden');
 }
@@ -11025,9 +11089,17 @@ const m = String(v || '').match(/V\.(\d+)/i);
 const maj = m ? parseInt(m[1], 10) : 11;
 return FINPRO_MAJOR_ELEMENTS[maj] || FINPRO_MAJOR_ELEMENTS[11];
 }
-const FINPRO_CURRENT_VER = 'V.12.15';
+const FINPRO_CURRENT_VER = 'V.12.16';
 const DB_LAST_SEEN_VER = 'finApp_LastSeenVersion';
 const FINPRO_CHANGELOG = [
+{
+ver: 'V.12.16',
+title: 'Alışveriş Platformlarına SVG Kütüphanesinden Logo Seçimi',
+newFeatures: [
+'<b>🎨 Platform Logo Seçici:</b> Online Alışveriş Platformları Yönetimi tablosuna <b>Logo</b> sütunu, form alanına <b>Logo Seç</b> butonu ve arama destekli <b>SVG Kütüphanesi Seçici</b> penceresi eklendi.',
+'<b>Otomatik Uygulama Genelinde Yansıma:</b> Seçilen SVG logosu platform kaydında (svgKey) saklanır; Online Alışveriş tablosunda, Dashboard paket uyarılarında ve paket detay penceresinde öncelikli olarak gösterilir.'
+]
+},
 {
 ver: 'V.12.15',
 title: 'Stil Blokları & Başlangıç Dinleyicisi Birleştirme',
@@ -11982,9 +12054,9 @@ if (toast) toast.classList.remove('hidden');
 <div class="px-5 py-4 text-white flex items-center justify-between shrink-0" style="background:linear-gradient(135deg,#0f172a 0%,#0369a1 55%,#0f766e 100%);">
 <div>
 <div class="text-[10px] font-extrabold uppercase tracking-wider text-sky-200">Güncelleme Tamamlandı</div>
-<h3 id="wn-modal-title" class="text-base font-black mt-0.5">🚀 FinPro V.12.15 (Titanyum) Yayında!</h3>
+<h3 id="wn-modal-title" class="text-base font-black mt-0.5">🚀 FinPro V.12.16 (Titanyum) Yayında!</h3>
 </div>
-<span id="wn-modal-ver" class="px-2.5 py-1 rounded-full text-[11px] font-black" style="background:rgba(255,255,255,0.18);">V.12.15</span>
+<span id="wn-modal-ver" class="px-2.5 py-1 rounded-full text-[11px] font-black" style="background:rgba(255,255,255,0.18);">V.12.16</span>
 </div>
 <div id="wn-modal-body" class="p-4 sm:p-5 overflow-y-auto space-y-3"></div>
 <div class="px-5 py-3 bg-slate-50 border-t border-slate-200 flex items-center justify-between shrink-0">
@@ -15712,7 +15784,7 @@ async function exportPortManningJson() {
     const norm = normalizePortManningState(portManningState);
     const payload = {
       type: 'finpro-port-manning',
-      version: typeof FINPRO_CURRENT_VER !== 'undefined' ? FINPRO_CURRENT_VER : 'V.12.15',
+      version: typeof FINPRO_CURRENT_VER !== 'undefined' ? FINPRO_CURRENT_VER : 'V.12.16',
       exportedAt: new Date().toISOString(),
       portManningState: {
         ...norm,
@@ -15871,6 +15943,16 @@ function getShopPlatformSvgHtml(platform, sizePx) {
   else if (norm.includes('HEPSIBURADA') || norm.includes('HEPSIJET') || norm === 'HB') brandKeys.push('HEPSIBURADA', 'HEPSIJET', 'HB');
   else if (norm.includes('ALIEXPRESS') || norm === 'ALI') brandKeys.push('ALIEXPRESS', 'ALI');
   else brandKeys.push(norm);
+  // 0) Prioritize explicit svgKey assigned in Online Alışveriş Platformları Yönetimi
+  if (typeof shopPlatforms !== 'undefined' && Array.isArray(shopPlatforms)) {
+    const matchedPlat = shopPlatforms.find(p => p && p.svgKey && (
+      _normBrandKey(p.name) === norm || _normBrandKey(p.id) === norm || p.id === platform || p.name === platform
+    ));
+    if (matchedPlat && matchedPlat.svgKey) {
+      const explicitItem = typeof _findSvgItemByKey === 'function' ? _findSvgItemByKey(matchedPlat.svgKey) : null;
+      if (explicitItem && explicitItem.html) return fitSvg(explicitItem.html);
+    }
+  }
   // 1) Prioritize user's custom SVG library entries
   const customList = (typeof svgCustomLibrary !== 'undefined' && Array.isArray(svgCustomLibrary)) ? svgCustomLibrary : [];
   for (const bk of brandKeys) {
@@ -18702,7 +18784,7 @@ renderVaultDocs();
 async function exportVaultBackup() {
 try {
 const docs = await getAllVaultDocs();
-const payload = { version: 'V.12.15', exportedAt: new Date().toISOString(), userProfile, docs };
+const payload = { version: 'V.12.16', exportedAt: new Date().toISOString(), userProfile, docs };
 const blob = new Blob([JSON.stringify(payload)], { type: 'application/json' });
 const url = URL.createObjectURL(blob);
 const a = document.createElement('a');
@@ -18741,13 +18823,13 @@ const routeCount = Array.isArray(knownRoutes) ? knownRoutes.length : 0;
 const portCount = Array.isArray(knownPorts) ? knownPorts.length : 0;
 const favCount = Array.isArray(favTemplates) ? favTemplates.length : 0;
 const todayFmt = fmtTrDateShort(dateToStr(new Date()));
-openFinProPdfModal('FinPro V.12.15 - Kullanım Kılavuzu', `
+openFinProPdfModal('FinPro V.12.16 - Kullanım Kılavuzu', `
 <div class="hero">
 <div>
 <div style="font-size:17px;font-weight:800;">FinPro • Otomatik Kullanım Kılavuzu</div>
 <div style="font-size:10px;color:#bae6fd;margin-top:3px;">Aktif Kurulum: ${catCount} Kategori • ${routeCount} Cruise • ${portCount} Liman • ${favCount} Favori Şablon • Tarih: ${todayFmt}</div>
 </div>
-<div style="background:rgba(16,185,129,0.22);border:1px solid rgba(110,231,183,0.55);padding:4px 10px;border-radius:99px;font-size:10px;font-weight:800;">V.12.15</div>
+<div style="background:rgba(16,185,129,0.22);border:1px solid rgba(110,231,183,0.55);padding:4px 10px;border-radius:99px;font-size:10px;font-weight:800;">V.12.16</div>
 </div>
 <div class="sec">
 <div class="sec-hdr"><span class="sec-title">1. Dashboard &amp; Hızlı Kontrol Merkezi</span><span class="sec-tag">Ana Ekran</span></div>
@@ -22602,7 +22684,7 @@ function executeCustomDashButton(id) {
 function exportThemePackageJson() {
   const pkg = {
     app: 'FinPro',
-    version: 'V.12.15',
+    version: 'V.12.16',
     themeDesignerState,
     svgCustomLibrary
   };
@@ -23532,6 +23614,127 @@ document.addEventListener('DOMContentLoaded', () => {
   // -- init block 6 --
   setTimeout(() => { try { renderGsUsdRealReturnCards(); } catch (e) {} }, 250);
 });
+
+// === V.12.16 PLATFORM SVG LOGO SEÇİCİ ===
+let _spSvgPickerTargetPlatformId = null;
+
+function openShopPlatformSvgPicker(platformId) {
+  _spSvgPickerTargetPlatformId = platformId || null;
+  const modal = document.getElementById('shop-platform-svg-picker-modal');
+  const titleEl = document.getElementById('sp-svg-picker-title');
+  const searchEl = document.getElementById('sp-svg-picker-search');
+  if (titleEl) {
+    if (platformId && typeof shopPlatforms !== 'undefined') {
+      const p = shopPlatforms.find(x => x.id === platformId);
+      titleEl.textContent = p ? `${p.name} — SVG Kütüphanesinden Logo Seç` : 'SVG Kütüphanesinden Logo Seç';
+    } else {
+      titleEl.textContent = 'SVG Kütüphanesinden Logo Seç';
+    }
+  }
+  if (searchEl) searchEl.value = '';
+  renderShopPlatformSvgPickerGrid();
+  if (modal) { modal.classList.remove('hidden'); modal.classList.add('flex'); }
+}
+
+function closeShopPlatformSvgPicker() {
+  const modal = document.getElementById('shop-platform-svg-picker-modal');
+  if (modal) { modal.classList.add('hidden'); modal.classList.remove('flex'); }
+  _spSvgPickerTargetPlatformId = null;
+}
+
+function renderShopPlatformSvgPickerGrid() {
+  const grid = document.getElementById('sp-svg-picker-grid');
+  if (!grid) return;
+  const q = (document.getElementById('sp-svg-picker-search')?.value || '').trim().toLowerCase();
+  const customList = (typeof svgCustomLibrary !== 'undefined' && Array.isArray(svgCustomLibrary)) ? svgCustomLibrary : [];
+  const allItems = typeof getAllSvgLibraryItems === 'function' ? getAllSvgLibraryItems() : [];
+  const seen = new Set();
+  const merged = [];
+  customList.forEach(it => {
+    if (it && it.key && it.html && !seen.has(it.key)) {
+      seen.add(it.key);
+      merged.push({ ...it, _isCustom: true });
+    }
+  });
+  allItems.forEach(it => {
+    if (it && it.key && it.html && !seen.has(it.key)) {
+      seen.add(it.key);
+      merged.push({ ...it, _isCustom: false });
+    }
+  });
+
+  const filtered = q ? merged.filter(it =>
+    String(it.label || '').toLowerCase().includes(q) ||
+    String(it.key || '').toLowerCase().includes(q) ||
+    String(it.category || '').toLowerCase().includes(q)
+  ) : merged;
+
+  if (!filtered.length) {
+    grid.innerHTML = '<div class="col-span-full text-center py-8 text-xs text-slate-400">Eşleşen SVG bulunamadı. Ayarlar → SVG Kütüphanesi bölümünden yeni logo ekleyebilirsin.</div>';
+    return;
+  }
+
+  let currentKey = '';
+  if (_spSvgPickerTargetPlatformId && typeof shopPlatforms !== 'undefined') {
+    const p = shopPlatforms.find(x => x.id === _spSvgPickerTargetPlatformId);
+    currentKey = p?.svgKey || '';
+  } else {
+    currentKey = document.getElementById('new-shop-platform-svg-key')?.value || '';
+  }
+
+  grid.innerHTML = filtered.map(it => {
+    const isSel = currentKey && currentKey === it.key;
+    const svgPrev = _fitShopLogoSvg(it.html, 26);
+    const safeKey = String(it.key).replace(/'/g, "\\'");
+    const badge = it._isCustom
+      ? '<span class="text-[9px] font-extrabold px-1.5 py-0.5 rounded bg-orange-100 text-orange-700">Özel</span>'
+      : '<span class="text-[9px] font-bold px-1.5 py-0.5 rounded bg-slate-100 text-slate-500">Yerleşik</span>';
+    return `<button type="button" onclick="selectShopPlatformSvg('${safeKey}')" class="p-3 rounded-xl border ${isSel ? 'border-orange-500 bg-orange-50 ring-2 ring-orange-200' : 'border-slate-200 bg-white hover:border-orange-400'} flex flex-col items-center justify-center gap-2 transition text-center">
+      <div class="h-8 flex items-center justify-center">${svgPrev}</div>
+      <div class="text-[11px] font-bold text-slate-700 truncate w-full">${it.label || it.key}</div>
+      ${badge}
+    </button>`;
+  }).join('');
+}
+
+function selectShopPlatformSvg(svgKey) {
+  if (_spSvgPickerTargetPlatformId && typeof shopPlatforms !== 'undefined') {
+    const idx = shopPlatforms.findIndex(p => p.id === _spSvgPickerTargetPlatformId);
+    if (idx > -1) {
+      if (svgKey) shopPlatforms[idx].svgKey = svgKey;
+      else delete shopPlatforms[idx].svgKey;
+      saveData();
+      updateShopPlatformSelect();
+      renderShopPlatforms();
+      refreshAllViews();
+    }
+  } else {
+    updateShopPlatformFormLogoPreview(svgKey || '');
+  }
+  closeShopPlatformSvgPicker();
+}
+
 </script>
+
+<!-- V.12.16 Online Alışveriş Platformu SVG Logo Seçici Modalı -->
+<div id="shop-platform-svg-picker-modal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm hidden items-center justify-center p-4 z-[9998]" onclick="if(event.target===this) closeShopPlatformSvgPicker()">
+  <div class="bg-white rounded-2xl shadow-2xl border border-slate-200 w-full max-w-2xl max-h-[85vh] flex flex-col overflow-hidden">
+    <div class="px-5 py-3.5 border-b bg-slate-50 flex items-center justify-between gap-2">
+      <div>
+        <h3 class="font-extrabold text-slate-800 text-sm flex items-center gap-1.5">
+          <span class="material-icons text-orange-500 text-[18px]">collections</span>
+          <span id="sp-svg-picker-title">SVG Kütüphanesinden Logo Seç</span>
+        </h3>
+        <p class="text-[11px] text-slate-500 mt-0.5">Özel SVG Kütüphanen ve yerleşik marka logolarından birini seçebilirsin.</p>
+      </div>
+      <button type="button" onclick="closeShopPlatformSvgPicker()" class="w-8 h-8 rounded-lg hover:bg-slate-200 text-slate-500 font-bold text-lg leading-none">×</button>
+    </div>
+    <div class="px-5 py-3 border-b bg-white flex flex-wrap items-center gap-2">
+      <input type="text" id="sp-svg-picker-search" oninput="renderShopPlatformSvgPickerGrid()" placeholder="SVG ara (örn: Amazon, Temu, Hepsiburada)..." class="flex-1 min-w-[180px] border border-slate-300 rounded-lg px-3 py-1.5 text-xs font-semibold">
+      <button type="button" onclick="selectShopPlatformSvg('')" class="px-3 py-1.5 rounded-lg border border-slate-300 bg-slate-50 hover:bg-slate-100 text-slate-700 text-xs font-bold">Otomatik / Logoyu Kaldır</button>
+    </div>
+    <div id="sp-svg-picker-grid" class="p-4 overflow-y-auto grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-2.5 bg-slate-50/60"></div>
+  </div>
+</div>
 </body>
 </html>
