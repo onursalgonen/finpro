@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="theme-color" content="#0f172a">
-<title>FinPro (V.12.4) - Titanyum</title>
+<title>FinPro (V.12.15) - Titanyum</title>
 <link rel="manifest" href="./manifest.json">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -16,11 +16,175 @@
 <script src="https://cdn.jsdelivr.net/npm/exceljs/dist/exceljs.min.js"></script>
 <script src="https://unpkg.com/peerjs@1.5.2/dist/peerjs.min.js"></script>
 <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
-<style>body{background-color:#f8fafc;color:#1e293b;overflow-x:hidden;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;}.card{background:white;border-radius:12px;box-shadow:0 2px 4px rgba(0,0,0,0.02);padding:1.5rem;border:1px solid #e2e8f0;}.btn{transition:all 0.2s;display:inline-flex;align-items:center;justify-content:center;font-weight:600;border-radius:8px;padding:0.5rem 1rem;cursor:pointer;}.btn:active{transform:scale(0.95);}.sidebar-collapsed{width:4.5rem !important;}.sidebar-collapsed .nav-text,.sidebar-collapsed .logo-text,.sidebar-collapsed .tools-header{display:none;}.sidebar-collapsed .nav-icon{margin-right:0 !important;font-size:1.5rem;}.sidebar-collapsed .p-4.border-b{padding:1rem 0.5rem;text-align:center;justify-content:center;}.sidebar-collapsed .btn-sidebar{padding:0.75rem;justify-content:center;}#sidebar{transition:width 0.3s ease;}.view-section{display:none;}.view-section.active{display:block;}.tab-content{display:none;}.tab-content.active{display:block;}::-webkit-scrollbar{width:6px;height:6px;}::-webkit-scrollbar-track{background:transparent;}::-webkit-scrollbar-thumb{background:#cbd5e1;border-radius:3px;}::-webkit-scrollbar-thumb:hover{background:#94a3b8;}.excel-table{border-collapse:collapse;width:100%;font-size:0.75rem;text-align:center;}.excel-table th,.excel-table td{border:1px solid #cbd5e1;padding:6px;white-space:nowrap;}.excel-table th{background-color:#f1f5f9;font-weight:bold;color:#475569;text-transform:uppercase;}.excel-table tbody tr:hover{background-color:#f8fafc;}.entries-grid{border-collapse:separate;border-spacing:0;border-top:1px solid #cbd5e1;border-left:1px solid #cbd5e1;}.entries-grid th,.entries-grid td{border-right:1px solid #cbd5e1;border-bottom:1px solid #cbd5e1;vertical-align:middle;}.entries-grid thead th{background-color:#f1f5f9;color:#475569;font-weight:800;}.entries-grid tbody td{background-color:#ffffff;}.entries-grid tbody tr:nth-child(even) td{background-color:#f8fafc;}.entries-grid tbody tr:hover td{background-color:#eef2ff;}.cell-red{background-color:#fee2e2;color:#dc2626;font-weight:bold;}.cell-green{background-color:#dcfce7;color:#16a34a;font-weight:bold;}.cell-blue{background-color:#e0f2fe;color:#0284c7;font-weight:bold;}.cell-yellow{background-color:#fef9c3;color:#ca8a04;font-weight:bold;}.safak-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(28px,1fr));gap:4px;}.safak-box{width:100%;aspect-ratio:1;display:flex;align-items:center;justify-content:center;font-size:11px;border-radius:4px;transition:all 0.3s;}input[type="range"]::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:24px;height:24px;border-radius:50%;background:#f59e0b;cursor:pointer;}#view-goldsilver input[type="date"]::-webkit-calendar-picker-indicator{filter:invert(1);scale:1.3;}.goldsilver-wrap{-webkit-tap-highlight-color:transparent;-webkit-touch-callout:none;}.digital-readout{font-family:ui-monospace,'SFMono-Regular',Menlo,Monaco,Consolas,monospace;font-variant-numeric:tabular-nums;letter-spacing:0.04em;}.modal-backdrop{background-color:rgba(15,23,42,0.55);backdrop-filter:blur(2px);}.scrollbar-thin::-webkit-scrollbar{width:6px;height:6px;}.scrollbar-thin::-webkit-scrollbar-thumb{background:#cbd5e1;border-radius:9999px;}</style>
+<style>body{background-color:#f8fafc;color:#1e293b;overflow-x:hidden;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;}.card{background:white;border-radius:12px;box-shadow:0 2px 4px rgba(0,0,0,0.02);padding:1.5rem;border:1px solid #e2e8f0;}.btn{transition:all 0.2s;display:inline-flex;align-items:center;justify-content:center;font-weight:600;border-radius:8px;padding:0.5rem 1rem;cursor:pointer;}.btn:active{transform:scale(0.95);}.sidebar-collapsed{width:4.5rem !important;}.sidebar-collapsed .nav-text,.sidebar-collapsed .logo-text,.sidebar-collapsed .tools-header{display:none;}.sidebar-collapsed .nav-icon{margin-right:0 !important;font-size:1.5rem;}.sidebar-collapsed .p-4.border-b{padding:1rem 0.5rem;text-align:center;justify-content:center;}.sidebar-collapsed .btn-sidebar{padding:0.75rem;justify-content:center;}#sidebar{transition:width 0.3s ease;}.view-section{display:none;}.view-section.active{display:block;}.tab-content{display:none;}.tab-content.active{display:block;}::-webkit-scrollbar{width:6px;height:6px;}::-webkit-scrollbar-track{background:transparent;}::-webkit-scrollbar-thumb{background:#cbd5e1;border-radius:3px;}::-webkit-scrollbar-thumb:hover{background:#94a3b8;}.excel-table{border-collapse:collapse;width:100%;font-size:0.75rem;text-align:center;}.excel-table th,.excel-table td{border:1px solid #cbd5e1;padding:6px;white-space:nowrap;}.excel-table th{background-color:#f1f5f9;font-weight:bold;color:#475569;text-transform:uppercase;}.excel-table tbody tr:hover{background-color:#f8fafc;}.entries-grid{border-collapse:separate;border-spacing:0;border-top:1px solid #cbd5e1;border-left:1px solid #cbd5e1;}.entries-grid th,.entries-grid td{border-right:1px solid #cbd5e1;border-bottom:1px solid #cbd5e1;vertical-align:middle;}.entries-grid thead th{background-color:#f1f5f9;color:#475569;font-weight:800;}.entries-grid tbody td{background-color:#ffffff;}.entries-grid tbody tr:nth-child(even) td{background-color:#f8fafc;}.entries-grid tbody tr:hover td{background-color:#eef2ff;}.cell-red{background-color:#fee2e2;color:#dc2626;font-weight:bold;}.cell-green{background-color:#dcfce7;color:#16a34a;font-weight:bold;}.cell-blue{background-color:#e0f2fe;color:#0284c7;font-weight:bold;}.cell-yellow{background-color:#fef9c3;color:#ca8a04;font-weight:bold;}.safak-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(28px,1fr));gap:4px;}.safak-box{width:100%;aspect-ratio:1;display:flex;align-items:center;justify-content:center;font-size:11px;border-radius:4px;transition:all 0.3s;}input[type="range"]::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:24px;height:24px;border-radius:50%;background:#f59e0b;cursor:pointer;}#view-goldsilver input[type="date"]::-webkit-calendar-picker-indicator{filter:invert(1);scale:1.3;}.goldsilver-wrap{-webkit-tap-highlight-color:transparent;-webkit-touch-callout:none;}.digital-readout{font-family:ui-monospace,'SFMono-Regular',Menlo,Monaco,Consolas,monospace;font-variant-numeric:tabular-nums;letter-spacing:0.04em;}.modal-backdrop{background-color:rgba(15,23,42,0.55);backdrop-filter:blur(2px);}.scrollbar-thin::-webkit-scrollbar{width:6px;height:6px;}.scrollbar-thin::-webkit-scrollbar-thumb{background:#cbd5e1;border-radius:9999px;}
+/* === V.12.11 ALTIN & GÜMÜŞ v9.5 SADE BENTO === */
+#view-goldsilver .goldsilver-wrap.gs-light-theme {
+  background: #f8fafc !important;
+  color: #0f172a !important;
+  border: 1px solid #e2e8f0 !important;
+  box-shadow: 0 2px 12px rgba(15,23,42,0.04) !important;
+}
+#view-goldsilver .goldsilver-wrap.gs-light-theme > div > header {
+  border-top: 4px solid #d97706 !important;
+  box-shadow: 0 2px 10px rgba(15,23,42,0.04) !important;
+}
+#view-goldsilver .goldsilver-wrap.gs-light-theme #gs-tv-hybrid-card {
+  border-top: 4px solid #0284c7 !important;
+}
+#view-goldsilver .goldsilver-wrap.gs-light-theme #cardGram { border-top: 3px solid #d97706 !important; }
+#view-goldsilver .goldsilver-wrap.gs-light-theme #cardOns { border-top: 3px solid #0f172a !important; }
+#view-goldsilver .goldsilver-wrap.gs-light-theme #cardUsd { border-top: 3px solid #0284c7 !important; }
+#view-goldsilver .goldsilver-wrap.gs-light-theme #gs-trade-form-shell {
+  border-top: 4px solid #059669 !important;
+}
+#view-goldsilver .gs-trade-tab-bar {
+  display: flex;
+  gap: 6px;
+  background: rgba(15,23,42,0.06);
+  padding: 4px;
+  border-radius: 12px;
+  border: 1px solid rgba(148,163,184,0.28);
+}
+#view-goldsilver .goldsilver-wrap:not(.gs-light-theme) .gs-trade-tab-bar {
+  background: #020617;
+  border-color: #1e293b;
+}
+#view-goldsilver .gs-trade-tab-btn {
+  flex: 1;
+  padding: 7px 10px;
+  border-radius: 9px;
+  font-size: 12px;
+  font-weight: 800;
+  transition: all .15s ease;
+  color: #64748b;
+}
+#view-goldsilver .gs-trade-tab-btn.active-buy {
+  background: #059669;
+  color: #ffffff !important;
+  box-shadow: 0 2px 8px rgba(5,150,105,0.28);
+}
+#view-goldsilver .gs-trade-tab-btn.active-sell {
+  background: #e11d48;
+  color: #ffffff !important;
+  box-shadow: 0 2px 8px rgba(225,29,72,0.28);
+}
+#view-goldsilver .gs-tx-filter-btn {
+  padding: 3px 9px;
+  border-radius: 999px;
+  font-size: 10.5px;
+  font-weight: 800;
+  border: 1px solid rgba(148,163,184,0.35);
+  color: #64748b;
+  background: transparent;
+  transition: all .15s ease;
+}
+#view-goldsilver .gs-tx-filter-btn.active {
+  background: #0f172a;
+  color: #ffffff !important;
+  border-color: #0f172a;
+}
+#view-goldsilver #gs-tv-hybrid-card.gs-tv-collapsed #tv-live-pane,
+#view-goldsilver #gs-tv-hybrid-card.gs-tv-collapsed #tv-offline-pane {
+  display: none !important;
+}
+#view-goldsilver .gs-form-hidden {
+  display: none !important;
+}
+
+/* === V.12.12 ALTIN & GÜMÜŞ v9.6 ARAÇLAR & PORTFÖY CİLASI === */
+#view-goldsilver #gs-tools-wrap { position: relative; display: inline-block; }
+#view-goldsilver #gs-tools-menu {
+  position: absolute;
+  right: 0;
+  top: calc(100% + 6px);
+  min-width: 210px;
+  background: #ffffff;
+  color: #0f172a;
+  border: 1px solid #cbd5e1;
+  border-radius: 12px;
+  box-shadow: 0 12px 28px rgba(15,23,42,0.16);
+  padding: 6px;
+  z-index: 55;
+}
+#view-goldsilver .goldsilver-wrap:not(.gs-light-theme) #gs-tools-menu {
+  background: #0f172a;
+  color: #f8fafc;
+  border-color: #334155;
+}
+#view-goldsilver #gs-tools-menu button {
+  width: 100%;
+  text-align: left;
+  padding: 8px 10px;
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: transparent;
+  color: inherit;
+  transition: background .12s ease;
+}
+#view-goldsilver #gs-tools-menu button:hover {
+  background: rgba(148,163,184,0.16);
+}
+#view-goldsilver #gs-tools-menu .gs-tools-sep {
+  height: 1px;
+  background: rgba(148,163,184,0.28);
+  margin: 4px 6px;
+}
+#view-goldsilver .goldsilver-wrap.gs-light-theme #portfolioFullView > div:first-child {
+  border-top: 4px solid #0f172a !important;
+}
+#view-goldsilver .goldsilver-wrap.gs-light-theme #gsPortfolioChart { border-radius: 10px; }
+#view-goldsilver .goldsilver-wrap.gs-light-theme #portfolioFullView .bg-slate-900:has(#pGoldGramPrice) {
+  border-top: 4px solid #d97706 !important;
+}
+#view-goldsilver .goldsilver-wrap.gs-light-theme #portfolioFullView .bg-slate-900:has(#pSilverGramPrice) {
+  border-top: 4px solid #64748b !important;
+}
+#view-goldsilver .goldsilver-wrap.gs-light-theme #portfolioFullView .bg-slate-900:has(#gsPortfolioChart) {
+  border-top: 4px solid #0284c7 !important;
+}
+#view-goldsilver .goldsilver-wrap.gs-light-theme #portfolioFullView .bg-slate-900:has(#gsTrendChart) {
+  border-top: 4px solid #059669 !important;
+}
+#view-goldsilver .goldsilver-wrap.gs-light-theme #portfolioFullView .bg-slate-900:has(#pCombinedTransactionList) {
+  border-top: 4px solid #0f172a !important;
+}
+
+/* === V.12.13 ALTIN & GÜMÜŞ v9.7 DOLAR BAZLI GERÇEK GETİRİ KARTI === */
+#view-goldsilver .gs-usd-real-card {
+  border-top: 4px solid #059669 !important;
+}
+#view-goldsilver .goldsilver-wrap.gs-light-theme .gs-usd-real-card {
+  background: #ffffff !important;
+  border-color: #cbd5e1 !important;
+  box-shadow: 0 2px 10px rgba(15,23,42,0.04) !important;
+}
+#view-goldsilver .goldsilver-wrap.gs-light-theme .gs-usd-tile-cost {
+  background: #f8fafc !important;
+  border-color: #e2e8f0 !important;
+}
+#view-goldsilver .goldsilver-wrap.gs-light-theme .gs-usd-tile-val {
+  background: #f0f9ff !important;
+  border-color: #bae6fd !important;
+}
+#view-goldsilver .goldsilver-wrap.gs-light-theme .gs-usd-tile-pnl {
+  background: #ecfdf5 !important;
+  border-color: #a7f3d0 !important;
+}
+#view-goldsilver .goldsilver-wrap.gs-light-theme .gs-usd-tile-pnl.is-neg {
+  background: #fff1f2 !important;
+  border-color: #fecdd3 !important;
+}
+</style>
 <style id="finpro-tailwind-static">*,::before,::after{box-sizing:border-box;border-width:0;border-style:solid;border-color:#e5e7eb;}html{line-height:1.5;-webkit-text-size-adjust:100%;font-family:ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;}body{margin:0;line-height:inherit;}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit;margin:0;}p,figure,blockquote,ul,ol{margin:0;padding:0;}ul,ol{list-style:none;}button,input,optgroup,select,textarea{font-family:inherit;font-size:100%;font-weight:inherit;line-height:inherit;color:inherit;margin:0;padding:0;}button,select{text-transform:none;}button,[type='button'],[type='reset'],[type='submit']{-webkit-appearance:button;background-color:transparent;background-image:none;cursor:pointer;}table{text-indent:0;border-color:inherit;border-collapse:collapse;}img,svg,video,canvas{display:block;vertical-align:middle;max-width:100%;}@keyframes finpro-spin{to{transform:rotate(360deg);}}@keyframes finpro-pulse{50%{opacity:.5;}}.-mt-2{margin-top:-0.5rem;}.-my-2{margin-top:-0.5rem;margin-bottom:-0.5rem;}.-translate-y-1\/2{transform:translateY(-50.0%);}.absolute{position:absolute;}.accent-amber-500{accent-color:#f59e0b;}.accent-emerald-500{accent-color:#10b981;}.animate-spin{animation:finpro-spin 1s linear infinite;}.aspect-\[4\/3\]{aspect-ratio:4 / 3;}.aspect-square{aspect-ratio:1 / 1;}.backdrop-blur-sm{backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);}.bg-amber-100{background-color:#fef3c7;}.bg-amber-50{background-color:#fffbeb;}.bg-amber-50\/60{background-color:rgba(255,251,235,0.6);}.bg-amber-50\/70{background-color:rgba(255,251,235,0.7);}.bg-amber-500{background-color:#f59e0b;}.bg-amber-500\/10{background-color:rgba(245,158,11,0.1);}.bg-amber-600{background-color:#d97706;}.bg-black{background-color:#000000;}.bg-blue-100{background-color:#dbeafe;}.bg-blue-50{background-color:#eff6ff;}.bg-blue-500{background-color:#3b82f6;}.bg-blue-600{background-color:#2563eb;}.bg-blue-600\/20{background-color:rgba(37,99,235,0.2);}.bg-cyan-50{background-color:#ecfeff;}.bg-cyan-600{background-color:#0891b2;}.bg-cyan-800{background-color:#155e75;}.bg-cyan-900{background-color:#164e63;}.bg-emerald-100{background-color:#d1fae5;}.bg-emerald-50{background-color:#ecfdf5;}.bg-emerald-500{background-color:#10b981;}.bg-emerald-500\/10{background-color:rgba(16,185,129,0.1);}.bg-emerald-500\/20{background-color:rgba(16,185,129,0.2);}.bg-emerald-600{background-color:#059669;}.bg-emerald-600\/20{background-color:rgba(5,150,105,0.2);}.bg-fuchsia-50{background-color:#fdf4ff;}.bg-fuchsia-500{background-color:#d946ef;}.bg-fuchsia-600{background-color:#c026d3;}.bg-gradient-to-b{background-image:linear-gradient(to bottom,var(--tw-gradient-stops));}.bg-gradient-to-br{background-image:linear-gradient(to bottom right,var(--tw-gradient-stops));}.bg-gradient-to-r{background-image:linear-gradient(to right,var(--tw-gradient-stops));}.bg-green-100{background-color:#dcfce7;}.bg-indigo-100{background-color:#e0e7ff;}.bg-indigo-200{background-color:#c7d2fe;}.bg-indigo-50{background-color:#eef2ff;}.bg-indigo-50\/40{background-color:rgba(238,242,255,0.4);}.bg-indigo-50\/50{background-color:rgba(238,242,255,0.5);}.bg-indigo-50\/70{background-color:rgba(238,242,255,0.7);}.bg-indigo-500{background-color:#6366f1;}.bg-indigo-600{background-color:#4f46e5;}.bg-indigo-600\/20{background-color:rgba(79,70,229,0.2);}.bg-indigo-900{background-color:#312e81;}.bg-lime-50{background-color:#f7fee7;}.bg-orange-50{background-color:#fff7ed;}.bg-orange-500{background-color:#f97316;}.bg-pink-100{background-color:#fce7f3;}.bg-pink-50{background-color:#fdf2f8;}.bg-pink-500{background-color:#ec4899;}.bg-pink-600{background-color:#db2777;}.bg-purple-100{background-color:#f3e8ff;}.bg-purple-50{background-color:#faf5ff;}.bg-purple-600{background-color:#9333ea;}.bg-purple-600\/20{background-color:rgba(147,51,234,0.2);}.bg-red-100{background-color:#fee2e2;}.bg-red-50{background-color:#fef2f2;}.bg-red-50\/70{background-color:rgba(254,242,242,0.7);}.bg-red-500{background-color:#ef4444;}.bg-red-600{background-color:#dc2626;}.bg-rose-100{background-color:#ffe4e6;}.bg-rose-50{background-color:#fff1f2;}.bg-rose-50\/50{background-color:rgba(255,241,242,0.5);}.bg-rose-500{background-color:#f43f5e;}.bg-rose-500\/10{background-color:rgba(244,63,94,0.1);}.bg-rose-500\/20{background-color:rgba(244,63,94,0.2);}.bg-rose-600{background-color:#e11d48;}.bg-sky-100{background-color:#e0f2fe;}.bg-sky-50{background-color:#f0f9ff;}.bg-sky-500{background-color:#0ea5e9;}.bg-sky-600{background-color:#0284c7;}.bg-slate-100{background-color:#f1f5f9;}.bg-slate-200{background-color:#e2e8f0;}.bg-slate-200\/80{background-color:rgba(226,232,240,0.8);}.bg-slate-400{background-color:#94a3b8;}.bg-slate-50{background-color:#f8fafc;}.bg-slate-50\/60{background-color:rgba(248,250,252,0.6);}.bg-slate-50\/70{background-color:rgba(248,250,252,0.7);}.bg-slate-500{background-color:#64748b;}.bg-slate-700{background-color:#334155;}.bg-slate-800{background-color:#1e293b;}.bg-slate-800\/60{background-color:rgba(30,41,59,0.6);}.bg-slate-900{background-color:#0f172a;}.bg-slate-900\/40{background-color:rgba(15,23,42,0.4);}.bg-slate-900\/75{background-color:rgba(15,23,42,0.75);}.bg-slate-900\/80{background-color:rgba(15,23,42,0.8);}.bg-slate-900\/95{background-color:rgba(15,23,42,0.95);}.bg-slate-950{background-color:#020617;}.bg-slate-950\/80{background-color:rgba(2,6,23,0.8);}.bg-slate-950\/90{background-color:rgba(2,6,23,0.9);}.bg-teal-100{background-color:#ccfbf1;}.bg-teal-600{background-color:#0d9488;}.bg-violet-50{background-color:#f5f3ff;}.bg-violet-600{background-color:#7c3aed;}.bg-violet-900{background-color:#4c1d95;}.bg-white{background-color:#ffffff;}.bg-white\/20{background-color:rgba(255,255,255,0.2);}.bg-yellow-100{background-color:#fef9c3;}.bg-yellow-50{background-color:#fefce8;}.bg-yellow-500{background-color:#eab308;}.block{display:block;}.border{border-width:1px;}.border-2{border-width:2px;}.border-amber-200{border-color:#fde68a;}.border-amber-300{border-color:#fcd34d;}.border-amber-400{border-color:#fbbf24;}.border-amber-500{border-color:#f59e0b;}.border-amber-500\/20{border-color:rgba(245,158,11,0.2);}.border-amber-500\/30{border-color:rgba(245,158,11,0.3);}.border-amber-600{border-color:#d97706;}.border-b{border-bottom-width:1px;}.border-b-2{border-bottom-width:2px;}.border-blue-200{border-color:#bfdbfe;}.border-blue-400{border-color:#60a5fa;}.border-blue-500{border-color:#3b82f6;}.border-blue-500\/30{border-color:rgba(59,130,246,0.3);}.border-cyan-500{border-color:#06b6d4;}.border-cyan-600{border-color:#0891b2;}.border-dashed{border-style:dashed;}.border-emerald-100{border-color:#d1fae5;}.border-emerald-200{border-color:#a7f3d0;}.border-emerald-300{border-color:#6ee7b7;}.border-emerald-400{border-color:#34d399;}.border-emerald-500{border-color:#10b981;}.border-emerald-500\/30{border-color:rgba(16,185,129,0.3);}.border-emerald-600{border-color:#059669;}.border-emerald-900\/50{border-color:rgba(6,78,59,0.5);}.border-emerald-950\/50{border-color:rgba(2,44,34,0.5);}.border-fuchsia-100{border-color:#fae8ff;}.border-fuchsia-200{border-color:#f5d0fe;}.border-fuchsia-300{border-color:#f0abfc;}.border-fuchsia-500{border-color:#d946ef;}.border-indigo-100{border-color:#e0e7ff;}.border-indigo-200{border-color:#c7d2fe;}.border-indigo-300{border-color:#a5b4fc;}.border-indigo-400{border-color:#818cf8;}.border-indigo-500{border-color:#6366f1;}.border-indigo-500\/30{border-color:rgba(99,102,241,0.3);}.border-l{border-left-width:1px;}.border-l-4{border-left-width:4px;}.border-lime-200{border-color:#d9f99d;}.border-lime-500{border-color:#84cc16;}.border-orange-200{border-color:#fed7aa;}.border-orange-500{border-color:#f97316;}.border-pink-400{border-color:#f472b6;}.border-pink-500{border-color:#ec4899;}.border-purple-200{border-color:#e9d5ff;}.border-purple-400{border-color:#c084fc;}.border-purple-500{border-color:#a855f7;}.border-purple-500\/30{border-color:rgba(168,85,247,0.3);}.border-r{border-right-width:1px;}.border-red-100{border-color:#fee2e2;}.border-red-200{border-color:#fecaca;}.border-red-300{border-color:#fca5a5;}.border-red-400{border-color:#f87171;}.border-red-500{border-color:#ef4444;}.border-red-700{border-color:#b91c1c;}.border-rose-100{border-color:#ffe4e6;}.border-rose-200{border-color:#fecdd3;}.border-rose-300{border-color:#fda4af;}.border-rose-500{border-color:#f43f5e;}.border-rose-500\/20{border-color:rgba(244,63,94,0.2);}.border-rose-500\/30{border-color:rgba(244,63,94,0.3);}.border-rose-950\/50{border-color:rgba(76,5,25,0.5);}.border-sky-200{border-color:#bae6fd;}.border-sky-300{border-color:#7dd3fc;}.border-sky-500{border-color:#0ea5e9;}.border-slate-100{border-color:#f1f5f9;}.border-slate-200{border-color:#e2e8f0;}.border-slate-200\/70{border-color:rgba(226,232,240,0.7);}.border-slate-200\/80{border-color:rgba(226,232,240,0.8);}.border-slate-300{border-color:#cbd5e1;}.border-slate-400{border-color:#94a3b8;}.border-slate-400\/30{border-color:rgba(148,163,184,0.3);}.border-slate-700{border-color:#334155;}.border-slate-700\/80{border-color:rgba(51,65,85,0.8);}.border-slate-800{border-color:#1e293b;}.border-slate-800\/40{border-color:rgba(30,41,59,0.4);}.border-slate-800\/60{border-color:rgba(30,41,59,0.6);}.border-slate-900{border-color:#0f172a;}.border-t{border-top-width:1px;}.border-t-2{border-top-width:2px;}.border-t-4{border-top-width:4px;}.border-teal-500{border-color:#14b8a6;}.border-violet-500{border-color:#8b5cf6;}.border-white\/20{border-color:rgba(255,255,255,0.2);}.border-yellow-200{border-color:#fef08a;}.border-yellow-300{border-color:#fde047;}.border-yellow-400{border-color:#facc15;}.border-yellow-500{border-color:#eab308;}.bottom-0{bottom:0px;}.bottom-0\.5{bottom:0.125rem;}.bottom-4{bottom:1.0rem;}.break-all{word-break:break-all;}.col-span-2{grid-column:span 2 / span 2;}.col-span-full{grid-column:1 / -1;}.cursor-pointer{cursor:pointer;}.divide-slate-100 >:not([hidden]) ~:not([hidden]){border-color:#f1f5f9;}.divide-y >:not([hidden]) ~:not([hidden]){border-top-width:1px;border-bottom-width:0px;}.duration-200{transition-duration:200ms;}.duration-300{transition-duration:300ms;}.fixed{position:fixed;}.flex{display:flex;}.flex-1{flex:1 1 0%;}.flex-col{flex-direction:column;}.flex-row{flex-direction:row;}.flex-shrink-0{flex-shrink:0;}.flex-wrap{flex-wrap:wrap;}.font-black{font-weight:900;}.font-bold{font-weight:700;}.font-medium{font-weight:500;}.font-mono{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace;}.font-normal{font-weight:400;}.font-sans{font-family:ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,sans-serif;}.font-semibold{font-weight:600;}.from-blue-50{--tw-gradient-from:#eff6ff;--tw-gradient-to:rgb(255 255 255 / 0);--tw-gradient-stops:var(--tw-gradient-from),var(--tw-gradient-to);}.from-emerald-50{--tw-gradient-from:#ecfdf5;--tw-gradient-to:rgb(255 255 255 / 0);--tw-gradient-stops:var(--tw-gradient-from),var(--tw-gradient-to);}.from-red-500{--tw-gradient-from:#ef4444;--tw-gradient-to:rgb(255 255 255 / 0);--tw-gradient-stops:var(--tw-gradient-from),var(--tw-gradient-to);}.from-slate-50\/80{--tw-gradient-from:rgba(248,250,252,0.8);--tw-gradient-to:rgb(255 255 255 / 0);--tw-gradient-stops:var(--tw-gradient-from),var(--tw-gradient-to);}.from-slate-900{--tw-gradient-from:#0f172a;--tw-gradient-to:rgb(255 255 255 / 0);--tw-gradient-stops:var(--tw-gradient-from),var(--tw-gradient-to);}.from-white{--tw-gradient-from:#ffffff;--tw-gradient-to:rgb(255 255 255 / 0);--tw-gradient-stops:var(--tw-gradient-from),var(--tw-gradient-to);}.gap-0\.5{gap:0.125rem;}.gap-1{gap:0.25rem;}.gap-1\.5{gap:0.375rem;}.gap-2{gap:0.5rem;}.gap-2\.5{gap:0.625rem;}.gap-3{gap:0.75rem;}.gap-4{gap:1.0rem;}.gap-5{gap:1.25rem;}.gap-6{gap:1.5rem;}.gap-8{gap:2.0rem;}.gap-x-2{column-gap:0.5rem;}.gap-y-0\.5{row-gap:0.125rem;}.grid{display:grid;}.grid-cols-1{grid-template-columns:repeat(1,minmax(0,1fr));}.grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr));}.grid-cols-3{grid-template-columns:repeat(3,minmax(0,1fr));}.grid-cols-7{grid-template-columns:repeat(7,minmax(0,1fr));}.h-1{height:0.25rem;}.h-1\.5{height:0.375rem;}.h-10{height:2.5rem;}.h-11{height:2.75rem;}.h-12{height:3.0rem;}.h-14{height:3.5rem;}.h-16{height:4.0rem;}.h-2{height:0.5rem;}.h-2\.5{height:0.625rem;}.h-24{height:6.0rem;}.h-28{height:7.0rem;}.h-3{height:0.75rem;}.h-3\.5{height:0.875rem;}.h-4{height:1.0rem;}.h-48{height:12.0rem;}.h-5{height:1.25rem;}.h-6{height:1.5rem;}.h-8{height:2.0rem;}.h-9{height:2.25rem;}.h-\[700px\]{height:700px;}.h-full{height:100%;}.h-screen{height:100vh;}.hidden{display:none;}.inline-block{display:inline-block;}.inline-flex{display:inline-flex;}.inset-0{inset:0px;}.italic{font-style:italic;}.items-center{align-items:center;}.items-end{align-items:flex-end;}.items-start{align-items:flex-start;}.justify-around{justify-content:space-around;}.justify-between{justify-content:space-between;}.justify-center{justify-content:center;}.justify-end{justify-content:flex-end;}.leading-none{line-height:1;}.leading-relaxed{line-height:1.625;}.leading-tight{line-height:1.25;}.left-0{left:0px;}.left-0\.5{left:0.125rem;}.left-3\.5{left:0.875rem;}.max-h-32{max-height:8.0rem;}.max-h-48{max-height:12.0rem;}.max-h-56{max-height:14.0rem;}.max-h-60{max-height:15.0rem;}.max-h-64{max-height:16.0rem;}.max-h-96{max-height:24.0rem;}.max-h-\[150px\]{max-height:150px;}.max-h-\[200px\]{max-height:200px;}.max-h-\[300px\]{max-height:300px;}.max-h-\[350px\]{max-height:350px;}.max-h-\[380px\]{max-height:380px;}.max-h-\[400px\]{max-height:400px;}.max-h-\[500px\]{max-height:500px;}.max-h-\[70vh\]{max-height:70vh;}.max-h-\[72vh\]{max-height:72vh;}.max-h-\[76vh\]{max-height:76vh;}.max-h-\[85vh\]{max-height:85vh;}.max-h-\[90vh\]{max-height:90vh;}.max-h-\[92vh\]{max-height:92vh;}.max-h-\[94vh\]{max-height:94vh;}.max-w-3xl{max-width:48rem;}.max-w-4xl{max-width:56rem;}.max-w-6xl{max-width:72rem;}.max-w-7xl{max-width:80rem;}.max-w-\[110px\]{max-width:110px;}.max-w-\[200px\]{max-width:200px;}.max-w-full{max-width:100%;}.max-w-lg{max-width:32rem;}.max-w-md{max-width:28rem;}.max-w-sm{max-width:24rem;}.max-w-xs{max-width:20rem;}.mb-0\.5{margin-bottom:0.125rem;}.mb-1{margin-bottom:0.25rem;}.mb-1\.5{margin-bottom:0.375rem;}.mb-2{margin-bottom:0.5rem;}.mb-2\.5{margin-bottom:0.625rem;}.mb-3{margin-bottom:0.75rem;}.mb-4{margin-bottom:1.0rem;}.mb-6{margin-bottom:1.5rem;}.mb-8{margin-bottom:2.0rem;}.min-h-\[600px\]{min-height:600px;}.min-h-\[82px\]{min-height:82px;}.min-h-full{min-height:100%;}.min-w-0{min-width:0px;}.min-w-\[110px\]{min-width:110px;}.min-w-\[120px\]{min-width:120px;}.ml-0\.5{margin-left:0.125rem;}.ml-1{margin-left:0.25rem;}.ml-1\.5{margin-left:0.375rem;}.ml-2{margin-left:0.5rem;}.ml-auto{margin-left:auto;}.mr-0\.5{margin-right:0.125rem;}.mr-1{margin-right:0.25rem;}.mr-1\.5{margin-right:0.375rem;}.mr-2{margin-right:0.5rem;}.mr-3{margin-right:0.75rem;}.mr-4{margin-right:1.0rem;}.mt-0\.5{margin-top:0.125rem;}.mt-1{margin-top:0.25rem;}.mt-1\.5{margin-top:0.375rem;}.mt-2{margin-top:0.5rem;}.mt-2\.5{margin-top:0.625rem;}.mt-3{margin-top:0.75rem;}.mt-4{margin-top:1.0rem;}.mt-6{margin-top:1.5rem;}.mx-1{margin-left:0.25rem;margin-right:0.25rem;}.mx-1\.5{margin-left:0.375rem;margin-right:0.375rem;}.mx-auto{margin-left:auto;margin-right:auto;}.my-1{margin-top:0.25rem;margin-bottom:0.25rem;}.my-2{margin-top:0.5rem;margin-bottom:0.5rem;}.my-3{margin-top:0.75rem;margin-bottom:0.75rem;}.object-contain{object-fit:contain;}.object-cover{object-fit:cover;}.opacity-0{opacity:0.0;}.opacity-75{opacity:0.75;}.opacity-80{opacity:0.8;}.outline-emerald-500{outline-color:#10b981;}.outline-indigo-500{outline-color:#6366f1;}.outline-none{outline:2px solid transparent;outline-offset:2px;}.outline-purple-500{outline-color:#a855f7;}.outline-teal-500{outline-color:#14b8a6;}.overflow-auto{overflow:auto;}.overflow-hidden{overflow:hidden;}.overflow-x-auto{overflow-x:auto;}.overflow-y-auto{overflow-y:auto;}.p-0{padding:0px;}.p-0\.5{padding:0.125rem;}.p-1{padding:0.25rem;}.p-1\.5{padding:0.375rem;}.p-10{padding:2.5rem;}.p-2{padding:0.5rem;}.p-2\.5{padding:0.625rem;}.p-3{padding:0.75rem;}.p-3\.5{padding:0.875rem;}.p-4{padding:1.0rem;}.p-5{padding:1.25rem;}.p-6{padding:1.5rem;}.p-8{padding:2.0rem;}.pb-1{padding-bottom:0.25rem;}.pb-1\.5{padding-bottom:0.375rem;}.pb-2{padding-bottom:0.5rem;}.pb-3{padding-bottom:0.75rem;}.pb-5{padding-bottom:1.25rem;}.peer-checked\:bg-blue-500{background-color:#3b82f6;}.peer-checked\:bg-emerald-500{background-color:#10b981;}.peer-checked\:bg-purple-500{background-color:#a855f7;}.peer-checked\:text-white{color:#ffffff;}.pl-10{padding-left:2.5rem;}.pointer-events-none{pointer-events:none;}.pr-1{padding-right:0.25rem;}.pr-10{padding-right:2.5rem;}.pt-1{padding-top:0.25rem;}.pt-2{padding-top:0.5rem;}.pt-3{padding-top:0.75rem;}.pt-3\.5{padding-top:0.875rem;}.pt-4{padding-top:1.0rem;}.px-0\.5{padding-left:0.125rem;padding-right:0.125rem;}.px-1{padding-left:0.25rem;padding-right:0.25rem;}.px-1\.5{padding-left:0.375rem;padding-right:0.375rem;}.px-2{padding-left:0.5rem;padding-right:0.5rem;}.px-2\.5{padding-left:0.625rem;padding-right:0.625rem;}.px-3{padding-left:0.75rem;padding-right:0.75rem;}.px-3\.5{padding-left:0.875rem;padding-right:0.875rem;}.px-4{padding-left:1.0rem;padding-right:1.0rem;}.px-5{padding-left:1.25rem;padding-right:1.25rem;}.px-6{padding-left:1.5rem;padding-right:1.5rem;}.py-0\.5{padding-top:0.125rem;padding-bottom:0.125rem;}.py-1{padding-top:0.25rem;padding-bottom:0.25rem;}.py-1\.5{padding-top:0.375rem;padding-bottom:0.375rem;}.py-2{padding-top:0.5rem;padding-bottom:0.5rem;}.py-2\.5{padding-top:0.625rem;padding-bottom:0.625rem;}.py-3{padding-top:0.75rem;padding-bottom:0.75rem;}.py-3\.5{padding-top:0.875rem;padding-bottom:0.875rem;}.py-4{padding-top:1.0rem;padding-bottom:1.0rem;}.py-5{padding-top:1.25rem;padding-bottom:1.25rem;}.py-6{padding-top:1.5rem;padding-bottom:1.5rem;}.py-8{padding-top:2.0rem;padding-bottom:2.0rem;}.relative{position:relative;}.right-0{right:0px;}.right-0\.5{right:0.125rem;}.right-3{right:0.75rem;}.right-4{right:1.0rem;}.ring-1{box-shadow:0 0 0 1px var(--tw-ring-color,rgb(59 130 246 / 0.5));}.ring-pink-300{--tw-ring-color:#f9a8d4;}.rounded{border-radius:0.25rem;}.rounded-2xl{border-radius:1rem;}.rounded-full{border-radius:9999px;}.rounded-lg{border-radius:0.5rem;}.rounded-md{border-radius:0.375rem;}.rounded-sm{border-radius:0.125rem;}.rounded-xl{border-radius:0.75rem;}.scale-100{transform:scale(1.0);}.scale-95{transform:scale(0.95);}.select-all{user-select:all;}.select-none{user-select:none;}.shadow{box-shadow:0 1px 3px 0 rgb(0 0 0 / 0.1),0 1px 2px -1px rgb(0 0 0 / 0.1);}.shadow-2xl{box-shadow:0 25px 50px -12px rgb(0 0 0 / 0.25);}.shadow-inner{box-shadow:inset 0 2px 4px 0 rgb(0 0 0 / 0.05);}.shadow-lg{box-shadow:0 10px 15px -3px rgb(0 0 0 / 0.1),0 4px 6px -4px rgb(0 0 0 / 0.1);}.shadow-md{box-shadow:0 4px 6px -1px rgb(0 0 0 / 0.1),0 2px 4px -2px rgb(0 0 0 / 0.1);}.shadow-sm{box-shadow:0 1px 2px 0 rgb(0 0 0 / 0.05);}.shadow-xl{box-shadow:0 20px 25px -5px rgb(0 0 0 / 0.1),0 8px 10px -6px rgb(0 0 0 / 0.1);}.shrink-0{flex-shrink:0;}.space-x-1 >:not([hidden]) ~:not([hidden]){margin-left:0.25rem;}.space-x-2 >:not([hidden]) ~:not([hidden]){margin-left:0.5rem;}.space-x-3 >:not([hidden]) ~:not([hidden]){margin-left:0.75rem;}.space-x-4 >:not([hidden]) ~:not([hidden]){margin-left:1.0rem;}.space-y-0\.5 >:not([hidden]) ~:not([hidden]){margin-top:0.125rem;}.space-y-1 >:not([hidden]) ~:not([hidden]){margin-top:0.25rem;}.space-y-1\.5 >:not([hidden]) ~:not([hidden]){margin-top:0.375rem;}.space-y-2 >:not([hidden]) ~:not([hidden]){margin-top:0.5rem;}.space-y-2\.5 >:not([hidden]) ~:not([hidden]){margin-top:0.625rem;}.space-y-3 >:not([hidden]) ~:not([hidden]){margin-top:0.75rem;}.space-y-4 >:not([hidden]) ~:not([hidden]){margin-top:1.0rem;}.space-y-5 >:not([hidden]) ~:not([hidden]){margin-top:1.25rem;}.space-y-6 >:not([hidden]) ~:not([hidden]){margin-top:1.5rem;}.space-y-8 >:not([hidden]) ~:not([hidden]){margin-top:2.0rem;}.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border-width:0;}.sticky{position:sticky;}.text-2xl{font-size:1.5rem;line-height:2rem;}.text-3xl{font-size:1.875rem;line-height:2.25rem;}.text-4xl{font-size:2.25rem;line-height:2.5rem;}.text-\[10px\]{font-size:10px;}.text-\[11px\]{font-size:11px;}.text-\[13px\]{font-size:13px;}.text-\[14px\]{font-size:14px;}.text-\[18px\]{font-size:18px;}.text-\[6px\]{font-size:6px;}.text-\[7px\]{font-size:7px;}.text-\[8px\]{font-size:8px;}.text-\[9px\]{font-size:9px;}.text-amber-400{color:#fbbf24;}.text-amber-500{color:#f59e0b;}.text-amber-600{color:#d97706;}.text-amber-700{color:#b45309;}.text-amber-800{color:#92400e;}.text-amber-900{color:#78350f;}.text-base{font-size:1rem;line-height:1.5rem;}.text-blue-400{color:#60a5fa;}.text-blue-500{color:#3b82f6;}.text-blue-600{color:#2563eb;}.text-blue-700{color:#1d4ed8;}.text-blue-800{color:#1e40af;}.text-center{text-align:center;}.text-cyan-400{color:#22d3ee;}.text-cyan-500{color:#06b6d4;}.text-cyan-600{color:#0891b2;}.text-cyan-700{color:#0e7490;}.text-cyan-800{color:#155e75;}.text-emerald-100{color:#d1fae5;}.text-emerald-200{color:#a7f3d0;}.text-emerald-300{color:#6ee7b7;}.text-emerald-400{color:#34d399;}.text-emerald-500{color:#10b981;}.text-emerald-600{color:#059669;}.text-emerald-700{color:#047857;}.text-emerald-800{color:#065f46;}.text-fuchsia-500{color:#d946ef;}.text-fuchsia-600{color:#c026d3;}.text-fuchsia-700{color:#a21caf;}.text-fuchsia-800{color:#86198f;}.text-green-800{color:#166534;}.text-indigo-400{color:#818cf8;}.text-indigo-500{color:#6366f1;}.text-indigo-600{color:#4f46e5;}.text-indigo-700{color:#4338ca;}.text-indigo-800{color:#3730a3;}.text-indigo-900{color:#312e81;}.text-left{text-align:left;}.text-lg{font-size:1.125rem;line-height:1.75rem;}.text-lime-400{color:#a3e635;}.text-lime-500{color:#84cc16;}.text-lime-700{color:#4d7c0f;}.text-orange-400{color:#fb923c;}.text-orange-500{color:#f97316;}.text-orange-600{color:#ea580c;}.text-orange-700{color:#c2410c;}.text-pink-500{color:#ec4899;}.text-pink-700{color:#be185d;}.text-pink-800{color:#9d174d;}.text-purple-300{color:#d8b4fe;}.text-purple-400{color:#c084fc;}.text-purple-500{color:#a855f7;}.text-purple-600{color:#9333ea;}.text-purple-700{color:#7e22ce;}.text-purple-800{color:#6b21a8;}.text-red-200{color:#fecaca;}.text-red-400{color:#f87171;}.text-red-500{color:#ef4444;}.text-red-600{color:#dc2626;}.text-red-700{color:#b91c1c;}.text-red-800{color:#991b1b;}.text-right{text-align:right;}.text-rose-400{color:#fb7185;}.text-rose-500{color:#f43f5e;}.text-rose-600{color:#e11d48;}.text-rose-700{color:#be123c;}.text-rose-800{color:#9f1239;}.text-rose-900{color:#881337;}.text-sky-200{color:#bae6fd;}.text-sky-400{color:#38bdf8;}.text-sky-500{color:#0ea5e9;}.text-sky-600{color:#0284c7;}.text-sky-700{color:#0369a1;}.text-sky-800{color:#075985;}.text-slate-100{color:#f1f5f9;}.text-slate-200{color:#e2e8f0;}.text-slate-300{color:#cbd5e1;}.text-slate-400{color:#94a3b8;}.text-slate-50{color:#f8fafc;}.text-slate-500{color:#64748b;}.text-slate-600{color:#475569;}.text-slate-700{color:#334155;}.text-slate-800{color:#1e293b;}.text-slate-900{color:#0f172a;}.text-slate-950{color:#020617;}.text-sm{font-size:0.875rem;line-height:1.25rem;}.text-teal-400{color:#2dd4bf;}.text-teal-500{color:#14b8a6;}.text-teal-600{color:#0d9488;}.text-violet-400{color:#a78bfa;}.text-violet-500{color:#8b5cf6;}.text-violet-700{color:#6d28d9;}.text-white{color:#ffffff;}.text-white\/95{color:rgba(255,255,255,0.95);}.text-xl{font-size:1.25rem;line-height:1.75rem;}.text-xs{font-size:0.75rem;line-height:1rem;}.text-yellow-300{color:#fde047;}.text-yellow-400{color:#facc15;}.text-yellow-500{color:#eab308;}.text-yellow-600{color:#ca8a04;}.text-yellow-700{color:#a16207;}.text-yellow-800{color:#854d0e;}.to-red-600{--tw-gradient-to:#dc2626;}.to-slate-50\/70{--tw-gradient-to:rgba(248,250,252,0.7);}.to-slate-800{--tw-gradient-to:#1e293b;}.to-slate-950{--tw-gradient-to:#020617;}.to-white{--tw-gradient-to:#ffffff;}.top-0{top:0px;}.top-0\.5{top:0.125rem;}.top-1\/2{top:50.0%;}.top-3{top:0.75rem;}.tracking-tight{letter-spacing:-0.025em;}.tracking-wide{letter-spacing:0.025em;}.tracking-wider{letter-spacing:0.05em;}.tracking-widest{letter-spacing:0.1em;}.transition{transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,backdrop-filter;transition-timing-function:cubic-bezier(0.4,0,0.2,1);transition-duration:150ms;}.transition-all{transition-property:all;transition-timing-function:cubic-bezier(0.4,0,0.2,1);transition-duration:150ms;}.transition-colors{transition-property:color,background-color,border-color,text-decoration-color,fill,stroke;transition-timing-function:cubic-bezier(0.4,0,0.2,1);transition-duration:150ms;}.transition-transform{transition-property:transform;transition-timing-function:cubic-bezier(0.4,0,0.2,1);transition-duration:150ms;}.translate-y-0{transform:translateY(0px);}.translate-y-4{transform:translateY(1.0rem);}.truncate{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}.underline{text-decoration-line:underline;}.uppercase{text-transform:uppercase;}.w-1{width:0.25rem;}.w-1\.5{width:0.375rem;}.w-1\/3{width:33.333333%;}.w-10{width:2.5rem;}.w-11{width:2.75rem;}.w-12{width:3.0rem;}.w-14{width:3.5rem;}.w-16{width:4.0rem;}.w-2{width:0.5rem;}.w-2\.5{width:0.625rem;}.w-20{width:5.0rem;}.w-24{width:6.0rem;}.w-28{width:7.0rem;}.w-3{width:0.75rem;}.w-3\.5{width:0.875rem;}.w-36{width:9.0rem;}.w-4{width:1.0rem;}.w-48{width:12.0rem;}.w-5{width:1.25rem;}.w-52{width:13.0rem;}.w-6{width:1.5rem;}.w-64{width:16.0rem;}.w-8{width:2.0rem;}.w-9{width:2.25rem;}.w-full{width:100%;}.whitespace-nowrap{white-space:nowrap;}.z-10{z-index:10;}.z-20{z-index:20;}.z-40{z-index:40;}.z-50{z-index:50;}.z-\[60\]{z-index:60;}.active\:scale-90:active{transform:scale(0.9);}.active\:scale-95:active{transform:scale(0.95);}.focus\:border-amber-500:focus{border-color:#f59e0b;}.focus\:border-blue-500:focus{border-color:#3b82f6;}.focus\:border-indigo-500:focus{border-color:#6366f1;}.focus\:border-rose-500:focus{border-color:#f43f5e;}.focus\:outline-none:focus{outline:2px solid transparent;outline-offset:2px;}.focus\:ring-2:focus{box-shadow:0 0 0 2px var(--tw-ring-color,rgb(59 130 246 / 0.5));}.focus\:ring-indigo-500:focus{--tw-ring-color:#6366f1;}.group:hover .group-hover\:bg-indigo-50{background-color:#eef2ff;}.group:hover .group-hover\:scale-105{transform:scale(1.05);}.hover\:-translate-y-0\.5:hover{transform:translateY(-0.125rem);}.hover\:bg-amber-100:hover{background-color:#fef3c7;}.hover\:bg-amber-400:hover{background-color:#fbbf24;}.hover\:bg-amber-50:hover{background-color:#fffbeb;}.hover\:bg-amber-600:hover{background-color:#d97706;}.hover\:bg-blue-500:hover{background-color:#3b82f6;}.hover\:bg-blue-600\/30:hover{background-color:rgba(37,99,235,0.3);}.hover\:bg-blue-700:hover{background-color:#1d4ed8;}.hover\:bg-emerald-100:hover{background-color:#d1fae5;}.hover\:bg-emerald-50:hover{background-color:#ecfdf5;}.hover\:bg-emerald-500:hover{background-color:#10b981;}.hover\:bg-emerald-600\/30:hover{background-color:rgba(5,150,105,0.3);}.hover\:bg-emerald-700:hover{background-color:#047857;}.hover\:bg-fuchsia-500:hover{background-color:#d946ef;}.hover\:bg-fuchsia-600:hover{background-color:#c026d3;}.hover\:bg-indigo-100:hover{background-color:#e0e7ff;}.hover\:bg-indigo-50:hover{background-color:#eef2ff;}.hover\:bg-indigo-500:hover{background-color:#6366f1;}.hover\:bg-indigo-600:hover{background-color:#4f46e5;}.hover\:bg-indigo-600\/30:hover{background-color:rgba(79,70,229,0.3);}.hover\:bg-indigo-700:hover{background-color:#4338ca;}.hover\:bg-orange-100:hover{background-color:#ffedd5;}.hover\:bg-orange-600:hover{background-color:#ea580c;}.hover\:bg-purple-500:hover{background-color:#a855f7;}.hover\:bg-purple-600\/30:hover{background-color:rgba(147,51,234,0.3);}.hover\:bg-red-100:hover{background-color:#fee2e2;}.hover\:bg-red-200:hover{background-color:#fecaca;}.hover\:bg-red-50:hover{background-color:#fef2f2;}.hover\:bg-red-500:hover{background-color:#ef4444;}.hover\:bg-red-600:hover{background-color:#dc2626;}.hover\:bg-rose-100:hover{background-color:#ffe4e6;}.hover\:bg-rose-50:hover{background-color:#fff1f2;}.hover\:bg-rose-500:hover{background-color:#f43f5e;}.hover\:bg-rose-500\/20:hover{background-color:rgba(244,63,94,0.2);}.hover\:bg-rose-600:hover{background-color:#e11d48;}.hover\:bg-rose-700:hover{background-color:#be123c;}.hover\:bg-sky-50:hover{background-color:#f0f9ff;}.hover\:bg-sky-500:hover{background-color:#0ea5e9;}.hover\:bg-slate-100:hover{background-color:#f1f5f9;}.hover\:bg-slate-200:hover{background-color:#e2e8f0;}.hover\:bg-slate-300:hover{background-color:#cbd5e1;}.hover\:bg-slate-50:hover{background-color:#f8fafc;}.hover\:bg-slate-600:hover{background-color:#475569;}.hover\:bg-slate-700:hover{background-color:#334155;}.hover\:bg-slate-800:hover{background-color:#1e293b;}.hover\:bg-teal-500:hover{background-color:#14b8a6;}.hover\:bg-violet-700:hover{background-color:#6d28d9;}.hover\:bg-yellow-100:hover{background-color:#fef9c3;}.hover\:bg-yellow-200:hover{background-color:#fef08a;}.hover\:bg-yellow-600:hover{background-color:#ca8a04;}.hover\:border-indigo-300:hover{border-color:#a5b4fc;}.hover\:ring-1:hover{box-shadow:0 0 0 1px var(--tw-ring-color,rgb(59 130 246 / 0.5));}.hover\:ring-2:hover{box-shadow:0 0 0 2px var(--tw-ring-color,rgb(59 130 246 / 0.5));}.hover\:ring-indigo-400:hover{--tw-ring-color:#818cf8;}.hover\:ring-slate-400:hover{--tw-ring-color:#94a3b8;}.hover\:shadow-lg:hover{box-shadow:0 10px 15px -3px rgb(0 0 0 / 0.1),0 4px 6px -4px rgb(0 0 0 / 0.1);}.hover\:shadow-md:hover{box-shadow:0 4px 6px -1px rgb(0 0 0 / 0.1),0 2px 4px -2px rgb(0 0 0 / 0.1);}.hover\:text-amber-400:hover{color:#fbbf24;}.hover\:text-emerald-300:hover{color:#6ee7b7;}.hover\:text-emerald-600:hover{color:#059669;}.hover\:text-fuchsia-600:hover{color:#c026d3;}.hover\:text-indigo-600:hover{color:#4f46e5;}.hover\:text-indigo-700:hover{color:#4338ca;}.hover\:text-red-500:hover{color:#ef4444;}.hover\:text-red-600:hover{color:#dc2626;}.hover\:text-red-700:hover{color:#b91c1c;}.hover\:text-rose-300:hover{color:#fda4af;}.hover\:text-rose-600:hover{color:#e11d48;}.hover\:text-sky-600:hover{color:#0284c7;}.hover\:text-slate-200:hover{color:#e2e8f0;}.hover\:text-slate-600:hover{color:#475569;}.hover\:text-white:hover{color:#ffffff;}@media (min-width:640px){.sm\:block{display:block;}.sm\:col-span-2{grid-column:span 2 / span 2;}.sm\:flex{display:flex;}.sm\:flex-nowrap{flex-wrap:nowrap;}.sm\:flex-row{flex-direction:row;}.sm\:gap-4{gap:1.0rem;}.sm\:grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr));}.sm\:grid-cols-3{grid-template-columns:repeat(3,minmax(0,1fr));}.sm\:grid-cols-4{grid-template-columns:repeat(4,minmax(0,1fr));}.sm\:inline{display:inline;}.sm\:items-center{align-items:center;}.sm\:justify-between{justify-content:space-between;}.sm\:justify-end{justify-content:flex-end;}.sm\:p-5{padding:1.25rem;}.sm\:p-6{padding:1.5rem;}.sm\:px-5{padding-left:1.25rem;padding-right:1.25rem;}.sm\:px-6{padding-left:1.5rem;padding-right:1.5rem;}.sm\:self-center{align-self:center;}.sm\:text-base{font-size:1rem;line-height:1.5rem;}.sm\:text-lg{font-size:1.125rem;line-height:1.75rem;}.sm\:text-right{text-align:right;}.sm\:text-sm{font-size:0.875rem;line-height:1.25rem;}.sm\:text-xl{font-size:1.25rem;line-height:1.75rem;}}@media (min-width:768px){.md\:col-span-2{grid-column:span 2 / span 2;}.md\:col-span-3{grid-column:span 3 / span 3;}.md\:flex{display:flex;}.md\:flex-none{flex:none;}.md\:flex-row{flex-direction:row;}.md\:grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr));}.md\:grid-cols-3{grid-template-columns:repeat(3,minmax(0,1fr));}.md\:grid-cols-4{grid-template-columns:repeat(4,minmax(0,1fr));}.md\:grid-cols-5{grid-template-columns:repeat(5,minmax(0,1fr));}.md\:inline{display:inline;}.md\:items-center{align-items:center;}.md\:justify-between{justify-content:space-between;}.md\:mb-0{margin-bottom:0px;}.md\:min-h-\[104px\]{min-height:104px;}.md\:mx-4{margin-left:1.0rem;margin-right:1.0rem;}.md\:my-0{margin-top:0px;margin-bottom:0px;}.md\:p-4{padding:1.0rem;}.md\:p-6{padding:1.5rem;}.md\:p-8{padding:2.0rem;}.md\:text-3xl{font-size:1.875rem;line-height:2.25rem;}.md\:text-lg{font-size:1.125rem;line-height:1.75rem;}.md\:text-sm{font-size:0.875rem;line-height:1.25rem;}.md\:text-xl{font-size:1.25rem;line-height:1.75rem;}.md\:w-1\/3{width:33.333333%;}.md\:w-auto{width:auto;}}@media (min-width:1024px){.lg\:col-span-1{grid-column:span 1 / span 1;}.lg\:col-span-2{grid-column:span 2 / span 2;}.lg\:col-span-3{grid-column:span 3 / span 3;}.lg\:flex-row{flex-direction:row;}.lg\:grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr));}.lg\:grid-cols-3{grid-template-columns:repeat(3,minmax(0,1fr));}.lg\:grid-cols-4{grid-template-columns:repeat(4,minmax(0,1fr));}.lg\:grid-cols-5{grid-template-columns:repeat(5,minmax(0,1fr));}.lg\:grid-cols-6{grid-template-columns:repeat(6,minmax(0,1fr));}.lg\:grid-cols-7{grid-template-columns:repeat(7,minmax(0,1fr));}.lg\:inline{display:inline;}.lg\:w-\[260px\]{width:260px;}}@media (min-width:1280px){.xl\:col-span-1{grid-column:span 1 / span 1;}.xl\:col-span-2{grid-column:span 2 / span 2;}.xl\:grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr));}.xl\:grid-cols-3{grid-template-columns:repeat(3,minmax(0,1fr));}}.align-middle{vertical-align:middle;}.align-top{vertical-align:top;}.appearance-none{-webkit-appearance:none;appearance:none;}.backdrop-blur-md{backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);}.border-none{border-style:none;}.last\:border-none:last-child{border-style:none;}.normal-case{text-transform:none;}.overflow-visible{overflow:visible;}.pointer-events-auto{pointer-events:auto;}.resize-y{resize:vertical;}.peer:checked ~ .peer-checked\:bg-blue-500{background-color:#2563eb;border-color:#1d4ed8;box-shadow:0 4px 12px rgba(37,99,235,0.35);transform:translateY(-1px);}.peer:checked ~ .peer-checked\:bg-purple-500{background-color:#7c3aed;border-color:#6d28d9;box-shadow:0 4px 12px rgba(124,58,237,0.35);transform:translateY(-1px);}.peer:checked ~ .peer-checked\:bg-emerald-500{background-color:#059669;border-color:#047857;box-shadow:0 4px 12px rgba(5,150,105,0.35);transform:translateY(-1px);}.peer:checked ~ .peer-checked\:text-white{color:#ffffff;}.peer:checked ~ .acc-opt-btn::before{content:"✓ ";font-weight:900;}.grid-cols-4{grid-template-columns:repeat(4,minmax(0,1fr));}.max-w-xs{max-width:20rem;}.bg-sky-800{background-color:#075985;}.bg-sky-900{background-color:#0c4a6e;}.hover\:bg-sky-800:hover{background-color:#075985;}@keyframes finpro-cel-fall{0%{transform:translateY(-48px) translateX(0px) rotate(0deg);opacity:0;}8%{opacity:1;}92%{opacity:1;}100%{transform:translateY(105vh) translateX(28px) rotate(300deg);opacity:0;}}.cel-particle{position:absolute;top:0;line-height:1;user-select:none;pointer-events:none;animation-name:finpro-cel-fall;animation-timing-function:linear;animation-iteration-count:infinite;will-change:transform;}</style>
 <style id="finpro-pdf-modal-style">#finpro-pdf-preview-body .hdr{background:linear-gradient(135deg,#0f172a 0%,#0369a1 100%);color:#fff;padding:14px 18px;border-radius:12px;display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;gap:10px;flex-wrap:wrap;}#finpro-pdf-preview-body .grid4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:12px;}#finpro-pdf-preview-body .grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-bottom:12px;}@media (max-width:720px){#finpro-pdf-preview-body .grid4{grid-template-columns:repeat(2,minmax(0,1fr));}#finpro-pdf-preview-body .grid2{grid-template-columns:1fr;}}#finpro-pdf-preview-body .kpi{background:#fff;border:1px solid #e2e8f0;border-radius:10px;padding:10px 12px;}#finpro-pdf-preview-body .card{background:#fff;border:1px solid #e2e8f0;border-radius:10px;padding:12px 14px;margin-bottom:12px;}#finpro-pdf-preview-body .hero{background:linear-gradient(135deg,#0f172a 0%,#0369a1 100%);color:#fff;border-radius:12px;padding:14px 18px;margin-bottom:12px;display:flex;justify-content:space-between;align-items:center;gap:10px;}#finpro-pdf-preview-body .sec{background:#fff;border:1px solid #cbd5e1;border-radius:10px;padding:11px 13px;margin-bottom:10px;page-break-inside:avoid;}#finpro-pdf-preview-body .sec-hdr{display:flex;justify-content:space-between;align-items:center;border-bottom:1.5px solid #e2e8f0;padding-bottom:5px;margin-bottom:7px;}#finpro-pdf-preview-body .sec-title{font-size:12px;font-weight:800;color:#0f172a;}#finpro-pdf-preview-body .sec-tag{font-size:9px;font-weight:800;padding:2px 8px;border-radius:99px;background:#e0f2fe;color:#0369a1;}#finpro-pdf-preview-body ul{padding-left:16px;list-style:disc;font-size:11px;line-height:1.5;}#finpro-pdf-preview-body li{margin-bottom:4px;color:#334155;}#finpro-pdf-preview-body li b{color:#0f172a;}#finpro-pdf-preview-body .tip{background:#f0fdf4;border:1px solid #bbf7d0;border-radius:8px;padding:7px 10px;font-size:10px;color:#166534;margin-top:6px;}#finpro-pdf-preview-body table{width:100%;border-collapse:collapse;font-size:11px;}#finpro-pdf-preview-body th,#finpro-pdf-preview-body td{padding:6px 4px;border-bottom:1px solid #f1f5f9;text-align:left;}#finpro-pdf-preview-body th{color:#64748b;font-size:10px;text-transform:uppercase;}@media print{body.finpro-printing-pdf > *:not(#finpro-pdf-preview-modal){display:none !important;}body.finpro-printing-pdf #finpro-pdf-preview-modal{position:static !important;inset:auto !important;background:#ffffff !important;padding:0 !important;display:block !important;overflow:visible !important;}body.finpro-printing-pdf .pdf-no-print{display:none !important;}body.finpro-printing-pdf #finpro-pdf-preview-box{box-shadow:none !important;border:none !important;max-height:none !important;overflow:visible !important;width:100% !important;max-width:none !important;border-radius:0 !important;}body.finpro-printing-pdf #finpro-pdf-preview-body{overflow:visible !important;padding:0 !important;background:#fff !important;}#finpro-pdf-preview-body .page-break{page-break-before:always;}}</style>
-<style id="finpro-gs-light-style">.goldsilver-wrap.gs-light-theme{background:#ffffff !important;color:#0f172a !important;border:1px solid #e2e8f0 !important;}.goldsilver-wrap.gs-light-theme header,.goldsilver-wrap.gs-light-theme .bg-slate-900,.goldsilver-wrap.gs-light-theme .bg-slate-900\/80,.goldsilver-wrap.gs-light-theme .bg-slate-900\/60,.goldsilver-wrap.gs-light-theme .bg-slate-900\/50{background:#ffffff !important;color:#0f172a !important;border-color:#cbd5e1 !important;}.goldsilver-wrap.gs-light-theme .bg-slate-950,.goldsilver-wrap.gs-light-theme .bg-slate-950\/50,.goldsilver-wrap.gs-light-theme .bg-slate-950\/60,.goldsilver-wrap.gs-light-theme .bg-slate-800,.goldsilver-wrap.gs-light-theme .bg-slate-800\/50,.goldsilver-wrap.gs-light-theme .bg-slate-800\/60{background:#f8fafc !important;color:#0f172a !important;border-color:#cbd5e1 !important;}.goldsilver-wrap.gs-light-theme .border-slate-800,.goldsilver-wrap.gs-light-theme .border-slate-700,.goldsilver-wrap.gs-light-theme .border-slate-700\/50{border-color:#cbd5e1 !important;}.goldsilver-wrap.gs-light-theme .text-slate-50,.goldsilver-wrap.gs-light-theme .text-slate-100,.goldsilver-wrap.gs-light-theme .text-slate-200,.goldsilver-wrap.gs-light-theme .text-white{color:#0f172a !important;}.goldsilver-wrap.gs-light-theme .text-slate-300,.goldsilver-wrap.gs-light-theme .text-slate-400,.goldsilver-wrap.gs-light-theme .text-slate-500{color:#475569 !important;}.goldsilver-wrap.gs-light-theme .text-amber-400,.goldsilver-wrap.gs-light-theme .text-amber-500{color:#b45309 !important;}.goldsilver-wrap.gs-light-theme .text-emerald-400{color:#047857 !important;}.goldsilver-wrap.gs-light-theme .text-rose-400{color:#be123c !important;}.goldsilver-wrap.gs-light-theme .text-sky-400{color:#0369a1 !important;}.goldsilver-wrap.gs-light-theme input,.goldsilver-wrap.gs-light-theme select,.goldsilver-wrap.gs-light-theme textarea{background:#ffffff !important;color:#0f172a !important;border:1px solid #cbd5e1 !important;}.goldsilver-wrap.gs-light-theme #btnActiveGold.bg-amber-500,.goldsilver-wrap.gs-light-theme .bg-amber-500,.goldsilver-wrap.gs-light-theme .bg-emerald-600,.goldsilver-wrap.gs-light-theme .bg-rose-600,.goldsilver-wrap.gs-light-theme .bg-sky-600,.goldsilver-wrap.gs-light-theme .bg-indigo-600{color:#ffffff !important;}.goldsilver-wrap.gs-light-theme #btnActiveGold.bg-amber-500{color:#0f172a !important;}.goldsilver-wrap.gs-light-theme table th,.goldsilver-wrap.gs-light-theme table td{border-color:#e2e8f0 !important;}</style>
-<style id="finpro-ipad-portrait-fix">
+<style id="finpro-unified-ui-styles">
+/* [finpro-gs-light-style] */
+.goldsilver-wrap.gs-light-theme{background:#ffffff !important;color:#0f172a !important;border:1px solid #e2e8f0 !important;}.goldsilver-wrap.gs-light-theme header,.goldsilver-wrap.gs-light-theme .bg-slate-900,.goldsilver-wrap.gs-light-theme .bg-slate-900\/80,.goldsilver-wrap.gs-light-theme .bg-slate-900\/60,.goldsilver-wrap.gs-light-theme .bg-slate-900\/50{background:#ffffff !important;color:#0f172a !important;border-color:#cbd5e1 !important;}.goldsilver-wrap.gs-light-theme .bg-slate-950,.goldsilver-wrap.gs-light-theme .bg-slate-950\/50,.goldsilver-wrap.gs-light-theme .bg-slate-950\/60,.goldsilver-wrap.gs-light-theme .bg-slate-800,.goldsilver-wrap.gs-light-theme .bg-slate-800\/50,.goldsilver-wrap.gs-light-theme .bg-slate-800\/60{background:#f8fafc !important;color:#0f172a !important;border-color:#cbd5e1 !important;}.goldsilver-wrap.gs-light-theme .border-slate-800,.goldsilver-wrap.gs-light-theme .border-slate-700,.goldsilver-wrap.gs-light-theme .border-slate-700\/50{border-color:#cbd5e1 !important;}.goldsilver-wrap.gs-light-theme .text-slate-50,.goldsilver-wrap.gs-light-theme .text-slate-100,.goldsilver-wrap.gs-light-theme .text-slate-200,.goldsilver-wrap.gs-light-theme .text-white{color:#0f172a !important;}.goldsilver-wrap.gs-light-theme .text-slate-300,.goldsilver-wrap.gs-light-theme .text-slate-400,.goldsilver-wrap.gs-light-theme .text-slate-500{color:#475569 !important;}.goldsilver-wrap.gs-light-theme .text-amber-400,.goldsilver-wrap.gs-light-theme .text-amber-500{color:#b45309 !important;}.goldsilver-wrap.gs-light-theme .text-emerald-400{color:#047857 !important;}.goldsilver-wrap.gs-light-theme .text-rose-400{color:#be123c !important;}.goldsilver-wrap.gs-light-theme .text-sky-400{color:#0369a1 !important;}.goldsilver-wrap.gs-light-theme input,.goldsilver-wrap.gs-light-theme select,.goldsilver-wrap.gs-light-theme textarea{background:#ffffff !important;color:#0f172a !important;border:1px solid #cbd5e1 !important;}.goldsilver-wrap.gs-light-theme #btnActiveGold.bg-amber-500,.goldsilver-wrap.gs-light-theme .bg-amber-500,.goldsilver-wrap.gs-light-theme .bg-emerald-600,.goldsilver-wrap.gs-light-theme .bg-rose-600,.goldsilver-wrap.gs-light-theme .bg-sky-600,.goldsilver-wrap.gs-light-theme .bg-indigo-600{color:#ffffff !important;}.goldsilver-wrap.gs-light-theme #btnActiveGold.bg-amber-500{color:#0f172a !important;}.goldsilver-wrap.gs-light-theme table th,.goldsilver-wrap.gs-light-theme table td{border-color:#e2e8f0 !important;}
+/* [finpro-ipad-portrait-fix] */
 main, #view-dashboard, .card { min-width: 0; box-sizing: border-box; }
 main { overflow-x: hidden; }
 #active-contract-banner { flex-wrap: wrap !important; gap: 12px !important; }
@@ -34,9 +198,9 @@ main { overflow-x: hidden; }
 @media (max-width: 639px) {
   .finpro-3col-kpi, .finpro-3col-acc { grid-template-columns: minmax(0, 1fr) !important; }
 }
-</style>
-<style id="finpro-cal-theme-style">@media (min-width:1024px){.finpro-cal-aside{width:272px !important;flex-shrink:0;}}</style>
-<style id="finpro-shopping-wrap-fix">
+/* [finpro-cal-theme-style] */
+@media (min-width:1024px){.finpro-cal-aside{width:272px !important;flex-shrink:0;}}
+/* [finpro-shopping-wrap-fix] */
 #shopping-table td.shop-desc-cell {
   white-space: normal !important;
   word-break: break-word;
@@ -60,8 +224,7 @@ main { overflow-x: hidden; }
 #view-shopping .overflow-x-auto {
   -webkit-overflow-scrolling: touch;
 }
-</style>
-<style id="finpro-nav-pos-style">
+/* [finpro-nav-pos-style] */
 html, body { background-color: #0f172a !important; }
 #sidebar { padding-top: env(safe-area-inset-top); }
 body.finpro-nav-right { flex-direction: row-reverse !important; }
@@ -141,8 +304,7 @@ body.finpro-nav-bottom #sidebar-nav .finpro-nav-acc-box {
     padding-top: max(1rem, env(safe-area-inset-top));
   }
 }
-</style>
-<style id="finpro-theme-designer-style">
+/* [finpro-theme-designer-style] */
 :root{
   --fp-body-size: 14px;
   --fp-card-pad: 16px;
@@ -214,6 +376,159 @@ html[data-fp-has-accent="1"] #dash-cal-title-txt .material-icons{color:var(--fp-
 #active-contract-banner.fp-ctx-payday{background:linear-gradient(135deg,#064e3b 0%,#059669 100%) !important;}
 #active-contract-banner.fp-ctx-port{background:linear-gradient(135deg,#0c4a6e 0%,#0284c7 100%) !important;}
 #active-contract-banner.fp-ctx-sea{background:linear-gradient(135deg,#164e63 0%,#0891b2 100%) !important;}
+/* [fp-bento-dash-style] */
+#dash-bento-topbar {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+    gap: 8px; margin-bottom: 12px; padding: 10px 14px; border-radius: 14px;
+    background: #0f172a; color: #ffffff; box-shadow: 0 2px 10px rgba(15,23,42,0.12);
+  }
+  #dash-smart-alert-strip {
+    display: none; flex-wrap: wrap; align-items: center; gap: 6px;
+    margin-bottom: 14px; padding: 9px 12px; border-radius: 12px;
+    background: #ffffff; border: 1px solid #cbd5e1; box-shadow: 0 1px 4px rgba(15,23,42,0.04);
+  }
+  body.fp-bento-dash #dash-smart-alert-strip.has-alerts { display: flex; }
+
+  /* Collapse secondary stacked alerts behind the smart strip unless expanded */
+  body.fp-bento-dash #fp-block-alerts > .fp-bento-collapsed-alert { display: none !important; }
+  body.fp-bento-dash #fp-block-alerts > .fp-bento-expanded-alert { display: block !important; margin-bottom: 10px !important; }
+
+  /* Calm Bento Card Surfaces */
+  body.fp-bento-dash #view-dashboard .card {
+    background: #ffffff;
+    border-color: #cbd5e1;
+    box-shadow: 0 1px 4px rgba(15,23,42,0.045);
+    border-radius: 14px;
+  }
+  body.fp-bento-dash #dash-cruise-card {
+    border-top: 4px solid #0f172a !important;
+    margin-bottom: 14px !important;
+    padding: 14px 16px !important;
+  }
+  body.fp-bento-dash #view-dashboard [data-fp-block="kpi"] {
+    gap: 12px !important;
+    margin-bottom: 14px !important;
+  }
+  /* Side-by-side Weekly Spend + Discipline Score Bento Row */
+  body.fp-bento-dash #fp-block-weekly-discipline {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    margin-bottom: 14px;
+  }
+  body.fp-bento-dash #dash-weekly-spend-card,
+  body.fp-bento-dash #dash-discipline-card {
+    margin-bottom: 0 !important;
+    height: 100%;
+  }
+  @media (max-width: 767px) {
+    body.fp-bento-dash #fp-block-weekly-discipline {
+      grid-template-columns: 1fr;
+    }
+  }
+  /* Calm Calendar surface matching PDF palette */
+  body.fp-bento-dash #dash-cal-card {
+    background: #ffffff !important;
+    border: 1px solid #cbd5e1 !important;
+    border-top: 4px solid #0284c7 !important;
+    border-radius: 14px !important;
+  }
+  body.fp-bento-dash #dash-cal-hdr {
+    background: #f8fafc !important;
+    border-bottom: 1px solid #e2e8f0 !important;
+  }
+  /* Tighter KPI / Account rhythm */
+  body.fp-bento-dash #dash-acc-cards-grid { gap: 12px !important; }
+  body.fp-bento-dash #view-dashboard [data-fp-block="accounts_cal"] {
+    gap: 14px !important;
+    margin-bottom: 16px !important;
+  }
+  /* Keep active contract banner sleek */
+  body.fp-bento-dash #active-contract-banner {
+    margin-bottom: 12px !important;
+    padding: 12px 16px !important;
+    border-radius: 14px !important;
+  }
+  /* Chip styles */
+  .fp-alert-chip {
+    display: inline-flex; align-items: center; gap: 5px;
+    padding: 4px 10px; border-radius: 999px; font-size: 10.5px; font-weight: 800;
+    border: 1px solid #cbd5e1; background: #f8fafc; color: #334155;
+    cursor: pointer; transition: transform 0.12s, box-shadow 0.12s; white-space: nowrap;
+  }
+  .fp-alert-chip:hover { transform: translateY(-1px); box-shadow: 0 2px 6px rgba(15,23,42,0.08); }
+  .fp-alert-chip.chip-pm { background: #d1fae5; border-color: #10b981; color: #065f46; }
+  .fp-alert-chip.chip-otw { background: #e0f2fe; border-color: #38bdf8; color: #075985; }
+  .fp-alert-chip.chip-sc { background: #fef3c7; border-color: #fbbf24; color: #92400e; }
+  .fp-alert-chip.chip-err { background: #fee2e2; border-color: #f87171; color: #991b1b; }
+  .fp-alert-chip.chip-active { outline: 2px solid #0f172a; outline-offset: 1px; }
+
+  /* Full Calm Bento Palette & Uniform KPI / Account Cards */
+  body.fp-bento-dash #view-dashboard [data-fp-block="kpi"] > div {
+    background: #ffffff !important;
+    background-image: none !important;
+    color: #0f172a !important;
+    border: 1px solid #cbd5e1 !important;
+    border-radius: 14px !important;
+    padding: 14px 16px !important;
+    box-shadow: 0 1px 4px rgba(15,23,42,0.045) !important;
+    min-height: 82px;
+  }
+  body.fp-bento-dash #view-dashboard [data-fp-block="kpi"] > div:nth-child(1) {
+    border-top: 4px solid #0f172a !important;
+  }
+  body.fp-bento-dash #view-dashboard [data-fp-block="kpi"] > div:nth-child(1) * {
+    color: #0f172a !important;
+  }
+  body.fp-bento-dash #view-dashboard [data-fp-block="kpi"] > div:nth-child(1) .opacity-80,
+  body.fp-bento-dash #view-dashboard [data-fp-block="kpi"] > div:nth-child(1) .text-red-100,
+  body.fp-bento-dash #view-dashboard [data-fp-block="kpi"] > div:nth-child(1) .text-white\/80 {
+    color: #64748b !important;
+  }
+  body.fp-bento-dash #view-dashboard [data-fp-block="kpi"] > div:nth-child(1) .material-icons {
+    color: #0f172a !important;
+    background: #f1f5f9 !important;
+    border-radius: 10px !important;
+    padding: 6px !important;
+  }
+  body.fp-bento-dash #view-dashboard [data-fp-block="kpi"] > div:nth-child(2) {
+    border-top: 4px solid #059669 !important;
+  }
+  body.fp-bento-dash #view-dashboard [data-fp-block="kpi"] > div:nth-child(3) {
+    border-top: 4px solid #0284c7 !important;
+  }
+  body.fp-bento-dash #dash-weekly-spend-card {
+    border-top: 4px solid #0284c7 !important;
+    padding: 14px 16px !important;
+  }
+  body.fp-bento-dash #dash-discipline-card {
+    border-top: 4px solid #059669 !important;
+    padding: 14px 16px !important;
+  }
+  body.fp-bento-dash #dash-acc-cards-grid > div {
+    border: 1px solid #cbd5e1 !important;
+    border-radius: 14px !important;
+    padding: 14px 16px !important;
+    box-shadow: 0 1px 4px rgba(15,23,42,0.045) !important;
+  }
+  body.fp-bento-dash #dash-acc-cards-grid > div:nth-child(1) { border-top: 4px solid #0284c7 !important; }
+  body.fp-bento-dash #dash-acc-cards-grid > div:nth-child(2) { border-top: 4px solid #4f46e5 !important; }
+  body.fp-bento-dash #dash-acc-cards-grid > div:nth-child(3) { border-top: 4px solid #059669 !important; }
+  body.fp-bento-dash #dash-fav-buttons,
+  body.fp-bento-dash #dash-custom-buttons {
+    margin-bottom: 12px !important;
+    padding: 8px 12px !important;
+    border-radius: 12px !important;
+    border-color: #cbd5e1 !important;
+    box-shadow: 0 1px 3px rgba(15,23,42,0.04) !important;
+  }
+  body.fp-bento-dash #view-dashboard [data-fp-block="accounts_cal"] h3 {
+    margin-bottom: 10px !important;
+  }
+  body.fp-bento-dash #dash-cal-today-box {
+    background: #f8fafc !important;
+    border: 1px solid #e2e8f0 !important;
+  }
 </style>
 </head>
 <body class="flex h-screen w-full overflow-hidden">
@@ -223,7 +538,7 @@ html[data-fp-has-accent="1"] #dash-cal-title-txt .material-icons{color:var(--fp-
 <h1 class="font-bold text-2xl text-white tracking-wide truncate flex items-center">
 <span class="material-icons mr-2 text-blue-500">account_balance_wallet</span>Fin<span class="text-blue-500">Pro</span>
 </h1>
-<p class="text-[10px] text-blue-400 mt-0.5 uppercase tracking-widest font-bold flex items-center">V.12.4 <span class="font-extrabold ml-1" style="color:#fde047;">(Titanyum • Ti)</span></p>
+<p class="text-[10px] text-blue-400 mt-0.5 uppercase tracking-widest font-bold flex items-center">V.12.15 <span class="font-extrabold ml-1" style="color:#fde047;">(Titanyum • Ti)</span></p>
 </div>
 <button onclick="toggleSidebar()" class="text-slate-400 hover:text-white p-1 rounded hover:bg-slate-700"><span class="material-icons">menu</span></button>
 </div>
@@ -243,8 +558,9 @@ html[data-fp-has-accent="1"] #dash-cal-title-txt .material-icons{color:var(--fp-
 <button id="nav-goldsilver" onclick="switchTab('goldsilver', this)" class="btn-sidebar w-full flex items-center p-3 hover:bg-slate-800 hover:text-white rounded-lg transition" title="Altın & Gümüş Platformu">
 <span class="material-icons mr-3 nav-icon text-amber-500">currency_exchange</span> <span class="nav-text whitespace-nowrap text-ellipsis">Altın & Gümüş</span>
 </button>
-<button id="nav-shopping" onclick="switchTab('shopping', this)" class="btn-sidebar w-full flex items-center p-3 hover:bg-slate-800 hover:text-white rounded-lg transition" title="Online Alışveriş">
+<button id="nav-shopping" onclick="switchTab('shopping', this)" class="btn-sidebar w-full flex items-center p-3 hover:bg-slate-800 hover:text-white rounded-lg transition relative" title="Online Alışveriş">
 <span class="material-icons mr-3 nav-icon text-orange-400">shopping_cart</span> <span class="nav-text whitespace-nowrap text-ellipsis">Online Alışveriş</span>
+<span id="menuShoppingActiveCount" class="ml-auto bg-sky-500 text-white text-[10px] font-black px-2 py-0.5 rounded-full hidden">0</span>
 </button>
 <button id="nav-luggage" onclick="switchTab('luggage', this)" class="btn-sidebar w-full flex items-center p-3 hover:bg-slate-800 hover:text-white rounded-lg transition relative" title="Bavul Organizatörü">
 <span class="material-icons mr-3 nav-icon text-sky-400">luggage</span> <span class="nav-text whitespace-nowrap text-ellipsis">Bavul Organizatörü</span>
@@ -739,7 +1055,7 @@ html[data-fp-has-accent="1"] #dash-cal-title-txt .material-icons{color:var(--fp-
 <h3 class="font-bold text-slate-800 text-sm flex items-center gap-1.5"><span class="material-icons text-rose-500 text-base">menu_book</span> Nasıl Kullanılır? (Kullanım Kılavuzu)</h3>
 <div class="card bg-gradient-to-r from-slate-900 to-slate-800 text-white p-6 md:p-8 rounded-2xl border-none shadow-xl flex flex-col md:flex-row md:items-center justify-between gap-4" style="background:linear-gradient(135deg,#0f172a 0%,#1e293b 100%);">
 <div>
-<h2 class="text-2xl font-black mb-2 flex items-center"><span class="material-icons mr-3 text-rose-400 text-3xl">menu_book</span> FinPro Master - Kullanım Kılavuzu</h2>
+<h2 class="text-2xl font-black mb-2 flex items-center"><span class="material-icons mr-3 text-rose-400 text-3xl">menu_book</span> FinPro Titanyum - Kullanım Kılavuzu</h2>
 <p class="text-slate-300 text-sm">Bu sistem, internet gerektirmeyen (PWA) gelişmiş bir finansal takip uygulamasıdır. Aşağıda temel özellikleri ve sık karşılaşılan durumların çözümlerini bulabilirsiniz.</p>
 </div>
 <div class="shrink-0 flex flex-col items-start md:items-end gap-1">
@@ -770,6 +1086,19 @@ html[data-fp-has-accent="1"] #dash-cal-title-txt .material-icons{color:var(--fp-
 </div>
 </div>
 
+<div id="vm-dash-bento-card" class="card border-t-4 border-sky-600 flex flex-wrap items-center justify-between gap-3">
+  <div>
+    <h3 class="font-bold text-slate-800 text-sm flex items-center gap-1.5">
+      <span class="material-icons text-sky-600 text-base">dashboard_customize</span> Dashboard Görünüm Modu
+    </h3>
+    <p class="text-[11px] text-slate-500"><b>Sade Bento</b> tek satır bildirim şeridi ve sakin beyaz kartlar kullanır; <b>Klasik</b> tüm uyarı bantlarını ve orijinal renkleri gösterir.</p>
+  </div>
+  <div class="flex items-center gap-2 shrink-0">
+    <span id="settings-bento-status" class="px-2 py-0.5 rounded-full text-[10px] font-black bg-sky-100 text-sky-800 border border-sky-200">✦ Sade Bento</span>
+    <button type="button" id="settings-bento-toggle-btn" onclick="toggleDashBentoMode()" class="px-3.5 py-1.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-extrabold shadow-sm">Mod Değiştir</button>
+  </div>
+</div>
+
 <div id="vm-sys-logs-card" class="card border-t-4 border-slate-700 space-y-3">
   <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
     <div>
@@ -795,6 +1124,17 @@ html[data-fp-has-accent="1"] #dash-cal-title-txt .material-icons{color:var(--fp-
 </section>
 
 <section id="view-dashboard" class="view-section active">
+<div id="dash-bento-topbar">
+  <div class="flex items-center gap-2">
+    <span class="text-xs font-black tracking-wide">FinPro V.12.15</span>
+    <span class="text-[10px] font-bold" style="color:#7dd3fc;">Titanyum • Ti</span>
+  </div>
+  <div class="flex items-center gap-1.5">
+    <button type="button" id="dash-bento-mode-btn" onclick="toggleDashBentoMode()" class="px-2.5 py-1 rounded-full text-[10px] font-extrabold border transition" style="background:#1e293b;border-color:#334155;color:#e2e8f0;">Sade Bento</button>
+    <button type="button" id="dash-alerts-expand-all-btn" onclick="toggleAllDashAlerts()" class="hidden px-2.5 py-1 rounded-full text-[10px] font-extrabold border transition" style="background:#1e293b;border-color:#334155;color:#cbd5e1;">Tüm Uyarıları Aç</button>
+  </div>
+</div>
+<div id="dash-smart-alert-strip" aria-label="Akıllı Bildirim Şeridi"></div>
 <div data-fp-block="alerts" id="fp-block-alerts" class="w-full">
 <div id="dash-celebration-banner" class="hidden mb-4 px-4 py-2.5 rounded-xl text-white font-bold text-sm flex items-center justify-between shadow-md"></div>
 <div id="dash-contract-autoclose-banner" class="hidden mb-4"></div>
@@ -803,6 +1143,7 @@ html[data-fp-has-accent="1"] #dash-cal-title-txt .material-icons{color:var(--fp-
 <div id="active-contract-banner" class="mb-6 card p-5 flex flex-col md:flex-row justify-between items-center bg-slate-900 shadow-xl border-none"></div>
 <div id="dash-budget-alerts" class="hidden mb-6 space-y-2"></div>
 <div id="dash-port-manning-alert" class="hidden mb-4"></div>
+<div id="dash-payday-alert" class="hidden mb-4"></div>
 <div id="dash-today-events-alert" class="hidden mb-6 space-y-2"></div>
 <div id="dash-report-ready-alert" class="hidden mb-6 space-y-2"></div>
 <div id="dash-backup-reminder" class="hidden mb-6"></div>
@@ -1086,9 +1427,10 @@ html[data-fp-has-accent="1"] #dash-cal-title-txt .material-icons{color:var(--fp-
 <div class="max-w-7xl mx-auto w-full space-y-6">
 <header class="bg-slate-900 border border-slate-800 rounded-2xl p-4 flex flex-col md:flex-row justify-between items-start md:items-center gap-4 shadow-xl">
 <div><div class="flex flex-wrap items-center gap-2">
-<h1 class="text-xl font-bold tracking-tight text-amber-500 flex items-center gap-2">🏆 ALTIN & GÜMÜŞ PLATFORMU <span class="text-xs bg-slate-800 text-slate-400 px-2 py-0.5 rounded-md">v9.4</span></h1>
+<h1 class="text-xl font-bold tracking-tight text-amber-500 flex items-center gap-2">🏆 ALTIN & GÜMÜŞ PLATFORMU <span id="gs-module-version-badge" class="text-xs bg-amber-500/15 text-amber-500 border border-amber-500/30 px-2 py-0.5 rounded-md font-extrabold">v9.8</span></h1>
 <button type="button" id="gs-theme-toggle-btn" onclick="toggleGsLightTheme()" style="background:#ffffff;color:#0f172a;border:1px solid #cbd5e1;" class="px-2.5 py-1 rounded-lg text-[11px] font-extrabold shadow-sm hover:opacity-90 transition">☀️ Beyaz Tema</button>
 <button type="button" onclick="openGoldSilverPdfReport()" style="background:#d97706;color:#ffffff;" class="px-2.5 py-1 rounded-lg text-[11px] font-extrabold shadow-sm hover:opacity-90 transition">📄 Portföy PDF</button>
+<div id="gs-tools-wrap"><button type="button" id="gs-tools-btn" onclick="toggleGsToolsMenu(event)" style="background:#f1f5f9;color:#0f172a;border:1px solid #cbd5e1;" class="px-2.5 py-1 rounded-lg text-[11px] font-extrabold shadow-sm hover:opacity-90 transition">⋯ Araçlar</button><div id="gs-tools-menu" class="hidden" role="menu"><button type="button" onclick="gsToolsRun('excel')">📥 Yedek Al (Excel)</button><button type="button" onclick="gsToolsRun('excelImport')">📂 Excel Yükle</button><button type="button" onclick="gsToolsRun('copy')">📋 Kodu Kopyala</button><button type="button" onclick="gsToolsRun('import')">📝 Kodla Yükle</button><button type="button" onclick="gsToolsRun('pdf')">📄 Portföy PDF</button><div class="gs-tools-sep"></div><button type="button" onclick="gsToolsRun('contacts')">👥 Rehber Yönetimi</button><button type="button" onclick="gsToolsRun('theme')">🌓 Açık / Koyu Tema</button><div class="gs-tools-sep"></div><button type="button" onclick="gsToolsRun('clear')" style="color:#e11d48;">🗑️ Portföyü Temizle</button></div></div>
 </div><p class="text-xs text-slate-400 mt-0.5 font-sans">Yazar: Onursal Gönen | <span id="lastUpdated">Kalıcı Veritabanı (IndexedDB)</span></p></div>
 <div class="flex bg-slate-950 p-1 rounded-xl border border-slate-800 w-full md:w-auto">
 <button id="btnActiveGold" onclick="setGsActiveAsset('gold')" class="flex-1 md:flex-none px-4 py-2 rounded-lg font-bold text-xs md:text-sm transition-all duration-200 bg-amber-500 text-slate-950 shadow-lg">🟡 ALTIN</button>
@@ -1105,7 +1447,7 @@ html[data-fp-has-accent="1"] #dash-cal-title-txt .material-icons{color:var(--fp-
 <div id="gs-tv-hybrid-card" class="mb-6 rounded-2xl border border-slate-800 bg-slate-900 p-4 shadow-xl space-y-3">
 <div class="flex flex-wrap items-center justify-between gap-2">
 <div class="flex flex-wrap items-center gap-1.5">
-<span class="text-xs font-black text-amber-400 mr-1">📈 Piyasa Grafiği:</span>
+<span class="text-xs font-black text-amber-400 mr-1">📈 Piyasa Grafiği:</span><button type="button" id="gs-tv-collapse-btn" onclick="toggleGsTvChartCollapse()" class="px-2 py-0.5 rounded-md text-[10px] font-extrabold border border-slate-600 text-slate-300 hover:opacity-90 transition">Grafiği Göster</button>
 <button type="button" id="tv-sym-XAUUSD" onclick="setTvHybridSymbol('XAUUSD')" style="background:#2563eb;color:#ffffff;" class="px-2.5 py-1 rounded-lg text-[11px] font-extrabold transition">XAUUSD</button>
 <button type="button" id="tv-sym-XAGUSD" onclick="setTvHybridSymbol('XAGUSD')" class="px-2.5 py-1 rounded-lg text-[11px] font-extrabold bg-slate-800 text-slate-300 transition">XAGUSD</button>
 <button type="button" id="tv-sym-USDTRY" onclick="setTvHybridSymbol('USDTRY')" class="px-2.5 py-1 rounded-lg text-[11px] font-extrabold bg-slate-800 text-slate-300 transition">USDTRY</button>
@@ -1136,7 +1478,7 @@ html[data-fp-has-accent="1"] #dash-cal-title-txt .material-icons{color:var(--fp-
 <div class="bg-slate-900 p-6 rounded-2xl border border-slate-800 space-y-4 shadow-xl">
 <div class="border-b border-slate-800 pb-2 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-2">
 <h2 id="portfolioTitle" class="text-md font-semibold text-slate-300">Stratejik Altın Portföyü</h2>
-<div class="flex flex-wrap items-center gap-1.5"><input type="file" id="gsExcelFileInput" accept=".xlsx, .xls" class="sr-only" onchange="importGsFromExcel(event)"><button onclick="exportGsToExcel()" class="bg-emerald-600/20 text-emerald-400 border border-emerald-500/30 px-2 py-1.5 rounded-lg text-xs font-bold hover:bg-emerald-600/30 active:scale-95 transition-all">📥 Yedek Al</button><button onclick="exportGsToBackupCode()" class="bg-purple-600/20 text-purple-400 border border-purple-500/30 px-2 py-1.5 rounded-lg text-xs font-bold hover:bg-purple-600/30 active:scale-95 transition-all">📋 Kodu Kopyala</button><label for="gsExcelFileInput" class="bg-blue-600/20 text-blue-400 border border-blue-500/30 px-2 py-1.5 rounded-lg text-xs font-bold hover:bg-blue-600/30 active:scale-95 transition-all cursor-pointer inline-flex items-center">📤 Geri Yükle</label><button onclick="importGsFromBackupCode()" class="bg-indigo-600/20 text-indigo-400 border border-indigo-500/30 px-2 py-1.5 rounded-lg text-xs font-bold hover:bg-indigo-600/30 active:scale-95 transition-all">📝 Kodla Yükle</button><button onclick="confirmClearGsPortfolio()" class="text-xs font-bold text-rose-400 hover:text-rose-300 active:scale-95 transition-transform px-2 py-1.5 bg-rose-500/10 rounded-lg border border-rose-500/20">Temizle</button></div>
+<div class="flex items-center gap-1.5"><input type="file" id="gsExcelFileInput" accept=".xlsx, .xls" class="sr-only" onchange="importGsFromExcel(event)"><button type="button" onclick="toggleGsToolsMenu(event)" class="px-2.5 py-1 rounded-lg text-[11px] font-bold border border-slate-700 text-slate-400 hover:opacity-90 transition">⋯ Yedek &amp; Araçlar</button></div>
 </div>
 <div class="grid grid-cols-2 gap-4">
 <div class="bg-slate-950 p-3 rounded-xl border border-slate-900"><p class="text-xs text-slate-400">Mevcut Varlık</p><p id="totalGram" class="text-lg font-bold text-slate-100">0.000 gr</p></div>
@@ -1145,7 +1487,36 @@ html[data-fp-has-accent="1"] #dash-cal-title-txt .material-icons{color:var(--fp-
 <div class="bg-slate-950 p-3 rounded-xl border border-slate-900"><p class="text-xs text-slate-400">Toplam Kâr / Zarar</p><p id="profitLoss" class="text-lg font-bold text-slate-400">₺0.00</p></div>
 </div>
 </div>
-<div class="bg-slate-900 p-5 rounded-2xl border border-slate-800 space-y-4 shadow-xl">
+<div id="gs-usd-real-card" class="gs-usd-real-card bg-slate-900 p-4 rounded-2xl border border-slate-800 space-y-3 shadow-xl">
+<div class="flex flex-wrap items-center justify-between gap-2">
+<h3 class="text-sm font-bold text-emerald-400 flex items-center gap-1.5">💵 Dolar Bazlı Gerçek Getiri (<span id="gsUsdAssetLabel">Altın</span>)</h3>
+<span id="gsUsdRateMeta" class="text-[11px] font-semibold text-slate-400">Alım USD Kuru vs. Güncel USD/TRY</span>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+<div class="gs-usd-tile-cost bg-slate-950 p-3 rounded-xl border border-slate-800">
+<p class="text-[10px] font-bold uppercase tracking-wide text-slate-400">Toplam Maliyet (USD)</p>
+<p id="gsUsdCostVal" class="text-lg font-extrabold text-slate-100 mt-0.5">$0.00</p>
+<p class="text-[10px] text-slate-400 mt-0.5">Açık stok maliyeti</p>
+</div>
+<div class="gs-usd-tile-val bg-slate-950 p-3 rounded-xl border border-slate-800">
+<p class="text-[10px] font-bold uppercase tracking-wide text-sky-400">Güncel Değer (USD)</p>
+<p id="gsUsdCurrVal" class="text-lg font-extrabold text-sky-400 mt-0.5">$0.00</p>
+<p id="gsUsdSpotInfo" class="text-[10px] text-slate-400 mt-0.5">Bugünkü USD/TRY ile</p>
+</div>
+<div id="gsUsdPnlTile" class="gs-usd-tile-pnl bg-slate-950 p-3 rounded-xl border border-slate-800">
+<p class="text-[10px] font-bold uppercase tracking-wide text-emerald-400">Reel USD Kâr / Zarar</p>
+<p id="gsUsdPnlVal" class="text-lg font-extrabold text-emerald-400 mt-0.5">+$0.00</p>
+<p id="gsUsdPnlPct" class="text-[10px] font-bold text-emerald-400 mt-0.5">%0.00 reel değişim</p>
+</div>
+</div>
+<p id="gsUsdFallbackNote" class="hidden text-[10.5px] text-amber-400 font-semibold"></p>
+</div>
+<div id="gs-trade-form-shell" class="bg-slate-900 p-4 rounded-2xl border border-slate-800 space-y-3 shadow-xl">
+<div class="gs-trade-tab-bar" role="tablist" aria-label="İşlem Türü">
+<button type="button" id="gs-tab-buy" onclick="setGsTradeTab('buy')" class="gs-trade-tab-btn active-buy">+ Alım (Giriş)</button>
+<button type="button" id="gs-tab-sell" onclick="setGsTradeTab('sell')" class="gs-trade-tab-btn">− Satış (Çıkış)</button>
+</div>
+<div id="gs-buy-form-card" class="space-y-4">
 <h3 id="addFormTitle" class="text-sm font-semibold text-emerald-400">🟢 Yeni Alım (Giriş) Ekle</h3>
 <div class="grid grid-cols-1 sm:grid-cols-4 gap-3">
 <div><label class="text-xs text-slate-400 block mb-1">Miktar (Gram)</label><input type="number" id="inputAmount" inputmode="decimal" placeholder="Örn: 10" class="w-full bg-slate-800 border border-slate-700 h-11 rounded-xl px-3 focus:outline-none focus:border-amber-500 font-medium text-slate-100 text-sm"></div>
@@ -1155,7 +1526,7 @@ html[data-fp-has-accent="1"] #dash-cal-title-txt .material-icons{color:var(--fp-
 </div>
 <button onclick="addGsTransaction('buy')" class="w-full bg-emerald-600 hover:bg-emerald-500 text-white font-bold h-11 rounded-xl active:scale-95 transition-transform text-sm shadow-lg">Alış İşlemini Kaydet</button>
 </div>
-<div class="bg-slate-900 p-5 rounded-2xl border border-slate-800 space-y-4 shadow-xl">
+<div id="gs-sell-form-card" class="space-y-4 gs-form-hidden">
 <h3 id="sellFormTitle" class="text-sm font-semibold text-rose-400">🔴 Yeni Satış (Çıkış) Ekle</h3>
 <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
 <div><label class="text-xs text-slate-400 block mb-1">Miktar (Gram)</label><input type="number" id="inputSellAmount" inputmode="decimal" placeholder="Örn: 5" class="w-full bg-slate-800 border border-slate-700 h-11 rounded-xl px-3 focus:outline-none focus:border-rose-500 font-medium text-slate-100"></div>
@@ -1163,6 +1534,7 @@ html[data-fp-has-accent="1"] #dash-cal-title-txt .material-icons{color:var(--fp-
 <div><label class="text-xs text-slate-400 block mb-1">Satış Tarihi</label><input type="date" id="inputSellDate" class="w-full bg-slate-800 border border-slate-700 h-11 rounded-xl px-3 focus:outline-none focus:border-rose-500 text-sm font-medium text-slate-100"></div>
 </div>
 <button onclick="addGsTransaction('sell')" class="w-full bg-rose-600 hover:bg-rose-500 text-white font-bold h-11 rounded-xl active:scale-95 transition-transform text-sm shadow-lg">Satış İşlemini Kaydet</button>
+</div>
 </div>
 </div>
 <div id="rightColumnSingle" class="space-y-6">
@@ -1175,7 +1547,14 @@ html[data-fp-has-accent="1"] #dash-cal-title-txt .material-icons{color:var(--fp-
 <div class="bg-slate-950 p-5 rounded-xl border border-slate-800 text-center space-y-1"><span class="text-xs text-slate-400 uppercase tracking-wider block font-semibold">Hedef RSI Gerçekleştiğinde Tahmini Fiyat</span><span id="simulatedPrice" class="text-3xl font-black text-emerald-400 tracking-tight">₺3,360.00</span></div>
 </div>
 <div class="bg-slate-900 p-5 rounded-2xl border border-slate-800 space-y-3 shadow-xl max-h-[380px] overflow-y-auto">
+<div class="flex items-center justify-between gap-2 flex-wrap">
 <h3 class="text-sm font-semibold text-slate-300">İşlem Geçmişi (Alım / Satış)</h3>
+<div id="gs-tx-filter-bar" class="flex items-center gap-1">
+<button type="button" data-gs-txf="all" onclick="setGsTxFilter('all')" class="gs-tx-filter-btn active">Tümü</button>
+<button type="button" data-gs-txf="buy" onclick="setGsTxFilter('buy')" class="gs-tx-filter-btn">Alım</button>
+<button type="button" data-gs-txf="sell" onclick="setGsTxFilter('sell')" class="gs-tx-filter-btn">Satış</button>
+</div>
+</div>
 <div id="transactionList" class="space-y-2 text-sm"><p class="text-xs text-slate-500 text-center py-4">Kayıtlı işlem bulunmuyor.</p></div>
 </div>
 </div>
@@ -1183,18 +1562,37 @@ html[data-fp-has-accent="1"] #dash-cal-title-txt .material-icons{color:var(--fp-
 <div class="bg-gradient-to-br from-slate-900 to-slate-950 p-6 rounded-2xl border border-amber-500/20 shadow-2xl space-y-4">
 <div class="flex justify-between items-center border-b border-slate-800 pb-3">
 <div><h2 class="text-lg font-bold text-amber-500 flex items-center gap-2">💼 Toplam Portföy Durumu (Altın + Gümüş)</h2><p class="text-xs text-slate-400 mt-0.5 font-sans">Her iki varlığın anlık toplam değerlemesi ve kümülatif durumu.</p></div>
-<div class="flex items-center gap-2">
-<button onclick="exportGsToExcel()" class="bg-emerald-600/20 text-emerald-400 border border-emerald-500/30 px-3 py-1.5 rounded-lg text-xs font-bold hover:bg-emerald-600/30 active:scale-95 transition-all">📥 Yedek Al</button>
-<button onclick="exportGsToBackupCode()" class="bg-purple-600/20 text-purple-400 border border-purple-500/30 px-3 py-1.5 rounded-lg text-xs font-bold hover:bg-purple-600/30 active:scale-95 transition-all">📋 Kodu Kopyala</button>
-<label for="gsExcelFileInput" class="bg-blue-600/20 text-blue-400 border border-blue-500/30 px-3 py-1.5 rounded-lg text-xs font-bold hover:bg-blue-600/30 active:scale-95 transition-all cursor-pointer inline-flex items-center">📤 Geri Yükle</label>
-<button onclick="importGsFromBackupCode()" class="bg-indigo-600/20 text-indigo-400 border border-indigo-500/30 px-3 py-1.5 rounded-lg text-xs font-bold hover:bg-indigo-600/30 active:scale-95 transition-all">📝 Kodla Yükle</button>
-</div>
+
 </div>
 <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
 <div class="bg-slate-950 p-4 rounded-xl border border-slate-800 text-center"><span class="text-xs text-slate-400 uppercase font-semibold">Toplam Varlık Değeri</span><span id="pSumTotalValue" class="text-2xl font-black text-amber-400 block mt-1">₺0.00</span></div>
 <div class="bg-slate-950 p-4 rounded-xl border border-slate-800 text-center"><span class="text-xs text-slate-400 uppercase font-semibold">Toplam Net Kâr / Zarar</span><span id="pSumProfitLoss" class="text-2xl font-black text-slate-200 block mt-1">₺0.00</span></div>
 <div class="bg-slate-950 p-4 rounded-xl border border-slate-800 text-center"><span class="text-xs text-slate-400 uppercase font-semibold">Toplam Yüzdelik Getiri</span><span id="pSumProfitPercent" class="text-2xl font-black text-slate-200 block mt-1">%0.00</span></div>
 </div>
+</div>
+<div id="gs-port-usd-real-card" class="gs-usd-real-card bg-slate-900 p-4 rounded-2xl border border-slate-800 space-y-3 shadow-xl">
+<div class="flex flex-wrap items-center justify-between gap-2">
+<h3 class="text-sm font-bold text-emerald-400 flex items-center gap-1.5">💵 Birleşik Portföy — Dolar Bazlı Gerçek Getiri (Altın + Gümüş)</h3>
+<span id="gsPortUsdRateMeta" class="text-[11px] font-semibold text-slate-400">Alım USD Kuru vs. Güncel USD/TRY</span>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+<div class="gs-usd-tile-cost bg-slate-950 p-3 rounded-xl border border-slate-800">
+<p class="text-[10px] font-bold uppercase tracking-wide text-slate-400">Toplam Maliyet (USD)</p>
+<p id="gsPortUsdCostVal" class="text-lg font-extrabold text-slate-100 mt-0.5">$0.00</p>
+<p class="text-[10px] text-slate-400 mt-0.5">Altın + Gümüş açık stok</p>
+</div>
+<div class="gs-usd-tile-val bg-slate-950 p-3 rounded-xl border border-slate-800">
+<p class="text-[10px] font-bold uppercase tracking-wide text-sky-400">Güncel Değer (USD)</p>
+<p id="gsPortUsdCurrVal" class="text-lg font-extrabold text-sky-400 mt-0.5">$0.00</p>
+<p id="gsPortUsdSpotInfo" class="text-[10px] text-slate-400 mt-0.5">Bugünkü USD/TRY ile</p>
+</div>
+<div id="gsPortUsdPnlTile" class="gs-usd-tile-pnl bg-slate-950 p-3 rounded-xl border border-slate-800">
+<p class="text-[10px] font-bold uppercase tracking-wide text-emerald-400">Reel USD Kâr / Zarar</p>
+<p id="gsPortUsdPnlVal" class="text-lg font-extrabold text-emerald-400 mt-0.5">+$0.00</p>
+<p id="gsPortUsdPnlPct" class="text-[10px] font-bold text-emerald-400 mt-0.5">%0.00 reel değişim</p>
+</div>
+</div>
+<p id="gsPortUsdFallbackNote" class="hidden text-[10.5px] text-amber-400 font-semibold"></p>
 </div>
 <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
 <div class="bg-slate-900 border border-slate-800 p-5 rounded-2xl shadow-xl flex flex-col items-center"><h3 class="text-xs font-bold text-slate-400 mb-2 uppercase tracking-wide text-center">Portföy Dağılımı</h3><div class="w-full h-48 flex items-center justify-center"><canvas id="gsPortfolioChart"></canvas></div></div>
@@ -2394,17 +2792,17 @@ let simScenarios = safeLsJson(DB_SIM_SCENARIOS, null);
 let activeSimScenarioId = localStorage.getItem(DB_SIM_ACTIVE) || 'default';
 let knownPorts = safeLsJson(DB_PORTS, ['Miami', 'Port Canaveral', 'Galveston', 'Cozumel', 'Costa Maya', 'Roatan', 'Nassau', 'CocoCay', 'Grand Cayman', 'Ocho Rios']);
 if (!Array.isArray(knownPorts)) knownPorts = [];
-let favTemplates = JSON.parse(localStorage.getItem(DB_FAV_TPL)) || [];
+let favTemplates = safeLsJson(DB_FAV_TPL, []);
 if (!Array.isArray(favTemplates)) favTemplates = [];
 let favDashEnabled = localStorage.getItem(DB_FAV_DASH) !== 'false';
-let celebrationSettings = JSON.parse(localStorage.getItem(DB_CELEBRATION)) || { enabled: true, birthdayDay: '', birthdayMonth: '' };
-let shopPlatforms = JSON.parse(localStorage.getItem(DB_SHOP_PLATFORMS)) || [
+let celebrationSettings = safeLsJson(DB_CELEBRATION, { enabled: true, birthdayDay: '', birthdayMonth: '' });
+let shopPlatforms = safeLsJson(DB_SHOP_PLATFORMS, [
 { id: 'AMAZON', name: 'Amazon' },
 { id: 'ALIEXPRESS', name: 'Aliexpress' },
 { id: 'TEMU', name: 'Temu' },
 { id: 'HEPSIBURADA', name: 'Hepsiburada' },
 { id: 'OTHER', name: 'Diğer' }
-];
+]);
 if (!Array.isArray(shopPlatforms) || shopPlatforms.length === 0) {
 shopPlatforms = [{ id: 'AMAZON', name: 'Amazon' }, { id: 'ALIEXPRESS', name: 'Aliexpress' }, { id: 'OTHER', name: 'Diğer' }];
 }
@@ -2423,11 +2821,11 @@ let lastTodayStr = '';
 let eventModalDate = '';
 let lastEntryRoute = localStorage.getItem(DB_LAST_ROUTE) || '';
 let dashCalendarDate = new Date();
-let categories = JSON.parse(localStorage.getItem(DB_CAT)) || [
+let categories = safeLsJson(DB_CAT, [
 { id: 1, name: 'Internet access', account: 'FOLIO', type: 'OUTGOING' }, { id: 2, name: 'Bar', account: 'FOLIO', type: 'OUTGOING' }, { id: 3, name: 'Water', account: 'FOLIO', type: 'OUTGOING' }, { id: 12, name: 'Market', account: 'FOLIO', type: 'OUTGOING' }, { id: 13, name: 'Tips', account: 'FOLIO', type: 'INCOME' }, { id: 14, name: 'Amazon', account: 'FOLIO', type: 'OUTGOING' }, { id: 15, name: 'Cash deposits', account: 'FOLIO', type: 'INCOME' },
 { id: 4, name: 'Payroll', account: 'BANK', type: 'INCOME' }, { id: 5, name: 'Transfer', account: 'BANK', type: 'OUTGOING' }, { id: 6, name: 'Purchase', account: 'BANK', type: 'OUTGOING' }, { id: 7, name: 'DINA', account: 'BANK', type: 'OUTGOING' }, { id: 16, name: 'Fee', account: 'BANK', type: 'OUTGOING' }, { id: 17, name: 'Online shopping', account: 'BANK', type: 'OUTGOING' },
 { id: 8, name: 'Tips', account: 'WALLET', type: 'INCOME' }, { id: 9, name: 'Market', account: 'WALLET', type: 'OUTGOING' }, { id: 10, name: 'Cash deposit', account: 'WALLET', type: 'INCOME' }, { id: 11, name: 'Şafak', account: 'WALLET', type: 'OUTGOING' }
-];
+]);
 const legacyAllTimeData = { 2018: { inc: 11258.54, tips: 3346.10, trf: 6776.57, spend: 6776.57 }, 2019: { inc: 10200.27, tips: 4456.00, trf: 7549.61, spend: 7549.61 }, 2020: { inc: 5734.43, tips: 413.00, trf: 5024.07, spend: 5024.07 }, 2022: { inc: 15958.68, tips: 2351.00, trf: 8672.09, spend: 8672.09 }, 2023: { inc: 19782.91, tips: 2465.83, trf: 16268.82, spend: 4728.47 }, 2024: { inc: 17389.16, tips: 2172.00, trf: 14308.44, spend: 3614.64 }, 2025: { inc: 22497.59, tips: 2251.00, trf: 17342.00, spend: 3299.77 }, 2026: { inc: 24538.23, tips: 2529.25, trf: 21239.00, spend: 3730.38 } };
 let _activeCelOverride = null;
 const CEL_THEMES = {
@@ -2520,15 +2918,6 @@ celebrationSettings.enabled = !celebrationSettings.enabled;
 if (!celebrationSettings.enabled) _activeCelOverride = null;
 saveData();
 renderCelebrationSettingsUI();
-}
-function saveCelebrationSettings() {
-const d = parseInt(document.getElementById('cel-bday-day')?.value, 10);
-const m = parseInt(document.getElementById('cel-bday-month')?.value, 10);
-celebrationSettings.birthdayDay = (!isNaN(d) && d >= 1 && d <= 31) ? String(d) : '';
-celebrationSettings.birthdayMonth = (!isNaN(m) && m >= 1 && m <= 12) ? String(m) : '';
-saveData();
-renderCelebrationSettingsUI();
-alert('Özel gün doğum günü ayarı kaydedildi!');
 }
 function testCelebration(themeKey) {
 _activeCelOverride = themeKey;
@@ -2751,7 +3140,7 @@ if (Object.keys(mainData).length > 0) zipFiles.push({ name: 'finpro-ana-veri.jso
 if (gsPayload) zipFiles.push({ name: 'finpro-altin-gumus.json', content: JSON.stringify(gsPayload, null, 2) });
 if (bavulPayload) zipFiles.push({ name: 'finpro-bavul.json', content: JSON.stringify(bavulPayload, null, 2) });
 if (vaultPayload) zipFiles.push({ name: 'finpro-evrak-kasasi.json', content: JSON.stringify(vaultPayload, null, 2) });
-zipFiles.push({ name: 'yedek-bilgi.txt', content: `FinPro V.12.4 Yedek Paketi\nTarih: ${new Date().toISOString()}\nModuller: ${[...selected].join(', ')}\n` });
+zipFiles.push({ name: 'yedek-bilgi.txt', content: `FinPro V.12.15 Yedek Paketi\nTarih: ${new Date().toISOString()}\nModuller: ${[...selected].join(', ')}\n` });
 const blob = buildFinProZip(zipFiles); try { if(typeof addFinProLog==='function') addFinProLog('UPDATE','UPD-BACKUP-ZIP',`Modüler ZIP yedeği oluşturuldu (${[...selected].join(', ')})`); } catch(e){}
 const fileName = `finpro-yedek-${todayStr}.zip`;
 closeBackupExportModal();
@@ -2862,7 +3251,7 @@ return;
 }
 try {
 const wb = new ExcelJS.Workbook();
-wb.creator = 'FinPro V.12.4 Master';
+wb.creator = 'FinPro V.12.15 Master';
 wb.created = new Date();
 const headerFont = { bold: true, color: { argb: 'FFFFFFFF' } };
 const usdFmt = '"$"#,##0.00';
@@ -2872,7 +3261,7 @@ const wsDash = wb.addWorksheet('Dashboard');
 wsDash.columns = [{ width: 4 }, { width: 34 }, { width: 24 }, { width: 26 }];
 wsDash.mergeCells('B2:D2');
 const titleCell = wsDash.getCell('B2');
-titleCell.value = 'FINPRO V.12.4 - MASTER FİNANSAL RAPOR';
+titleCell.value = 'FINPRO V.12.15 - MASTER FİNANSAL RAPOR';
 titleCell.font = { size: 15, bold: true, color: { argb: 'FFFFFFFF' } };
 titleCell.fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: 'FF0F172A' } };
 titleCell.alignment = { vertical: 'middle', horizontal: 'center' };
@@ -3119,7 +3508,7 @@ const fileName = `FinPro_V11.5_Master_Export_${dateToStr(new Date())}.xlsx`;
 if (navigator.canShare) {
 const file = new File([blob], fileName, { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' });
 if (navigator.canShare({ files: [file] })) {
-try { await navigator.share({ files: [file], title: 'FinPro V.12.4 Gelişmiş Excel Raporu' }); setTimeout(restoreBtn, 400); return; } catch (e) {}
+try { await navigator.share({ files: [file], title: 'FinPro V.12.15 Gelişmiş Excel Raporu' }); setTimeout(restoreBtn, 400); return; } catch (e) {}
 }
 }
 const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = fileName;
@@ -3289,7 +3678,7 @@ try { updateLaundryMenuBadge(); } catch(e){}
 try { renderDashboardReportReadyBanner(); } catch(e){}
 try { renderDashboardBackupReminder(); } catch(e){}
 try { renderDashboardPortQuickBar(); } catch(e){}
-try { renderDashboardOnTheWayPackages(); } catch(e){}
+try { renderDashboardOnTheWayPackages(); } catch(e){} try { renderDashboardPaydayAlert(); } catch(e){} try { refreshDashSmartAlertStrip(); } catch(e){}
 try { renderDashboardSundayRecap(); } catch(e){}
 try { renderFavButtons(); } catch(e){}
 try { checkAndRenderCelebration(); } catch(e){}
@@ -4697,15 +5086,6 @@ updateDatalists();
 ['entry-route', 'tr-route'].forEach(id => { const el = document.getElementById(id); if(el && wasSelected[id]) el.value = wasSelected[id]; });
 renderKnownCruises(); renderKnownRoutes(); renderEntriesTable(); renderDashCalendar();
 }
-function addKnownRoute(inputId, modalId) {
-const input = document.getElementById(inputId || 'new-route-name'); const name = input.value.trim().toUpperCase();
-if(!name) return alert('Lütfen bir cruise (sefer/rota) adı girin.');
-const alreadyExists = knownRoutes.includes(name) || records.some(r => r.route === name);
-if(alreadyExists) { alert('Bu cruise zaten listede.'); input.value=''; return; }
-knownRoutes.push(name); input.value = '';
-if(modalId) document.getElementById(modalId).classList.add('hidden');
-saveData(); renderKnownRoutes(); updateDatalists();
-}
 function deleteKnownRoute(name) {
 if(confirm(`"${name}" listeden silinsin mi? (Bu isimle kayıtlı işlemler etkilenmez, sadece hızlı seçim listesinden kaldırılır)`)) {
 knownRoutes = knownRoutes.filter(c => c !== name); delete routeMeta[name];
@@ -5808,7 +6188,7 @@ const dateEl = document.getElementById('sh-date'); if(dateEl) dateEl.value = r.d
 if(!safakData.isActive) { const shipEl = document.getElementById('sh-ship'); if(shipEl) shipEl.value = (r.cruise && r.cruise !== 'INVALID') ? r.cruise : ''; }
 const totalEl = document.getElementById('sh-total'); if(totalEl) totalEl.value = r.value || 0;
 if(statusEl) statusEl.innerHTML = `<span class="text-emerald-600">✓ Eşleşti: ${r.categoryName||'-'} • ${r.date||'-'} • $${(r.value||0).toFixed(2)}</span>`;
-} function renderShopping() { const tbody = document.getElementById('shopping-tbody'); tbody.innerHTML = ''; const y = document.getElementById('global-year').value; const g = document.getElementById('global-ship').value.trim().toUpperCase(); let filteredShop = shoppingRecords; if(y && y !== 'ALL') filteredShop = filteredShop.filter(s => s.date && String(s.date).startsWith(y)); if(g && g !== 'ALL' && g !== 'TÜM GEMILER' && g !== '') filteredShop = filteredShop.filter(s => s.ship && String(s.ship).toUpperCase() === g); let statMap = { 'DELIVERED': { val:0, pack:0, items:0, col:'bg-emerald-100 text-emerald-800 border-emerald-400' }, 'CANCELLED': { val:0, pack:0, items:0, col:'bg-red-100 text-red-800 border-red-400' }, 'ON THE WAY':{ val:0, pack:0, items:0, col:'bg-yellow-100 text-yellow-800 border-yellow-400' }, 'SAFE CASE': { val:0, pack:0, items:0, col:'bg-blue-100 text-blue-800 border-blue-400' }, 'IN-PAID':   { val:0, pack:0, items:0, col:'bg-purple-100 text-purple-800 border-purple-400' }, 'OUT':       { val:0, pack:0, items:0, col:'bg-slate-200 text-slate-800 border-slate-400' } }; let totalListSpend = 0; const _shRows = []; const isShopActive = document.getElementById('view-shopping').classList.contains('active');
+} function renderShopping() { try { updateShoppingNavBadge(); } catch(e){} const tbody = document.getElementById('shopping-tbody'); tbody.innerHTML = ''; const y = document.getElementById('global-year').value; const g = document.getElementById('global-ship').value.trim().toUpperCase(); let filteredShop = shoppingRecords; if(y && y !== 'ALL') filteredShop = filteredShop.filter(s => s.date && String(s.date).startsWith(y)); if(g && g !== 'ALL' && g !== 'TÜM GEMILER' && g !== '') filteredShop = filteredShop.filter(s => s.ship && String(s.ship).toUpperCase() === g); let statMap = { 'DELIVERED': { val:0, pack:0, items:0, col:'bg-emerald-100 text-emerald-800 border-emerald-400' }, 'CANCELLED': { val:0, pack:0, items:0, col:'bg-red-100 text-red-800 border-red-400' }, 'ON THE WAY':{ val:0, pack:0, items:0, col:'bg-yellow-100 text-yellow-800 border-yellow-400' }, 'SAFE CASE': { val:0, pack:0, items:0, col:'bg-blue-100 text-blue-800 border-blue-400' }, 'IN-PAID':   { val:0, pack:0, items:0, col:'bg-purple-100 text-purple-800 border-purple-400' }, 'OUT':       { val:0, pack:0, items:0, col:'bg-slate-200 text-slate-800 border-slate-400' } }; let totalListSpend = 0; const _shRows = []; const isShopActive = document.getElementById('view-shopping').classList.contains('active');
 const _sortedByDate = filteredShop.slice().sort((a,b) => String(a.date||'').localeCompare(String(b.date||''))).map((s, idx) => ({ ...s, _origNo: idx + 1 }));
 const _pkgOrder = []; const _pkgMap = new Map();
 _sortedByDate.forEach(s => {
@@ -10441,7 +10821,6 @@ function renderGsContacts() { const uiContactList = document.getElementById('uiC
 function openGsEmailModal() { const listEl = document.getElementById('gsEmailModalList'); listEl.innerHTML = ''; gsState.contacts.forEach(c => { const btn = document.createElement('button'); btn.className = "w-full text-left bg-slate-950 hover:bg-slate-800 p-2.5 rounded-xl border border-slate-800 text-xs font-semibold text-slate-200 block transition-colors truncate"; btn.innerHTML = `👤 ${c.name} <span class="text-slate-500 font-normal ml-1">(${c.email})</span>`; btn.onclick = () => sendGsEmailToTarget(c.email); listEl.appendChild(btn); }); document.getElementById('gsEmailSelectModal').classList.remove('hidden'); }
 function closeGsEmailModal() { document.getElementById('gsEmailSelectModal').classList.add('hidden'); }
 function sendGsEmailToTarget(targetEmail) { if(!gsPendingMailData) return; window.location.href = `mailto:${targetEmail}?subject=${encodeURIComponent(gsPendingMailData.subject)}&body=${encodeURIComponent(gsPendingMailData.bodyText)}`; closeGsEmailModal(); }
-async function buildAndAskGsEmailBackup() { const sendMailConfirmed = await showGsCustomConfirm("📩 Yedek E-postası", "Yedeklemeyi rehberinizden bir kişiye göndermek ister misiniz?", "📩", false); if (!sendMailConfirmed) return; if (!gsState.contacts || gsState.contacts.length === 0) return alert("Rehberiniz boş."); const backupCode = btoa(unescape(encodeURIComponent(JSON.stringify(gsState.portfolio)))); let emailText = `FİNANSAL PORTFÖY RAPORU\n===============================================\n\n🔑 KURTARMA KODUNUZ (Base64):\n${backupCode}\n\n`; const goldStats = calculateGsPortfolioStats('gold'); emailText += `🟡 ALTIN DETAYLARI\n`; goldStats.processedTransactions.forEach((item, idx) => { emailText += `${idx + 1} | ${item.date} | ${item.amount} gr | ₺${item.price} | Fark: ${item.alphaDiffPercent.toFixed(2)}%\n`; }); const silverStats = calculateGsPortfolioStats('silver'); emailText += `\n⚪ GÜMÜŞ DETAYLARI\n`; silverStats.processedTransactions.forEach((item, idx) => { emailText += `${idx + 1} | ${item.date} | ${item.amount} gr | ₺${item.price} | Fark: ${item.alphaDiffPercent.toFixed(2)}%\n`; }); emailText += `\nToplam Varlık: ₺${(goldStats.currentValuation + silverStats.currentValuation).toLocaleString('tr-TR')}\n`; gsPendingMailData = { subject: `Finansal Portfoy Yedek Bilgisi`, bodyText: emailText }; openGsEmailModal(); }
 function drawGsPortfolioCharts(goldVal, silverVal) {
 const ctxPie = document.getElementById('gsPortfolioChart'); if (ctxPie) { if (gsChartInstance !== null) gsChartInstance.destroy(); if (goldVal > 0 || silverVal > 0) { gsChartInstance = new Chart(ctxPie, { type: 'pie', data: { labels: ['🟡 Altın', '⚪ Gümüş'], datasets: [{ data: [goldVal, silverVal], backgroundColor: ['#f59e0b', '#cbd5e1'], borderColor: '#020617', borderWidth: 2 }] }, options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { position: 'bottom', labels: { color: '#94a3b8', font: { size: 10, weight: 'bold' } } } } } }); } }
 const ctxLine = document.getElementById('gsTrendChart'); if (ctxLine) { if (gsTrendChartInstance !== null) gsTrendChartInstance.destroy(); if(!gsState.priceHistory || gsState.priceHistory.labels.length === 0) { const initTime = new Date().toLocaleTimeString('tr-TR', { hour: '2-digit', minute: '2-digit' }); gsState.priceHistory = { labels: [initTime], gold: [gsState.prices.gold.gram], silver: [gsState.prices.silver.gram] }; } gsTrendChartInstance = new Chart(ctxLine, { type: 'line', data: { labels: gsState.priceHistory.labels, datasets: [ { label: 'Altın (₺)', data: gsState.priceHistory.gold, borderColor: '#f59e0b', backgroundColor: 'rgba(245, 158, 11, 0.1)', tension: 0.2, yAxisID: 'yGold', borderWidth: 2, pointRadius: 3 }, { label: 'Gümüş (₺)', data: gsState.priceHistory.silver, borderColor: '#cbd5e1', backgroundColor: 'rgba(203, 213, 225, 0.1)', tension: 0.2, yAxisID: 'ySilver', borderWidth: 2, pointRadius: 3 } ] }, options: { responsive: true, maintainAspectRatio: false, scales: { x: { grid: { color: '#1e293b' }, ticks: { color: '#64748b', font: { size: 9 } } }, yGold: { type: 'linear', position: 'left', grid: { color: '#1e293b' }, ticks: { color: '#f59e0b', font: { size: 9 } }, title: { display: true, text: 'Altın ₺', color: '#f59e0b', font: { size: 9 } } }, ySilver: { type: 'linear', position: 'right', grid: { drawOnChartArea: false }, ticks: { color: '#cbd5e1', font: { size: 9 } }, title: { display: true, text: 'Gümüş ₺', color: '#cbd5e1', font: { size: 9 } } } }, plugins: { legend: { labels: { color: '#94a3b8', font: { size: 10 } } } } } }); }
@@ -10646,9 +11025,114 @@ const m = String(v || '').match(/V\.(\d+)/i);
 const maj = m ? parseInt(m[1], 10) : 11;
 return FINPRO_MAJOR_ELEMENTS[maj] || FINPRO_MAJOR_ELEMENTS[11];
 }
-const FINPRO_CURRENT_VER = 'V.12.4';
+const FINPRO_CURRENT_VER = 'V.12.15';
 const DB_LAST_SEEN_VER = 'finApp_LastSeenVersion';
 const FINPRO_CHANGELOG = [
+{
+ver: 'V.12.15',
+title: 'Stil Blokları & Başlangıç Dinleyicisi Birleştirme',
+newFeatures: [
+'<b>CSS Birleştirme:</b> <head> içindeki ardışık statik stil blokları kaskad sırası korunarak tek #finpro-unified-ui-styles bloğunda toplandı.',
+'<b>Başlangıç Optimizasyonu:</b> V.12 serisinde eklenen 6 ayrı DOMContentLoaded dinleyicisi tek bir merkezi başlangıç bloğunda birleştirildi.'
+]
+},
+{
+ver: 'V.12.14',
+title: 'Güvenli Kod & Arayüz Temizliği (Altın v9.8)',
+newFeatures: [
+'<b>Ölü Kod Temizliği:</b> Uygulamada hiç çağrılmayan 5 eski fonksiyon (_isPortDayForPm, addKnownRoute, buildAndAskGsEmailBackup, quickLogPortExpense, saveCelebrationSettings) güvenle kaldırıldı.',
+'<b>Altın & Gümüş Tekilleştirme (v9.8):</b> Sayfa içinde iki kez tekrarlanan yedekleme buton şeritleri temizlendi; <b>📂 Excel Yükle</b> seçeneği üst bardaki <b>⋯ Araçlar</b> menüsüne eklendi.'
+]
+},
+{
+ver: 'V.12.13',
+title: 'Altın & Gümüş Dolar Bazlı Gerçek Getiri Kartı (v9.7)',
+newFeatures: [
+'<b>💵 Dolar Bazlı Gerçek Getiri (v9.7):</b> Altın, Gümüş ve Birleşik Portföy görünümlerine alım günündeki USD kuruyla bugünkü USD değerini kıyaslayan reel dolar kâr/zarar kartı eklendi.',
+'<b>Canlı Senkronizasyon:</b> Kur güncellendiğinde, manuel fiyat değiştiğinde veya alım/satış eklendiğinde Dolar bazlı maliyet, güncel değer ve reel yüzde otomatik yenilenir.'
+]
+},
+{
+ver: 'V.12.12',
+title: 'Altın & Gümüş Araçlar Menüsü & Portföy Cilası (v9.6)',
+newFeatures: [
+'<b>⋯ Araçlar Menüsü (v9.6):</b> Yedek Al, Kodu Kopyala, Kodla Yükle, Portföy PDF, Rehber Yönetimi, Tema ve Temizle işlemleri üst bardaki tek açılır menüde toplandı.',
+'<b>Portföy Sade Bento Cilası:</b> Altın, Gümüş, Dağılım, Trend ve Birleşik Geçmiş kartlarına renkli 4px üst vurgu şeritleri eklendi.'
+]
+}, 
+{
+ver: 'V.12.11',
+title: 'Altın & Gümüş Sade Bento (v9.5)',
+newFeatures: [
+'<b>Altın & Gümüş v9.5:</b> Modül sürüm rozeti korunarak <b>v9.5</b> olarak güncellendi; Sade Bento beyaz kart düzeni varsayılan yapıldı (Koyu Tema seçeneği korundu).',
+'<b>Sekmeli İşlem Formu:</b> Alım ve Satış formları tek kartta <b>+ Alım / − Satış</b> sekmeli yapıya taşındı.',
+'<b>Katlanabilir Grafik & Filtre:</b> Piyasa Grafiği tek tıkla açılır/kapanır hale getirildi ve İşlem Geçmişi için <b>Tümü / Alım / Satış</b> filtresi eklendi.'
+]
+},
+{
+ver: 'V.12.10',
+title: 'Payday Uyarısı & Payday Merkezi Popup + Otomatik Bakım Turu',
+newFeatures: [
+'<b>💰 Dashboard Payday Uyarısı:</b> Payday gününde yeşil <b>BUGÜN PAYDAY!</b> bandı, 1 gün öncesinde ön bildirim ve maaş kaydı eksikse 1–4 gün sonra sarı uyarı çıkar. Sade Bento bildirim şeridine bağlıdır.',
+'<b>📋 Payday Merkezi Popup (3 Seçenek):</b> Uyarıya tıklayınca açılan pencerede <b>14 Günlük Karne</b> (önceki dönemle kıyas), tarihe göre kaydedilen <b>Payday Kontrol Listesi</b> ve otomatik <b>Eksik/Geciken Maaş Durumu</b> yer alır.'
+],
+design: [],
+fixes: [
+'<b>⚡ Otomatik 10. Sürüm Bakımı:</b> Açılışta korumasız kalan son 4 <code>JSON.parse(localStorage.getItem(...))</code> çağrısı (<code>DB_FAV_TPL</code>, <code>DB_CELEBRATION</code>, <code>DB_SHOP_PLATFORMS</code>, <code>DB_CAT</code>) <code>safeLsJson()</code> içine alındı.'
+]
+},
+{
+ver: 'V.12.9',
+title: 'Online Alışveriş Navigasyon Rozeti',
+newFeatures: [
+'<b>🛒 Aktif Paket / Ürün Rozeti:</b> Sol menüdeki <b>Online Alışveriş</b> butonuna Bavul ve Laundry rozetleriyle aynı stilde canlı sayaç eklendi (yoldaki ve Safe Case\'deki aktif kayıtlar). Aynı koda sahip gruplanmış paketlerde <code>paket/ürün</code> (ör. <code>1/3</code>) şeklinde görünür; Safe Case varsa rozet kehribar rengine döner.'
+],
+design: [],
+fixes: []
+},
+{
+ver: 'V.12.8',
+title: 'Hata Düzeltme & Canlı Bildirim Şeridi Senkronizasyonu',
+newFeatures: [],
+design: [],
+fixes: [
+'<b>🔔 Canlı Bildirim Şeridi Gözlemcisi:</b> <code>#fp-block-alerts</code> için hafif, gecikmeli <code>MutationObserver</code> ve <code>dismissPortManningAlert()</code> bağlantısı eklendi; herhangi bir uyarı açılıp kapandığında üst rozet şeridi anında güncelleniyor.',
+'<b>🚨 Bugün Port Manning Güvenliği:</b> Sade Bento modunda o gün <b>Port Manning</b> olduğunda uyarı rozet arkasında gizli kalmayıp bir kez otomatik açık gelir (isteğe bağlı olarak tekrar kapatılabilir).',
+'<b>🧹 Başlık &amp; Yorum Temizliği:</b> Kullanım kılavuzu başlığındaki eski <code>FinPro Master</code> ifadesi <code>FinPro Titanyum</code> olarak güncellendi; gereksiz sınıf güncellemeleri engellendi.'
+]
+},
+{
+ver: 'V.12.7',
+title: 'Ayarlar Dashboard Görünüm Anahtarı & Log Entegrasyonu',
+newFeatures: [
+'<b>⚙️ Ayarlar → Dashboard Görünüm Modu:</b> Dashboard üst çubuğundaki <b>Sade Bento / Klasik</b> anahtarı Ayarlar sekmesine de eklendi ve iki alan canlı senkronize çalışıyor.',
+'<b>📋 Log Kaydı:</b> Görünüm modu değişiklikleri otomatik olarak <b>Sistem Logları</b>na (<code>UI-VIEW</code>) kaydediliyor.'
+],
+design: [],
+fixes: []
+},
+{
+ver: 'V.12.6',
+title: 'Bento Grid Palet Tamamlaması & Sakin KPI / Hesap Kartları',
+newFeatures: [],
+design: [
+'<b>🎨 Sakin Beyaz KPI Kartları:</b> Sade Bento modunda Şafak, Cüzdan ve Alışveriş kartları parlak gradyanlardan arındırılıp PDF taslağındaki beyaz yüzey + 4px vurgu çizgili (<code>#0F172A</code>, <code>#059669</code>, <code>#0284C7</code>) eşit yükseklikte kartlara dönüştürüldü.',
+'<b>💳 Hesap & Takvim Uyumu:</b> Folio, Bank, Wallet ve Haftalık Harcama / Disiplin kartları aynı renk hiyerarşisi ve sıkı boşluk ritmiyle hizalandı; <b>Klasik</b> moda geçildiğinde eski görünüm anında geri yüklenir.'
+],
+fixes: []
+},
+{
+ver: 'V.12.5',
+title: 'Sade Bento Dashboard & Akıllı Bildirim Şeridi',
+newFeatures: [
+'<b>✦ Sade Bento / Klasik Geçiş Anahtarı:</b> Dashboard üst çubuğuna tek tıkla geçiş sağlayan <b>Sade Bento / Klasik</b> modu eklendi (tercih tarayıcıda saklanır).',
+'<b>🔔 Akıllı Bildirim Şeridi:</b> 11 ayrı dikey uyarı bandı yerine tek satırlık tıklanabilir rozet şeridi geldi (<code>Port Manning</code>, <code>Yolda</code>, <code>Safe Case</code>, <code>Bütçe</code>, <code>Yedek</code> vb.); dokunulan uyarı hemen altında açılır, istenirse tümü tek tıkla genişletilir.'
+],
+design: [
+'<b>🧩 Dengeli Bento Yerleşimi:</b> Haftalık Harcama ve Disiplin Skoru yan yana 2 sütunlu hale getirildi; kart yüzeyleri sade beyaz ve ince çerçeveli görünüme kavuşturuldu, Takvim başlığı sakinleştirildi.'
+],
+fixes: []
+},
 {
 ver: 'V.12.4',
 title: 'Ayarlar Bölümüne Sistem Logları (Güncelleme & Hata Takibi)',
@@ -11498,9 +11982,9 @@ if (toast) toast.classList.remove('hidden');
 <div class="px-5 py-4 text-white flex items-center justify-between shrink-0" style="background:linear-gradient(135deg,#0f172a 0%,#0369a1 55%,#0f766e 100%);">
 <div>
 <div class="text-[10px] font-extrabold uppercase tracking-wider text-sky-200">Güncelleme Tamamlandı</div>
-<h3 id="wn-modal-title" class="text-base font-black mt-0.5">🚀 FinPro V.12.4 (Titanyum) Yayında!</h3>
+<h3 id="wn-modal-title" class="text-base font-black mt-0.5">🚀 FinPro V.12.15 (Titanyum) Yayında!</h3>
 </div>
-<span id="wn-modal-ver" class="px-2.5 py-1 rounded-full text-[11px] font-black" style="background:rgba(255,255,255,0.18);">V.12.4</span>
+<span id="wn-modal-ver" class="px-2.5 py-1 rounded-full text-[11px] font-black" style="background:rgba(255,255,255,0.18);">V.12.15</span>
 </div>
 <div id="wn-modal-body" class="p-4 sm:p-5 overflow-y-auto space-y-3"></div>
 <div class="px-5 py-3 bg-slate-50 border-t border-slate-200 flex items-center justify-between shrink-0">
@@ -13899,6 +14383,24 @@ w.document.write(`<!DOCTYPE html><html lang="tr"><head><meta charset="UTF-8"><ti
   </div>
 </div>
 
+
+<div id="payday-actions-modal" class="fixed inset-0 hidden items-center justify-center p-4" style="z-index:68;background:rgba(15,23,42,0.75);backdrop-filter:blur(4px);" onclick="if(event.target===this) closePaydayModal()">
+  <div class="bg-white w-full max-w-lg rounded-2xl shadow-2xl overflow-hidden border border-slate-200 flex flex-col" style="max-height:90vh;">
+    <div class="px-5 py-3.5 text-white flex items-center justify-between" style="background:linear-gradient(135deg,#064e3b,#059669);">
+      <div>
+        <h3 class="text-sm font-black">💰 Payday Merkezi</h3>
+        <p id="payday-modal-sub" class="text-[10.5px] text-emerald-100 mt-0.5">-</p>
+      </div>
+      <button type="button" onclick="closePaydayModal()" class="w-7 h-7 rounded-lg flex items-center justify-center text-xs font-bold hover:bg-white/20" style="background:rgba(255,255,255,0.14);">✕</button>
+    </div>
+    <div class="px-4 pt-3 pb-1 bg-slate-50 border-b border-slate-200 flex flex-wrap gap-1.5">
+      <button type="button" id="pd-tab-scorecard" onclick="switchPaydayModalTab('scorecard')" class="px-2.5 py-1.5 rounded-lg text-[10.5px] font-black transition">📊 14 Günlük Karne</button>
+      <button type="button" id="pd-tab-checklist" onclick="switchPaydayModalTab('checklist')" class="px-2.5 py-1.5 rounded-lg text-[10.5px] font-black transition">✅ Kontrol Listesi</button>
+      <button type="button" id="pd-tab-missing" onclick="switchPaydayModalTab('missing')" class="px-2.5 py-1.5 rounded-lg text-[10.5px] font-black transition">⚠️ Maaş Durumu</button>
+    </div>
+    <div id="payday-modal-body" class="p-4 overflow-y-auto space-y-3 text-xs"></div>
+  </div>
+</div>
 </body></html>`);
 w.document.close();
 w.print();
@@ -14274,28 +14776,6 @@ el.innerHTML = `<div class="rounded-xl p-3.5 flex flex-col sm:flex-row sm:items-
 </div>`;
 }
 
-function quickLogPortExpense(catName, amount, portName, routeCode) {
-const todayStr = dateToStr(new Date());
-const shipName = (typeof safakData !== 'undefined' && safakData.isActive && safakData.name) ? safakData.name : (document.getElementById('global-ship')?.value !== 'ALL' ? document.getElementById('global-ship')?.value : 'GEMİ');
-const newRec = {
-id: Date.now() + Math.floor(Math.random() * 1000),
-date: todayStr,
-type: 'OUTGOING',
-account: 'WALLET',
-categoryName: catName,
-subCategory: portName ? `${portName} Limanı` : 'Liman Harcaması',
-note: portName ? `${portName} Limanı` : '',
-cruise: shipName || 'GEMİ',
-route: routeCode || '',
-value: Number(amount) || 0,
-quantity: 1,
-isTransfer: false
-};
-records.push(newRec);
-saveData();
-refreshAllViews();
-showFinProUndoToast('Liman: ' + catName + ' ($' + Number(amount).toFixed(2) + ')', () => { records = records.filter(r => r.id !== newRec.id); saveData(); refreshAllViews(); });
-}
 
 function openPortCustomEntry(portName, routeCode) {
 openEntryModal('normal');
@@ -14948,9 +15428,6 @@ function _getPortDayMetaForPm(ds, cfg) {
   return { isPort: false, port: null, source: 'none' };
 }
 
-function _isPortDayForPm(ds, cfg) {
-  return _getPortDayMetaForPm(ds, cfg).isPort;
-}
 
 function _isCruiseStartForPm(ds) {
   if (typeof routeMeta !== 'undefined' && routeMeta) {
@@ -15119,6 +15596,7 @@ function dismissPortManningAlert(dateStr) {
   try { sessionStorage.setItem('finpro_pm_alert_dismissed_' + String(dateStr || ''), '1'); } catch (e) {}
   const box = document.getElementById('dash-port-manning-alert');
   if (box) { box.classList.add('hidden'); box.innerHTML = ''; }
+  try { if (typeof refreshDashSmartAlertStrip === 'function') refreshDashSmartAlertStrip(); } catch (e) {}
 }
 function renderDashboardPortManningAlert(triggerToast) {
   const box = document.getElementById('dash-port-manning-alert');
@@ -15234,7 +15712,7 @@ async function exportPortManningJson() {
     const norm = normalizePortManningState(portManningState);
     const payload = {
       type: 'finpro-port-manning',
-      version: typeof FINPRO_CURRENT_VER !== 'undefined' ? FINPRO_CURRENT_VER : 'V.12.4',
+      version: typeof FINPRO_CURRENT_VER !== 'undefined' ? FINPRO_CURRENT_VER : 'V.12.15',
       exportedAt: new Date().toISOString(),
       portManningState: {
         ...norm,
@@ -15456,7 +15934,35 @@ function fmtDaysBadge(days, suffix) {
   return suffix ? `${days} ${suffix}` : `${days}g`;
 }
 
+function updateShoppingNavBadge() {
+  const badge = document.getElementById('menuShoppingActiveCount');
+  if (!badge) return;
+  const list = (typeof shoppingRecords !== 'undefined' && Array.isArray(shoppingRecords)) ? shoppingRecords : [];
+  const active = list.filter(s => s && (s.status === 'ON THE WAY' || s.status === 'SAFE CASE'));
+  if (!active.length) {
+    badge.classList.add('hidden');
+    badge.textContent = '0';
+    badge.title = '';
+    return;
+  }
+  const pkgKeys = new Set();
+  let otwCount = 0, scCount = 0;
+  active.forEach((s, idx) => {
+    if (s.status === 'ON THE WAY') otwCount++;
+    else if (s.status === 'SAFE CASE') scCount++;
+    const ck = String(s.code || '').trim().toUpperCase();
+    const isUngrouped = ck && typeof shopPkgMeta !== 'undefined' && shopPkgMeta && shopPkgMeta[ck] && shopPkgMeta[ck].ungrouped;
+    pkgKeys.add((ck && !isUngrouped) ? ('C:' + ck) : ('S:' + (s.id != null ? s.id : idx)));
+  });
+  const pkgCount = pkgKeys.size;
+  const itemCount = active.length;
+  badge.textContent = pkgCount !== itemCount ? `${pkgCount}/${itemCount}` : String(itemCount);
+  badge.title = `Aktif: ${pkgCount} paket • ${itemCount} ürün (Yolda: ${otwCount}, Safe Case: ${scCount})`;
+  badge.className = `ml-auto text-[10px] font-black px-2 py-0.5 rounded-full ${scCount > 0 ? 'bg-amber-500 text-slate-900' : 'bg-sky-500 text-white'}`;
+}
+
 function renderDashboardOnTheWayPackages() {
+try { updateShoppingNavBadge(); } catch(e){}
 const el = document.getElementById('dash-packages-ontheway-bar');
 if (!el) return;
 const allShop = typeof shoppingRecords !== 'undefined' && Array.isArray(shoppingRecords) ? shoppingRecords : [];
@@ -18196,7 +18702,7 @@ renderVaultDocs();
 async function exportVaultBackup() {
 try {
 const docs = await getAllVaultDocs();
-const payload = { version: 'V.12.4', exportedAt: new Date().toISOString(), userProfile, docs };
+const payload = { version: 'V.12.15', exportedAt: new Date().toISOString(), userProfile, docs };
 const blob = new Blob([JSON.stringify(payload)], { type: 'application/json' });
 const url = URL.createObjectURL(blob);
 const a = document.createElement('a');
@@ -18235,13 +18741,13 @@ const routeCount = Array.isArray(knownRoutes) ? knownRoutes.length : 0;
 const portCount = Array.isArray(knownPorts) ? knownPorts.length : 0;
 const favCount = Array.isArray(favTemplates) ? favTemplates.length : 0;
 const todayFmt = fmtTrDateShort(dateToStr(new Date()));
-openFinProPdfModal('FinPro V.12.4 - Kullanım Kılavuzu', `
+openFinProPdfModal('FinPro V.12.15 - Kullanım Kılavuzu', `
 <div class="hero">
 <div>
 <div style="font-size:17px;font-weight:800;">FinPro • Otomatik Kullanım Kılavuzu</div>
 <div style="font-size:10px;color:#bae6fd;margin-top:3px;">Aktif Kurulum: ${catCount} Kategori • ${routeCount} Cruise • ${portCount} Liman • ${favCount} Favori Şablon • Tarih: ${todayFmt}</div>
 </div>
-<div style="background:rgba(16,185,129,0.22);border:1px solid rgba(110,231,183,0.55);padding:4px 10px;border-radius:99px;font-size:10px;font-weight:800;">V.12.4</div>
+<div style="background:rgba(16,185,129,0.22);border:1px solid rgba(110,231,183,0.55);padding:4px 10px;border-radius:99px;font-size:10px;font-weight:800;">V.12.15</div>
 </div>
 <div class="sec">
 <div class="sec-hdr"><span class="sec-title">1. Dashboard &amp; Hızlı Kontrol Merkezi</span><span class="sec-tag">Ana Ekran</span></div>
@@ -22096,7 +22602,7 @@ function executeCustomDashButton(id) {
 function exportThemePackageJson() {
   const pkg = {
     app: 'FinPro',
-    version: 'V.12.4',
+    version: 'V.12.15',
     themeDesignerState,
     svgCustomLibrary
   };
@@ -22135,19 +22641,7 @@ function importThemePackageJson(e) {
   e.target.value = '';
 }
 
-document.addEventListener('DOMContentLoaded', () => {
-  try { renderDashboardLaundryAlert(); } catch (e) {}
-  try { updateLaundryMenuBadge(); } catch (e) {}
-  try { renderSvgLibrarySection(); } catch (e) {}
-  try {
-    if (themeDesignerState.autoDeviceProfile) {
-      applyThemePreset(window.innerWidth < 768 ? 'compact' : 'ipad');
-    } else {
-      applyThemeDesigner();
-    }
-    renderThemeDesignerPanel();
-  } catch (e) {}
-});
+
 
 // === SİSTEM LOGLARI (GÜNCELLEME & HATA TAKİBİ) ===
 const DB_SYS_LOGS = 'finApp_sys_logs_v1';
@@ -22314,7 +22808,701 @@ window.addEventListener('unhandledrejection', (ev) => {
   } catch (e) {}
 });
 // Otomatik sürüm güncelleme kaydı
+
+
+
+// === SADE BENTO DASHBOARD & AKILLI BİLDİRİM ŞERİDİ ===
+const DB_DASH_BENTO = 'finApp_dash_bento_v1';
+let _dashExpandedAlertIds = new Set();
+let _dashAlertsAllOpen = false;
+function isDashBentoEnabled() {
+  try {
+    const v = localStorage.getItem(DB_DASH_BENTO);
+    return v === null ? true : v === '1';
+  } catch (e) { return true; }
+}
+function applyDashBentoMode() {
+  const on = isDashBentoEnabled();
+  document.body.classList.toggle('fp-bento-dash', on);
+  const btn = document.getElementById('dash-bento-mode-btn');
+  if (btn) {
+    btn.textContent = on ? '✦ Sade Bento' : '☰ Klasik';
+    btn.style.background = on ? '#0284c7' : '#1e293b';
+    btn.style.borderColor = on ? '#38bdf8' : '#334155';
+    btn.style.color = '#ffffff';
+  }
+  const expBtn = document.getElementById('dash-alerts-expand-all-btn');
+  if (expBtn) expBtn.classList.toggle('hidden', !on);
+  const stPill = document.getElementById('settings-bento-status');
+  if (stPill) {
+    stPill.textContent = on ? '✦ Sade Bento' : '☰ Klasik';
+    stPill.className = on
+      ? 'px-2 py-0.5 rounded-full text-[10px] font-black bg-sky-100 text-sky-800 border border-sky-200'
+      : 'px-2 py-0.5 rounded-full text-[10px] font-black bg-slate-100 text-slate-700 border border-slate-300';
+  }
+  const stBtn = document.getElementById('settings-bento-toggle-btn');
+  if (stBtn) stBtn.textContent = on ? 'Klasik Moda Geç' : "Sade Bento'ya Geç";
+  refreshDashSmartAlertStrip();
+}
+function toggleDashBentoMode() {
+  const next = !isDashBentoEnabled();
+  try { localStorage.setItem(DB_DASH_BENTO, next ? '1' : '0'); } catch (e) {}
+  applyDashBentoMode();
+  try {
+    if (typeof addFinProLog === 'function') {
+      addFinProLog('INFO', 'UI-VIEW', `Dashboard görünüm modu değiştirildi: ${next ? 'Sade Bento' : 'Klasik'}`);
+    }
+  } catch (e) {}
+}
+function toggleAllDashAlerts() {
+  _dashAlertsAllOpen = !_dashAlertsAllOpen;
+  const expBtn = document.getElementById('dash-alerts-expand-all-btn');
+  if (expBtn) expBtn.textContent = _dashAlertsAllOpen ? 'Uyarıları Daralt' : 'Tüm Uyarıları Aç';
+  refreshDashSmartAlertStrip();
+}
+function toggleSingleDashAlert(id) {
+  if (_dashExpandedAlertIds.has(id)) _dashExpandedAlertIds.delete(id);
+  else _dashExpandedAlertIds.add(id);
+  refreshDashSmartAlertStrip();
+}
+function refreshDashSmartAlertStrip() {
+  const strip = document.getElementById('dash-smart-alert-strip');
+  const wrap = document.getElementById('fp-block-alerts');
+  if (!strip || !wrap) return;
+  const on = isDashBentoEnabled();
+  const defs = [
+    { id: 'dash-port-manning-alert', lbl: 'Port Manning', cls: 'chip-pm' },
+    { id: 'dash-payday-alert', lbl: 'Payday', cls: 'chip-pm' },
+    { id: 'dash-packages-ontheway-bar', lbl: 'Paket Takip', cls: 'chip-otw' },
+    { id: 'dash-budget-alerts', lbl: 'Bütçe', cls: 'chip-err' },
+    { id: 'dash-laundry-alert', lbl: 'Laundry', cls: '' },
+    { id: 'dash-today-events-alert', lbl: 'Bugünkü Plan', cls: '' },
+    { id: 'dash-report-ready-alert', lbl: 'Rapor Hazır', cls: '' },
+    { id: 'dash-backup-reminder', lbl: 'Yedek', cls: 'chip-sc' },
+    { id: 'dash-data-health-banner', lbl: 'Veri Sağlığı', cls: 'chip-err' },
+    { id: 'dash-contract-autoclose-banner', lbl: 'Kontrat', cls: 'chip-sc' },
+    { id: 'dash-celebration-banner', lbl: 'Kutlama', cls: '' },
+    { id: 'dash-sunday-recap-card', lbl: 'Hafta Özeti', cls: '' }
+  ];
+  const activeChips = [];
+  defs.forEach(d => {
+    const el = document.getElementById(d.id);
+    if (!el) return;
+    const isVisible = !el.classList.contains('hidden') && el.innerHTML.trim().length > 0;
+    if (!on) {
+      el.classList.remove('fp-bento-collapsed-alert', 'fp-bento-expanded-alert');
+      return;
+    }
+    if (!isVisible) {
+      el.classList.remove('fp-bento-collapsed-alert', 'fp-bento-expanded-alert');
+      return;
+    }
+    let chipLbl = d.lbl;
+    if (d.id === 'dash-packages-ontheway-bar') {
+      const allShop = (typeof shoppingRecords !== 'undefined' && Array.isArray(shoppingRecords)) ? shoppingRecords : [];
+      const otwC = allShop.filter(s => s.status === 'ON THE WAY').length;
+      const scC = allShop.filter(s => s.status === 'SAFE CASE').length;
+      const parts = [];
+      if (otwC) parts.push(`Yolda: ${otwC}`);
+      if (scC) parts.push(`Safe Case: ${scC}`);
+      if (parts.length) chipLbl = parts.join(' • ');
+    }
+    if ((d.id === 'dash-port-manning-alert' && !el.dataset.fpAutoOpenedPm && el.textContent && el.textContent.includes('BUGÜN PORT MANNING'))
+        || (d.id === 'dash-payday-alert' && !el.dataset.fpAutoOpenedPayday && el.textContent && el.textContent.includes('BUGÜN PAYDAY'))) {
+      if (d.id === 'dash-payday-alert') el.dataset.fpAutoOpenedPayday = '1'; else el.dataset.fpAutoOpenedPm = '1';
+      _dashExpandedAlertIds.add(d.id);
+    }
+    const isOpen = _dashAlertsAllOpen || _dashExpandedAlertIds.has(d.id);
+    const _wantCol = !isOpen;
+    if (el.classList.contains('fp-bento-collapsed-alert') !== _wantCol) el.classList.toggle('fp-bento-collapsed-alert', _wantCol);
+    if (el.classList.contains('fp-bento-expanded-alert') !== isOpen) el.classList.toggle('fp-bento-expanded-alert', isOpen);
+    activeChips.push(`<button type="button" onclick="toggleSingleDashAlert('${d.id}')" class="fp-alert-chip ${d.cls}${isOpen ? ' chip-active' : ''}">${chipLbl}</button>`);
+  });
+  if (!on || !activeChips.length) {
+    strip.classList.remove('has-alerts');
+    strip.innerHTML = '';
+    return;
+  }
+  strip.classList.add('has-alerts');
+  strip.innerHTML = `<span class="text-[9.5px] font-black text-slate-400 uppercase tracking-wider mr-1">Bildirimler:</span>${activeChips.join('')}`;
+}
+let _dashStripMutTimer = null;
+function initDashAlertStripObserver() {
+  const wrap = document.getElementById('fp-block-alerts');
+  if (!wrap || typeof MutationObserver === 'undefined' || wrap._fpObsAttached) return;
+  wrap._fpObsAttached = true;
+  const obs = new MutationObserver(() => {
+    if (_dashStripMutTimer) return;
+    _dashStripMutTimer = setTimeout(() => {
+      _dashStripMutTimer = null;
+      try { refreshDashSmartAlertStrip(); } catch (e) {}
+    }, 30);
+  });
+  obs.observe(wrap, { childList: true, attributes: true, attributeFilter: ['class'], subtree: false });
+}
+
+
+
+// === V.12.10 PAYDAY UYARISI & POPUP MERKEZİ (3 SEÇENEK) ===
+const DB_PAYDAY_CHECKS = 'finApp_payday_checks_v1';
+let _paydayModalTab = 'scorecard';
+let _paydayActiveDateStr = '';
+
+function _pdToYmd(d) {
+  return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+}
+function _pdParseYmd(s) {
+  const p = String(s || '').substring(0, 10).split('-').map(Number);
+  if (p.length !== 3 || p.some(isNaN)) return null;
+  return new Date(p[0], p[1] - 1, p[2]);
+}
+function _pdAddDays(ymd, delta) {
+  const d = _pdParseYmd(ymd);
+  if (!d) return '';
+  d.setDate(d.getDate() + delta);
+  return _pdToYmd(d);
+}
+function getPaydayStatusForDate(refDate) {
+  const today = refDate ? new Date(refDate.getTime()) : new Date();
+  today.setHours(0, 0, 0, 0);
+  const todayStr = _pdToYmd(today);
+  const evs = (typeof calendarEvents !== 'undefined' && Array.isArray(calendarEvents)) ? calendarEvents : [];
+  const paydayEvs = evs.filter(ev => ev && /payday|maaş|maas/i.test(String(ev.title || '')));
+  let isTodayPayday = false;
+  let lastPaydayStr = '';
+  let nextPaydayStr = '';
+
+  paydayEvs.forEach(ev => {
+    const start = _pdParseYmd(ev.startDate || ev.date);
+    if (!start) return;
+    if (!ev.recurring || !ev.intervalDays || Number(ev.intervalDays) <= 0) {
+      const ds = _pdToYmd(start);
+      if (ds === todayStr) isTodayPayday = true;
+      if (ds <= todayStr && (!lastPaydayStr || ds > lastPaydayStr)) lastPaydayStr = ds;
+      if (ds > todayStr && (!nextPaydayStr || ds < nextPaydayStr)) nextPaydayStr = ds;
+      return;
+    }
+    const step = Number(ev.intervalDays);
+    const diffDays = Math.round((today.getTime() - start.getTime()) / 86400000);
+    if (diffDays >= 0) {
+      const k = Math.floor(diffDays / step);
+      const lastD = new Date(start.getTime()); lastD.setDate(lastD.getDate() + k * step);
+      const lastDs = _pdToYmd(lastD);
+      if (lastDs === todayStr) isTodayPayday = true;
+      if (!lastPaydayStr || lastDs > lastPaydayStr) lastPaydayStr = lastDs;
+      const nxtD = new Date(lastD.getTime()); nxtD.setDate(nxtD.getDate() + step);
+      const nxtDs = _pdToYmd(nxtD);
+      if (!nextPaydayStr || nxtDs < nextPaydayStr) nextPaydayStr = nxtDs;
+    } else {
+      const nxtDs = _pdToYmd(start);
+      if (!nextPaydayStr || nxtDs < nextPaydayStr) nextPaydayStr = nxtDs;
+    }
+  });
+
+  // Fallback: check actual payroll history if no calendar event matched
+  const hist = (typeof getPayrollPaydays === 'function') ? getPayrollPaydays() : [];
+  if (!lastPaydayStr && hist.length) lastPaydayStr = hist[hist.length - 1].date;
+
+  const daysSinceLast = lastPaydayStr ? Math.round((today.getTime() - _pdParseYmd(lastPaydayStr).getTime()) / 86400000) : null;
+  const daysToNext = nextPaydayStr ? Math.round((_pdParseYmd(nextPaydayStr).getTime() - today.getTime()) / 86400000) : null;
+
+  // Check if Payroll/Maaş record exists around the latest Payday (-2 .. +3 days)
+  let matchedPayroll = null;
+  if (lastPaydayStr && hist.length) {
+    const winStart = _pdAddDays(lastPaydayStr, -2);
+    const winEnd = _pdAddDays(lastPaydayStr, 3);
+    matchedPayroll = hist.find(p => p.date >= winStart && p.date <= winEnd) || null;
+  }
+  const isMissingPayroll = !!(lastPaydayStr && daysSinceLast != null && daysSinceLast >= 1 && daysSinceLast <= 4 && !matchedPayroll);
+  return { todayStr, isTodayPayday, lastPaydayStr, nextPaydayStr, daysSinceLast, daysToNext, matchedPayroll, isMissingPayroll };
+}
+
+function getPayday14DayScorecard(endYmd) {
+  const end = endYmd || _pdToYmd(new Date());
+  const curStart = _pdAddDays(end, -13);
+  const prevEnd = _pdAddDays(curStart, -1);
+  const prevStart = _pdAddDays(prevEnd, -13);
+  const recs = (typeof records !== 'undefined' && Array.isArray(records)) ? records : [];
+  const calc = (s, e) => {
+    let inc = 0, exp = 0;
+    recs.forEach(r => {
+      if (!r || r.isTransfer || (typeof isTransferCategory === 'function' && isTransferCategory(r)) || !r.date) return;
+      const ds = String(r.date).substring(0, 10);
+      if (ds < s || ds > e) return;
+      const v = Number(r.value) || 0;
+      if (r.type === 'INCOME') inc += v;
+      else if (r.type === 'OUTGOING') exp += v;
+    });
+    inc = Math.round(inc * 100) / 100;
+    exp = Math.round(exp * 100) / 100;
+    const net = Math.round((inc - exp) * 100) / 100;
+    const rate = inc > 0 ? Math.round((net / inc) * 1000) / 10 : 0;
+    return { start: s, end: e, inc, exp, net, rate };
+  };
+  const cur = calc(curStart, end);
+  const prev = calc(prevStart, prevEnd);
+  return { cur, prev, netDiff: Math.round((cur.net - prev.net) * 100) / 100 };
+}
+
+function getPaydayChecklistState(dateKey) {
+  try {
+    const all = JSON.parse(localStorage.getItem(DB_PAYDAY_CHECKS) || '{}');
+    return (all && all[dateKey] && typeof all[dateKey] === 'object') ? all[dateKey] : {};
+  } catch (e) { return {}; }
+}
+function togglePaydayCheckItem(dateKey, itemKey) {
+  try {
+    const all = JSON.parse(localStorage.getItem(DB_PAYDAY_CHECKS) || '{}') || {};
+    if (!all[dateKey]) all[dateKey] = {};
+    all[dateKey][itemKey] = !all[dateKey][itemKey];
+    localStorage.setItem(DB_PAYDAY_CHECKS, JSON.stringify(all));
+  } catch (e) {}
+  renderPaydayModalBody();
+}
+
+function dismissPaydayAlert(dateStr) {
+  try { sessionStorage.setItem('finpro_payday_dismissed_' + String(dateStr || ''), '1'); } catch (e) {}
+  const box = document.getElementById('dash-payday-alert');
+  if (box) { box.classList.add('hidden'); box.innerHTML = ''; }
+  try { if (typeof refreshDashSmartAlertStrip === 'function') refreshDashSmartAlertStrip(); } catch (e) {}
+}
+
+function renderDashboardPaydayAlert() {
+  const box = document.getElementById('dash-payday-alert');
+  if (!box) return;
+  const st = getPaydayStatusForDate();
+  _paydayActiveDateStr = st.isTodayPayday ? st.todayStr : (st.lastPaydayStr || st.todayStr);
+  let dismissed = false;
+  try { dismissed = sessionStorage.getItem('finpro_payday_dismissed_' + st.todayStr) === '1'; } catch (e) {}
+  if (dismissed) { box.classList.add('hidden'); box.innerHTML = ''; return; }
+
+  if (st.isTodayPayday) {
+    box.classList.remove('hidden');
+    box.innerHTML = `<div onclick="openPaydayModal('scorecard')" class="rounded-xl p-3.5 flex flex-wrap items-center justify-between gap-2 shadow-sm cursor-pointer hover:shadow-md transition" style="background:linear-gradient(135deg,#ecfdf5,#d1fae5);border:1.5px solid #10b981;border-left:5px solid #059669;">
+      <div>
+        <div class="text-xs font-black text-emerald-950">💰 BUGÜN PAYDAY! (${st.todayStr})</div>
+        <div class="text-[11px] text-emerald-800 mt-0.5">14 günlük karne, Payday kontrol listesi ve maaş durumu için dokun.</div>
+      </div>
+      <div class="flex items-center gap-1.5 shrink-0">
+        <span class="px-3 py-1.5 rounded-lg text-[10.5px] font-extrabold text-white shadow" style="background:#059669;">Payday Merkezi →</span>
+        <button type="button" onclick="event.stopPropagation();dismissPaydayAlert('${st.todayStr}')" class="w-7 h-7 rounded-lg bg-white/80 hover:bg-white text-emerald-900 text-xs font-black border border-emerald-200" title="Bugünlük gizle">✕</button>
+      </div>
+    </div>`;
+  } else if (st.isMissingPayroll) {
+    box.classList.remove('hidden');
+    box.innerHTML = `<div onclick="openPaydayModal('missing')" class="rounded-xl p-3.5 flex flex-wrap items-center justify-between gap-2 shadow-sm cursor-pointer hover:shadow-md transition" style="background:linear-gradient(135deg,#fffbeb,#fef3c7);border:1.5px solid #f59e0b;border-left:5px solid #d97706;">
+      <div>
+        <div class="text-xs font-black text-amber-950">⚠️ Payday Geçti (${st.lastPaydayStr}) — Maaş Kaydı Eksik</div>
+        <div class="text-[11px] text-amber-800 mt-0.5">Beklenen Payday'den ${st.daysSinceLast} gün geçti; henüz Payroll geliri görünmüyor. Kontrol için dokun.</div>
+      </div>
+      <div class="flex items-center gap-1.5 shrink-0">
+        <span class="px-3 py-1.5 rounded-lg text-[10.5px] font-extrabold text-white shadow" style="background:#d97706;">Kontrol Et →</span>
+        <button type="button" onclick="event.stopPropagation();dismissPaydayAlert('${st.todayStr}')" class="w-7 h-7 rounded-lg bg-white/80 hover:bg-white text-amber-900 text-xs font-black border border-amber-200" title="Bugünlük gizle">✕</button>
+      </div>
+    </div>`;
+  } else if (st.daysToNext === 1) {
+    box.classList.remove('hidden');
+    box.innerHTML = `<div onclick="openPaydayModal('scorecard')" class="rounded-xl p-3 flex flex-wrap items-center justify-between gap-2 shadow-sm cursor-pointer hover:shadow-md transition" style="background:#f0fdf4;border:1.5px solid #86efac;border-left:5px solid #16a34a;">
+      <div class="text-xs font-black text-emerald-900">💰 Yarın Payday! (${st.nextPaydayStr}) <span class="font-bold text-emerald-700 ml-1">• Karne ve kontrol listesi hazır</span></div>
+      <button type="button" onclick="event.stopPropagation();dismissPaydayAlert('${st.todayStr}')" class="w-6 h-6 rounded bg-white text-emerald-900 text-[10px] font-black border border-emerald-200" title="Gizle">✕</button>
+    </div>`;
+  } else {
+    box.classList.add('hidden');
+    box.innerHTML = '';
+  }
+}
+
+function openPaydayModal(tab) {
+  _paydayModalTab = tab || 'scorecard';
+  const st = getPaydayStatusForDate();
+  _paydayActiveDateStr = st.isTodayPayday ? st.todayStr : (st.lastPaydayStr || st.todayStr);
+  const m = document.getElementById('payday-actions-modal');
+  const sub = document.getElementById('payday-modal-sub');
+  if (!m) return;
+  if (sub) {
+    sub.textContent = st.isTodayPayday
+      ? `Bugün Payday • ${st.todayStr}`
+      : (st.nextPaydayStr ? `Son: ${st.lastPaydayStr || '-'} • Sonraki: ${st.nextPaydayStr} (${st.daysToNext}g)` : `Tarih: ${_paydayActiveDateStr}`);
+  }
+  switchPaydayModalTab(_paydayModalTab);
+  m.classList.remove('hidden');
+  m.classList.add('flex');
+}
+function closePaydayModal() {
+  const m = document.getElementById('payday-actions-modal');
+  if (m) { m.classList.add('hidden'); m.classList.remove('flex'); }
+}
+function switchPaydayModalTab(tab) {
+  _paydayModalTab = tab || 'scorecard';
+  ['scorecard', 'checklist', 'missing'].forEach(k => {
+    const b = document.getElementById('pd-tab-' + k);
+    if (!b) return;
+    b.className = _paydayModalTab === k
+      ? 'px-2.5 py-1.5 rounded-lg text-[10.5px] font-black bg-emerald-600 text-white shadow-sm'
+      : 'px-2.5 py-1.5 rounded-lg text-[10.5px] font-bold bg-white text-slate-600 border border-slate-200 hover:bg-slate-100';
+  });
+  renderPaydayModalBody();
+}
+function renderPaydayModalBody() {
+  const body = document.getElementById('payday-modal-body');
+  if (!body) return;
+  const st = getPaydayStatusForDate();
+  const dk = _paydayActiveDateStr || st.todayStr;
+
+  if (_paydayModalTab === 'scorecard') {
+    const sc = getPayday14DayScorecard(dk);
+    const diffCol = sc.netDiff >= 0 ? 'text-emerald-700' : 'text-rose-700';
+    const diffSign = sc.netDiff >= 0 ? '+' : '';
+    body.innerHTML = `
+      <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 space-y-2">
+        <div class="text-[10px] font-black text-slate-500 uppercase">Son 14 Gün (${sc.cur.start} → ${sc.cur.end})</div>
+        <div class="grid grid-cols-3 gap-2 text-center">
+          <div class="p-2 rounded-lg bg-emerald-50 border border-emerald-200"><div class="text-[9px] font-bold text-emerald-700">GELİR</div><div class="text-sm font-black text-emerald-900">$${sc.cur.inc.toFixed(2)}</div></div>
+          <div class="p-2 rounded-lg bg-rose-50 border border-rose-200"><div class="text-[9px] font-bold text-rose-700">HARCAMA</div><div class="text-sm font-black text-rose-900">$${sc.cur.exp.toFixed(2)}</div></div>
+          <div class="p-2 rounded-lg bg-sky-50 border border-sky-200"><div class="text-[9px] font-bold text-sky-700">NET KALAN</div><div class="text-sm font-black text-sky-900">$${sc.cur.net.toFixed(2)}</div></div>
+        </div>
+        <div class="flex items-center justify-between pt-1 text-[10.5px] font-bold text-slate-700">
+          <span>Tasarruf Oranı: <b class="text-emerald-700">%${sc.cur.rate.toFixed(1)}</b></span>
+          <span>Önceki 14 güne göre: <b class="${diffCol}">${diffSign}$${sc.netDiff.toFixed(2)}</b></span>
+        </div>
+      </div>
+      <div class="p-2.5 rounded-xl bg-white border border-slate-200 text-[10px] text-slate-500">
+        Önceki dönem (${sc.prev.start} → ${sc.prev.end}): Gelir <b>$${sc.prev.inc.toFixed(2)}</b> • Harcama <b>$${sc.prev.exp.toFixed(2)}</b> • Net <b>$${sc.prev.net.toFixed(2)}</b>
+      </div>
+      <div class="flex justify-end gap-2">
+        <button type="button" onclick="closePaydayModal();const n=document.getElementById('nav-reports');if(n)n.click();" class="px-3 py-1.5 rounded-lg bg-slate-900 text-white text-[10.5px] font-extrabold">Maaş Seyri &amp; Raporlar →</button>
+      </div>`;
+  } else if (_paydayModalTab === 'checklist') {
+    const chk = getPaydayChecklistState(dk);
+    const items = [
+      { k: 'payslip', lbl: 'Bordro kontrol edildi', act: '' },
+      { k: 'folio_bank', lbl: 'Folio → Bank transferi yapıldı', act: "closePaydayModal();const n=document.getElementById('nav-entries');if(n)n.click();", btn: 'Giriş' },
+      { k: 'ext_transfer', lbl: 'Dış transfer / aile gönderimi yapıldı', act: "closePaydayModal();const n=document.getElementById('nav-ext');if(n)n.click();", btn: 'Transfer' },
+      { k: 'backup', lbl: 'FinPro yedeği alındı', act: "closePaydayModal();if(typeof openBackupExportModal==='function')openBackupExportModal();", btn: 'Yedekle' }
+    ];
+    const doneCnt = items.filter(x => !!chk[x.k]).length;
+    body.innerHTML = `
+      <div class="flex items-center justify-between text-[10.5px] font-black text-slate-700">
+        <span>Payday Kontrol Listesi (${dk})</span>
+        <span class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800">${doneCnt} / ${items.length}</span>
+      </div>
+      <div class="space-y-2">
+        ${items.map(it => {
+          const checked = !!chk[it.k];
+          return `<div class="flex items-center justify-between gap-2 p-2.5 rounded-xl border ${checked ? 'bg-emerald-50 border-emerald-200' : 'bg-white border-slate-200'}">
+            <label class="flex items-center gap-2 cursor-pointer font-bold ${checked ? 'text-emerald-900 line-through opacity-80' : 'text-slate-800'}">
+              <input type="checkbox" ${checked ? 'checked' : ''} onchange="togglePaydayCheckItem('${dk}','${it.k}')" class="w-4 h-4 accent-emerald-600">
+              <span>${it.lbl}</span>
+            </label>
+            ${it.btn ? `<button type="button" onclick="${it.act}" class="px-2 py-1 rounded bg-slate-100 hover:bg-slate-200 text-slate-700 text-[9.5px] font-extrabold shrink-0">${it.btn}</button>` : ''}
+          </div>`;
+        }).join('')}
+      </div>`;
+  } else {
+    const mp = st.matchedPayroll;
+    if (mp) {
+      body.innerHTML = `
+        <div class="p-3.5 rounded-xl bg-emerald-50 border border-emerald-300 space-y-1.5">
+          <div class="text-xs font-black text-emerald-950">✅ Maaş Kaydı Mevcut</div>
+          <div class="text-[11px] text-emerald-800"><b>${mp.date}</b> tarihinde <b>$${mp.val.toFixed(2)}</b> tutarında Payroll/Maaş geliri girilmiş görünüyor.</div>
+        </div>
+        <div class="flex justify-end">
+          <button type="button" onclick="closePaydayModal();const n=document.getElementById('nav-entries');if(n)n.click();" class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-800 text-[10.5px] font-extrabold">Kayıtları Aç</button>
+        </div>`;
+    } else {
+      body.innerHTML = `
+        <div class="p-3.5 rounded-xl bg-amber-50 border border-amber-300 space-y-1.5">
+          <div class="text-xs font-black text-amber-950">⚠️ Henüz Payroll / Maaş Kaydı Girilmedi</div>
+          <div class="text-[11px] text-amber-800">${st.lastPaydayStr ? `Beklenen Payday (<b>${st.lastPaydayStr}</b>) çevresinde` : 'Bu dönem için'} henüz maaş geliri bulunamadı.</div>
+        </div>
+        <div class="flex justify-end gap-2">
+          <button type="button" onclick="closePaydayModal();const n=document.getElementById('nav-entries');if(n)n.click();" class="px-3.5 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-[10.5px] font-black shadow-sm">+ Maaş Girişine Git</button>
+        </div>`;
+    }
+  }
+}
+
+
+
+// === V.12.11 ALTIN & GÜMÜŞ v9.5 SADE BENTO ===
+const DB_GS_CHART_OPEN = 'finApp_gs_chart_open_v1';
+let _gsTxFilter = 'all';
+
+function setGsTradeTab(mode) {
+  const buyCard = document.getElementById('gs-buy-form-card');
+  const sellCard = document.getElementById('gs-sell-form-card');
+  const buyBtn = document.getElementById('gs-tab-buy');
+  const sellBtn = document.getElementById('gs-tab-sell');
+  const isSell = mode === 'sell';
+  if (buyCard) buyCard.classList.toggle('gs-form-hidden', isSell);
+  if (sellCard) sellCard.classList.toggle('gs-form-hidden', !isSell);
+  if (buyBtn) buyBtn.classList.toggle('active-buy', !isSell);
+  if (sellBtn) sellBtn.classList.toggle('active-sell', isSell);
+}
+
+function applyGsTvCollapseState() {
+  const card = document.getElementById('gs-tv-hybrid-card');
+  const btn = document.getElementById('gs-tv-collapse-btn');
+  if (!card) return;
+  const isOpen = localStorage.getItem(DB_GS_CHART_OPEN) === '1';
+  card.classList.toggle('gs-tv-collapsed', !isOpen);
+  if (btn) btn.textContent = isOpen ? 'Grafiği Gizle' : 'Grafiği Göster';
+}
+
+function toggleGsTvChartCollapse() {
+  const cur = localStorage.getItem(DB_GS_CHART_OPEN) === '1';
+  try { localStorage.setItem(DB_GS_CHART_OPEN, cur ? '0' : '1'); } catch (e) {}
+  applyGsTvCollapseState();
+  if (!cur) {
+    try { if (typeof renderTvHybridChart === 'function') renderTvHybridChart(); } catch (e) {}
+  }
+}
+
+function setGsTxFilter(filter) {
+  _gsTxFilter = filter || 'all';
+  document.querySelectorAll('#gs-tx-filter-bar .gs-tx-filter-btn').forEach(b => {
+    b.classList.toggle('active', b.getAttribute('data-gs-txf') === _gsTxFilter);
+  });
+  applyGsTxFilter();
+}
+
+function applyGsTxFilter() {
+  const list = document.getElementById('transactionList');
+  if (!list) return;
+  Array.from(list.children).forEach(row => {
+    if (_gsTxFilter === 'all') { row.style.display = ''; return; }
+    const txt = (row.textContent || '').toUpperCase();
+    if (txt.includes('KAYITLI İŞLEM BULUNMUYOR')) { row.style.display = ''; return; }
+    const isSell = txt.includes('SATIŞ') || txt.includes('SATIS') || txt.includes('ÇIKIŞ') || txt.includes('SAT');
+    const isBuy = txt.includes('ALIM') || txt.includes('ALIŞ') || txt.includes('GİRİŞ');
+    if (_gsTxFilter === 'buy') row.style.display = isBuy && !isSell ? '' : 'none';
+    else if (_gsTxFilter === 'sell') row.style.display = isSell ? '' : 'none';
+    else row.style.display = '';
+  });
+}
+
+function initGsTxFilterObserver() {
+  const list = document.getElementById('transactionList');
+  if (!list || list.dataset.gsObs === '1') return;
+  list.dataset.gsObs = '1';
+  let t = null;
+  new MutationObserver(() => {
+    clearTimeout(t);
+    t = setTimeout(() => { try { applyGsTxFilter(); } catch (e) {} }, 40);
+  }).observe(list, { childList: true });
+}
+
+
+try { applyGsTvCollapseState(); } catch (e) {}
+
+
+// === V.12.12 ALTIN & GÜMÜŞ v9.6 ARAÇLAR MENÜSÜ ===
+function toggleGsToolsMenu(ev) {
+  if (ev && ev.stopPropagation) ev.stopPropagation();
+  const menu = document.getElementById('gs-tools-menu');
+  if (menu) menu.classList.toggle('hidden');
+}
+function closeGsToolsMenu() {
+  const menu = document.getElementById('gs-tools-menu');
+  if (menu) menu.classList.add('hidden');
+}
+function gsToolsRun(action) {
+  closeGsToolsMenu();
+  try {
+    if (action === 'excel' && typeof exportGsToExcel === 'function') exportGsToExcel();
+    else if (action === 'excelImport') { const inp = document.getElementById('gsExcelFileInput'); if (inp) inp.click(); }
+    else if (action === 'copy' && typeof exportGsToBackupCode === 'function') exportGsToBackupCode();
+    else if (action === 'import' && typeof importGsFromBackupCode === 'function') importGsFromBackupCode();
+    else if (action === 'pdf' && typeof openGoldSilverPdfReport === 'function') openGoldSilverPdfReport();
+    else if (action === 'theme' && typeof toggleGsLightTheme === 'function') toggleGsLightTheme();
+    else if (action === 'clear' && typeof confirmClearGsPortfolio === 'function') confirmClearGsPortfolio();
+    else if (action === 'contacts') {
+      if (typeof setGsActiveAsset === 'function') setGsActiveAsset('portfolio');
+      setTimeout(() => {
+        const el = document.getElementById('uiContactList');
+        if (el && el.scrollIntoView) el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }, 120);
+    }
+  } catch (e) {}
+}
+document.addEventListener('click', (ev) => {
+  const wrap = document.getElementById('gs-tools-wrap');
+  if (wrap && !wrap.contains(ev.target)) closeGsToolsMenu();
+});
+
+
+// === V.12.13 ALTIN & GÜMÜŞ v9.7 DOLAR BAZLI GERÇEK GETİRİ ===
+function calcGsUsdRealStats(asset) {
+  const list = (typeof gsState !== 'undefined' && gsState.portfolio && gsState.portfolio[asset]) ? gsState.portfolio[asset] : [];
+  const currentGramPrice = Number(gsState?.prices?.[asset]?.gram) || 0;
+  const currentUsdRate = Number(gsState?.prices?.usdTry) || 33.20;
+  let totalGram = 0;
+  let totalCostUsd = 0;
+  let realizedUsdPnl = 0;
+  let totalInvestedUsd = 0;
+  let fallbackRateCount = 0;
+
+  list.forEach(item => {
+    const amt = Number(item.amount) || 0;
+    const price = Number(item.price) || 0;
+    const hasExplicit = Number(item.purchaseUsdRate) > 0;
+    const rate = hasExplicit ? Number(item.purchaseUsdRate) : currentUsdRate;
+    if (item.type === 'buy') {
+      if (!hasExplicit) fallbackRateCount++;
+      const buyUsd = rate > 0 ? (amt * price) / rate : 0;
+      totalGram += amt;
+      totalCostUsd += buyUsd;
+      totalInvestedUsd += buyUsd;
+    } else if (item.type === 'sell') {
+      const avgCostUsd = totalGram > 0 ? (totalCostUsd / totalGram) : 0;
+      const sellCostUsd = amt * avgCostUsd;
+      const sellRevUsd = rate > 0 ? (amt * price) / rate : 0;
+      realizedUsdPnl += (sellRevUsd - sellCostUsd);
+      totalGram = Math.max(0, totalGram - amt);
+      totalCostUsd = Math.max(0, totalCostUsd - sellCostUsd);
+    }
+  });
+
+  const currentValUsd = currentUsdRate > 0 ? (totalGram * currentGramPrice) / currentUsdRate : 0;
+  const openUsdPnl = totalGram > 0 ? (currentValUsd - totalCostUsd) : 0;
+  const netUsdPnl = openUsdPnl + realizedUsdPnl;
+  const realUsdPct = totalInvestedUsd > 0 ? (netUsdPnl / totalInvestedUsd) * 100 : 0;
+
+  return {
+    totalGram,
+    totalCostUsd,
+    currentValUsd,
+    openUsdPnl,
+    realizedUsdPnl,
+    netUsdPnl,
+    totalInvestedUsd,
+    realUsdPct,
+    currentUsdRate,
+    fallbackRateCount
+  };
+}
+
+function _fmtGsUsd(n, signed) {
+  const v = Number(n) || 0;
+  const absStr = Math.abs(v).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  if (!signed) return '$' + absStr;
+  return (v >= 0 ? '+$' : '-$') + absStr;
+}
+
+function renderGsUsdRealReturnCards() {
+  if (typeof gsState === 'undefined' || !gsState.prices) return;
+  const asset = gsState.activeAsset === 'silver' ? 'silver' : 'gold';
+  const s = calcGsUsdRealStats(asset);
+
+  const lbl = document.getElementById('gsUsdAssetLabel');
+  if (lbl) lbl.textContent = asset === 'gold' ? 'Altın' : 'Gümüş';
+  const spotEl = document.getElementById('gsUsdSpotInfo');
+  if (spotEl) spotEl.textContent = `Güncel Kur: ₺${s.currentUsdRate.toFixed(2)}`;
+  const costEl = document.getElementById('gsUsdCostVal');
+  if (costEl) costEl.textContent = _fmtGsUsd(s.totalCostUsd, false);
+  const currEl = document.getElementById('gsUsdCurrVal');
+  if (currEl) currEl.textContent = _fmtGsUsd(s.currentValUsd, false);
+  const pnlEl = document.getElementById('gsUsdPnlVal');
+  const pctEl = document.getElementById('gsUsdPnlPct');
+  const tileEl = document.getElementById('gsUsdPnlTile');
+  const isNeg = s.netUsdPnl < 0;
+  if (pnlEl) {
+    pnlEl.textContent = _fmtGsUsd(s.netUsdPnl, true);
+    pnlEl.className = `text-lg font-extrabold mt-0.5 ${isNeg ? 'text-rose-400' : 'text-emerald-400'}`;
+  }
+  if (pctEl) {
+    pctEl.textContent = `${s.realUsdPct >= 0 ? '+' : ''}${s.realUsdPct.toFixed(2)}% reel değişim`;
+    pctEl.className = `text-[10px] font-bold mt-0.5 ${isNeg ? 'text-rose-400' : 'text-emerald-400'}`;
+  }
+  if (tileEl) tileEl.classList.toggle('is-neg', isNeg);
+  const noteEl = document.getElementById('gsUsdFallbackNote');
+  if (noteEl) {
+    if (s.fallbackRateCount > 0) {
+      noteEl.textContent = `* ${s.fallbackRateCount} alım kaydında alış USD kuru girilmediği için güncel kur (₺${s.currentUsdRate.toFixed(2)}) baz alındı.`;
+      noteEl.classList.remove('hidden');
+    } else {
+      noteEl.classList.add('hidden');
+    }
+  }
+
+  // Combined Portfolio card
+  const g = calcGsUsdRealStats('gold');
+  const sv = calcGsUsdRealStats('silver');
+  const pCost = g.totalCostUsd + sv.totalCostUsd;
+  const pCurr = g.currentValUsd + sv.currentValUsd;
+  const pNet = g.netUsdPnl + sv.netUsdPnl;
+  const pInv = g.totalInvestedUsd + sv.totalInvestedUsd;
+  const pPct = pInv > 0 ? (pNet / pInv) * 100 : 0;
+  const pFallback = g.fallbackRateCount + sv.fallbackRateCount;
+  const pNeg = pNet < 0;
+
+  const pSpot = document.getElementById('gsPortUsdSpotInfo');
+  if (pSpot) pSpot.textContent = `Güncel Kur: ₺${g.currentUsdRate.toFixed(2)}`;
+  const pCostEl = document.getElementById('gsPortUsdCostVal');
+  if (pCostEl) pCostEl.textContent = _fmtGsUsd(pCost, false);
+  const pCurrEl = document.getElementById('gsPortUsdCurrVal');
+  if (pCurrEl) pCurrEl.textContent = _fmtGsUsd(pCurr, false);
+  const pPnlEl = document.getElementById('gsPortUsdPnlVal');
+  const pPctEl = document.getElementById('gsPortUsdPnlPct');
+  const pTileEl = document.getElementById('gsPortUsdPnlTile');
+  if (pPnlEl) {
+    pPnlEl.textContent = _fmtGsUsd(pNet, true);
+    pPnlEl.className = `text-lg font-extrabold mt-0.5 ${pNeg ? 'text-rose-400' : 'text-emerald-400'}`;
+  }
+  if (pPctEl) {
+    pPctEl.textContent = `${pPct >= 0 ? '+' : ''}${pPct.toFixed(2)}% reel değişim`;
+    pPctEl.className = `text-[10px] font-bold mt-0.5 ${pNeg ? 'text-rose-400' : 'text-emerald-400'}`;
+  }
+  if (pTileEl) pTileEl.classList.toggle('is-neg', pNeg);
+  const pNoteEl = document.getElementById('gsPortUsdFallbackNote');
+  if (pNoteEl) {
+    if (pFallback > 0) {
+      pNoteEl.textContent = `* ${pFallback} alım kaydında alış USD kuru girilmediği için güncel kur baz alındı.`;
+      pNoteEl.classList.remove('hidden');
+    } else {
+      pNoteEl.classList.add('hidden');
+    }
+  }
+}
+
+(function hookGsUsdRealReturn() {
+  if (typeof updateGsUIForAsset === 'function' && !updateGsUIForAsset._usdWrapped) {
+    const _origUpdate = updateGsUIForAsset;
+    updateGsUIForAsset = function() {
+      const res = _origUpdate.apply(this, arguments);
+      try { renderGsUsdRealReturnCards(); } catch (e) {}
+      return res;
+    };
+    updateGsUIForAsset._usdWrapped = true;
+  }
+  if (typeof renderGsPortfolioView === 'function' && !renderGsPortfolioView._usdWrapped) {
+    const _origPort = renderGsPortfolioView;
+    renderGsPortfolioView = function() {
+      const res = _origPort.apply(this, arguments);
+      try { renderGsUsdRealReturnCards(); } catch (e) {}
+      return res;
+    };
+    renderGsPortfolioView._usdWrapped = true;
+  }
+})();
+
+
+
+// === V.12.15 BİRLEŞİK BAŞLANGIÇ DİNLEYİCİSİ ===
 document.addEventListener('DOMContentLoaded', () => {
+  // -- init block 1 --
+  try { renderDashboardLaundryAlert(); } catch (e) {}
+  try { updateLaundryMenuBadge(); } catch (e) {}
+  try { renderSvgLibrarySection(); } catch (e) {}
+  try {
+    if (themeDesignerState.autoDeviceProfile) {
+      applyThemePreset(window.innerWidth < 768 ? 'compact' : 'ipad');
+    } else {
+      applyThemeDesigner();
+    }
+    renderThemeDesignerPanel();
+  } catch (e) {}
+  // -- init block 2 --
   try {
     const curVer = typeof FINPRO_CURRENT_VER !== 'undefined' ? FINPRO_CURRENT_VER : '';
     const lastVer = localStorage.getItem(DB_LAST_LOGGED_VER) || '';
@@ -22326,8 +23514,24 @@ document.addEventListener('DOMContentLoaded', () => {
     }
     renderSysLogsSection();
   } catch (e) {}
+  // -- init block 3 --
+  try { applyDashBentoMode(); } catch (e) {}
+  try { initDashAlertStripObserver(); } catch (e) {}
+  try { updateShoppingNavBadge(); } catch (e) {}
+  // -- init block 4 --
+  try { renderDashboardPaydayAlert(); } catch (e) {}
+  // -- init block 5 --
+  try { applyGsTvCollapseState(); } catch (e) {}
+  try { initGsTxFilterObserver(); } catch (e) {}
+  try {
+    if (localStorage.getItem(DB_GS_LIGHT_THEME) === null) {
+      localStorage.setItem(DB_GS_LIGHT_THEME, '1');
+      if (typeof applyGsTheme === 'function') applyGsTheme();
+    }
+  } catch (e) {}
+  // -- init block 6 --
+  setTimeout(() => { try { renderGsUsdRealReturnCards(); } catch (e) {} }, 250);
 });
-
 </script>
 </body>
 </html>
